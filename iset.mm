@@ -24367,6 +24367,28 @@ $)
       ( nfcv nfv cbvrab ) ABCDECEGDEGADHBCHFI $.
   $}
 
+  ${
+    $d x A $.  $d x ph $.
+    rabeqcda.1 $e |- ( ( ph /\ x e. A ) -> ps ) $.
+    $( When ` ps ` is always true in a context, a restricted class abstraction
+       is equal to the restricting class.  Deduction form of ~ rabeqc .
+       (Contributed by Steven Nguyen, 7-Jun-2023.) $)
+    rabeqcda $p |- ( ph -> { x e. A | ps } = A ) $=
+      ( crab cv wcel wa cab df-rab ex pm4.71d eqabdv eqtr4id ) ABCDFCGDHZBIZCJD
+      BCDKAQCDAPBAPBELMNO $.
+  $}
+
+  ${
+    $d A x $.
+    rabeqc.1 $e |- ( x e. A -> ph ) $.
+    $( A restricted class abstraction equals the restricting class if its
+       condition follows from the membership of the free setvar variable in the
+       restricting class.  (Contributed by AV, 20-Apr-2022.)  (Proof shortened
+       by SN, 15-Jan-2025.) $)
+    rabeqc $p |- { x e. A | ph } = A $=
+      ( crab wceq wtru cv wcel adantl rabeqcda mptru ) ABCECFGABCBHCIAGDJKL $.
+  $}
+
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -29453,6 +29475,19 @@ $)
        Carneiro, 2-Jan-2017.) $)
     eqsstrrdi $p |- ( ph -> A C_ C ) $=
       ( eqcomd eqsstrdi ) ABCDACBEGFH $.
+  $}
+
+  ${
+    eqimssd.1 $e |- ( ph -> A = B ) $.
+    $( Equality implies inclusion, deduction version.  (Contributed by SN,
+       6-Nov-2024.) $)
+    eqimssd $p |- ( ph -> A C_ B ) $=
+      ( ssid eqsstrdi ) ABCCDCEF $.
+
+    $( Equality implies inclusion, deduction version.  (Contributed by SN,
+       15-Feb-2025.) $)
+    eqimsscd $p |- ( ph -> B C_ A ) $=
+      ( ssid eqsstrrdi ) ACBBDBEF $.
   $}
 
   $( Equality implies the subclass relation.  (Contributed by NM, 5-Aug-1993.)
@@ -59108,6 +59143,35 @@ $)
     caofass.4 $e |- ( ph -> H : A --> S ) $.
 
     ${
+      $d O x y w z $.  $d P x y w z $.  $d W x y $.  $d V x y $.
+      caofassg.r $e |- ( ( ph /\ ( x e. S /\ y e. S ) ) ->
+        ( x R y ) e. V ) $.
+      caofassg.p $e |- ( ( ph /\ ( x e. S /\ y e. S ) ) ->
+        ( x P y ) e. W ) $.
+      caofass.5 $e |- ( ( ph /\ ( x e. S /\ y e. S /\ z e. S ) ) ->
+                        ( ( x R y ) T z ) = ( x O ( y P z ) ) ) $.
+      $( Transfer an associative law to the function operation.  (Contributed
+         by Mario Carneiro, 26-Jul-2014.) $)
+      caofassg $p |- ( ph ->
+        ( ( F oF R G ) oF T H ) = ( F oF O ( G oF P H ) ) ) $=
+        ( vw cv cfv co cmpt cof wcel wa wceq wral ralrimivvva adantr ffvelcdmda
+        oveq1 oveq1d eqeq12d oveq2d rspc3v syl3anc mpd mpteq2dva eleq1d ralbidv
+        wi oveq2 ralrimivva rspcdva feqmptd offval2 3eqtr4d ) AUCEUCUDZJUEZVMKU
+        EZGUFZVMLUEZIUFZUGUCEVNVOVQFUFZMUFZUGJKGUHUFZLIUHUFJKLFUHUFZMUHUFAUCEVR
+        VTAVMEUIZUJZBUDZCUDZGUFZDUDZIUFZWEWFWHFUFZMUFZUKZDHULCHULBHULZVRVTUKZAW
+        MWCAWLBCDHHHUBUMUNWDVNHUIVOHUIVQHUIWMWNVFAEHVMJQUOZAEHVMKRUOZAEHVMLSUOZ
+        WLWNVNWFGUFZWHIUFZVNWJMUFZUKVPWHIUFZVNVOWHFUFZMUFZUKBCDVNVOVQHHHWEVNUKZ
+        WIWSWKWTXDWGWRWHIWEVNWFGUPZUQWEVNWJMUPURWFVOUKZWSXAWTXCXFWRVPWHIWFVOVNG
+        VGZUQXFWJXBVNMWFVOWHFUPUSURWHVQUKZXAVRXCVTWHVQVPIVGXHXBVSVNMWHVQVOFVGUS
+        URUTVAVBVCAUCEVPVQIWALNNHPWDWRNUIZVPNUICHVOXFWRVPNXGVDWDWGNUIZCHULZXICH
+        ULBHVNXDXJXICHXDWGWRNXEVDVEAXKBHULWCAXJBCHHTVHUNWOVIWPVIWQAUCEVNVOGJKNH
+        HPWOWPAUCEHJQVJZAUCEHKRVJZVKAUCEHLSVJZVKAUCEVNVSMJWBNHOPWOWDVOWFFUFZOUI
+        ZVSOUICHVQWFVQUKXOVSOWFVQVOFVGVDWDWEWFFUFZOUIZCHULZXPCHULBHVOWEVOUKZXRX
+        PCHXTXQXOOWEVOWFFUPVDVEAXSBHULWCAXRBCHHUAVHUNWPVIWQVIXLAUCEVOVQFKLNHHPW
+        PWQXMXNVKVKVL $.
+    $}
+
+    ${
       caoftrn.5 $e |- ( ( ph /\ ( x e. S /\ y e. S /\ z e. S ) ) ->
                         ( ( x R y /\ y T z ) -> x U z ) ) $.
       $( Transfer a transitivity law to the function relation.  (Contributed by
@@ -59157,6 +59221,30 @@ $)
         NOWDVJVIHUQURWBWFOUHZCGUSZXACGUSBLVIWCVIUJZXBXACGXDWFWTOWCVIWDHUTURVAAX
         CBLUSWAAXBBCLGUAVBVCWGVDZWHVDWBXAVOOUHCGVKWLWTVOOWDVKVIHUQURXEWIVDAUCEV
         IVJHIJNLGPWGWHWQWRVFAUCEVIVKHIKNLGPWGWIWQWSVFVFVG $.
+    $}
+
+    ${
+      caofdirg.t $e |- ( ( ph /\ ( x e. S /\ y e. K ) ) -> ( x T y ) e. W ) $.
+      caofdir.5 $e |- ( ( ph /\ ( x e. S /\ y e. S /\ z e. K ) ) ->
+                          ( ( x R y ) T z ) = ( ( x T z ) O ( y T z ) ) ) $.
+      $( Transfer a reverse distributive law to the function operation.
+         (Contributed by NM, 19-Oct-2014.)  (Revised by Jim Kingdon,
+         29-Nov-2026.) $)
+      caofdirg $p |- ( ph ->
+        ( ( G oF R H ) oF T F ) = ( ( G oF T F ) oF O ( H oF T F ) ) ) $=
+        ( vw cv cfv co cmpt cof wcel wceq adantlr ffvelcdmda caovdird mpteq2dva
+        w3a oveq2 eleq1d wral ralbidv ralrimivva adantr rspcdva feqmptd offval2
+        wa oveq1 3eqtr4d ) AUCEUCUDZJUEZVHKUEZFUFZVHIUEZHUFZUGUCEVIVLHUFZVJVLHU
+        FZMUFZUGJKFUHUFZIHUHZUFJIVRUFZKIVRUFZMUHUFAUCEVMVPAVHEUIZVEZBCDVIVJVLGF
+        HMLABUDZGUICUDZGUIDUDZLUIUOWCWDFUFZWEHUFWCWEHUFWDWEHUFMUFUJWAUBUKAEGVHJ
+        RULZAEGVHKSULZAELVHIQULZUMUNAUCEVKVLHVQINNLPWBVIWDFUFZNUIZVKNUICGVJWDVJ
+        UJWJVKNWDVJVIFUPUQWBWFNUIZCGURZWKCGURBGVIWCVIUJZWLWKCGWNWFWJNWCVIWDFVFU
+        QUSAWMBGURWAAWLBCGGTUTVAWGVBWHVBWIAUCEVIVJFJKNGGPWGWHAUCEGJRVCZAUCEGKSV
+        CZVDAUCELIQVCZVDAUCEVNVOMVSVTNOOPWBVIWDHUFZOUIZVNOUICLVLWDVLUJZWRVNOWDV
+        LVIHUPUQWBWCWDHUFZOUIZCLURZWSCLURBGVIWNXBWSCLWNXAWROWCVIWDHVFUQUSAXCBGU
+        RWAAXBBCGLUAUTVAZWGVBWIVBWBVJWDHUFZOUIZVOOUICLVLWTXEVOOWDVLVJHUPUQWBXCX
+        FCLURBGVJWCVJUJZXBXFCLXGXAXEOWCVJWDHVFUQUSXDWHVBWIVBAUCEVIVLHJINGLPWGWI
+        WOWQVDAUCEVJVLHKINGLPWHWIWPWQVDVDVG $.
     $}
   $}
 
@@ -80764,7 +80852,7 @@ $)
   ${
     $d x y z f g q r s A $.  $d x y z f g q r s B $.
     $d x y z f g w v q r s G $.  $d f g F $.
-    genp.1 $e |- F = ( w e. P. , v e. P. |->
+    genip.1 $e |- F = ( w e. P. , v e. P. |->
       <. { x e. Q. | E. y e. Q. E. z e. Q. ( y e. ( 1st ` w ) /\
         z e. ( 1st ` v ) /\ x = ( y G z ) ) } ,
         { x e. Q. | E. y e. Q. E. z e. Q. ( y e. ( 2nd ` w ) /\
@@ -82407,7 +82495,7 @@ $)
   ${
     $d x y z w u v f g h q r s t A $.  $d x y z w u v f g h q r s t B $.
     $d x y z w u v f g h q r s t C $.
-    ltexprlem.1 $e |- C = <. { x e. Q. | E. y (
+    ltexprlemell.1 $e |- C = <. { x e. Q. | E. y (
       y e. ( 2nd ` A ) /\ ( y +Q x ) e. ( 1st ` B ) ) } , { x e. Q. | E. y (
       y e. ( 1st ` A ) /\ ( y +Q x ) e. ( 2nd ` B ) ) } >. $.
     $( Element in lower cut of the constructed difference.  Lemma for
@@ -87553,7 +87641,7 @@ $)
 
   $( The empty set is not a complex number.  Note: do not use this after the
      real number axioms are developed, since it is a construction-dependent
-     property.  See also ~ cnm which is a related property.  (Contributed by
+     property.  See also ~ dfcm which is a related property.  (Contributed by
      NM, 2-May-1996.) $)
   0ncn $p |- -. (/) e. CC $=
     ( c0 cc wcel cnr cxp 0nelxp df-c eleq2i mtbir ) ABCADDEZCDDFBJAGHI $.
@@ -87564,7 +87652,7 @@ $)
        real number axioms are developed, since it is a construction-dependent
        property.  (Contributed by Jim Kingdon, 23-Oct-2023.)
        (New usage is discouraged.) $)
-    cnm $p |- ( A e. CC -> E. x x e. A ) $=
+    dfcm $p |- ( A e. CC -> E. x x e. A ) $=
       ( vu vv cc wcel cv cop wceq cnr wa wex cxp elxpi df-c eleq2s cvv mpbir2an
       vex opm simprl eleq2d exbidv mpbiri ex exlimdvv mpd ) BEFZBCGZDGZHZIZUIJF
       UJJFKZKZDLCLZAGZBFZALZUOBJJMECDBJJNOPUHUNURCDUHUNURUHUNKZURUPUKFZALZVAUIQ
@@ -88122,13 +88210,13 @@ $)
       ( vx vy vw vv vu vf vz vb va cc caddc cv co wcel wral wceq cop wex wtru
       wa cxp wf wfn wfun cdm cplr coprab wmo mosubop anass 2exbii 19.42vv bitri
       moeq mobii mpbir moani funoprab df-add funeqi dmeqi dmoprabss eqsstri wss
-      cnm adantl axaddcl wrel funrel oprssdmm mptru eqssi df-fn mpbir2an rgen2a
-      mp1i ffnov ) JJUAZJKUBKVRUCZALZBLZKMJNZBJOAJOVSKUDZKUEZVRPWCVTJNWAJNTZVTC
-      LZDLZQPZWAELZFLZQPZTGLWFWIUFMWGWJUFMQZPZTZFRERZDRCRZTZABGUGZUDWQABGWPWEGW
-      PGUHWHWKWMTZFRERZTZDRCRZGUHWTGCDVTWMGEFWAGWLUNUIUIWPXBGWOXACDWOWHWSTZFRER
-      XAWNXCEFWHWKWMUJUKWHWSEFULUMUKUOUPUQURKWRABGCDEFUSZUTUPZWDVRWDWRUEVRKWRXD
-      VAWPABGJJVBVCVRWDVDSABHIJKILZJNHLXFNHRSHXFVEVFWEWBSVTWAVGZVFWCKVHSXEKVIVP
-      VJVKVLKVRVMVNWBABJXGVOABJJJKVQVN $.
+      dfcm adantl axaddcl wrel funrel mp1i oprssdmm mptru eqssi mpbir2an rgen2a
+      df-fn ffnov ) JJUAZJKUBKVRUCZALZBLZKMJNZBJOAJOVSKUDZKUEZVRPWCVTJNWAJNTZVT
+      CLZDLZQPZWAELZFLZQPZTGLWFWIUFMWGWJUFMQZPZTZFRERZDRCRZTZABGUGZUDWQABGWPWEG
+      WPGUHWHWKWMTZFRERZTZDRCRZGUHWTGCDVTWMGEFWAGWLUNUIUIWPXBGWOXACDWOWHWSTZFRE
+      RXAWNXCEFWHWKWMUJUKWHWSEFULUMUKUOUPUQURKWRABGCDEFUSZUTUPZWDVRWDWRUEVRKWRX
+      DVAWPABGJJVBVCVRWDVDSABHIJKILZJNHLXFNHRSHXFVEVFWEWBSVTWAVGZVFWCKVHSXEKVIV
+      JVKVLVMKVRVPVNWBABJXGVOABJJJKVQVN $.
 
     $( Multiplication is an operation on the complex numbers.  This is the
        construction-dependent version of ~ ax-mulf and it should not be
@@ -88139,13 +88227,13 @@ $)
       ( vx vy vw vv vu vf vz vb va cc cmul cv co wcel wceq wa cop cmr wex wtru
       cxp wf wfn wral wfun cdm cm1r cplr coprab wmo moeq mosubop 2exbii 19.42vv
       anass bitri mobii mpbir moani funoprab df-mul dmeqi dmoprabss eqsstri wss
-      funeqi cnm adantl axmulcl wrel funrel oprssdmm mptru eqssi df-fn mpbir2an
-      mp1i rgen2a ffnov ) JJUAZJKUBKVTUCZALZBLZKMJNZBJUDAJUDWAKUEZKUFZVTOWEWBJN
-      WCJNPZWBCLZDLZQOZWCELZFLZQOZPGLWHWKRMUGWIWLRMRMUHMWIWKRMWHWLRMUHMQZOZPZFS
-      ESZDSCSZPZABGUIZUEWSABGWRWGGWRGUJWJWMWOPZFSESZPZDSCSZGUJXBGCDWBWOGEFWCGWN
-      UKULULWRXDGWQXCCDWQWJXAPZFSESXCWPXEEFWJWMWOUOUMWJXAEFUNUPUMUQURUSUTKWTABG
-      CDEFVAZVFURZWFVTWFWTUFVTKWTXFVBWRABGJJVCVDVTWFVETABHIJKILZJNHLXHNHSTHXHVG
-      VHWGWDTWBWCVIZVHWEKVJTXGKVKVQVLVMVNKVTVOVPWDABJXIVRABJJJKVSVP $.
+      funeqi dfcm adantl axmulcl wrel funrel mp1i oprssdmm mptru eqssi mpbir2an
+      df-fn rgen2a ffnov ) JJUAZJKUBKVTUCZALZBLZKMJNZBJUDAJUDWAKUEZKUFZVTOWEWBJ
+      NWCJNPZWBCLZDLZQOZWCELZFLZQOZPGLWHWKRMUGWIWLRMRMUHMWIWKRMWHWLRMUHMQZOZPZF
+      SESZDSCSZPZABGUIZUEWSABGWRWGGWRGUJWJWMWOPZFSESZPZDSCSZGUJXBGCDWBWOGEFWCGW
+      NUKULULWRXDGWQXCCDWQWJXAPZFSESXCWPXEEFWJWMWOUOUMWJXAEFUNUPUMUQURUSUTKWTAB
+      GCDEFVAZVFURZWFVTWFWTUFVTKWTXFVBWRABGJJVCVDVTWFVETABHIJKILZJNHLXHNHSTHXHV
+      GVHWGWDTWBWCVIZVHWEKVJTXGKVKVLVMVNVOKVTVQVPWDABJXIVRABJJJKVSVP $.
   $}
 
   ${
@@ -94924,7 +95012,7 @@ $)
     mulcand.1 $e |- ( ph -> A e. CC ) $.
     mulcand.2 $e |- ( ph -> B e. CC ) $.
     mulcand.3 $e |- ( ph -> C e. CC ) $.
-    mulcand.4 $e |- ( ph -> C =//= 0 ) $.
+    mulcanapd.4 $e |- ( ph -> C =//= 0 ) $.
     $( Cancellation law for multiplication.  (Contributed by Jim Kingdon,
        21-Feb-2020.) $)
     mulcanapd $p |- ( ph -> ( ( C x. A ) = ( C x. B ) <-> A = B ) ) $=
@@ -95957,7 +96045,7 @@ $)
       ( cc wcel c1 cdiv co wceq div1 syl ) ABDEBFGHBICBJK $.
 
     ${
-      reccld.2 $e |- ( ph -> A =//= 0 ) $.
+      recclapd.2 $e |- ( ph -> A =//= 0 ) $.
       $( Closure law for reciprocal.  (Contributed by Jim Kingdon,
          3-Mar-2020.) $)
       recclapd $p |- ( ph -> ( 1 / A ) e. CC ) $=
@@ -96380,7 +96468,7 @@ $)
     div2subd.2 $e |- ( ph -> B e. CC ) $.
     div2subd.3 $e |- ( ph -> C e. CC ) $.
     div2subd.4 $e |- ( ph -> D e. CC ) $.
-    div2subd.5 $e |- ( ph -> C =//= D ) $.
+    div2subapd.5 $e |- ( ph -> C =//= D ) $.
     $( Swap subtrahend and minuend inside the numerator and denominator of a
        fraction.  Deduction form of ~ div2subap .  (Contributed by David Moews,
        28-Feb-2017.) $)
@@ -116107,7 +116195,7 @@ $)
     $}
 
     ser3le.3 $e |- ( ( ph /\ k e. ( ZZ>= ` M ) ) -> ( G ` k ) e. RR ) $.
-    serle.4 $e |- ( ( ph /\ k e. ( ZZ>= ` M ) ) -> ( F ` k ) <_ ( G ` k ) ) $.
+    ser3le.4 $e |- ( ( ph /\ k e. ( ZZ>= ` M ) ) -> ( F ` k ) <_ ( G ` k ) ) $.
     $( Comparison of partial sums of two infinite series of reals.
        (Contributed by NM, 27-Dec-2005.)  (Revised by Jim Kingdon,
        23-Apr-2023.) $)
@@ -117659,7 +117747,7 @@ $)
     $}
 
     ${
-      sqrecd.1 $e |- ( ph -> A =//= 0 ) $.
+      sqrecapd.1 $e |- ( ph -> A =//= 0 ) $.
       $( Square of reciprocal.  (Contributed by Jim Kingdon, 12-Jun-2020.) $)
       sqrecapd $p |- ( ph -> ( ( 1 / A ) ^ 2 ) = ( 1 / ( A ^ 2 ) ) ) $=
         ( cc wcel cc0 cap c1 cdiv co c2 cexp wceq cz 2z exprecap mp3an3 syl2anc
@@ -119272,7 +119360,7 @@ $)
 
   ${
     hashelne0d.1 $e |- ( ph -> B e. A ) $.
-    hashelne0d.2 $e |- ( ph -> A e. Fin ) $.
+    fihashelne0d.2 $e |- ( ph -> A e. Fin ) $.
     $( A finite set with an element has nonzero size.  (Contributed by Rohan
        Ridenour, 3-Aug-2023.) $)
     fihashelne0d $p |- ( ph -> -. ( # ` A ) = 0 ) $=
@@ -120387,7 +120475,7 @@ $)
     seqcoll.2 $e |- ( ph -> G Isom < , < ( ( 1 ... ( # ` A ) ) , A ) ) $.
     seqcoll.3 $e |- ( ph -> N e. ( 1 ... ( # ` A ) ) ) $.
     seqcoll.4 $e |- ( ph -> A C_ ( ZZ>= ` M ) ) $.
-    seqcoll.5 $e |- ( ( ph /\ k e. ( ZZ>= ` M ) ) -> ( F ` k ) e. S ) $.
+    seq3coll.5 $e |- ( ( ph /\ k e. ( ZZ>= ` M ) ) -> ( F ` k ) e. S ) $.
     seqcoll.hcl $e |- ( ( ph /\ k e. ( ZZ>= ` 1 ) ) -> ( H ` k ) e. S ) $.
     seqcoll.6 $e |- ( ( ph /\ k e. ( ( M ... ( G ` ( # ` A ) ) ) \ A ) ) ->
                       ( F ` k ) = Z ) $.
@@ -135001,7 +135089,7 @@ $)
   ${
     $d k A $.  $d k N $.  $d k ph $.
     geoser.1 $e |- ( ph -> A e. CC ) $.
-    geoser.2 $e |- ( ph -> A =//= 1 ) $.
+    geoserap.2 $e |- ( ph -> A =//= 1 ) $.
     geoser.3 $e |- ( ph -> N e. NN0 ) $.
     $( The value of the finite geometric series ` 1 + A ^ 1 + A ^ 2 + ` ...
        ` + A ^ ( N - 1 ) ` .  This is Metamath 100 proof #66.  (Contributed by
@@ -154694,7 +154782,7 @@ $)
       $d u v U $.  $d u v V $.
       $( ` .^ ` is the difference of counts of elements of ` U ` in / out of
          set ` V ` . $)
-      ballotlemg $e |- .^ = ( u e. O , v e. Fin |->
+      ballotfilemg $e |- .^ = ( u e. O , v e. Fin |->
                                ( ( # ` ( v i^i u ) ) - ( # ` ( v \ u ) ) ) ) $.
       $d O u v $.
 
@@ -157555,15 +157643,20 @@ $)
   $}
 
   ${
-    $d G j $.
     slotm.e $e |- ( E = Slot ( E ` ndx ) /\ ( E ` ndx ) e. NN ) $.
+    $( A structure with an inhabited slot is a set.  (Contributed by Jim
+       Kingdon, 29-Nov-2026.) $)
+    slotmex $p |- ( A e. ( E ` G ) -> G e. _V ) $=
+      ( cfv wcel cdm wrel cvv wfn slotslfn fnrel ax-mp relelfvdm mpan elexd ) A
+      CBEFZCBGZBHZQCRFBIJSBDKIBLMACBNOP $.
+
+    $d G j $.
     $( A structure with an inhabited slot is inhabited.  (Contributed by Jim
        Kingdon, 24-Jul-2026.) $)
     slotm $p |- ( A e. ( E ` G ) -> E. j j e. G ) $=
-      ( cfv wcel cnx cv wex id cdm cslot wceq cn simpli wrel cvv wfn slotslfn
-      fnrel ax-mp relelfvdm mpan simpri a1i strnfvnd eleqtrd elfvm syl ) ADCFZG
-      ZAHCFZDFZGBIDGBJULAUKUNULKULDCUMCLZCUMMNZUMOGZEPCQZULDUOGCRSURCETRCUAUBAD
-      CUCUDUQULUPUQEUEUFUGUHAUMBDUIUJ $.
+      ( cfv wcel cnx cv wex id cvv cslot wceq cn simpli slotmex simpri strnfvnd
+      a1i eleqtrd elfvm syl ) ADCFZGZAHCFZDFZGBIDGBJUEAUDUGUEKUEDCUFLCUFMNZUFOG
+      ZEPACDEQUIUEUHUIERTSUAAUFBDUBUC $.
   $}
 
   ${
@@ -167546,6 +167639,20 @@ $)
   $}
 
   ${
+    $d G x y $.  $d B x y $.
+    cmnbascntr.b $e |- B = ( Base ` G ) $.
+    cmnbascntr.z $e |- Z = ( Cntr ` G ) $.
+    $( The base set of a commutative monoid is its center.  (Contributed by SN,
+       21-Mar-2025.) $)
+    cmnbascntr $p |- ( G e. CMnd -> B = Z ) $=
+      ( vx vy ccmn wcel cv cplusg cfv wceq wral crab ccntr ccntz eqid cntrval
+      co wss ssid cntzval ax-mp 3eqtr2i cmncom 3expa ralrimiva rabeqcda eqtr2id
+      wa ) BHIZCFJZGJZBKLZTUNUMUOTMZGANZFAOZACBPLABQLZLZUREABUSDUSRZSAAUAUTURMA
+      UBFGAUOABUSDUORZVAUCUDUEULUQFAULUMAIZUKUPGAULVCUNAIUPAUOBUMUNDVBUFUGUHUIU
+      J $.
+  $}
+
+  ${
     $d H x y $.  $d ph x y $.
     cmnsubm.s $e |- ( ph -> S e. ( SubMnd ` G ) ) $.
     cmnsubm.g $e |- ( ph -> G e. CMnd ) $.
@@ -169009,7 +169116,7 @@ $)
     gsummhm2.b $e |- B = ( Base ` G ) $.
     gsummhm2.z $e |- .0. = ( 0g ` G ) $.
     gsummhm2.g $e |- ( ph -> G e. CMnd ) $.
-    gsummhm2.h $e |- ( ph -> H e. CMnd ) $.
+    gsummhm2fi.h $e |- ( ph -> H e. CMnd ) $.
     gsummhm2fi.a $e |- ( ph -> A e. Fin ) $.
     gsummhm2.k $e |- ( ph -> ( x e. B |-> C ) e. ( G MndHom H ) ) $.
     gsummhm2.f $e |- ( ( ph /\ k e. A ) -> X e. B ) $.
@@ -171959,6 +172066,28 @@ $)
   $}
 
   ${
+    crngcomd.b $e |- B = ( Base ` R ) $.
+    crngcomd.t $e |- .x. = ( .r ` R ) $.
+    crngcomd.r $e |- ( ph -> R e. CRing ) $.
+    crngcomd.1 $e |- ( ph -> X e. B ) $.
+    crngcomd.2 $e |- ( ph -> Y e. B ) $.
+    $( Multiplication is commutative in a commutative ring.  (Contributed by
+       SN, 8-Mar-2025.) $)
+    crngcomd $p |- ( ph -> ( X .x. Y ) = ( Y .x. X ) ) $=
+      ( ccrg wcel co wceq crngcom syl3anc ) ACLMEBMFBMEFDNFEDNOIJKBCDEFGHPQ $.
+  $}
+
+  ${
+    crngbascntr.b $e |- B = ( Base ` G ) $.
+    crngbascntr.z $e |- Z = ( Cntr ` ( mulGrp ` G ) ) $.
+    $( The base set of a commutative ring is its center.  (Contributed by SN,
+       21-Mar-2025.) $)
+    crngbascntr $p |- ( G e. CRing -> B = Z ) $=
+      ( ccrg wcel cmgp cfv ccmn wceq eqid crngmgp mgpbas cmnbascntr syl ) BFGBH
+      IZJGACKBQQLZMAQCABQRDNEOP $.
+  $}
+
+  ${
     ringcld.b $e |- B = ( Base ` R ) $.
     ringcld.t $e |- .x. = ( .r ` R ) $.
     ringcld.r $e |- ( ph -> R e. Ring ) $.
@@ -171968,6 +172097,20 @@ $)
        29-Jul-2024.) $)
     ringcld $p |- ( ph -> ( X .x. Y ) e. B ) $=
       ( crg wcel co ringcl syl3anc ) ACLMEBMFBMEFDNBMIJKBCDEFGHOP $.
+  $}
+
+  ${
+    ringassd.b $e |- B = ( Base ` R ) $.
+    ringassd.t $e |- .x. = ( .r ` R ) $.
+    ringassd.r $e |- ( ph -> R e. Ring ) $.
+    ringassd.x $e |- ( ph -> X e. B ) $.
+    ringassd.y $e |- ( ph -> Y e. B ) $.
+    ringassd.z $e |- ( ph -> Z e. B ) $.
+    $( Associative law for multiplication in a ring.  (Contributed by SN,
+       14-Aug-2024.) $)
+    ringassd $p |- ( ph -> ( ( X .x. Y ) .x. Z ) = ( X .x. ( Y .x. Z ) ) ) $=
+      ( crg wcel co wceq ringass syl13anc ) ACNOEBOFBOGBOEFDPGDPEFGDPDPQJKLMBCD
+      EFGHIRS $.
   $}
 
   ${
@@ -172053,6 +172196,23 @@ $)
       VCWPVAWCWJWEWLVAWBWIVEVADVFWAVECDVBKWOHUKZSTVAWDWKVEVADVFVEWAWQSTULUMUNUO
       UQVAVNVDVTVLVABVCFWPURVAVSVKABVCWPVAVPVHVRVJVAVOVGVEVADVFFVEWQSTVAVQVIVEV
       ADVFVEFWQSTULUMULVAEVMFCEVBKWOIUSTUT $.
+  $}
+
+  ${
+    ringlidmd.b $e |- B = ( Base ` R ) $.
+    ringlidmd.t $e |- .x. = ( .r ` R ) $.
+    ringlidmd.u $e |- .1. = ( 1r ` R ) $.
+    ringlidmd.r $e |- ( ph -> R e. Ring ) $.
+    ringlidmd.x $e |- ( ph -> X e. B ) $.
+    $( The unity element of a ring is a left multiplicative identity.
+       (Contributed by SN, 14-Aug-2024.) $)
+    ringlidmd $p |- ( ph -> ( .1. .x. X ) = X ) $=
+      ( crg wcel co wceq ringlidm syl2anc ) ACLMFBMEFDNFOJKBCDEFGHIPQ $.
+
+    $( The unity element of a ring is a right multiplicative identity.
+       (Contributed by SN, 14-Aug-2024.) $)
+    ringridmd $p |- ( ph -> ( X .x. .1. ) = X ) $=
+      ( crg wcel co wceq ringridm syl2anc ) ACLMFBMFEDNFOJKBCDEFGHIPQ $.
   $}
 
   ${
@@ -178831,6 +178991,53 @@ $)
   $}
 
   ${
+    $d A u $.  $d A x $.  $d W u v $.  $d W x $.  $d ph u $.  $d ph x $.
+    $d s w $.
+    srabase.a $e |- ( ph -> A = ( ( subringAlg ` W ) ` S ) ) $.
+    srabase.s $e |- ( ph -> S C_ ( Base ` W ) ) $.
+    $( Base set of a subring algebra.  (Contributed by Stefan O'Rear,
+       27-Nov-2014.)  (Revised by Mario Carneiro, 4-Oct-2015.)  (Revised by
+       Thierry Arnoux, 16-Jun-2019.)  (Revised by AV, 29-Oct-2024.) $)
+    srabase $p |- ( ph -> ( Base ` W ) = ( Base ` A ) ) $=
+      ( vx vv vu vw vs cbs cfv cvv wcel cv cnx co cop csts eqid basmex a1i csra
+      wi wex basm eleq2d elfvm biimtrdi com12 exlimiv syl cpw cress cvsca cmulr
+      csca cip cmpt df-sra mptrcl syl6com wb wa wceq adantr wss simpr pm5.21ndd
+      srabaseg ex eqrdv ) AGDLMZBLMZADNOZGPZVNOZVQVOOZVRVPUEAVQVNDVNUAUBUCVSAHP
+      ZDUDMZOZHUFZVPVSIPZBOZIUFAWCUEZVQVOIBVOUAUGWEWFIAWEWCAWEWDCWAMZOWCABWGWDE
+      UHWDCHWAUIUJUKULUMWBVPHJNKJPZLMUNWHQURMWHKPUORSTRQUPMWHUQMZSTRQUSMWISTRUT
+      UDVTDJKVAVBULVCAVPVRVSVDAVPVEZVNVOVQWJBCDNABWGVFVPEVGACVNVHVPFVGAVPVIVKUH
+      VLVJVM $.
+
+    $( Multiplicative operation of a subring algebra.  (Contributed by Stefan
+       O'Rear, 27-Nov-2014.)  (Revised by Mario Carneiro, 4-Oct-2015.)
+       (Revised by Thierry Arnoux, 16-Jun-2019.)  (Revised by AV,
+       29-Oct-2024.) $)
+    sramulr $p |- ( ph -> ( .r ` W ) = ( .r ` A ) ) $=
+      ( vx vv vu vw vs cmulr cfv cvv wcel cv cnx co cop csts wi slotmex a1i wex
+      mulrslid csra slotm eleq2d elfvm biimtrdi com12 exlimiv syl cbs cpw cress
+      csca cvsca cip cmpt df-sra mptrcl syl6com wb wa adantr wss simpr sramulrg
+      wceq ex pm5.21ndd eqrdv ) AGDLMZBLMZADNOZGPZVNOZVQVOOZVRVPUAAVQLDUEUBUCVS
+      AHPZDUFMZOZHUDZVPVSIPZBOZIUDAWCUAZVQILBUEUGWEWFIAWEWCAWEWDCWAMZOWCABWGWDE
+      UHWDCHWAUIUJUKULUMWBVPHJNKJPZUNMUOWHQUQMWHKPUPRSTRQURMWHLMZSTRQUSMWISTRUT
+      UFVTDJKVAVBULVCAVPVRVSVDAVPVEZVNVOVQWJBCDNABWGVJVPEVFACDUNMVGVPFVFAVPVHVI
+      UHVKVLVM $.
+
+    $( The scalar product operation of a subring algebra.  (Contributed by
+       Stefan O'Rear, 27-Nov-2014.)  (Revised by Mario Carneiro, 4-Oct-2015.)
+       (Revised by Thierry Arnoux, 16-Jun-2019.)  (Proof shortened by AV,
+       12-Nov-2024.) $)
+    sravsca $p |- ( ph -> ( .r ` W ) = ( .s ` A ) ) $=
+      ( vv vu vw vs cmulr cfv cvsca cvv wcel cv cnx co cop csts vx mulrslid a1i
+      wi slotmex wex vscaslid slotm eleq2d elfvm biimtrdi com12 exlimiv syl cbs
+      csra cpw csca cress cip cmpt df-sra mptrcl syl6com wb wa adantr wss simpr
+      wceq sravscag ex pm5.21ndd eqrdv ) AUADKLZBMLZADNOZUAPZVOOZVRVPOZVSVQUDAV
+      RKDUBUEUCVTAGPZDUPLZOZGUFZVQVTHPZBOZHUFAWDUDZVRHMBUGUHWFWGHAWFWDAWFWECWBL
+      ZOWDABWHWEEUIWECGWBUJUKULUMUNWCVQGINJIPZUOLUQWIQURLWIJPUSRSTRQMLWIKLZSTRQ
+      UTLWJSTRVAUPWADIJVBVCUMVDAVQVSVTVEAVQVFZVOVPVRWKBCDNABWHVJVQEVGACDUOLVHVQ
+      FVGAVQVIVKUIVLVMVN $.
+  $}
+
+  ${
     $d A x y $.  $d B x y $.  $d R x y $.  $d V x y $.
     sraring.1 $e |- A = ( ( subringAlg ` R ) ` V ) $.
     sraring.2 $e |- B = ( Base ` R ) $.
@@ -178923,6 +179130,17 @@ $)
       ( va wcel cbs cfv csra cvv crglmod df-rgmod wceq fveq2 fveq12d elex eqidd
       cv ssidd id sraex fvmptd3 ) BADZCBCPZEFZUBGFZFBEFZBGFZFZHIHCJUBBKUCUEUDUF
       UBBGLUBBELMBANUAUGUEBAUAUGOUAUEQUARST $.
+
+    $d W b $.  $d s w $.
+    $( Value of the ring module.  (Contributed by Stefan O'Rear,
+       31-Mar-2015.) $)
+    rlmval $p |- ( ringLMod ` W ) = ( ( subringAlg ` W ) ` ( Base ` W ) ) $=
+      ( va vb vw vs crglmod cfv cbs csra cv wcel cvv cdm wrel wfn rlmfn cnx cop
+      co csts fnrel ax-mp relelfvdm mpan elexd wex elfvm csca cress cvsca cmulr
+      cpw cip cmpt df-sra mptrcl exlimiv syl rlmvalg eleq2d pm5.21nii eqriv ) B
+      AFGZAHGZAIGZGZBJZVCKZALKZVGVFKZVHAFMZFNZVHAVKKFLOVLPLFUAUBVGAFUCUDUEVJCJZ
+      VEKZCUFVIVGVDCVEUGVNVICDLEDJZHGULVOQUHGVOEJUISRTSQUJGVOUKGZRTSQUMGVPRTSUN
+      IVMADEUOUPUQURVIVCVFVGLAUSUTVAVB $.
   $}
 
   $( Base set of the ring module.  (Contributed by Stefan O'Rear,
@@ -180982,6 +181200,18 @@ $)
       zlmbasg $p |- ( G e. V -> B = ( Base ` W ) ) $=
         ( wcel cbs cfv baseid basendxnn cnx csca scandxnbasendx vscandxnbasendx
         necomi cvsca zlmlemg eqtrid ) BCGABHIDHIFHBCDEJKLMILHIZNPLQITOPRS $.
+
+      ${
+        $d B x $.  $d G a $.  $d W a $.  $d W x $.
+        $( Base set of a ` ZZ ` -module.  (Contributed by Mario Carneiro,
+           2-Oct-2015.)  (Revised by AV, 3-Nov-2024.) $)
+        zlmbas $p |- B = ( Base ` W ) $=
+          ( vx va vg cbs cfv cv wcel cvv basmex wex czlm cnx cop csts co czring
+          eqid basm csca cmg df-zlm mptrcl eleq2s exlimiv syl zlmbasg pm5.21nii
+          cvsca eleq2d eqriv ) FACIJZFKZALBMLZUQUPLZUQABENUSGKZCLZGOURUQUPGCUPU
+          BUCVAURGURUTBPJCHMHKZQUDJUARSTQUMJVBUEJRSTPUTBHUFUGDUHUIUJURAUPUQABMC
+          DEUKUNULUO $.
+      $}
     $}
 
     ${
@@ -181853,6 +182083,59 @@ $)
       QUHVHVBVAUTVAVBVDUIZUTVAVBVDUJRAEFCIJUKULVHVFVBBSLZVLVDVMVCBTQVHUTFSLVFVB
       VMNUOVKFTDAEFBGIHUMUNUPRUTVAVGVDVBABDFGHUQURUS $.
   $}
+
+  ${
+    $d A x y z $.  $d S x y z $.  $d W x y z $.  $d Z x y z $.  $d ph x y z $.
+    sraassab.a $e |- A = ( ( subringAlg ` W ) ` S ) $.
+    sraassab.z $e |- Z = ( Cntr ` ( mulGrp ` W ) ) $.
+    sraassab.w $e |- ( ph -> W e. Ring ) $.
+    sraassab.s $e |- ( ph -> S e. ( SubRing ` W ) ) $.
+    $( A subring algebra is an associative algebra if and only if the subring
+       is included in the ring's center.  (Contributed by SN, 21-Mar-2025.) $)
+    sraassab $p |- ( ph -> ( A e. AssAlg <-> S C_ Z ) ) $=
+      ( vx wcel wa cbs cfv co wceq eqid syl adantr sselda vy vz casa cmulr wral
+      wss csubrg subrgss cur cvsca csca simpllr cress subrgbas crg csra srascag
+      cv a1i eqtrd eqimssd ad4ant13 srabase ad2antrr ringidcl eleqtrd ad3antrrr
+      fveq2d assaassr syl13anc sramulr sravsca ringridmd eqtr3d oveq2d 3eqtr3rd
+      oveqd simpr ralrimiva cmgp mgpbas mgpplusg elcntr sylanbrc ex ssrdv clmod
+      sralmod sraring syl2anc w3a 3ad2antr1 simpr2 simpr3 ringassd ssel2 simprr
+      ad2ant2lr cntri 3adantr3 oveq1d isassad impbida ) ABUCKZCEUFZAXDLZUACEXFU
+      AURZCKZXGEKZXFXHLZXGDMNZKZXGJURZDUDNZOZXMXGXNOZPZJXKUEXIXFCXKXGACXKUFZXDA
+      CDUGNKZXRICXKDXKQZUHRZSTZXJXQJXKXJXMXKKZLZXMXGDUINZBUJNZOZBUDNZOZXGXMYEYH
+      OZYFOZXPXOYDXDXGBUKNZMNZKZXMBMNZKYEYOKZYIYKPAXDXHYCULAXHYNXDYCACYMXGACYMA
+      CDCUMOZMNZYMAXSCYRPZICDYQYQQUNRZAYQYLMABCDUOBCDUPNNPAFUSZYAHUQZVHUTVATVBX
+      JXKYOXMAXKYOUFXDXHAXKYOABCDUUAYAVCZVAVDTAYPXDXHYCAYEXKYOADUOKZYEXKKHXKDYE
+      XTYEQZVERUUCVFVGXGYMYFYHYLYOBXMYEYOQYLQYMQYFQYHQVIVJYDXMYGXNOYIXPYDXNYHXM
+      YGAXNYHPZXDXHYCABCDUUAYAVKZVGZVQYDYGXGXMXNYDXGYEXNOYGXGYDXNYFXGYEAXNYFPZX
+      DXHYCABCDUUAYAVLZVGZVQYDXKDXNYEXGXTXNQZUUEAUUDXDXHYCHVGZXJXLYCYBSVMVNVOVN
+      YDXGYJXNOYKXOYDXNYFXGYJUUKVQYDYJXMXGXNYDXMYEXNOYJXMYDXNYHXMYEUUHVQYDXKDXN
+      YEXMXTUULUUEUUMXJYCVRVMVNVOVNVPVSJXGXKXNDVTNZEXKDUUNUUNQZXTWAZDXNUUNUUOUU
+      LWBZGWCWDWEWFAXELZUAUBCXNXNYQXKBJAXKYOPXEUUCSAYQYLPXEUUBSAYSXEYTSAUUIXEUU
+      JSAUUFXEUUGSABWGKZXEAXSUUSIBCDFWHRSABUOKZXEAUUDXRUUTHYABXKDCFXTWIWJSUURXM
+      CKZXLUBURZXKKZWKZLZXKDXNXMXGUVBXTUULAUUDXEUVDHVDZUURXLUVAYCUVCUURCXKXMAXR
+      XEYASTWLZUURUVAXLUVCWMZUURUVAXLUVCWNZWOZUVEXPUVBXNOXOUVBXNOXMXGUVBXNOXNOX
+      GXMUVBXNOXNOUVEXPXOUVBXNUURUVAXLXPXOPZUVCUURUVAXLLLXMEKZXLUVKXEUVAUVLAXLC
+      EXMWPWRUURUVAXLWQXKXNUUNXMXGEUUPUUQGWSWJWTXAUVJUVEXKDXNXGXMUVBXTUULUVFUVH
+      UVGUVIWOVPXBXC $.
+  $}
+
+  ${
+    sraassa.a $e |- A = ( ( subringAlg ` W ) ` S ) $.
+    $( The subring algebra over a commutative ring is an associative algebra.
+       (Contributed by Mario Carneiro, 6-Oct-2015.)  (Proof shortened by SN,
+       21-Mar-2025.) $)
+    sraassa $p |- ( ( W e. CRing /\ S e. ( SubRing ` W ) ) -> A e. AssAlg ) $=
+      ( ccrg wcel csubrg cfv wa casa cmgp ccntr wss cbs eqid adantl crngbascntr
+      subrgss wceq adantr sseqtrd crg crngring simpr sraassab mpbird ) CEFZBCGH
+      FZIZAJFBCKHLHZMUIBCNHZUJUHBUKMUGBUKCUKOZRPUGUKUJSUHUKCUJULUJOZQTUAUIABCUJ
+      DUMUGCUBFUHCUCTUGUHUDUEUF $.
+  $}
+
+  $( The ring module over a commutative ring is an associative algebra.
+     (Contributed by Mario Carneiro, 6-Oct-2015.) $)
+  rlmassa $p |- ( R e. CRing -> ( ringLMod ` R ) e. AssAlg ) $=
+    ( ccrg wcel cbs cfv csubrg crglmod casa crg crngring subrgid rlmval sraassa
+    eqid syl mpdan ) ABCZADEZAFECZAGEZHCQAICSAJRARNKOTRAALMP $.
 
   ${
     $d r w x y z K $.  $d r w x y z L $.  $d r w x y z P $.  $d r w x y z ph $.
@@ -183394,6 +183677,17 @@ $)
     psrelbasfi.k $e |- K = ( Base ` R ) $.
     psrelbasfi.f $e |- ( ph -> I e. Fin ) $.
     psrelbasfi.b $e |- B = ( Base ` S ) $.
+
+    ${
+      psrbasfi.r $e |- ( ph -> R e. W ) $.
+      $( The base set of the multivariate power series structure.  (Contributed
+         by Jim Kingdon, 27-Nov-2026.) $)
+      psrbasfi $p |- ( ph -> B = ( K ^m ( NN0 ^m I ) ) ) $=
+        ( vf cv ccnv cn cfn wcel cmap co cima cn0 crab eqid psrbasg wceq oveq2d
+        psrbagfi syl eqtrd ) ABFMNOPUAQRMUBESTZUCZSTFUKSTABULCDMEFQGHIULUDZKJLU
+        EAULUKFSAEQRULUKUFJULMEUMUHUIUGUJ $.
+    $}
+
     psrelbasfi.x $e |- ( ph -> X e. B ) $.
     $( Simpler form of ~ psrelbas when the index set is finite.  (Contributed
        by Jim Kingdon, 27-Nov-2025.) $)
@@ -183942,6 +184236,59 @@ $)
         GVDUGZUIUJAEUKULKBULUTBULVAVEUMADEGJLMNUOSABCDEFGIJKLMNOPQSUPBVBEHKUTVD
         QVHVIRUQURUS $.
     $}
+  $}
+
+  ${
+    $d I f r s t $.  $d R r s t x y z $.  $d S r s t x y z $.
+    $d ph r s t x y z $.
+    psrlmod.s $e |- S = ( I mPwSer R ) $.
+    psrlmod.i $e |- ( ph -> I e. V ) $.
+    psrlmod.r $e |- ( ph -> R e. Ring ) $.
+    $( The ring of power series is a left module.  (Contributed by Mario
+       Carneiro, 29-Dec-2014.) $)
+    psrlmod $p |- ( ph -> S e. LMod ) $=
+      ( vf vr cfv eqidd cv wcel eqid wa co cvv adantr psrvsca vx vy vz vs cvsca
+      vt cbs cplusg cmulr cur crg psrsca ringgrpd psrgrp w3a 3ad2ant1 psrvscacl
+      simp2 simp3 ccnv cima cfn cn0 cmap crab csn cxp cof wfn fnmap nn0ex elexd
+      cn a1i fnovex mp3an2i rabexd wf simpr1 fconst6g simpr2 psrelbas plusgslid
+      syl simpr3 vex slotex ad2antrr ovexg mulrslid ringdi sylan caofdig psradd
+      wceq oveq2d oveq12d 3eqtr4d cmgm grpmgmd psraddcl 3adant3r3 ringdir ofc12
+      caofdirg 3eqtr2rd ringacl syl3anc ringass caofassg ringcld ringidcl simpr
+      oveq1d ringlidm caofid0l eqtrd islmodd ) AUAUBUCBUGKZCUHKZBUHKZCUEKZBUIKZ
+      BUJKZBCUGKZCAYELAXTLABCDEUKFGHULAYBLAXSLAYALAYCLAYDLHABCDEFGABHUMZUNAUAMZ
+      XSNZUBMZYENZUOYEBCYBYIDXSYGFYBOZXSOZYEOZAYHBUKNZYJHUPAYHYJURAYHYJUSUQZAYH
+      YJUCMZYENZUOZPZIMUTVMVAVBNZIVCDVDQZVEZYGVFVGZYIYPXTQZYCVHZQZYGYIYBQZYGYPY
+      BQZYAVHZQZYGUUDYBQUUGUUHXTQYSUUCYIYPUUIQZUUEQUUCYIUUEQZUUCYPUUEQZUUIQUUFU
+      UJYSJUDUFUUBYAXSYCUUCYIYPXSYARRAUUBRNZYRAYTIUUAUUBRUUBOZVDRRVGVIAVCRNZDRN
+      UUARNVJUUPAVKVNADEGVLVCDRRVDVOVPVQZSYSYHUUBXSUUCVRZAYHYJYQVSZUUBYGXSVTZWD
+      YSYEUUBBCIDXSYIFYLUUOYMAYHYJYQWAZWBYSYEUUBBCIDXSYPFYLUUOYMAYHYJYQWEZWBJMZ
+      RNZYSUVCXSNZUDMZXSNZPZPZYARNZUVFRNZUVCUVFYAQZRNZJWFZAUVJYRUVHAYNUVJHBUHUK
+      WCWGWDZWHUVKUVIUDWFZVNZUVCUVFYARRRWIZVPUVDUVIYCRNZUVKUVCUVFYCQZRNZUVNAUVS
+      YRUVHAYNUVSHBUIUKWJWGWDZWHUVQUVCUVFYCRRRWIZVPYSYNUVEUVGUFMZXSNUOZUVCUVFUW
+      DYAQYCQUVTUVCUWDYCQZYAQWOAYNYRHSZXSYABYCUVCUVFUWDYLYAOZYCOZWKWLWMYSUUDUUK
+      UUCUUEYSYEYAXTBCDYIYPFYMUWHXTOZUVAUVBWNWPYSUUGUULUUHUUMUUIYSYEUUBBCYBYCIY
+      IDXSYGFYKYLYMUWIUUOUUSUVATYSYEUUBBCYBYCIYPDXSYGFYKYLYMUWIUUOUUSUVBTWQWRYS
+      YEUUBBCYBYCIUUDDXSYGFYKYLYMUWIUUOUUSYSYEXTBCDYIYPFYMUWJABWSNYRABYFWTSUVAU
+      VBXATYSYEYAXTBCDUUGUUHFYMUWHUWJAYHYJUUGYENYQYOXBYSYEBCYBYPDXSYGFYKYLYMUWG
+      UUSUVBUQWNWRAYHYIXSNZYQUOZPZUUBYGYIYAQZVFVGZYPUUEQZUUHYIYPYBQZUUIQZUWNYPY
+      BQUUHUWQXTQUWMUWRUUMUUBYIVFVGZYPUUEQZUUIQUUCUWSUUIQZYPUUEQUWPUWMUUHUUMUWQ
+      UWTUUIUWMYEUUBBCYBYCIYPDXSYGFYKYLYMUWIUUOAYHUWKYQVSZAYHUWKYQWEZTUWMYEUUBB
+      CYBYCIYPDXSYIFYKYLYMUWIUUOAYHUWKYQWAZUXCTZWQUWMJUDUFUUBYAXSYCYPUUCUWSXSYA
+      RRAUUNUWLUUQSZUWMYEUUBBCIDXSYPFYLUUOYMUXCWBZUWMYHUURUXBUUTWDZUWMUWKUUBXSU
+      WSVRUXDUUBYIXSVTWDZUVDUWMUVHPZUVJUVKUVMUVNAUVJUWLUVHUVOWHUVKUXJUVPVNZUVRV
+      PUVDUXJUVSUVKUWAUVNAUVSUWLUVHUWBWHUXKUWCVPZUWMYNUWEUVLUWDYCQUWFUVFUWDYCQZ
+      YAQWOAYNUWLHSZXSYABYCUVCUVFUWDYLUWHUWIXCWLXEUWMUXAUWOYPUUEUWMUUBYGYIYARXS
+      XSUXFUXBUXDXDXNXFUWMYEUUBBCYBYCIYPDXSUWNFYKYLYMUWIUUOUWMYNYHUWKUWNXSNUXNU
+      XBUXDXSYABYGYIYLUWHXGXHUXCTUWMYEYAXTBCDUUHUWQFYMUWHUWJUWMYEBCYBYPDXSYGFYK
+      YLYMUXNUXBUXCUQUWMYEBCYBYPDXSYIFYKYLYMUXNUXDUXCUQZWNWRUWMUUBYGYIYCQZVFVGZ
+      YPUUEQZUUCUWQUUEQZUXPYPYBQYGUWQYBQUWMUXSUUCUWTUUEQUUCUWSUUEQZYPUUEQUXRUWM
+      UWQUWTUUCUUEUXEWPUWMJUDUFUUBYCYCXSYCUUCUWSYPYCRRUXFUXHUXIUXGUXLUXLUWMYNUW
+      EUVTUWDYCQUVCUXMYCQWOUXNXSBYCUVCUVFUWDYLUWIXIWLXJUWMUXTUXQYPUUEUWMUUBYGYI
+      YCRXSXSUXFUXBUXDXDXNXFUWMYEUUBBCYBYCIYPDXSUXPFYKYLYMUWIUUOUWMXSBYCYGYIYLU
+      WIUXNUXBUXDXKUXCTUWMYEUUBBCYBYCIUWQDXSYGFYKYLYMUWIUUOUXBUXOTWRAYGYENZPZYD
+      YGYBQUUBYDVFVGYGUUEQYGUYBYEUUBBCYBYCIYGDXSYDFYKYLYMUWIUUOUYBYNYDXSNAYNUYA
+      HSZXSBYDYLYDOZXLWDZAUYAXMZTUYBJUUBYDYCXSYGRXSAUUNUYAUUQSUYBYEUUBBCIDXSYGF
+      YLUUOYMUYFWBUYEUYBYNUVEYDUVCYCQUVCWOUYCXSBYCYDUVCYLUWIUYDXOWLXPXQXR $.
   $}
 
   ${
@@ -184743,7 +185090,7 @@ $)
     mplsubg.s $e |- S = ( I mPwSer R ) $.
     mplsubg.p $e |- P = ( I mPoly R ) $.
     mplsubg.u $e |- U = ( Base ` P ) $.
-    mplsubg.i $e |- ( ph -> I e. Fin ) $.
+    mplsubgfi.i $e |- ( ph -> I e. Fin ) $.
 
     ${
       mplsubg.r $e |- ( ph -> R e. Grp ) $.
@@ -185187,6 +185534,191 @@ $)
         CWCWBWCVGZUSUTCWCVAVBAWFVSUAAWEVRVQUEAWLWEVRUMQFDHWEMWEVGZVCUTVDVEVFVHB
         VSUACVIWACGHKBUAIVRNRSVRVGOVJVSUACVKVLWICWCWGUHZUHWHJWPCJWFUAWCVIWPWCED
         WBJUAIWELWMWNWOTVJWFUAWCVKVLVMCWCWGVNVOVP $.
+    $}
+
+    ressmpl.p $e |- P = ( S |`s B ) $.
+    $( A restricted polynomial algebra has the same base set.  (Contributed by
+       Mario Carneiro, 3-Jul-2015.) $)
+    ressmplbasfi $p |- ( ph -> B = ( Base ` P ) ) $=
+      ( cfv cvv co wcel cbs cress wceq a1i eqidd cxp wfn fnmpl cfn elexd csubrg
+      cmpl crg subrgrcl syl fnovex mp3an2i eqeltrid cmps cin eqid ressmplbas2fi
+      inss2 eqsstrdi ressbas2d ) ABEUAQZCERCEBUBSUCAPUDAVFUEAEIDULSZRJULRRUFUGA
+      IRTDRTVGRTUHAIUINUJADUMAFDUKQTDUMTOFDUNUOUJIDRRULUPUQURABIHUSSZUAQZVFUTVF
+      ABVIDEFGHIVFVHJKLMNOVHVAVIVAVFVAVBVIVFVCVDVE $.
+  $}
+
+  ${
+    $d f C $.  $d f H $.  $d f I $.  $d f ph $.  $d f R $.
+    ressmpladd.s $e |- S = ( I mPoly R ) $.
+    ressmpladd.h $e |- H = ( R |`s T ) $.
+    ressmpladd.u $e |- U = ( I mPoly H ) $.
+    ressmpladd.b $e |- B = ( Base ` U ) $.
+    ressmpladd.1 $e |- ( ph -> I e. V ) $.
+    ressmpladd.2 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    ressmpladd.p $e |- P = ( S |`s B ) $.
+    $( A restricted polynomial algebra has the same addition operation.
+       (Contributed by Mario Carneiro, 3-Jul-2015.) $)
+    ressmpladd $p |- ( ( ph /\ ( X e. B /\ Y e. B ) ) ->
+        ( X ( +g ` U ) Y ) = ( X ( +g ` P ) Y ) ) $=
+      ( cvv wcel wa cmps co cplusg cfv cbs cress wceq mplbasss sseli resspsradd
+      eqid anim12i sylan2 crg csubrg subrgrcl syl ressex syl2anc eqeltrid eqidd
+      mplval2g wfn basfn cmpl fnmpl elexd fnovex mp3an2i funfvex funfni sylancr
+      cxp fnpsr ressplusgd oveqd adantr a1i 3eqtr3d ) AKBUAZLBUAZUBZUBKLIHUCUDZ
+      UEUFZUDZKLIDUCUDZWEUGUFZUHUDZUEUFZUDZKLGUEUFZUDZKLCUEUFZUDZWDAKWIUAZLWIUA
+      ZUBWGWLUIWBWQWCWRBWIKWIGHWEBIOWEUMZPWIUMZUJZUKBWILXAUKUNAWIWJDWHFWEHIKLWH
+      UMZNWSWTWJUMRULUOAWGWNUIWDAWFWMKLABWFWEGTTAIJUAZHTUAZGWEBUHUDUIQAHDFUHUDZ
+      TNADUPUAZFDUQUFZUAZXETUAAXHXFRFDURUSZRFDUPXGUTVAVBZGHWEBIJTOWSPVDVAAWFVCA
+      BGUGUFZTPAUGTVEZGTUAXKTUAZVFAGIHVGUDZTOVGTTVOZVEZAITUAZXDXNTUAVHAIJQVIZXJ
+      IHTTVGVJVKVBXMTGUGGUGVLVMVNVBZUCXOVEZAXQXDWETUAZVPXRXJIHTTUCVJVKZVQVRVSAW
+      LWPUIWDAWKWOKLAWHUEUFZEUEUFZWKWOAEUGUFZYCWHETTAXCXFEWHYEUHUDUIQXIEDWHYEIJ
+      UPMXBYEUMVDVAAYCVCZAXLETUAYETUAZVFAEIDVGUDZTMXPAXQDTUAZYHTUAVHXRADUPXIVIZ
+      IDTTVGVJVKVBZYGTEUGEUGVLVMVNXTAXQYIWHTUAVPXRYJIDTTUCVJVKZVQAWIYCWHWJTTAWJ
+      VCYFAXLYAWITUAZVFYBYMTWEUGWEUGVLVMVNYLVQABYDECTTCEBUHUDUIASVTAYDVCXSYKVQW
+      AVRVSWA $.
+  $}
+
+  ${
+    $d x B $.  $d x y H $.  $d f x y z I $.  $d x y ph $.  $d x V $.  $d z W $.
+    $d x y R $.
+    subrgmvr.v $e |- V = ( I mVar R ) $.
+    subrgmvr.i $e |- ( ph -> I e. W ) $.
+    subrgmvr.r $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    subrgmvr.h $e |- H = ( R |`s T ) $.
+    $( The variables in a subring polynomial algebra are the same as the
+       original ring.  (Contributed by Mario Carneiro, 4-Jul-2015.) $)
+    subrgmvr $p |- ( ph -> V = ( I mVar H ) ) $=
+      ( vx vy vf vz cv wcel cmpt cfv eqid ccnv cn cima cfn cmap co crab wceq c1
+      cn0 cc0 cif cur c0g csubrg subrg1 syl subrg0 ifeq12d mpteq2dv crg mvrfval
+      cmvr subrgrcl cvv cress ressex syl2anc eqeltrid 3eqtr4d ) ALEMNPUAUBUCUDQ
+      NUJEUEUFUGZMPOEOPLPUHUIUKULRUHZBUMSZBUNSZULZRZRLEMVKVLDUMSZDUNSZULZRZRFED
+      VCUFZALEVPVTAMVKVOVSAVLVMVQVNVRACBUOSZQZVMVQUHJCBDVMKVMTZUPUQAWCVNVRUHJCB
+      DVNKVNTZURUQUSUTUTALOVKBVMMNEFGVAVNHVKTZWEWDIAWCBVAQZJCBVDUQZVBALOVKDVQMN
+      EWAGVEVRWATWFVRTVQTIADBCVFUFZVEKAWGWCWIVEQWHJCBVAWBVGVHVIVBVJ $.
+  $}
+
+  ${
+    $d .0. k y $.  $d .1. k y $.  $d D y $.  $d I k y $.  $d R y $.
+    $d X k y $.  $d k ph y $.
+    mplmon.s $e |- P = ( I mPoly R ) $.
+    mplmon.b $e |- B = ( Base ` P ) $.
+    mplmon.z $e |- .0. = ( 0g ` R ) $.
+    mplmon.o $e |- .1. = ( 1r ` R ) $.
+    mplmonfi.i $e |- ( ph -> I e. Fin ) $.
+    mplmon.r $e |- ( ph -> R e. Ring ) $.
+    mplmonfi.x $e |- ( ph -> X e. ( NN0 ^m I ) ) $.
+    $( A monomial is a polynomial.  (Contributed by Mario Carneiro,
+       9-Jan-2015.) $)
+    mplmonfi $p |- ( ph ->
+        ( y e. ( NN0 ^m I ) |-> if ( y = X , .1. , .0. ) ) e. B ) $=
+      ( cbs wcel adantr cvv vk cn0 cmap co cv wceq cif cmpt cmps cfv cfsupp wbr
+      wf wa crg ringidcl syl ring0cl cfn wdc simpr psrbagfidceq syl3anc ifcldcd
+      eqid fmpttd wfn basfn elexd funfvex funfni sylancr cxp fnmap nn0ex fnovex
+      mp3an12i elmapd mpbird psrbasfi eleqtrrd csn snfig snssd cdif eqeq1 ifbid
+      mptexd eldifi fvmptd3 eldifsni ifnefalse eqtrd isfsuppf mplelbas sylanbrc
+      adantl wne ) ABUBGUCUDZBUEZHUFZFIUGZUHZGEUIUDZQUJZRXCIUKULXCCRAXCEQUJZWSU
+      CUDZXEAXCXGRWSXFXCUMABWSXBXFAWTWSRZUNZXAFIXFAFXFRZXHAEUORZXJOXFEFXFVEZMUP
+      UQZSAIXFRZXHAXKXNOXFEIXLLURUQZSXIGUSRZXHHWSRZXAUTAXPXHNSAXHVAAXQXHPSWTHGV
+      BVCVDVFZAXFWSXCTTAQTVGETRXFTRZVHAEUOOVIXSTEQEQVJVKVLUCTTVMVGUBTRAGTRWSTRV
+      NVOAGUSNVIUBGTTUCVPVQZVRVSAXEEXDGXFUOXDVEZXLNXEVEZOVTWAAWSXFUAXCTHWBZIXRA
+      BWSXBTXTWHXOAXQYCUSRPHWSWCUQAHWSPWDAUAUEZWSYCWERZUNZYDXCUJYDHUFZFIUGZIYFB
+      YDXBYHWSXCXFXCVEWTYDUFXAYGFIWTYDHWFWGYEYDWSRZAYDWSYCWIWQZYFYGFIXFAXJYEXMS
+      AXNYEXOSYFXPYIXQYGUTAXPYENSYJAXQYEPSYDHGVBVCVDWJYFYDHWRZYHIUFYEYKAYDWSHWK
+      WQYDHFIWLUQWMWNXEDEXDCGXCIJYAYBLKWOWP $.
+
+    mplmonmul.t $e |- .x. = ( .r ` P ) $.
+    mplmonmulfi.x $e |- ( ph -> Y e. ( NN0 ^m I ) ) $.
+    ${
+      $d .0. j k y z $.  $d .1. j k y z $.  $d D j k x z $.  $d D j k y z $.
+      $d I f j k x $.  $d I j k y z $.  $d R j k y z $.  $d X f j k x $.
+      $d X j k y z $.  $d Y j k x z $.  $d Y j k y z $.  $d j k ph y z $.
+      $( The product of two monomials adds the exponent vectors together.  For
+         example, the product of ` ( x ^ 2 ) ( y ^ 2 ) ` with
+         ` ( y ^ 1 ) ( z ^ 3 ) ` is ` ( x ^ 2 ) ( y ^ 3 ) ( z ^ 3 ) ` , where
+         the exponent vectors ` <. 2 , 2 , 0 >. ` and ` <. 0 , 1 , 3 >. ` are
+         added to give ` <. 2 , 3 , 3 >. ` .  (Contributed by Mario Carneiro,
+         9-Jan-2015.) $)
+      mplmonmulfi $p |- ( ph
+          -> ( ( y e. ( NN0 ^m I ) |-> if ( y = X , .1. , .0. ) ) .x.
+              ( y e. ( NN0 ^m I ) |-> if ( y = Y , .1. , .0. ) ) ) =
+            ( y e. ( NN0 ^m I ) |-> if ( y = ( X oF + Y ) , .1. , .0. ) ) ) $=
+        ( vk vf vj vx vz cv ccnv cn cima cfn wcel cn0 cmap co crab cle cofr wbr
+        wceq cif cmpt cfv cmin cof cmulr cgsu eqid psrbagfi syl rabeqdv mpteq1d
+        caddc oveq2d mpteq12dv mplmonfi mplmul weq eqeq1 ifbid cbvmptv csn cres
+        wa wn simpr snssd resmptd ccmn cbs crg ad2antrr ringcmnd iftrue fvmptd3
+        ringidcl eleqtrrd psrbagconcl syl2an2r eleqtrd wdc psrbagfidceq syl3anc
+        adantr sselid ifcldcd oveq12d syl2anc wral wb elmapi ffvelcdmda adantlr
+        wf cc nn0cn cz nn0zd ralrimiva 3bitr4d feqmptd offval2 eqeq12d eqeltrrd
+        mpteqb 3eqtrd eqeltrd fveq2 oveq2 psrelbasfi ffvelcdmd ringcld iffalsed
+        fveq2d simplr eqtrd oveq1d ringlzd ad3antrrr mpteq2dva breq1 eqcom cmps
+        ssrab2 ring0cl ringlidm ad2antlr subadd syl3an bitrdi zsubcld gsumsncmn
+        ralbidva psrbaglefimap mplbasss fmpttd cdif eldifad velsn psrbagconclfi
+        eldifbd sylnib snfig wss snssi adantl gsumresfi eqtr3d gsumzfi pm2.65da
+        simpllr nn0red nn0addge1 nn0addcld ofrfval2 mpbird elrabd breq2 rabbidv
+        cr eleq2d syl5ibrcom con3dimp 3eqtr4rd psrbagdcle biantrurd elrab dcbid
+        wo bitr4di mpbid exmiddc mpjaodan eqtrid 3eqtr4d ) AUAUBUFUGUHUIUJUKUBU
+        LHUMUNZUOZEUCUDUFZUAUFZUPUQZURZUDUWPUOZUCUFZBUWOBUFZIUSZGKUTZVAZVBZUWRU
+        XBVCVDZUNZBUWOUXCJUSZGKUTZVAZVBZEVEVBZUNZVAZVFUNZVAUAUWOEUCUWTUDUWOUOZU
+        XOVAZVFUNZVAZUXFUXLFUNBUWOUXCIJVLVDUNZUSZGKUTZVAZAUAUWPUXQUWOUXTAHUJUKZ
+        UWPUWOUSZPUWPUBHUWPVGZVHVIZAUXPUXSEVFAUCUXAUXRUXOAUWTUDUWPUWOUYIVJVKVMV
+        NAUCUDCUWPDEFUXNUBUAUXFUXLHLMUXNVGZSUYHABCDEGHIKLMNOPQRVOZABCDEGHJKLMNO
+        PQTVOZVPAUYEUAUWOUWRUYBUSZGKUTZVAUYABUAUWOUYDUYNBUAVQUYCUYMGKUXCUWRUYBV
+        RVSVTAUAUWOUYNUXTAUWRUWOUKZWCZIUXRUKZUYNUXTUSUYQWDZUYPUYQWCZEUXSIWAZWBZ
+        VFUNZUYNUXTUYSVUBEUCUYTUXOVAZVFUNZIUXFVBZUWRIUXHUNZUXLVBZUXNUNZUYNUYSVU
+        AVUCEVFUYSUCUXRUYTUXOUYSIUXRUYPUYQWEZWFWGVMUYSEWHUKZIUWOUKZVUHEWIVBZUKV
+        UDVUHUSUYSEAEWJUKZUYOUYQQWKZWLAVUKUYOUYQRWKZUYSVUHUYNVULUYSVUHGVUFJUSZG
+        KUTZUXNUNZVUQUYNUYSVUEGVUGVUQUXNUYSBIUXEGUWOUXFVULUXFVGZUXDGKWMVUOAGVUL
+        UKZUYOUYQAVUMVUTQVULEGVULVGZOWOZVIWKZWNUYSBVUFUXKVUQUWOUXLVULUXLVGZUXCV
+        UFUSUXJVUPGKUXCVUFJVRVSUYSUXRUWOVUFUWTUDUWOUUCZUYSVUFUXAUXRUYPUWRUWPUKZ
+        UYQIUXAUKVUFUXAUKUYPUWRUWOUWPAUYOWEZAUYGUYOUYIXCWPZUYSIUXRUXAVUIUYSUWTU
+        DUWPUWOAUYGUYOUYQUYIWKVJZWPUDUWPUXAUBUWRHIUYHUXAVGZWQWRVVIWSXDZUYSVUPGK
+        VULVVCAKVULUKZUYOUYQAVUMVVLQVULEKVVANUUDZVIZWKUYSUYFVUFUWOUKJUWOUKZVUPW
+        TAUYFUYOUYQPWKZVVKAVVOUYOUYQTWKVUFJHXAXBXEZWNXFUYSVUMVUQVULUKVURVUQUSVU
+        NVVQVULEUXNGVUQVVAUYJOUUEXGUYSVUPUYMGKUYSUEHUEUFZUWRVBZVVRIVBZVCUNZVAZU
+        EHVVRJVBZVAZUSZUEHVVSVAZUEHVVTVWCVLUNZVAZUSZVUPUYMUYSVWAVWCUSZUEHXHZVVS
+        VWGUSZUEHXHZVWEVWIUYSVWJVWLUEHUYSVVRHUKZWCZVWJVWGVVSUSZVWLVWOVVSULUKZVV
+        TULUKZVWCULUKZVWJVWPXIZUYSHULVVRUWRUYOHULUWRXMAUYQUWRULHXJUUFZXKZUYPVWN
+        VWRUYQUYPHULVVRIUYPVUKHULIXMAVUKUYORXCZIULHXJVIZXKZXLZUYPVWNVWSUYQUYPHU
+        LVVRJAHULJXMZUYOAVVOVXGTJULHXJVIXCZXKZXLVWQVVSXNUKVWRVVTXNUKVWSVWCXNUKV
+        WTVVSXOVVTXOVWCXOVVSVVTVWCUUGUUHXBVWGVVSUUAUUIUULUYSVWAXPUKZUEHXHVWEVWK
+        XIUYSVXJUEHVWOVVSVVTVWOVVSVXBXQVWOVVTVXFXQUUJXRUEHVWAVWCXPYDVIUYSVWQUEH
+        XHVWIVWMXIUYSVWQUEHVXBXRUEHVVSVWGULYDVIXSUYSVUFVWBJVWDUYSUEHVVSVVTVCUWR
+        IUJULULVVPVXBVXFUYSUEHULUWRVXAXTZUYPIUEHVVTVAUSUYQUYPUEHULIVXDXTZXCYAUY
+        PJVWDUSUYQUYPUEHULJVXHXTZXCYBUYSUWRVWFUYBVWHVXKUYPUYBVWHUSUYQUYPUEHVVTV
+        WCVLIJUJULULAUYFUYOPXCZVXEVXIVXLVXMYAZXCYBXSVSZYEZUYSVUQUYNVULVXPVVQYCY
+        FUXOVULVUHUCEIUWOVVAUXBIUSZUXGVUEUXMVUGUXNUXBIUXFYGVXRUXIVUFUXLUXBIUWRU
+        XHYHYMXFUUKXBVXQYEUYSUEUXRVULUXSEUYTKVVANUYPVUJUYQUYPEAVUMUYOQXCWLZXCUY
+        PUXRUJUKZUYQUYPUYOUYFVXTVVGVXNUDUWRHUUMXGZXCUYPUXRVULUXSXMUYQUYPUCUXRUX
+        OVULUYPUXBUXRUKZWCZVULEUXNUXGUXMVVAUYJAVUMUYOVYBQWKVYCUWOVULUXBUXFVYCHE
+        UUBUNZWIVBZEVYDHVULUXFVYDVGZVVAAUYFUYOVYBPWKZVYEVGZAUXFVYEUKUYOVYBACVYE
+        UXFVYEDEVYDCHLVYFMVYHUUNZUYKXDWKYIVYCUXRUWOUXBVVEUYPVYBWEZXDZYJVYCUWOVU
+        LUXIUXLVYCVYEEVYDHVULUXLVYFVVAVYGVYHAUXLVYEUKUYOVYBACVYEUXLVYIUYLXDWKYI
+        VYCUXRUWOUXIVVEVYCUXIUXAUXRUYPVVFVYBUXBUXAUKUXIUXAUKVVHVYCUXBUXRUXAVYJV
+        YCUWTUDUWPUWOAUYGUYOVYBUYIWKVJZWPUDUWPUXAUBUWRHUXBUYHVVJWQWRVYLWSXDYJZY
+        KUUOXCUYPVVRUXSVBZKUSZUEUXRUYTUUPZXHUYQUYPVYOUEVYPUYPVVRVYPUKZWCZVYNVVR
+        UXFVBZUWRVVRUXHUNZUXLVBZUXNUNZKWUAUXNUNKVYRUCVVRUXOWUBUXRUXSVULUXSVGUCU
+        EVQZUXGVYSUXMWUAUXNUXBVVRUXFYGWUCUXIVYTUXLUXBVVRUWRUXHYHYMXFVYRVVRUXRUY
+        TUYPVYQWEZUUQZVYRVULEUXNVYSWUAVVAUYJAVUMUYOVYQQWKZVYRVYSVVRIUSZGKUTZVUL
+        VYRBVVRUXEWUHUWOUXFVULVUSBUEVQUXDWUGGKUXCVVRIVRVSVYRUXRUWOVVRVVEWUEXDVY
+        RWUHKVULVYRWUGGKVYRVVRUYTUKWUGVYRVVRUXRUYTWUDUUTUEIUURUVAYLZVYRVUMVVLWU
+        FVVMVIZYFZWNZWUKYFVYRWUAVYTJUSZGKUTZVULVYRBVYTUXKWUNUWOUXLVULVVDUXCVYTU
+        SUXJWUMGKUXCVYTJVRVSVYRUXRUWOVYTVVEVYRUYOVVRUXRUKUYFVYTUXRUKAUYOVYQYNWU
+        EAUYFUYOVYQPWKZUDUXRUWRHVVRUXRVGUUSXBXDZVYRWUMGKVULVYRVUMVUTWUFVVBVIWUJ
+        VYRUYFVYTUWOUKVVOWUMWTWUOWUPAVVOUYOVYQTWKVYTJHXAXBXEZWNWUQYFZYKWNVYRVYS
+        KWUAUXNVYRVYSWUHKWULWUIYOYPVYRVULEUXNWUAKVVAUYJNWUFWURYQYEXRXCAUYTUJUKZ
+        UYOUYQAVUKWUSRIUWOUVBVIWKUYQUYTUXRUVCUYPIUXRUVDUVEUVFUVGUYPUYRWCZEUCUXR
+        KVAZVFUNZKUXTUYNUYPVUJUYRVXTWVBKUSVXSUYPVXTUYRVYAXCUXRUCEKNUVHWRWUTUXSW
+        VAEVFWUTUCUXRUXOKWUTVYBWCZUXOKUXMUXNUNKWVCUXGKUXMUXNWVCUXGVXRGKUTZKWVCB
+        UXBUXEWVDUWOUXFVULVUSBUCVQUXDVXRGKUXCUXBIVRVSUYPVYBUXBUWOUKUYRVYKXLWVCW
+        VDKVULWVCVXRGKWVCVXRUYQWVCVXRWCUXBIUXRWVCVXRWEWUTVYBVXRYNYCUYPUYRVYBVXR
+        UVJUVIYLZAVVLUYOUYRVYBVVNYRYFWNWVEYOYPWVCVULEUXNUXMKVVAUYJNAVUMUYOUYRVY
+        BQYRUYPVYBUXMVULUKUYRVYMXLYQYOYSVMWUTUYMGKUYPUYMUYQUYPUYQUYMIUWQUYBUWSU
+        RZUDUWOUOZUKUYPWVFIUYBUWSURZUDIUWOUWQIUYBUWSYTVXCUYPWVHVVTVWGUPURZUEHXH
+        UYPWVIUEHUYPVWNWCZVVTUVSUKVWSWVIWVJVVTVXEUVKVXIVVTVWCUVLXGXRUYPUEHVVTVW
+        GUPIUYBUJULULVXNVXEWVJVVTVWCVXEVXIUVMVXLVXOUVNUVOUVPUYMUXRWVGIUYMUWTWVF
+        UDUWOUWRUYBUWQUWSUVQUVRUVTUWAUWBYLUWCUYPUYQWTZUYQUYRUWHUYPIUWRUWSURZWTZ
+        WVKUYPVUKUYOUYFWVMVXCVVGVXNIUWRHUWDXBUYPWVLUYQAWVLUYQXIUYOAWVLVUKWVLWCU
+        YQAVUKWVLRUWEUWTWVLUDIUWOUWQIUWRUWSYTUWFUWIXCUWGUWJUYQUWKVIUWLYSUWMUWN
+        $.
     $}
   $}
 
@@ -192242,7 +192774,7 @@ $)
   ${
     $d x y A $.  $d a b r s x y z C $.  $d r s z D $.  $d r s z J $.  $d z S $.
     $d x y B $.  $d x y z P $.  $d a b r s x y z R $.  $d a b r s x y z X $.
-    stdbdmet.1 $e |- D = ( x e. X , y e. X |->
+    bdmetval.1 $e |- D = ( x e. X , y e. X |->
       inf ( { ( x C y ) , R } , RR* , < ) ) $.
     $( Value of the standard bounded metric.  (Contributed by Mario Carneiro,
        26-Aug-2015.)  (Revised by Jim Kingdon, 9-May-2023.) $)
@@ -193879,7 +194411,7 @@ $)
   $}
 
   ${
-    cncfcn.2 $e |- J = ( MetOpen ` ( abs o. - ) ) $.
+    cncfcncntop.2 $e |- J = ( MetOpen ` ( abs o. - ) ) $.
     cncfcn.3 $e |- K = ( J |`t A ) $.
     cncfcn.4 $e |- L = ( J |`t B ) $.
     $( Relate complex function continuity to topological continuity.
@@ -194027,7 +194559,7 @@ $)
 
   ${
     $d A w x y z $.  $d a b d e w y $.
-    cdivcncf.1 $e |- F = ( x e. { y e. CC | y =//= 0 } |-> ( A / x ) ) $.
+    cdivcncfap.1 $e |- F = ( x e. { y e. CC | y =//= 0 } |-> ( A / x ) ) $.
     $( Division with a constant numerator is continuous.  (Contributed by Mario
        Carneiro, 28-Dec-2016.)  (Revised by Jim Kingdon, 26-May-2023.) $)
     cdivcncfap $p |- ( A e. CC -> F e. ( { y e. CC | y =//= 0 } -cn-> CC ) ) $=
@@ -196129,7 +196661,7 @@ $)
   ${
     $d A f s w x z $.  $d F f s w x z $.  $d S f s w x z $.  $d T f s x $.
     dvval.t $e |- T = ( K |`t S ) $.
-    dvval.k $e |- K = ( MetOpen ` ( abs o. - ) ) $.
+    dvvalap.k $e |- K = ( MetOpen ` ( abs o. - ) ) $.
     $( Value and set bounds on the derivative operator.  (Contributed by Mario
        Carneiro, 7-Aug-2014.)  (Revised by Jim Kingdon, 27-Jun-2023.) $)
     dvfvalap $p |- ( ( S C_ CC /\ F : A --> CC /\ A C_ S ) -> ( ( S _D F ) =
@@ -196198,7 +196730,7 @@ $)
 
     ${
       dvbssntr.j $e |- J = ( K |`t S ) $.
-      dvbssntr.k $e |- K = ( MetOpen ` ( abs o. - ) ) $.
+      dvbssntrcntop.k $e |- K = ( MetOpen ` ( abs o. - ) ) $.
       $( The set of differentiable points is a subset of the interior of the
          domain of the function.  (Contributed by Mario Carneiro, 7-Aug-2014.)
          (Revised by Jim Kingdon, 27-Jun-2023.) $)
@@ -209621,7 +210153,7 @@ $)
     $d A x $.  $d I x y $.  $d V x y $.  $d X y $.
     lfuhgrnloopv.i $e |- I = ( iEdg ` G ) $.
     lfuhgrnloopv.a $e |- A = dom I $.
-    lfuhgrnloopv.e $e |- E = { x e. ~P V | 2o ~<_ x } $.
+    lfgredg2dom.e $e |- E = { x e. ~P V | 2o ~<_ x } $.
     $( An edge of a loop-free graph has at least two ends.  (Contributed by AV,
        23-Feb-2021.) $)
     lfgredg2dom $p |- ( ( I : A --> E /\ X e. A )
@@ -210038,7 +210570,7 @@ $)
 
   ${
     $d e v x E $.  $d e v x V $.  $d x X $.  $d x Y $.
-    ausgr.1 $e |- G = { <. v , e >. | e C_ { x e. ~P v | x ~~ 2o } } $.
+    ausgren.1 $e |- G = { <. v , e >. | e C_ { x e. ~P v | x ~~ 2o } } $.
     $( The property of an ordered pair to be an alternatively defined simple
        graph, defined as a pair (V,E) of a set V (vertex set) and a set of
        unordered pairs of elements of V (edge set).  (Contributed by Alexander
@@ -222723,6 +223255,39 @@ $)
       $.
   $}
 
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Complex number distances
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Two complex numbers are apart from each other if and only if the distance
+     between them is greater than zero.  (Contributed by Jim Kingdon,
+     25-Nov-2026.) $)
+  distgt0ap $p |- ( ( A e. CC /\ B e. CC )
+      -> ( A =//= B <-> 0 < ( abs ` ( A - B ) ) ) ) $=
+    ( cc wcel wa cmin co cc0 cap wbr cabs cfv clt subap0 wb absgt0ap syl bitr3d
+    subcl ) ACDBCDEZABFGZHIJZABIJHUAKLMJZABNTUACDUBUCOABSUAPQR $.
+
+  $( Equivalent ways to express distance between two complex numbers, with
+     absolute value or with conjugates.  (Contributed by Jim Kingdon,
+     25-Nov-2026.) $)
+  distabscj $p |- ( ( A e. CC /\ B e. CC ) -> ( abs ` ( A - B ) )
+      = ( sqrt ` ( ( A - B ) x. ( * ` ( A - B ) ) ) ) ) $=
+    ( cc wcel wa cmin co cabs cfv ccj cmul csqrt wceq subcl absval syl ) ACDBCD
+    EABFGZCDQHIQQJIKGLIMABNQOP $.
+
+  $( Equivalent ways to express a positive distance between complex numbers,
+     with absolute value or with conjugates.  (Contributed by Jim Kingdon,
+     25-Nov-2026.) $)
+  distpos $p |- ( ( A e. CC /\ B e. CC ) -> ( 0 < ( abs ` ( A - B ) )
+      <-> 0 < ( ( A - B ) x. ( * ` ( A - B ) ) ) ) ) $=
+    ( cc wcel wa cc0 cmin cabs cfv clt wbr ccj cmul csqrt cexp distabscj breq2d
+    co c2 wceq 0red subcl cjmulrcld cjmulge0d resqrtcld sqrtge0d lt2sqd sq0 a1i
+    leidd cr cle resqrtth syl2anc breq12d 3bitrd ) ACDBCDEZFABGRZHIZJKFURURLIMR
+    ZNIZJKFSORZVASORZJKFUTJKUQUSVAFJABPQUQFVAUQUAZUQUTUQURABUBZUCZUQURVEUDZUEUQ
+    FVDUJUQUTVFVGUFUGUQVBFVCUTJVBFTUQUHUIUQUTUKDFUTULKVCUTTVFVGUTUMUNUOUP $.
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=

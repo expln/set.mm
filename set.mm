@@ -13646,6 +13646,41 @@ $)
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Prove equivalence with axiom system L
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Axiom A3 of [Mendelson] p. 31.  Mendelson presents a system he calls L
+     that is similar to ours but has this statement as an axiom instead of
+     ~ ax-3 .  This theorem and the following ~ mend-ax3 show that these two
+     systems are equivalent.  (Contributed by Jarvin Udandy, 7-Feb-2015.)
+     (Proof shortened by Eric Schmidt, 29-Nov-2026.) $)
+  mend-3 $p |- ( ( -. ps -> -. ph ) -> ( ( -. ps -> ph ) -> ps ) ) $=
+    ( wn wi pm2.65 notnotr syl6com ) BCZADHACDHCBHAEBFG $.
+
+  $( Obsolete version of ~ mend-3 as of 29-Nov-2026.  (Contributed by Jarvin
+     Udandy, 7-Feb-2015.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  mend-3OLD $p |- ( ( -. ph -> -. ps ) -> ( ( -. ph -> ps ) -> ph ) ) $=
+    ( wn wi wo pm4.64 pm4.66 pm2.64 com12 sylbi biimtrid ) ACZBDABEZLBCZDZAABFO
+    ANEZMADABGMPAABHIJK $.
+
+  $( Rederive ~ ax-3 from ~ ax-1 , ~ ax-2 , and ~ mend-3 .  (Contributed by
+     Jarvin Udandy, 3-Jul-2015.)  (Proof shortened by Eric Schmidt,
+     29-Nov-2026.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  mend-ax3 $p |- ( ( -. ph -> -. ps ) -> ( ps -> ph ) ) $=
+    ( wn wi ax-1 mend-3 syl5 ) BACZBDHBCDABHEBAFG $.
+
+  $( Obsolete version of ~ mend-3 as of 29-Nov-2026.  (Contributed by Jarvin
+     Udandy, 3-Jul-2015.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  mend-ax3OLD $p |- ( ( -. ph -> -. ps ) -> ( ps -> ph ) ) $=
+    ( wn wi mend-3OLD jarr syl ) ACZBCDHBDADBADABEHBAFG $.
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Derive Nicod's axiom from the standard axioms
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 
@@ -16024,10 +16059,17 @@ $)
 
   ${
     $d x ph $.
-    $( A rephrasing of ~ ax-5 using the existential quantifier.  (Contributed
-       by Wolf Lammen, 4-Dec-2017.) $)
+    $( Dual statement of ~ ax-5 (using the existential quantifier).
+       (Contributed by Wolf Lammen, 4-Dec-2017.) $)
     ax5e $p |- ( E. x ph -> ph ) $=
       ( wex wi wn wal ax-5 eximal mpbir ) ABCADAEZJBFDJBGAABHI $.
+  $}
+
+  ${
+    $d x ps $.
+    $( Dual statement of ~ ax5d .  (Contributed by BJ, 19-Nov-2026.) $)
+    ax5ed $p |- ( ph -> ( E. x ps -> ps ) ) $=
+      ( wex wi ax5e a1i ) BCDBEABCFG $.
   $}
 
   ${
@@ -51836,12 +51878,12 @@ $)
     $( Lemma for ~ axprg .  (Contributed by GG, 11-Mar-2026.) $)
     axprglem $p |- ( x = A -> E. z A. w ( ( w = A \/ w = B ) -> w e. z ) ) $=
       ( vy cv wceq weq wo wal wex ax-pr eqtr3 expcom imim1d alimdv eximdv mpi
-      wi wel iseqsetv-clel orim2d exlimiv sylbir wn alnex orel2 pm2.67-2 al2imi
-      syl9 pm2.61i orim1d ) AGZDHZCAIZCGZEHZJZCBUAZTZCKZBLZUQDHZURJZUTTZCKZBLUR
-      CLZVCVHFGZEHZFLVCFCEUBVJVCFVJUPCFIZJZUTTZCKZBLVCAFBCMVJVNVBBVJVMVACVJUSVL
-      UTVJURVKUPURVJVKUQVIENOUCPQRSUDUEVHUFZUPUPJUTTZCKZBLVCAABCMVOVQVBBVOURUFZ
-      CKVQVBTURCUGVRVPVACVRUSUPVPUTURUPUHUPUTUPUIUKUJUERSULUOVBVGBUOVAVFCUOVEUS
-      UTUOVDUPURVDUOUPUQUNDNOUMPQRS $.
+      wi wel iseqsetvlem orim2d exlimiv sylbir alnex orel2 pm2.67-2 syl9 al2imi
+      wn pm2.61i orim1d ) AGZDHZCAIZCGZEHZJZCBUAZTZCKZBLZUQDHZURJZUTTZCKZBLURCL
+      ZVCVHFGZEHZFLVCFCEUBVJVCFVJUPCFIZJZUTTZCKZBLVCAFBCMVJVNVBBVJVMVACVJUSVLUT
+      VJURVKUPURVJVKUQVIENOUCPQRSUDUEVHUKZUPUPJUTTZCKZBLVCAABCMVOVQVBBVOURUKZCK
+      VQVBTURCUFVRVPVACVRUSUPVPUTURUPUGUPUTUPUHUIUJUERSULUOVBVGBUOVAVFCUOVEUSUT
+      UOVDUPURVDUOUPUQUNDNOUMPQRS $.
 
     $( Derive The Axiom of Pairing with class variables.  (Contributed by GG,
        6-Mar-2026.) $)
@@ -51852,7 +51894,7 @@ $)
       VCUOVDUMVBCMUMVBDMNOVEVAEVCVAVDEABCDPVDUOUNHZURKZBLZAIVAEABDCPVHUTAVGUSBU
       PVFURUNUOQUARUBUCUKUDUEUQTZUTAVIUTKAVIUPTZBLUTUPBUFVJUSBUPURUGRUHULUIUJ
       $.
-    $( $j usage 'axprg' avoids 'ax-sep' 'ax-nul'; $)
+    $( $j usage 'axprg' avoids 'ax-8' 'ax-sep' 'ax-nul' 'df-clel'; $)
   $}
 
   ${
@@ -59942,8 +59984,17 @@ $)
   $}
 
   $( Distribute proper substitution through the range of a class.  (Contributed
-     by Alan Sare, 10-Nov-2012.) $)
+     by Alan Sare, 10-Nov-2012.)  Shorten and remove dependency on ~ ax-sep and
+     ~ ax-pr .  (Revised by Eric Schmidt, 1-Dec-2026.) $)
   csbrn $p |- [_ A / x ]_ ran B = ran [_ A / x ]_ B $=
+    ( ccnv cdm csb crn csbdm csbcnv dmeqi eqtr4i df-rn csbeq2i 3eqtr4i ) ABCDZE
+    ZFZABCFZDZEZABCGZFRGQABOFZETABOHSUBABCIJKABUAPCLMRLN $.
+  $( $j usage 'csbrn' avoids 'ax-rep' 'ax-sep' 'ax-nul' 'ax-pr'; $)
+
+  $( Obsolete version of ~ csbrn as of 1-Dec-2026.  (Contributed by Alan Sare,
+     10-Nov-2012.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  csbrnOLD $p |- [_ A / x ]_ ran B = ran [_ A / x ]_ B $=
     ( cvv cima csb crn csbima12 wcel wceq csbconstg imaeq2d wn c0 eqcomi csbprc
     0ima imaeq1d eqtrdi dfrn4 3eqtr4a pm2.61i eqtri csbeq2i 3eqtr4i ) ABCDEZFZA
     BCFZDEZABCGZFUHGUGUHABDFZEZUIABDCHBDIZULUIJUMUKDUHABDDKLUMMZNNDEZULUIUONDQO
@@ -64750,21 +64801,43 @@ $)
       SUAAABDEFNATCADEOGPQR $.
   $}
 
+  $( Distribute proper substitution through the function predicate with a
+     domain.  (Contributed by Alexander van der Vekens, 15-Jul-2018.)  Shorten
+     and remove DV conditions.  (Revised by Eric Schmidt, 1-Dec-2026.) $)
+  sbcfng $p |- ( X e. V -> ( [. X / x ]. F Fn A
+                            <-> [_ X / x ]_ F Fn [_ X / x ]_ A ) ) $=
+    ( wfn wsbc wfun cdm wceq wcel csb df-fn sbcbii sbcfung sbceqg eqeq1i bitrdi
+    wa csbdm anbi12d sbcan 3bitr4g bitrid ) CBFZAEGCHZCIZBJZSZAEGZEDKZAECLZAEBL
+    ZFZUEUIAECBMNUKUFAEGZUHAEGZSULHZULIZUMJZSUJUNUKUOUQUPUSAECDOUKUPAEUGLZUMJUS
+    AEUGBDPUTURUMAECTQRUAUFUHAEUBULUMMUCUD $.
+
+  $( Distribute proper substitution through the function predicate with domain
+     and codomain.  (Contributed by Alexander van der Vekens, 15-Jul-2018.)
+     Shorten and remove DV conditions.  (Revised by Eric Schmidt,
+     1-Dec-2026.) $)
+  sbcfg $p |- ( X e. V -> ( [. X / x ]. F : A --> B
+               <-> [_ X / x ]_ F : [_ X / x ]_ A --> [_ X / x ]_ B ) ) $=
+    ( wf wsbc wfn crn wss wa wcel csb df-f sbcbii sbcfng sbcssg csbrn sseq1i
+    bitrdi anbi12d sbcan 3bitr4g bitrid ) BCDGZAFHDBIZDJZCKZLZAFHZFEMZAFBNZAFCN
+    ZAFDNZGZUFUJAFBCDOPULUGAFHZUIAFHZLUOUMIZUOJZUNKZLUKUPULUQUSURVAABDEFQULURAF
+    UHNZUNKVAAFUHCERVBUTUNAFDSTUAUBUGUIAFUCUMUNUOOUDUE $.
+
   ${
     $d V x $.  $d X x $.
-    $( Distribute proper substitution through the function predicate with a
-       domain.  (Contributed by Alexander van der Vekens, 15-Jul-2018.) $)
-    sbcfng $p |- ( X e. V -> ( [. X / x ]. F Fn A
+    $( Obsolete version of ~ sbcfng as of 1-Dec-2026.  (Contributed by
+       Alexander van der Vekens, 15-Jul-2018.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    sbcfngOLD $p |- ( X e. V -> ( [. X / x ]. F Fn A
                               <-> [_ X / x ]_ F Fn [_ X / x ]_ A ) ) $=
       ( wcel wfn wsbc wfun cdm wa csb wb df-fn a1i sbcbidv sbcfung sbceqg csbdm
       wceq eqeq1i bitrdi anbi12d sbcan 3bitr4g bitrd ) EDFZCBGZAEHCIZCJZBTZKZAE
       HZAECLZAEBLZGZUGUHULAEUHULMUGCBNOPUGUIAEHZUKAEHZKUNIZUNJZUOTZKUMUPUGUQUSU
       RVAAECDQUGURAEUJLZUOTVAAEUJBDRVBUTUOAECSUAUBUCUIUKAEUDUNUONUEUF $.
 
-    $( Distribute proper substitution through the function predicate with
-       domain and codomain.  (Contributed by Alexander van der Vekens,
-       15-Jul-2018.) $)
-    sbcfg $p |- ( X e. V -> ( [. X / x ]. F : A --> B
+    $( Obsolete version of ~ sbcfg as of 1-Dec-2026.  (Contributed by Alexander
+       van der Vekens, 15-Jul-2018.)  (Proof modification is discouraged.)
+       (New usage is discouraged.) $)
+    sbcfgOLD $p |- ( X e. V -> ( [. X / x ]. F : A --> B
                  <-> [_ X / x ]_ F : [_ X / x ]_ A --> [_ X / x ]_ B ) ) $=
       ( wcel wf wsbc wfn crn wss wa csb wb df-f a1i sbcbidv sbcfng sbcssg csbrn
       sseq1i bitrdi anbi12d sbcan 3bitr4g bitrd ) FEGZBCDHZAFIDBJZDKZCLZMZAFIZA
@@ -72546,6 +72619,17 @@ $)
     riotabidva $p |- ( ph -> ( iota_ x e. A ps ) = ( iota_ x e. A ch ) ) $=
       ( cv wcel wa cio crio pm5.32da iotabidv df-riota 3eqtr4g ) ADGEHZBIZDJPCI
       ZDJBDEKCDEKAQRDAPBCFLMBDENCDENO $.
+  $}
+
+  ${
+    $d ph x $.
+    riotaeqbidva.1 $e |- ( ph -> A = B ) $.
+    riotaeqbidva.2 $e |- ( ( ph /\ x e. A ) -> ( ps <-> ch ) ) $.
+    $( Equivalent wff's yield equal restricted definition binders (deduction
+       form).  ( ~ raleqbidva analog.)  (Contributed by Thierry Arnoux,
+       29-Jan-2025.) $)
+    riotaeqbidva $p |- ( ph -> ( iota_ x e. A ps ) = ( iota_ x e. B ch ) ) $=
+      ( crio riotabidva riotaeqdv eqtrd ) ABDEICDEICDFIABCDEHJACDEFGKL $.
   $}
 
   ${
@@ -95852,7 +95936,7 @@ $)
        ` B ` and vice-versa, then ` A ` and ` B ` are equinumerous (have the
        same cardinality).  The interesting thing is that this can be proved
        without invoking the Axiom of Choice, as we do here.  The theorem can
-       also be proved from the axiom of choice and the linear order of the
+       also be proved from the Axiom of Choice and the linear order of the
        cardinal numbers, but our development does not provide the linear order
        of cardinal numbers until much later and in ways that depend on
        Schroeder-Bernstein.
@@ -131178,8 +131262,34 @@ $)
   ${
     $d c y $.
     $( ` 0 ` is its own additive identity.  (Contributed by Scott Fenton,
-       3-Jan-2013.) $)
+       3-Jan-2013.)  Reduce dependencies on axioms.  (Revised by Beckett
+       Kaplinski, 21-Nov-2026.) $)
     00id $p |- ( 0 + 0 ) = 0 $=
+      ( vc vy cc0 cr wcel cv caddc co wceq wrex 0re wa cmul c1 recnd a1i eqtr3d
+      oveq1d mulcomd syl2anc ax-rnegex wi oveq2 eqeq1d biimpd adantld ax-rrecex
+      wne adantlr simplll simprl recni mulassd oveq1 ax-1cn mulcomi ax-mp eqtri
+      cc ax-1rid eqtrdi ad2antll simpllr remulcl mpan2 ad2antrl adddid readdcld
+      oveq12d 3eqtr4d 0red remulcld addassd eqtr2d sylan2 readdcan mp3an2 mpbid
+      wb rexlimddv expcom pm2.61ine rexlimiva mp2b ) CDEZCAFZGHZCIZADJCCGHZCIZK
+      ACUAWHWJADWFDEZWHLZWJUBWFCWFCIZWHWJWKWMWHWJWMWGWICWFCCGUCUDUEUFWLWFCUHZWJ
+      WLWNLZWFBFZMHZNIZWJBDWKWNWRBDJWHBWFUGUIWOWPDEZWRLZLZWFWPCMHZMHZCGHZWICXAX
+      CCCGXAWQCMHZXCCXAWFWPCXAWFWKWHWNWTUJZOZXAWPWOWSWRUKZOCUSEXACKULZPZUMWRXEC
+      IWOWSWRXENCMHZCWQNCMUNXKCNMHZCNCUOXIUPWEXLCIKCUTUQURVAVBQRXACXBMHZXDGHZXM
+      CGHZIZXDCIZXAXOXMXCGHZCGHXNXAXMXRCGXAWGXBMHZXMXRXAWGCXBMWKWHWNWTVCRXAXBWG
+      MHXBCMHZXBWFMHZGHXSXRXAXBCWFXAXBWSXBDEZWOWRWSWEYBKWPCVDVEZVFZOZXJXGVGXAWG
+      XBXAWGXACWFWEXAKPXFVHOYESXAXMXTXCYAGXACXBXJYESXAWFXBXGYESVIVJQRXAXMXCCXAX
+      MWSXMDEZWOWRWSCXBWSVKYCVLVFZOXAXCXAWKYBXCDEZXFYDWFXBVDZTOXJVMVNXAXDDEZYFX
+      PXQVSZXAWKWSYJXFXHWKWSLZXCCWSWKYBYHYCYIVOYLVKVHTYGYJWEYFYKKXDCXMVPVQTVRQV
+      TWAWBWCWD $.
+    $( $j usage '00id' avoids 'ax-icn' 'ax-addcl' 'ax-mulcl' 'ax-i2m1'; $)
+  $}
+
+  ${
+    $d c y $.
+    $( Obsolete version of ~ 00id as of 28-Nov-2026.  (Contributed by Scott
+       Fenton, 3-Jan-2013.)  (Proof modification is discouraged.)
+       (New usage is discouraged.) $)
+    00idOLD $p |- ( 0 + 0 ) = 0 $=
       ( vc vy cc0 cr wcel cv caddc co wceq 0re wa cmul c1 cc 0cn syl2anc eqtr3d
       recnd oveq1d remulcl wrex ax-rnegex oveq2 eqeq1d biimpd adantld ax-rrecex
       wi wne adantlr simplll simprl mulass mp3an3 oveq1 mullidi eqtrdi ad2antll
@@ -152864,6 +152974,19 @@ $)
     cpr eqtr4i oveq2i 0z fzpr preq2i eqtrdi 3eqtri ) ABCDZABEFDZGDZAAEHDZGDZAEQ
     ZBIJUEUGKLABMNUFUHAGUFEUHOPRSAIJZUIUJKTUKUIAUHQUJAUAUHEAPUBUCNUD $.
 
+  $( The pair ` { 0 , 1 } ` does not overlap the rest of the nonnegative
+     integers.  (Contributed by Thierry Arnoux, 8-Jun-2025.) $)
+  nn0disj01 $p |- ( { 0 , 1 } i^i ( ZZ>= ` 2 ) ) = (/) $=
+    ( cc0 c2 cfzo co cuz cfv cin c1 cpr c0 fzo0to2pr ineq1i fzouzdisj eqtr3i )
+    ABCDZBEFZGAHIZPGJOQPKLABMN $.
+
+  $( Split 0 and 1 from the nonnegative integers.  (Contributed by Thierry
+     Arnoux, 8-Jun-2025.) $)
+  nn0split01 $p |- NN0 = ( { 0 , 1 } u. ( ZZ>= ` 2 ) ) $=
+    ( cn0 cc0 cuz cfv c2 cfzo co cun c1 cpr nn0uz wcel wceq 2eluzge0 fzouzsplit
+    ax-mp fzo0to2pr uneq1i 3eqtri ) ABCDZBEFGZECDZHZBIJZUBHKETLTUCMNBEOPUAUDUBQ
+    RS $.
+
   $( An integer range between 0 and 1 is a pair.  (Contributed by AV,
      11-Sep-2025.) $)
   fz01pr $p |- ( 0 ... 1 ) = { 0 , 1 } $=
@@ -164163,7 +164286,7 @@ $)
   $}
 
   ${
-    $d S l w x $.  $d V l w x $.
+    $d S l w $.  $d V l w $.  $d x l w $.
     $( Class substitution for the symbols of a word.  (Contributed by Alexander
        van der Vekens, 15-Jul-2018.) $)
     csbwrdg $p |- ( S e. V -> [_ S / x ]_ Word x = Word S ) $=
@@ -238330,6 +238453,16 @@ $)
   $}
 
   ${
+    grpidcld.1 $e |- B = ( Base ` G ) $.
+    grpidcld.2 $e |- .0. = ( 0g ` G ) $.
+    grpidcld.3 $e |- ( ph -> G e. Grp ) $.
+    $( The identity element of a group belongs to the group.  (Contributed by
+       Thierry Arnoux, 4-May-2026.) $)
+    grpidcld $p |- ( ph -> .0. e. B ) $=
+      ( cgrp wcel grpidcl syl ) ACHIDBIGBCDEFJK $.
+  $}
+
+  ${
     grpbn0.b $e |- B = ( Base ` G ) $.
     $( The base set of a group is not empty.  (Contributed by Szymon
        Jaroszewicz, 3-Apr-2007.) $)
@@ -239042,6 +239175,18 @@ $)
       ( cgrp wcel wa co cfv cplusg wceq grpidcl eqid grpsubval grpinvcl grplid
       sylan syldan eqtr2d ) BKLZEALZMFECNZFEDOZBPOZNZUIUFFALUGUHUKQABFGJRAUJBDC
       FEGUJSZIHTUCUFUGUIALUKUIQABDEGIUAAUJBUIFGULJUBUDUE $.
+  $}
+
+  ${
+    grpsubcld.b $e |- B = ( Base ` G ) $.
+    grpsubcld.m $e |- .- = ( -g ` G ) $.
+    grpsubcld.g $e |- ( ph -> G e. Grp ) $.
+    grpsubcld.x $e |- ( ph -> X e. B ) $.
+    grpsubcld.y $e |- ( ph -> Y e. B ) $.
+    $( Closure of group subtraction.  (Contributed by Thierry Arnoux,
+       3-Aug-2025.) $)
+    grpsubcld $p |- ( ph -> ( X .- Y ) e. B ) $=
+      ( cgrp wcel co grpsubcl syl3anc ) ACLMEBMFBMEFDNBMIJKBCDEFGHOP $.
   $}
 
   ${
@@ -247258,14 +247403,14 @@ $)
        ` ( pmTrsp `` (/) ) = (/) ` .  (Contributed by AV, 6-Aug-2019.) $)
     pmtrsn $p |- ( pmTrsp ` { A } ) = (/) $=
       ( vp vy vz csn cv c2o cen wbr crab cmpt c0 cvv wcel wceq eqid ax-mp mpbir
-      wn wral cpmtr cfv cpw wel cdif cuni cif snex pmtrfval cdm cpr 2on0 ensymb
-      dmmpt en0 bitri nemtbir snnen2o breq1 notbid ralpr mpbir2an raleqi rabeq0
-      0ex pwsn rabeqi rab0 3eqtri wrel wb mptrel reldm0 eqtri ) AEZUAUBZBCFZGHI
-      ZCVOUCZJZDVODBUDBFDFZEUEUFWAUGKZKZLVOMNVPWCOAUHZCDVOVPMBVPPUIQWCLOZWCUJZL
-      OZWFWBMNZBVTJWHBLJLBVTWBWCWCPUNWHBVTLVTLOVRSZCVSTZWJWICLVOUKZTZWLLGHIZSZV
-      OGHIZSZWMGLULWMGLHIGLOLGUMGUOUPUQAURWIWNWPCLVOVEWDVQLOVRWMVQLGHUSUTVQVOOV
-      RWOVQVOGHUSUTVAVBWICVSWKAVFVCRVRCVSVDRVGWHBVHVIWCVJWEWGVKBVTWBVLWCVMQRVN
-      $.
+      wn wral cpmtr cfv cpw wel cdif cuni cif snex pmtrfval cdm dmmpt 2on0 en0r
+      cpr nemtbir snnen2o breq1 notbid ralpr mpbir2an pwsn raleqi rabeq0 rabeqi
+      0ex rab0 3eqtri wrel wb mptrel reldm0 eqtri ) AEZUAUBZBCFZGHIZCVMUCZJZDVM
+      DBUDBFDFZEUEUFVSUGKZKZLVMMNVNWAOAUHZCDVMVNMBVNPUIQWALOZWAUJZLOZWDVTMNZBVR
+      JWFBLJLBVRVTWAWAPUKWFBVRLVRLOVPSZCVQTZWHWGCLVMUNZTZWJLGHIZSZVMGHIZSZWKGLU
+      LGUMUOAUPWGWLWNCLVMVEWBVOLOVPWKVOLGHUQURVOVMOVPWMVOVMGHUQURUSUTWGCVQWIAVA
+      VBRVPCVQVCRVDWFBVFVGWAVHWCWEVIBVRVTVJWAVKQRVL $.
+    $( $j usage 'pmtrsn' avoids 'ax-un'; $)
   $}
 
   ${
@@ -255744,6 +255889,39 @@ $)
       IVMFWQWSAVNVPVQWHGVRPZWLWIWOWMXQCTGVSZWIWJWKUHWMWNVTABCFGHJLNWAWGWBWPXDGF
       XBAQZRSZDWPXCXTGRXBWQVLXCXTTWPHIWCFWQXBAVNVPVQWHXRWLWJWOWNYADTXSWIWJWKWDW
       MWNWEABDFGIKLOWAWGWBWFWB $.
+  $}
+
+  ${
+    $d B k $.  $d C k $.  $d D k $.  $d E k $.  $d G k $.  $d M k $.  $d N k $.
+    $d O k $.  $d V k $.  $d W k $.  $d k ph $.
+    gsumtp.b $e |- B = ( Base ` G ) $.
+    gsumtp.p $e |- .+ = ( +g ` G ) $.
+    gsumtp.s $e |- ( k = M -> A = C ) $.
+    gsumtp.t $e |- ( k = N -> A = D ) $.
+    gsumtp.u $e |- ( k = O -> A = E ) $.
+    gsumtp.1 $e |- ( ph -> G e. CMnd ) $.
+    gsumtp.2 $e |- ( ph -> M e. V ) $.
+    gsumtp.3 $e |- ( ph -> N e. W ) $.
+    gsumtp.4 $e |- ( ph -> O e. X ) $.
+    gsumtp.5 $e |- ( ph -> M =/= N ) $.
+    gsumtp.6 $e |- ( ph -> N =/= O ) $.
+    gsumtp.7 $e |- ( ph -> M =/= O ) $.
+    gsumtp.8 $e |- ( ph -> C e. B ) $.
+    gsumtp.9 $e |- ( ph -> D e. B ) $.
+    gsumtp.10 $e |- ( ph -> E e. B ) $.
+    $( Group sum of an unordered triple.  (Contributed by Thierry Arnoux,
+       22-Jun-2025.) $)
+    gsumtp $p |- ( ph -> ( G gsum ( k e. { M , N , O } |-> A ) )
+                        = ( ( C .+ D ) .+ E ) ) $=
+      ( ctp cmpt cgsu co cpr csn cfn wcel tpfi a1i wceq adantl ad2antrr eqeltrd
+      cv wa w3o eltpi mpjao3dan wne cin disjprsn syl2anc df-tp gsummptfidmsplit
+      c0 cun ccmn gsumpr syl132anc cmnmndd gsumsnd oveq12d eqtrd ) AIGJKLUKZBUL
+      UMUNIGJKUOZBULUMUNZIGLUPZBULUMUNZFUNDEFUNZHFUNAWECWFWHFGIBPQUAWEUQURAJKLU
+      SUTAGVEZWEURZVFZWKJVAZBCURWKKVAZWKLVAZWMWNVFBDCWNBDVAWMRVBADCURZWLWNUHVCV
+      DWMWOVFBECWOBEVAWMSVBAECURZWLWOUIVCVDWMWPVFBHCWPBHVAZWMTVBAHCURWLWPUJVCVD
+      WLWNWOWPVGAWKJKLVHVBVIAJLVJKLVJWFWHVKVPVAUGUFJKLVLVMWEWFWHVQVAAJKLVNUTVOA
+      WGWJWIHFAIVRURJMURKNURJKVJWQWRWGWJVAUAUBUCUEUHUIBCDEFGIJKMNPQRSVSVTABCHGI
+      LOPAIUAWAUDUJWPWSATVBWBWCWD $.
   $}
 
   ${
@@ -267214,6 +267392,17 @@ $)
   $}
 
   ${
+    subrgmcld.1 $e |- .x. = ( .r ` R ) $.
+    subrgmcld.2 $e |- ( ph -> A e. ( SubRing ` R ) ) $.
+    subrgmcld.3 $e |- ( ph -> X e. A ) $.
+    subrgmcld.4 $e |- ( ph -> Y e. A ) $.
+    $( A subring is closed under multiplication.  (Contributed by Thierry
+       Arnoux, 6-Jul-2025.) $)
+    subrgmcld $p |- ( ph -> ( X .x. Y ) e. A ) $=
+      ( csubrg cfv wcel co subrgmcl syl3anc ) ABCKLMEBMFBMEFDNBMHIJBCDEFGOP $.
+  $}
+
+  ${
     subrgsubm.1 $e |- M = ( mulGrp ` R ) $.
     $( A subring is a submonoid of the multiplicative monoid.  (Contributed by
        Mario Carneiro, 15-Jun-2015.) $)
@@ -274602,6 +274791,15 @@ $)
     ( clmhm co wcel clmod wa cghm csca cfv wceq eqid lmhmlem simprld ) CABDEFAG
     FBGFHCABIEFBJKZAJKZLABCQPQMPMNO $.
 
+  ${
+    lmhmghmd.1 $e |- ( ph -> F e. ( S LMHom T ) ) $.
+    $( A module homomorphism is a group homomorphism.  (Contributed by Thierry
+       Arnoux, 2-Apr-2025.) $)
+    lmhmghmd $p |- ( ph -> F e. ( S GrpHom T ) ) $=
+      ( clmhm co wcel cghm lmghm syl ) ADBCFGHDBCIGHEBCDJK $.
+  $}
+
+
   $( A homomorphism of left modules has a left module as codomain.
      (Contributed by Stefan O'Rear, 1-Jan-2015.) $)
   lmhmlmod2 $p |- ( F e. ( S LMHom T ) -> T e. LMod ) $=
@@ -275348,6 +275546,357 @@ $)
       AXFYHUUCYKUUHUUAAXEYGXDABCDEJKLMNOPQUDUEWKWLAIYIHYJUATWCAUUGYSUIFYTAFUUQY
       TUBAHYJVCTVHWHAYQUJDYRPWIWNWOWPVEUIUJYAJKXLXPXSXDXHXGXHVPXGVPYAVPUUSXLVPX
       PVPWQUIUJYTLMYLYOYRXDYJYIYJVPYIVPYTVPYRVPYLVPYOVPWQWGWR $.
+  $}
+
+  ${
+    $d B b k p q u v w x y z $.  $d F a b k p q u x y z $.  $d .+ b k p q $.
+    $d M b k p q u v w x z $.  $d N a b k p q u v w x y z $.  $d .0. p q $.
+    $d S a b k u v w y z $.  $d V a b k p q u x y z $.  $d .x. b k p q u $.
+    $d ph a b k p q u v w x y z $.
+    imaslmod.u $e |- ( ph -> N = ( F "s M ) ) $.
+    imaslmod.v $e |- V = ( Base ` M ) $.
+    imaslmod.k $e |- S = ( Base ` ( Scalar ` M ) ) $.
+    imaslmod.p $e |- .+ = ( +g ` M ) $.
+    imaslmod.t $e |- .x. = ( .s ` M ) $.
+    imaslmod.o $e |- .0. = ( 0g ` M ) $.
+    imaslmod.f $e |- ( ph -> F : V -onto-> B ) $.
+    imaslmod.e1 $e |- ( ( ph /\ ( a e. V /\ b e. V ) /\ ( p e. V /\ q e. V ) )
+      -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
+        -> ( F ` ( a .+ b ) ) = ( F ` ( p .+ q ) ) ) ) $.
+    imaslmod.e2 $e |- ( ( ph /\ ( k e. S /\ a e. V /\ b e. V ) )
+      -> ( ( F ` a ) = ( F ` b )
+        -> ( F ` ( k .x. a ) ) = ( F ` ( k .x. b ) ) ) ) $.
+    imaslmod.l $e |- ( ph -> M e. LMod ) $.
+    $( The image structure of a left module is a left module.  (Contributed by
+       Thierry Arnoux, 15-May-2023.) $)
+    imaslmod $p |- ( ph -> N e. LMod ) $=
+      ( vu vv vw vz vy vx cplusg cfv csca cvsca cmulr cur clmod cbs a1i imasbas
+      wceq eqidd eqid imassca wcel crg lmodring syl cgrp lmodgrp imasgrp simpld
+      c0g cv adantr simprl simprr lmodvscl syl3anc imasvscaf fovcld w3a simp-5l
+      wa co simpllr simp1d ad2antrr simplr simp-4r grpcl imasvscaval imasaddval
+      simpr oveq12d eqtr3d oveq2d lmodvsdi syl13anc fveq2d 3eqtr3d 3eqtr2d wrex
+      simplll simp2d wfn crn fofn forn eleqtrrd fvelrnb biimpa syl2an2r syl2anc
+      wfo r19.29a 3ad2antr3 ad3antrrr lmodacl lmodvsdir lmodmcl lmodvsass eqtrd
+      3eqtr4rd ringidcl lmodvs1 islmodd ) AUFUGUHDIULUMZHUNUMZULUMZIUOUMZYJUPUM
+      ZYJUQUMZYJBIABHIGJURPJHUSUMVBAQUTZUBUEVAAYIVCABHIGYJJURPYOUBUEYJVDZVEAYLV
+      CDYJUSUMVBARUTAYKVCAYMVCAYNVCAHURVFZYJVGVFZUEYJHYPVHVIZAIVJVFKGUMIVNUMVBA
+      BCHIGJKLMNOPYOCHULUMVBASUTUBUCAYQHVJVFZUEHVKVIZUAVLVMAUFVOZUGVOZBDBYLABHY
+      LEIGYJDJUROFNPYOUBUEYPRTYLVDZUDAFVOZDVFZOVOZJVFZWEZWEYQUUFUUHUUEUUGEWFJVF
+      AYQUUIUEVPAUUFUUHVQAUUFUUHVRUUEEYJDJHUUGQYPTRVSVTWAWBAUUBDVFZUUCBVFZUHVOZ
+      BVFZWCZWEZUIVOZGUMZUULVBZUUBUUCUULYIWFZYLWFZUUBUUCYLWFZUUBUULYLWFZYIWFZVB
+      ZUIJUUOUUPJVFZWEZUURWEZUJVOZGUMZUUCVBZUVDUJJUVGUVHJVFZWEZUVJWEZUUTUUBUVHE
+      WFZUUBUUPEWFZCWFZGUMZUVNGUMZUVOGUMZYIWFZUVCUVMUUBUVHUUPCWFZGUMZYLWFZUUBUW
+      AEWFZGUMZUUTUVQUVMAUUJUWAJVFZUWCUWEVBAUUNUVEUURUVKUVJWDZUVGUUJUVKUVJUVGUU
+      JUUKUUMAUUNUVEUURWGZWHWIZUVMYTUVKUVEUWFUVMAYTUWGUUAVIUVGUVKUVJWJZUUOUVEUU
+      RUVKUVJWKZJCHUVHUUPQSWLVTABHYLEIGYJDJUUBUWAUROFNPYOUBUEYPRTUUDUDWMVTUVMUW
+      BUUSUUBYLUVMUVIUUQYIWFZUWBUUSUVMAUVKUVEUWLUWBVBUWGUWJUWKABHYICIGJUVHUUPUR
+      LMNOUBUCPYOUESYIVDZWNVTUVMUVIUUCUUQUULYIUVLUVJWOZUVFUURUVKUVJWGZWPWQWRUVM
+      UWDUVPGUVMYQUUJUVKUVEUWDUVPVBUVMAYQUWGUEVIZUWIUWJUWKCUUBEYJDJHUVHUUPQSYPT
+      RWSWTXAXBUVMAUVNJVFZUVOJVFZUVTUVQVBUWGUVMYQUUJUVKUWQUWPUWIUWJUUBEYJDJHUVH
+      QYPTRVSVTUVMYQUUJUVEUWRUWPUWIUWKUUBEYJDJHUUPQYPTRVSZVTABHYICIGJUVNUVOURLM
+      NOUBUCPYOUESUWMWNVTUVMUVRUVAUVSUVBYIUVMUUBUVIYLWFZUVRUVAUVMAUUJUVKUWTUVRV
+      BUWGUWIUWJABHYLEIGYJDJUUBUVHUROFNPYOUBUEYPRTUUDUDWMVTUVMUVIUUCUUBYLUWNWRW
+      QUVMUUBUUQYLWFZUVSUVBUVMAUUJUVEUXAUVSVBZUWGUWIUWKABHYLEIGYJDJUUBUUPUROFNP
+      YOUBUEYPRTUUDUDWMZVTUVMUUQUULUUBYLUWOWRWQWPXCUVGAUUKUVJUJJXDZAUUNUVEUURXE
+      UVGUUJUUKUUMUWHXFAGJXGZUUKUUCGXHZVFZUXDAJBGXPZUXEUBJBGXIVIZAUUKWEUUCBUXFA
+      UUKWOAUXFBVBZUUKAUXHUXJUBJBGXJVIZVPXKUXEUXGUXDUJJUUCGXLXMXNXOXQAUUJUUMUUR
+      UIJXDZUUKAUXEUUMUULUXFVFZUXLUXIAUUMWEUULBUXFAUUMWOAUXJUUMUXKVPXKUXEUXMUXL
+      UIJUULGXLXMXNZXRXQAUUJUUCDVFZUUMWCZWEZUURUUBUUCYKWFZUULYLWFZUVBUUCUULYLWF
+      ZYIWFZVBUIJUXQUVEWEZUURWEZUXRUUQYLWFZUXRUUPEWFZGUMZUXSUYAUYCAUXRDVFZUVEUY
+      DUYFVBAUXPUVEUURXEZUYCYQUUJUXOUYGAYQUXPUVEUURUEXSZUYCUUJUXOUUMAUXPUVEUURW
+      GZWHZUYCUUJUXOUUMUYJXFZYKYJDHUUBUUCYPRYKVDZXTVTUXQUVEUURWJZABHYLEIGYJDJUX
+      RUUPUROFNPYOUBUEYPRTUUDUDWMVTUYCUUQUULUXRYLUYBUURWOZWRUYCUYFUVOUUCUUPEWFZ
+      CWFZGUMZUVSUYPGUMZYIWFZUYAUYCUYEUYQGUYCYQUUJUXOUVEUYEUYQVBUYIUYKUYLUYNCYK
+      UUBUUCEYJDJHUUPQSYPTRUYMYAWTXAUYCAUWRUYPJVFZUYTUYRVBUYHUYCYQUUJUVEUWRUYIU
+      YKUYNUWSVTUYCYQUXOUVEVUAUYIUYLUYNUUCEYJDJHUUPQYPTRVSVTZABHYICIGJUVOUYPURL
+      MNOUBUCPYOUESUWMWNVTUYCUVSUVBUYSUXTYIUYCUXAUVSUVBUYCAUUJUVEUXBUYHUYKUYNUX
+      CVTUYCUUQUULUUBYLUYOWRWQUYCUUCUUQYLWFZUYSUXTUYCAUXOUVEVUCUYSVBUYHUYLUYNAB
+      HYLEIGYJDJUUCUUPUROFNPYOUBUEYPRTUUDUDWMVTZUYCUUQUULUUCYLUYOWRZWQWPXCXBAUU
+      JUUMUXLUXOUXNXRZXQUXQUURUUBUUCYMWFZUULYLWFZUUBUXTYLWFZVBUIJUYCVUHUUBVUCYL
+      WFZVUIUYCVUGUUQYLWFZVUGUUPEWFZGUMZVUHVUJUYCAVUGDVFZUVEVUKVUMVBUYHUYCYQUUJ
+      UXOVUNUYIUYKUYLYMYJDHUUBUUCYPRYMVDZYBVTUYNABHYLEIGYJDJVUGUUPUROFNPYOUBUEY
+      PRTUUDUDWMVTUYCUUQUULVUGYLUYOWRUYCUUBUYSYLWFZUUBUYPEWFZGUMZVUJVUMUYCAUUJV
+      UAVUPVURVBUYHUYKVUBABHYLEIGYJDJUUBUYPUROFNPYOUBUEYPRTUUDUDWMVTUYCVUCUYSUU
+      BYLVUDWRUYCVULVUQGUYCYQUUJUXOUVEVULVUQVBUYIUYKUYLUYNUUBUUCEYMYJDJHUUPQYPT
+      RVUOYCWTXAYEXBUYCVUCUXTUUBYLVUEWRYDVUFXQAUUBBVFZWEZUKVOZGUMZUUBVBZYNUUBYL
+      WFZUUBVBUKJVUTVVAJVFZWEZVVCWEZYNVVBYLWFZYNVVAEWFZGUMZVVDUUBVVGAYNDVFZVVEV
+      VHVVJVBAVUSVVEVVCXEAVVKVUSVVEVVCAYRVVKYSDYJYNRYNVDZYFVIXSVUTVVEVVCWJZABHY
+      LEIGYJDJYNVVAUROFNPYOUBUEYPRTUUDUDWMVTVVGVVBUUBYNYLVVFVVCWOZWRVVGVVJVVBUU
+      BVVGVVIVVAGVVGYQVVEVVIVVAVBAYQVUSVVEVVCUEXSVVMEYNYJJHVVAQYPTVVLYGXOXAVVNY
+      DXBAUXEVUSUUBUXFVFZVVCUKJXDZUXIVUTUUBBUXFAVUSWOAUXJVUSUXKVPXKUXEVVOVVPUKJ
+      UUBGXLXMXNXQYH $.
+  $}
+
+  ${
+    imasmhm.b $e |- B = ( Base ` W ) $.
+    imasmhm.f $e |- ( ph -> F : B --> C ) $.
+    imasmhm.1 $e |- .+ = ( +g ` W ) $.
+    imasmhm.2 $e |- ( ( ph /\ ( a e. B /\ b e. B ) /\ ( p e. B /\ q e. B ) )
+                   -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
+                     -> ( F ` ( a .+ b ) ) = ( F ` ( p .+ q ) ) ) ) $.
+
+    ${
+      $d .+ p q $.  $d B a b p q $.  $d B x y $.  $d F a b p q $.  $d F x y $.
+      $d W a b p q $.  $d W x y $.  $d a b p ph q $.  $d p x y $.  $d ph x y $.
+      $d q y $.
+      imasmhm.w $e |- ( ph -> W e. Mnd ) $.
+      $( Given a function ` F ` with homomorphic properties, build the image of
+         a monoid.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      imasmhm $p |- ( ph -> ( ( F "s W ) e. Mnd /\ F e. ( W MndHom ( F "s W ) )
+        ) ) $=
+        ( co cmnd wcel cfv eqid vx vy cimas cmhm c0g wceq cima eqidd cbs a1i wf
+        wfo fimadmfo syl imasmnd simpld cplusg fof feq3d mpbid cv wa imasaddval
+        imasbas 3expb eqcomd simprd ismhmd jca ) AEFUCPZQRZEFVJUDPRAVKFUESZESVJ
+        UESZUFZAEBUGZDFVJEBVLGHIJAVJUHZBFUISUFAKUJZMABCEUKBVOEULZLBCEUMUNZNOVLT
+        ZUOZUPZAUAUBBVJUISZDVJUQSZFVJEVLVMKWCTMWDTZVTVMTOWBABVOEUKZBWCEUKAVRWFV
+        SBVOEURUNAVOWCEBAVOFVJEBQVPVQVSOVDUSUTAUAVAZBRZUBVAZBRZVBVBWGESWIESWDPZ
+        WGWIDPESZAWHWJWKWLUFAVOFWDDVJEBWGWIQGHIJVSNVPVQOMWEVCVEVFAVKVNWAVGVHVI
+        $.
+    $}
+
+    ${
+      $d .+ p q y $.  $d .+ p x y $.  $d B a b p q $.  $d B x y $.
+      $d F a b p q $.  $d F x y $.  $d W a b p q $.  $d W x y $.
+      $d a b p ph q $.  $d ph x y $.
+      imasghm.w $e |- ( ph -> W e. Grp ) $.
+      $( Given a function ` F ` with homomorphic properties, build the image of
+         a group.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      imasghm $p |- ( ph -> ( ( F "s W ) e. Grp /\ F e. ( W GrpHom ( F "s W ) )
+        ) ) $=
+        ( co cgrp wcel cfv wceq vx cimas cghm c0g cima eqidd cbs a1i cplusg wfo
+        vy wf fimadmfo syl imasgrp simpld fof imasbas feq3d mpbid cv imasaddval
+        eqid wa 3expb eqcomd isghmd jca ) AEFUBPZQRZEFVIUCPRAVJFUDSZESVIUDSTAEB
+        UEZDFVIEBVKGHIJAVIUFZBFUGSTAKUHZDFUISTAMUHABCEULBVLEUJZLBCEUMUNZNOVKVCU
+        OUPZAUAUKDVIUISZFVIEBVIUGSZKVSVCMVRVCZOVQABVLEULZBVSEULAVOWAVPBVLEUQUNA
+        VLVSEBAVLFVIEBQVMVNVPOURUSUTAUAVAZBRZUKVAZBRZVDVDWBESWDESVRPZWBWDDPESZA
+        WCWEWFWGTAVLFVRDVIEBWBWDQGHIJVPNVMVNOMVTVBVEVFVGVH $.
+    $}
+
+    ${
+      $d .+ p q y $.  $d .+ p x y $.  $d .x. p q $.  $d B a b p q $.
+      $d B x y $.  $d F a b p q $.  $d F x y $.  $d W a b p q $.  $d W x y $.
+      $d a b p ph q $.  $d ph x y $.
+      imasrhm.3 $e |- .x. = ( .r ` W ) $.
+      imasrhm.4 $e |- ( ( ph /\ ( a e. B /\ b e. B ) /\ ( p e. B /\ q e. B ) )
+                     -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
+                       -> ( F ` ( a .x. b ) ) = ( F ` ( p .x. q ) ) ) ) $.
+      imasrhm.w $e |- ( ph -> W e. Ring ) $.
+      $( Given a function ` F ` with homomorphic properties, build the image of
+         a ring.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      imasrhm $p |- ( ph -> ( ( F "s W ) e. Ring /\ F e. ( W RingHom ( F "s W )
+        ) ) ) $=
+        ( co cfv vx vy cimas crg wcel crh cur wceq cima eqidd cbs eqid fimadmfo
+        a1i wf wfo syl imasring simpld cplusg cmulr simprd cv imasmulval eqcomd
+        wa 3expb fof imasbas feq3d mpbid imasaddval isrhmd jca ) AFGUCSZUDUEZFG
+        VOUFSUEAVPGUGTZFTVOUGTZUHZAFBUIZDGEVOVQFBHIJKAVOUJZBGUKTUHALUNZNPVQULZA
+        BCFUOBVTFUPZMBCFUMUQZOQRURZUSZAUAUBBVOUKTZDVOUTTZGVOEVOVATZVQFVRLWCVRUL
+        PWJULZRWGAVPVSWFVBAUAVCZBUEZUBVCZBUEZVFVFZWLFTZWNFTZWJSZWLWNESFTZAWMWOW
+        SWTUHAVTGWJEVOFBWLWNUDHIJKWEQWAWBRPWKVDVGVEWHULNWIULZABVTFUOZBWHFUOAWDX
+        BWEBVTFVHUQAVTWHFBAVTGVOFBUDWAWBWERVIVJVKWPWQWRWISZWLWNDSFTZAWMWOXCXDUH
+        AVTGWIDVOFBWLWNUDHIJKWEOWAWBRNXAVLVGVEVMVN $.
+    $}
+
+    $d .+ b k p q $.  $d .+ p x $.  $d .X. b k p q $.  $d B a $.
+    $d B b k p q $.  $d B u $.  $d B x $.  $d D u $.  $d D x $.  $d F a $.
+    $d F b k p q $.  $d F u $.  $d F x $.  $d K a $.  $d K b k x $.
+    $d K u x $.  $d W a $.  $d W b k p q $.  $d W u $.  $d W x $.
+    $d a b k p ph q $.  $d k u $.  $d ph u $.  $d ph x $.
+    imaslmhm.1 $e |- D = ( Scalar ` W ) $.
+    imaslmhm.2 $e |- K = ( Base ` D ) $.
+    imaslmhm.3 $e |- ( ( ph /\ ( k e. K /\ a e. B /\ b e. B ) )
+                    -> ( ( F ` a ) = ( F ` b )
+                      -> ( F ` ( k .X. a ) ) = ( F ` ( k .X. b ) ) ) ) $.
+    imaslmhm.w $e |- ( ph -> W e. LMod ) $.
+    imaslmhm.4 $e |- .X. = ( .s ` W ) $.
+    $( Given a function ` F ` with homomorphic properties, build the image of a
+       left module.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+    imaslmhm $p |- ( ph -> ( ( F "s W ) e. LMod /\ F e. ( W LMHom ( F "s W ) )
+       ) ) $=
+      ( vu vx cimas co clmod wcel clmhm cima c0g cfv eqidd cbs csca fveq2i eqid
+      eqtri wf wfo fimadmfo syl imaslmod cvsca wceq a1i imassca eqcomd lmodgrpd
+      cgrp cghm imasghm simprd cv wa imasvscaval 3expb islmhmd jca ) AHJUFUGZUH
+      UIHJWAUJUGUIAHBUKZEIFGHJWABJULUMZKLMNAWAUNZOIDUOUMJUPUMZUOUMTDWEUOSUQUSQU
+      CWCURABCHUTBWBHVAPBCHVBVCZRUAUBVDZAUDUEJWAFWAVEUMZHWAUPUMZDIBOUCWHURZSWIU
+      RTUBWGADWIAWBJWAHDBUHWDBJUOUMVFAOVGZWFUBSVHVIAWAVKUIHJWAVLUGUIABCEHJKLMNO
+      PQRAJUBVJVMVNAUDVOZIUIZUEVOZBUIZVPVPWLWNHUMWHUGZWLWNFUGHUMZAWMWOWPWQVFAWB
+      JWHFWAHDIBWLWNUHNGMWDWKWFUBSTUCWJUAVQVRVIVSVT $.
+  $}
+
+  ${
+    ${
+      eqgvscpbl.v $e |- B = ( Base ` M ) $.
+      eqgvscpbl.e $e |- .~ = ( M ~QG G ) $.
+      eqgvscpbl.s $e |- S = ( Base ` ( Scalar ` M ) ) $.
+      eqgvscpbl.p $e |- .x. = ( .s ` M ) $.
+      eqgvscpbl.m $e |- ( ph -> M e. LMod ) $.
+      eqgvscpbl.g $e |- ( ph -> G e. ( LSubSp ` M ) ) $.
+      eqgvscpbl.k $e |- ( ph -> K e. S ) $.
+      $( The left coset equivalence relation is compatible with the scalar
+         multiplication operation.  (Contributed by Thierry Arnoux,
+         18-May-2023.) $)
+      eqgvscpbl $p |- ( ph -> ( X .~ Y -> ( K .x. X ) .~ ( K .x. Y ) ) ) $=
+        ( wcel cfv co cminusg cplusg w3a wbr wa clmod adantr csca eqid lmodvscl
+        simpr1 syl3anc simpr2 wceq ad2antrr lmodgrp syl simplr grpinvcl syl2anc
+        cgrp simpr lmodvsdi syl13anc lmodvsinv2 oveq1d eqtrd anasss clss simpr3
+        3adantr3 lssvscl syl22anc eqeltrrd 3jca ex wss wb lsssubg subgss eqgval
+        csubg 3imtr4d ) AIBRZJBRZIHUASZSZJHUBSZTZFRZUCZGIETZBRZGJETZBRZWLWFSZWN
+        WHTZFRZUCZIJCUDZWLWNCUDZAWKWSAWKUEZWMWOWRXBHUFRZGDRZWDWMAXCWKOUGZAXDWKQ
+        UGZAWDWEWJUKGEHUHSZDBHIKXGUIZNMUJULXBXCXDWEWOXEXFAWDWEWJUMGEXGDBHJKXHNM
+        UJULXBGWIETZWQFAWDWEXIWQUNZWJAWDWEXJAWDUEZWEUEZXIGWGETZWNWHTZWQXLXCXDWG
+        BRZWEXIXNUNAXCWDWEOUOZAXDWDWEQUOZXLHVARZWDXOXLXCXRXPHUPZUQAWDWEURZBHWFI
+        KWFUIZUSUTXKWEVBWHGEXGDBHWGJKWHUIZXHNMVCVDXLXMWPWNWHXLXCXDWDXMWPUNXPXQX
+        TBGEXGDWFHIKXHNYAMVEULVFVGVHVKXBXCFHVISZRZXDWJXIFRXEAYDWKPUGXFAWDWEWJVJ
+        DYCEFXGHGWIXHNMYCUIZVLVMVNVOVPAXRFBVQZWTWKVRAXCXROXSUQZAFHWBSRZYFAXCYDY
+        HOPYCFHYEVSUTBFHKVTUQZIJWHCFHWFVABKYAYBLWAUTAXRYFXAWSVRYGYIWLWNWHCFHWFV
+        ABKYAYBLWAUTWC $.
+
+      qusvsval.n $e |- N = ( M /s ( M ~QG G ) ) $.
+      qusvsval.m $e |- .xb = ( .s ` N ) $.
+      ${
+        $d B x $.  $d G x $.  $d K x $.  $d M x $.  $d U x $.  $d V x $.
+        $d ph x $.  $d .x. x $.
+        qusvscpbl.f $e |- F = ( x e. B |-> [ x ] ( M ~QG G ) ) $.
+        qusvscpbl.u $e |- ( ph -> U e. B ) $.
+        qusvscpbl.v $e |- ( ph -> V e. B ) $.
+        $( The quotient map distributes over the scalar multiplication.
+           (Contributed by Thierry Arnoux, 18-May-2023.) $)
+        qusvscpbl $p |- ( ph -> ( ( F ` U ) = ( F ` V )
+            -> ( F ` ( K .x. U ) ) = ( F ` ( K .x. V ) ) ) ) $=
+          ( cqg co cec wceq cfv wbr eqid eqgvscpbl csubg wcel wer clmod lsssubg
+          clss syl2anc eqger syl erth csca lmodvscl syl3anc 3imtr3d cv cvv ovex
+          eceq1 ecexg ax-mp fvmpt eqeq12d 3imtr4d ) AHLJUGUHZUIZNVRUIZUJZKHGUHZ
+          VRUIZKNGUHZVRUIZUJZHIUKZNIUKZUJWBIUKZWDIUKZUJAHNVRULWBWDVRULWAWFACVRE
+          GJKLHNOVRUMZQRSTUAUNAHNVRCAJLUOUKUPZCVRUQALURUPZJLUTUKZUPWLSTWNJLWNUM
+          USVAVRLCJOWKVBVCZUEVDAWBWDVRCWOAWMKEUPZHCUPZWBCUPZSUAUEKGLVEUKZECLHOW
+          SUMZRQVFVGZVDVHAWGVSWHVTAWQWGVSUJUEBHBVIZVRUIZVSCIXBHVRVLUDVRVJUPZVSV
+          JUPLJUGVKZHVJVRVMVNVOVCANCUPZWHVTUJUFBNXCVTCIXBNVRVLUDXDVTVJUPXENVJVR
+          VMVNVOVCVPAWIWCWJWEAWRWIWCUJXABWBXCWCCIXBWBVRVLUDXDWCVJUPXEWBVJVRVMVN
+          VOVCAWDCUPZWJWEUJAWMWPXFXGSUAUFKGWSECLNOWTRQVFVGBWDXCWECIXBWDVRVLUDXD
+          WEVJUPXEWDVJVRVMVNVOVCVPVQ $.
+      $}
+
+      ${
+        $d ph k u v x $.  $d B k u v x $.  $d M k u v x $.  $d G k u v x $.
+        $d S k u v x $.  $d .x. k v x $.  $d .xb k u v $.  $d K k x $.
+        $d X k u v x $.
+        qusvsval.x $e |- ( ph -> X e. B ) $.
+        $( Value of the scalar multiplication operation on the quotient
+           structure.  (Contributed by Thierry Arnoux, 18-May-2023.) $)
+        qusvsval $p |- ( ph
+              -> ( K .xb [ X ] ( M ~QG G ) ) = [ ( K .x. X ) ] ( M ~QG G ) ) $=
+          ( vx vv vk vu cv cqg co cec cmpt cfv wcel wceq cqs csca clmod cvv a1i
+          cqus cbs eqid ovex qusval quslem w3a adantr clss simpr1 simpr2 simpr3
+          wa qusvscpbl imasvscaval mpd3an23 eceq1 ecexg ax-mp fvmpt syl syl3anc
+          oveq2d lmodvscl 3eqtr3d ) AHKUBBUBUFZIGUGUHZUIZUJZUKZEUHZHKFUHZWGUKZH
+          KWEUIZEUHWJWEUIZAHDULZKBULZWIWKUMRUAABWEUNIEFJWGIUOUKZDBHKUPUCUDUEAUB
+          WEIJWGBUQUPJIWEUSUHUMASURZBIUTUKUMALURZWGVAZWEUQULZAIGUGVBZURZPVCWRAU
+          BWEIJWGBUQUPWQWRWSXBPVDPWPVAZNOTAUDUFZDULZUEUFZBULZUCUFZBULZVEZVKUBBC
+          DEFXFWGGXDIJXHLMNOAIUPULZXJPVFAGIVGUKULXJQVFAXEXGXIVHSTWSAXEXGXIVIAXE
+          XGXIVJVLVMVNAWHWLHEAWOWHWLUMUAUBKWFWLBWGWDKWEVOWSWTWLUQULXAKUQWEVPVQV
+          RVSWAAWJBULZWKWMUMAXKWNWOXLPRUAHFWPDBIKLXCONWBVTUBWJWFWMBWGWDWJWEVOWS
+          WTWMUQULXAWJUQWEVPVQVRVSWC $.
+      $}
+    $}
+  $}
+
+  ${
+    $d G a b k p q x $.  $d M a b k p q x $.  $d N a b k p q $.
+    $d V a b k p q x $.  $d a b k p q ph x $.
+    quslmod.n $e |- N = ( M /s ( M ~QG G ) ) $.
+    quslmod.v $e |- V = ( Base ` M ) $.
+    quslmod.1 $e |- ( ph -> M e. LMod ) $.
+    quslmod.2 $e |- ( ph -> G e. ( LSubSp ` M ) ) $.
+    $( If ` G ` is a submodule in ` M ` , then ` N = M / G ` is a left module,
+       called the quotient module of ` M ` by ` G ` .  (Contributed by Thierry
+       Arnoux, 18-May-2023.) $)
+    quslmod $p |- ( ph -> N e. LMod ) $=
+      ( vx vq vp co cfv cbs cv cvv eqid wcel wa vk va cqg cqs cplusg csca cvsca
+      vb cec cmpt c0g clmod cqus wceq a1i ovexd qusval quslem csubg wer lsssubg
+      clss syl2anc eqger syl fvexi cgrp lmodgrp adantr simprl simprr grpcl cnsg
+      syl3anc wi cabl lmodabl ablnsg 3syl eleqtrrd eqgcpbl ercpbl simpr1 simpr2
+      wbr w3a simpr3 qusvscpbl imaslmod ) AECBUCMZUDCUENZCUFNONZCUGNZUAJEJPWJUI
+      UJZCDECUKNZKLUBUHAJWJCDWNEQULDCWJUMMUNAFUOZECONUNAGUOZWNRZACBUCUPZHUQGWLR
+      ZWKRZWMRZWORAJWJCDWNEQULWPWQWRWSHURAJUBPZUHPZLPZKPZWKWJWNEQLKABCUSNZSZEWJ
+      UTACULSZBCVBNZSZXHHIXJBCXJRVAVCZWJCEBGWJRZVDVEEQSAECOGVFUOWRAXEESZXFESZTZ
+      TCVGSZXNXOXEXFWKMZESAXQXPAXIXQHCVHVEVIAXNXOVJAXNXOVKEWKCXEXFGXAVLVNABCVMN
+      ZSXCXEWJWEXDXFWJWETXCXDWKMXRWJWEVOABXGXSXLAXICVPSXSXGUNHCVQCVRVSVTXCXDXEX
+      FWKWJCEBGXMXAWAVEWBAUAPZWLSZXCESZXDESZWFZTJEWJWLDUGNZWMXCWNBXTCDXDGXMWTXB
+      AXIYDHVIAXKYDIVIAYAYBYCWCFYERWRAYAYBYCWDAYAYBYCWGWHHWI $.
+
+    ${
+      $d V k u v x y z $.  $d F k u v y z $.  $d G k u v x y z $.
+      $d M k u v x y z $.  $d N k u v x y z $.  $d ph k u v x y z $.
+      quslmhm.f $e |- F = ( x e. V |-> [ x ] ( M ~QG G ) ) $.
+      $( If ` G ` is a submodule of ` M ` , then the "natural map" from
+         elements to their cosets is a left module homomorphism from ` M ` to
+         ` M / G ` .  (Contributed by Thierry Arnoux, 18-May-2023.) $)
+      quslmhm $p |- ( ph -> F e. ( M LMHom N ) ) $=
+        ( cfv eqid co cvv clmod wceq wcel cv vy vz vv vk cvsca csca cbs quslmod
+        vu cqg cqus ovexd quss eqcomd cnsg cghm csubg clss lsssubg syl2anc cabl
+        a1i lmodabl ablnsg 3syl eleqtrrd qusghm syl wa cqs qusval quslem adantr
+        w3a simpr1 simpr2 simpr3 qusvscpbl imasvscaval 3expb islmhmd ) AUAUBEFE
+        UEMZFUEMZCFUFMZEUFMZWEUGMZGIWBNZWCNZWENZWDNWFNZJADEFGHIJKUHAWEWDAEDUJOZ
+        EFWEGPQFEWKUKORAHVBZGEUGMRAIVBZAEDUJULZJWIUMUNADEUOMZSCEFUPOSADEUQMZWOA
+        EQSZDEURMZSZDWPSJKWRDEWRNUSUTAWQEVASWOWPRJEVCEVDVEVFBCEFGDIHLVGVHAUATZW
+        FSZUBTZGSZVIVIWTXBCMWCOZWTXBWBOCMZAXAXCXDXERAGWKVJEWCWBFCWEWFGWTXBQUCUD
+        UIABWKEFCGPQWLWMLWNJVKWMABWKEFCGPQWLWMLWNJVLJWIWJWGWHAUDTZWFSZUITZGSZUC
+        TZGSZVNZVIBGWKWFWCWBXHCDXFEFXJIWKNWJWGAWQXLJVMAWSXLKVMAXGXIXKVOHWHLAXGX
+        IXKVPAXGXIXKVQVRVSVTUNWA $.
+    $}
+  $}
+
+  ${
+    $d F q x $.  $d G q x $.  $d H k q r x $.  $d J k q r x $.  $d K q x $.
+    $d Q k q r x $.  $d k ph q r x $.  $d .0. x $.
+    lmhmqusker.1 $e |- .0. = ( 0g ` H ) $.
+    lmhmqusker.f $e |- ( ph -> F e. ( G LMHom H ) ) $.
+    lmhmqusker.k $e |- K = ( `' F " { .0. } ) $.
+    lmhmqusker.q $e |- Q = ( G /s ( G ~QG K ) ) $.
+    lmhmqusker.s $e |- ( ph -> ran F = ( Base ` H ) ) $.
+    ${
+      lmhmqusker.j $e |- J = ( q e. ( Base ` Q ) |-> U. ( F " q ) ) $.
+      $( A surjective module homomorphism ` F ` from ` G ` to ` H ` induces an
+         isomorphism ` J ` from ` Q ` to ` H ` , where ` Q ` is the factor
+         group of ` G ` by ` F ` 's kernel ` K ` .  (Contributed by Thierry
+         Arnoux, 25-Feb-2025.) $)
+      lmhmqusker $p |- ( ph -> J e. ( Q LMIso H ) ) $=
+        ( co wcel cfv eqid wceq vk vr clmhm cbs wf1o clmim cvsca csca lmhmlmod1
+        vx clmod syl clss lmhmkerlss quslmod lmhmlmod2 lmhmsca cqg cvv cqus a1i
+        ovexd quss eqtrd cgim cghm lmghm ghmqusker gimghm cv cec wer cnsg csubg
+        wa cqs ccnv csn cima ghmker eqeltrid nsgsubg eqger 3syl ad4antr simpllr
+        qusbas eleqtrrd simplr qsel syl3anc oveq2d simp-4r fveq2d qsss eqsstrrd
+        wss sselda elpwid ad5ant13 sseldd qusvsval ghmquskerlem1 lmhmlin 3eqtrd
+        cpw lmodvscl simpr eqtr4d ad2antrr ghmquskerlem2 r19.29a anasss islmhmd
+        gimf1o islmim sylanbrc ) AFBEUCPQBUDRZEUDRZFUEZFBEUFPQAUAUBBEBUGRZEUGRZ
+        FEUHRZBUHRZYDUDRZXRXRSZYASZYBSZYDSYCSZYESAGDBDUDRZMYJSZACDEUCPQZDUKQZKD
+        ECUIULZAYLGDUMRZQZKDEYOCGHLJYOSUNULZUOAYLEUKQKDECUPULAYCDUHRZYDAYLYCYRT
+        KDECYRYCYRSZYIUQULADGURPZDBYRYJUSUKBDYTUTPTAMVAZYJYJTAYKVAZADGURVBZYNYS
+        VCZVDAFBEVEPQZFBEVFPQABCDEFGHIJAYLCDEVFPQZKDECVGULZLMONVHZBEFVIULAUAVJZ
+        YEQZUBVJZXRQZUUIUUKYAPZFRZUUIUUKFRZYBPZTZAUUJVOZUULVOZUUOUJVJZCRZTZUUQU
+        JUUKUUSUUTUUKQZVOZUVBVOZUUNUUIUVAYBPZUUPUVEUUNUUIUUTDUGRZPZYTVKZFRUVHCR
+        ZUVFUVEUUMUVIFUVEUUMUUIUUTYTVKZYAPUVIUVEUUKUVKUUIYAUVEYJYTVLZUUKYJYTVPZ
+        QUVCUUKUVKTAUVLUUJUULUVCUVBAGDVMRZQGDVNRQUVLAGCVQHVRVSZUVNLAUUFUVOUVNQU
+        UGDECHJVTULWAGDWBYTDYJGYKYTSZWCWDZWEUVEUUKXRUVMUURUULUVCUVBWFAUVMXRTUUJ
+        UULUVCUVBAYTDBYJUSUKUUAUUBUUCYNWGZWEWHUUSUVCUVBWIZYJUUKUUTYTYJWJWKWLUVE
+        YJYTYRUDRZYAUVGGUUIDBUUTYKUVPUVTSZUVGSZAYMUUJUULUVCUVBYNWEZAYPUUJUULUVC
+        UVBYQWEUVEUUIYEUVTAUUJUULUVCUVBWMAUVTYETUUJUULUVCUVBAYRYDUDUUDWNWEWHZMY
+        GUVEUUKYJUUTAUULUUKYJWQUUJUVCUVBAUULVOUUKYJAXRYJXFZUUKAXRUVMUWEUVRAYJYT
+        UVQWOWPWRWSWTUVSXAZXBVDWNUVEBCDEFGUVHHIJAUUFUUJUULUVCUVBUUGWELMOUVEYMUU
+        IUVTQZUUTYJQZUVHYJQUWCUWDUWFUUIUVGYRUVTYJDUUTYKYSUWBUWAXGWKXCUVEYLUWGUW
+        HUVJUVFTAYLUUJUULUVCUVBKWEUWDUWFUVTDEUVGYBYJCYRUUIUUTYSUWAYKUWBYHXDWKXE
+        UVEUUOUVAUUIYBUVDUVBXHWLXIUUSUJBCDEFGUUKHIJAUUFUUJUULUUGXJLMOUURUULXHXK
+        XLXMXNAUUEXTUUHXRXSBEFYFXSSZXOULXRXSBEFYFUWIXPXQ $.
+    $}
+
+    $d F p q $.  $d G q $.  $d H q $.  $d K q $.  $d Q p q $.  $d ph q $.
+    $( The image ` H ` of a module homomorphism ` F ` is isomorphic with the
+       quotient module ` Q ` over ` F ` 's kernel ` K ` .  This is part of what
+       is sometimes called the first isomorphism theorem for modules.
+       (Contributed by Thierry Arnoux, 10-Mar-2025.) $)
+    lmicqusker $p |- ( ph -> Q ~=m H ) $=
+      ( vp vq cbs cfv cv cima cuni cmpt clmim wcel clmic wbr weq imaeq2 cbvmptv
+      co unieqd lmhmqusker brlmici syl ) AMBOPZCMQZRZSZTZBEUAUHUBBEUCUDABCDEUQF
+      GNHIJKLMNUMUPCNQZRZSMNUEUOUSUNURCUFUIUGUJBEUQUKUL $.
   $}
 
 
@@ -299175,6 +299724,27 @@ $)
       YHXSBAYGXRCAXRXTDFYFHSYBYPXRUGUAUBTWQWRRUSXAXBXC $.
   $}
 
+  ${
+    ressasclcl.w $e |- W = ( Poly1 ` U ) $.
+    ressasclcl.u $e |- U = ( S |`s R ) $.
+    ressasclcl.a $e |- A = ( algSc ` W ) $.
+    ressasclcl.1 $e |- B = ( Base ` W ) $.
+    ressasclcl.s $e |- ( ph -> S e. CRing ) $.
+    ressasclcl.r $e |- ( ph -> R e. ( SubRing ` S ) ) $.
+    ressasclcl.x $e |- ( ph -> X e. R ) $.
+    $( Closure of the univariate polynomial evaluation for scalars.
+       (Contributed by Thierry Arnoux, 22-Jun-2025.) $)
+    ressasclcl $p |- ( ph -> ( A ` X ) e. B ) $=
+      ( cfv cbs wcel wceq eqid cur cvsca csca csubrg subrgss ressbas2 3syl ccrg
+      co wss subrgcrng syl2anc ply1sca syl fveq2d eleqtrd asclval crg crngringd
+      eqtrd clmod ply1lmod ply1ring ringidcl lmodvscld eqeltrd ) AHBPZHGUAPZGUB
+      PZUIZCAHGUCPZQPZRVGVJSAHDVLOADFQPZVLADEUDPRZDEQPZUJDVMSNDVOEVOTZUEDVOFEJV
+      PUFUGAFVKQAFUHRZFVKSAEUHRVNVQMNDEFJUKULZGFUHIUMUNUOUTUPZBVIVHVKVLGHKVKTZV
+      LTZVITZVHTZUQUNAHVIVKVLCGVHLVTWBWAAFURRZGVARAFVRUSZGFIVBUNVSAWDGURRVHCRWE
+      GFIVCCGVHLWCVDUGVEVF $.
+  $}
+
+
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
   Univariate polynomial evaluation
@@ -300554,6 +301124,31 @@ $)
   $}
 
   ${
+    $d .x. k x $.  $d A k x $.  $d B k x $.  $d M k $.  $d R k x $.
+    $d U k x $.  $d W k x $.  $d k ph x $.
+    evl1fpws.q $e |- O = ( eval1 ` R ) $.
+    evl1fpws.w $e |- W = ( Poly1 ` R ) $.
+    evl1fpws.b $e |- B = ( Base ` R ) $.
+    evl1fpws.u $e |- U = ( Base ` W ) $.
+    evl1fpws.s $e |- ( ph -> R e. CRing ) $.
+    evl1fpws.y $e |- ( ph -> M e. U ) $.
+    evl1fpws.1 $e |- .x. = ( .r ` R ) $.
+    evl1fpws.2 $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
+    evl1fpws.a $e |- A = ( coe1 ` M ) $.
+    $( Evaluation of a univariate polynomial as a function in a power series.
+       (Contributed by Thierry Arnoux, 23-Jan-2025.) $)
+    evl1fpws $p |- ( ph -> ( O ` M )
+            = ( x e. B |-> ( R gsum ( k e. NN0 |-> ( ( A ` k ) .x. ( k .^ x ) )
+                ) ) ) ) $=
+      ( cfv ces1 co cn0 cmpt cgsu evl1fval1 fveq1i cress cpl1 cbs eqid crg wcel
+      cv csubrg crngringd subrgid syl ccrg wceq ressid fveq2d eqtr4di evls1fpws
+      eleqtrrd eqtrid ) AJKUBJEDUCUDZUBBDEHUEHUPZCUBVJBUPIUDFUDUFUGUDUFJKVIDKEM
+      OUHUIABCEDUJUDZUKUBZULUBZVIDEFVKHIDJVLVIUMOVLUMVKUMVMUMQAEUNUODEUQUBUOAEQ
+      URDEOUSUTAJGVMRAVMLULUBGAVLLULAVLEUKUBLAVKEUKAEVAUOVKEVBQDEVAOVCUTVDNVEVD
+      PVEVGSTUAVFVH $.
+  $}
+
+  ${
     asclply1subcl.1 $e |- A = ( algSc ` V ) $.
     asclply1subcl.2 $e |- U = ( R |`s S ) $.
     asclply1subcl.3 $e |- V = ( Poly1 ` R ) $.
@@ -300892,6 +301487,7 @@ $)
       LOQVKUQVAZJVLVAWIWCWLVMALDEVCUQVAWMABDEFGLMTUAUBUCUEUNVNDELOQUJUKVOVEUPWJ
       BKPLOQJRWEULUMVPVQAWKSJPABDEFGLMRSTUAUBUCUEUFUGUNVRVSVTVSVT $.
   $}
+
 
 $(
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
@@ -377023,7 +377619,7 @@ $)
       mdegaddle.f $e |- ( ph -> F e. B ) $.
       mdegaddle.g $e |- ( ph -> G e. B ) $.
       $( The degree of a sum is at most the maximum of the degrees of the
-         factors.  (Contributed by Stefan O'Rear, 26-Mar-2015.) $)
+         summands.  (Contributed by Stefan O'Rear, 26-Mar-2015.) $)
       mdegaddle $p |- ( ph -> ( D ` ( F .+ G ) ) <_
             if ( ( D ` F ) <_ ( D ` G ) , ( D ` G ) , ( D ` F ) ) ) $=
         ( cfv wcel vc vb va co cle wbr cif cv ccnv cn cima cfn cmap crab ccnfld
@@ -377247,6 +377843,24 @@ $)
   $}
 
   ${
+    deg1le1.d $e |- D = ( deg1 ` R ) $.
+    deg1le1.p $e |- P = ( Poly1 ` R ) $.
+    deg1le1.b $e |- B = ( Base ` P ) $.
+    deg1le1.f $e |- ( ph -> F e. B ) $.
+    deg1le1.1 $e |- ( ph -> ( D ` F ) <_ 1 ) $.
+    $( Dichotomy for a univariate polynomial of degree at most one.
+       (Contributed by Thierry Arnoux, 8-Nov-2026.) $)
+    deg1le1 $p |- ( ph -> ( ( D ` F ) <_ 0 \/ ( D ` F ) = 1 ) ) $=
+      ( cn0 wcel cc0 cle wbr c1 cmnf wa simpr cfv wceq wo eqbrtrdi c2 clt caddc
+      0le0 co 1nn0 a1i adantr nn0leltp1 biimpa syl21anc breqtrdi nn0lt2 syl2anc
+      1p1e2 orim12da cxr 0xr mnfled eqbrtrd orcd csn cun deg1cl elunsn ibi 3syl
+      mpjaodan ) AFCUAZLMZVMNOPZVMQUBZUCVMRUBZAVNSZVMNUBZVPVOVPVRVSSVMNNOVRVSTU
+      HUDVRVPTVRVNVMUEUFPVSVPUCAVNTZVRVMQQUGUIZUEUFVRVNQLMZVMQOPZVMWAUFPZVTWBVR
+      UJUKAWCVNKULVNWBSWCWDVMQUMUNUOUSUPVMUQURUTAVQSZVOVPWEVMRNOAVQTWENNVAMWEVB
+      UKVCVDVEAFBMVMLRVFVGZMZVNVQUCZJBCDEFGHIVHWGWHVMLRWFVIVJVKVL $.
+  $}
+
+  ${
     $d ph c $.  $d ph x y $.  $d B x y $.  $d I a b $.  $d I c $.  $d R b c $.
     $d R x y $.  $d S b c $.  $d S x y $.
     mdegpropd.b1 $e |- ( ph -> B = ( Base ` R ) ) $.
@@ -377450,6 +378064,24 @@ $)
   $}
 
   ${
+    ressdeg1.h $e |- H = ( R |`s T ) $.
+    ressdeg1.d $e |- D = ( deg1 ` R ) $.
+    ressdeg1.u $e |- U = ( Poly1 ` H ) $.
+    ressdeg1.b $e |- B = ( Base ` U ) $.
+    ressdeg1.p $e |- ( ph -> P e. B ) $.
+    ressdeg1.t $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    $( The degree of a univariate polynomial in a structure restriction.
+       (Contributed by Thierry Arnoux, 20-Jan-2025.) $)
+    ressdeg1 $p |- ( ph -> ( D ` P ) = ( ( deg1 ` H ) ` P ) ) $=
+      ( cfv csupp cxr clt wcel eqid cco1 co csup cdg1 csubrg wceq subrg0 oveq2d
+      c0g syl supeq1d cpl1 cbs cps1 ressply1bas2 eleqtrd elin2d deg1val 3eqtr4d
+      cin ) ADUAOZEUIOZPUBZQRUCZVAHUIOZPUBZQRUCZDCOZDHUDOZOZAQVCVFRAVBVEVAPAFEU
+      EOSVBVEUFNFEHVBIVBTZUGUJUHUKADEULOZUMOZSVHVDUFAHUNOZUMOZVMDADBVOVMUTMABVO
+      EVLFGHVMVNVLTZIKLNVNTVOTVMTZUOUPUQVAVMCVLEDVBJVPVQVKVATZURUJADBSVJVGUFMVA
+      BVIGHDVEVITKLVETVRURUJUS $.
+  $}
+
+  ${
     $d x y F $.  $d x y G $.  $d x y I $.  $d x y J $.  $d y ph $.  $d x y R $.
     $d x .xb $.  $d x y .x. $.
     coe1mul3.s $e |- Y = ( Poly1 ` R ) $.
@@ -377535,7 +378167,7 @@ $)
       deg1addle.f $e |- ( ph -> F e. B ) $.
       deg1addle.g $e |- ( ph -> G e. B ) $.
       $( The degree of a sum is at most the maximum of the degrees of the
-         factors.  (Contributed by Stefan O'Rear, 26-Mar-2015.) $)
+         summands.  (Contributed by Stefan O'Rear, 26-Mar-2015.) $)
       deg1addle $p |- ( ph -> ( D ` ( F .+ G ) ) <_
             if ( ( D ` F ) <_ ( D ` G ) , ( D ` G ) , ( D ` F ) ) ) $=
         ( c1o con0 eqid wcel ply1bascl2 cmpl cbs cfv deg1fval 1on a1i ply1plusg
@@ -377546,7 +378178,7 @@ $)
         deg1addle2.l1 $e |- ( ph -> L e. RR* ) $.
         deg1addle2.l2 $e |- ( ph -> ( D ` F ) <_ L ) $.
         deg1addle2.l3 $e |- ( ph -> ( D ` G ) <_ L ) $.
-        $( If both factors have degree bounded by ` L ` , then the sum of the
+        $( If both summands have degree bounded by ` L ` , then the sum of the
            polynomials also has degree bounded by ` L ` .  (Contributed by
            Stefan O'Rear, 1-Apr-2015.) $)
         deg1addle2 $p |- ( ph -> ( D ` ( F .+ G ) ) <_ L ) $=
@@ -377666,6 +378298,29 @@ $)
         co ) ABCDEFGUBHIUCUBDUDUMZUNUEZCDLUFUBUCUGAUHUIMJDBKNUJDUNEJKUOOUKPQRST
         UAUL $.
     $}
+  $}
+
+  ${
+    deg1addlt.y $e |- Y = ( Poly1 ` R ) $.
+    deg1addlt.d $e |- D = ( deg1 ` R ) $.
+    deg1addlt.r $e |- ( ph -> R e. Ring ) $.
+    deg1addlt.b $e |- B = ( Base ` Y ) $.
+    deg1addlt.p $e |- .+ = ( +g ` Y ) $.
+    deg1addlt.f $e |- ( ph -> F e. B ) $.
+    deg1addlt.g $e |- ( ph -> G e. B ) $.
+    deg1addlt.l $e |- ( ph -> L e. RR* ) $.
+    deg1addlt.1 $e |- ( ph -> ( D ` F ) < L ) $.
+    deg1addlt.2 $e |- ( ph -> ( D ` G ) < L ) $.
+    $( If both summands have degree bounded by ` L ` , then the sum of the
+       polynomials also has degree bounded by ` L ` .  See also ~ deg1addle .
+       (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+    deg1addlt $p |- ( ph -> ( D ` ( F .+ G ) ) < L ) $=
+      ( wcel co cfv cle wbr cif cxr crg ply1ring ringacl syl3anc deg1xrcl ifcld
+      syl deg1addle clt wa wb xrmaxlt mpbir2and xrlelttrd ) AFGDUAZCUBZFCUBZGCU
+      BZUCUDZVDVCUEZHAVABTZVBUFTAIUGTZFBTZGBTZVGAEUGTVHLIEJUHUMOPBDIFGMNUIUJBCI
+      EVAKJMUKUMAVEVDVCUFAVJVDUFTZPBCIEGKJMUKUMZAVIVCUFTZOBCIEFKJMUKUMZULQABCDE
+      FGIJKLMNOPUNAVFHUOUDZVCHUOUDZVDHUOUDZRSAVMVKHUFTVOVPVQUPUQVNVLQVCVDHURUJU
+      SUT $.
   $}
 
   ${
@@ -377909,6 +378564,275 @@ $)
       ZVNWEGWDMWFWDBCGJIWGUTSVAVQWAVTWDBVPWGVTTVQTZWATVBVCVIUFVNWEVOCUJOZMZVOCV
       DOZVEZVMVSEQWFVNWEWKWFWJCVOWJTZVOTZVFSVLWMVMCVOWLWOWLTZVJRWHVOABCVQDEWJFG
       WLHWNIJWIKLWPVGVHVK $.
+  $}
+
+  ${
+    evl1deg1.1 $e |- P = ( Poly1 ` R ) $.
+    evl1deg1.2 $e |- O = ( eval1 ` R ) $.
+    evl1deg1.3 $e |- K = ( Base ` R ) $.
+    evl1deg1.4 $e |- U = ( Base ` P ) $.
+    evl1deg1.5 $e |- .x. = ( .r ` R ) $.
+    evl1deg1.6 $e |- .+ = ( +g ` R ) $.
+    ${
+      $d .x. i j k $.  $d .x. k x $.  $d C i j $.  $d C k x $.  $d D i j $.
+      $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.  $d R i j $.
+      $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.  $d i j ph $.
+      $d k ph x $.
+      evl1deg1.7 $e |- C = ( coe1 ` M ) $.
+      evl1deg1.8 $e |- D = ( deg1 ` R ) $.
+      evl1deg1.9 $e |- A = ( C ` 1 ) $.
+      evl1deg1.10 $e |- B = ( C ` 0 ) $.
+      evl1deg1.11 $e |- ( ph -> R e. CRing ) $.
+      evl1deg1.12 $e |- ( ph -> M e. U ) $.
+      evl1deg1.13 $e |- ( ph -> ( D ` M ) = 1 ) $.
+      evl1deg1.14 $e |- ( ph -> X e. K ) $.
+      $( Evaluation of a univariate polynomial of degree 1.  (Contributed by
+         Thierry Arnoux, 8-Jun-2025.) $)
+      evl1deg1 $p |- ( ph -> ( ( O ` M ) ` X ) = ( ( A .x. X ) .+ B ) ) $=
+        ( vk vx vj vi cfv cn0 cv cmgp cmg co cmpt cgsu cc0 c1 cpr cuz cvv oveq2
+        wceq oveq2d mpteq2dv eqid evl1fpws ovexd fvmptd4 c0g crngringd ringcmnd
+        c2 wcel nn0ex a1i crg adantr coe1fvalcl sylan mgpbas cmnd ringmgp simpr
+        wa syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wral imbi1d
+        wi breq1 ralbidv eqeltrdi ad2antrr simplr deg1lt syl3anc oveq1d ringlzd
+        1nn0 eqtrd ex ralrimiva rspcedvdw mptnn0fsuppd cin nn0disj01 nn0split01
+        cun gsumsplit2 ccmn wne 0nn0 0ne1 sylancl gsumpr syl132anc wss 2eluzge0
+        c0 uzss ax-mp nn0uz sseqtrri sselda eluz2gt1 eqeltrid eqcomd 3eqtrd cur
+        adantl eqbrtrd mpteq2dva ringridmd mulg0 mulg1 ringcom 3eqtr3d crnggrpd
+        ringidval grpmndd gsumz syl2anc grpcld grpridd ) ANLMUMZUMHUIUNUIUOZDUM
+        ZUURNHUPUMZUQUMZURZIURZUSZUTURZHUIVAVBVCZUVCUSUTURZHUIVQVDUMZUVCUSZUTUR
+        ZGURZBNIURZCGURZAUJNHUIUNUUSUURUJUOZUVAURZIURZUSZUTURUVEKUUQVEUVNNVGZUV
+        QUVDHUTUVRUIUNUVPUVCUVRUVOUVBUUSIUVNNUURUVAVFVHVIVHAUJDKHIJUIUVALMFPOQR
+        UEUFSUVAVJZUAVKUHAHUVDUTVLVMAUNKUVFUVHGUIHVEUVCHVNUMZQUVTVJZTAHAHUEVOZV
+        PZUNVEVRAVSVTAUURUNVRZWIZKHIUUSUVBQSAHWAVRZUWDUWBWBALJVRZUWDUUSKVRUFDJF
+        HLKUURUAROQWCWDUWEKUVAUUTUURNKHUUTUUTVJZQWEZUVSAUUTWFVRZUWDAUWFUWJUWBHU
+        UTUWHWGZWJZWBAUWDWHANKVRZUWDUHWBWKWLZAUKKUVCUKUOZDUMZUWONUVAURZIURZUIVE
+        UVTULAHVNWMUWNUURUWOVGUUSUWPUVBUWQIUURUWODWNUURUWONUVAWOWPAULUOZUWOWQWR
+        ZUWRUVTVGZXAZUKUNWSLEUMZUWOWQWRZUXAXAZUKUNWSULUXCUNUWSUXCVGZUXBUXEUKUNU
+        XFUWTUXDUXAUWSUXCUWOWQXBWTXCAUXCVBUNUGXKXDAUXEUKUNAUWOUNVRZWIZUXDUXAUXH
+        UXDWIZUWRUVTUWQIURUVTUXIUWPUVTUWQIUXIUWGUXGUXDUWPUVTVGAUWGUXGUXDUFXEAUX
+        GUXDXFZUXHUXDWHDJEFHLUWOUVTUBORUWAUAXGXHXIUXIKHIUWQUVTQSUWAAUWFUXGUXDUW
+        BXEZUXIKUVAUUTUWONUWIUVSUXIUWFUWJUXKUWKWJUXJAUWMUXGUXDUHXEWKXJXLXMXNXOX
+        PUVFUVHXQYKVGAXRVTUNUVFUVHXTVGAXSVTYAAUVKVADUMZVANUVAURZIURZVBDUMZVBNUV
+        AURZIURZGURZHUIUVHUVTUSZUTURZGURUVMUVTGURUVMAUVGUXRUVJUXTGAHYBVRVAUNVRZ
+        VBUNVRZVAVBYCZUXNKVRUXQKVRUVGUXRVGUWCUYAAYDVTZUYBAXKVTZUYCAYEVTAKHIUXLU
+        XMQSUWBAUWGUYAUXLKVRUFYDDJFHLKVAUAROQWCYFZAKUVAUUTVANUWIUVSUWLUYDUHWKWL
+        AKHIUXOUXPQSUWBAUWGUYBUXOKVRUFXKDJFHLKVBUAROQWCYFZAKUVAUUTVBNUWIUVSUWLU
+        YEUHWKWLUVCKUXNUXQGUIHVAVBUNUNQTUURVAVGUUSUXLUVBUXMIUURVADWNUURVANUVAWO
+        WPUURVBVGUUSUXOUVBUXPIUURVBDWNUURVBNUVAWOWPYGYHAUVIUXSHUTAUIUVHUVCUVTAU
+        URUVHVRZWIZUVCUVTUVBIURUVTUYIUUSUVTUVBIUYIUWGUWDUXCUURWQWRUUSUVTVGAUWGU
+        YHUFWBAUVHUNUURUVHUNYIAUVHVAVDUMZUNVQUYJVRUVHUYJYIYJVAVQYLYMYNYOVTYPZUY
+        IUXCVBUURWQAUXCVBVGUYHUGWBUYHVBUURWQWRAUURYQUUBUUCDJEFHLUURUVTUBORUWAUA
+        XGXHXIUYIKHIUVBUVTQSUWAAUWFUYHUWBWBZUYIKUVAUUTUURNUWIUVSUYIUWFUWJUYLUWK
+        WJUYKAUWMUYHUHWBWKXJXLUUDVHWPAUXRUVMUXTUVTGACHUUAUMZIURZUVLGURCUVLGURZU
+        XRUVMAUYNCUVLGAKHIUYMCQSUYMVJZUWBACUXLKUDUYFYRZUUEXIAUYNUXNUVLUXQGACUXL
+        UYMUXMICUXLVGAUDVTAUXMUYMAUWMUXMUYMVGUHKUVAUUTNUYMUWIHUYMUUTUWHUYPUUKUV
+        SUUFWJYSWPABUXONUXPIBUXOVGAUCVTAUXPNAUWMUXPNVGUHKUVAUUTNUWIUVSUUGWJYSWP
+        WPAUWFCKVRUVLKVRUYOUVMVGUWBUYQAKHIBNQSUWBABUXOKUCUYGYRUHWLZKGHCUVLQTUUH
+        XHUUIAHWFVRUVHVEVRUXTUVTVGAHAHUEUUJZUULAVQVDWMUVHUIHVEUVTUWAUUMUUNWPAKG
+        HUVMUVTQTUWAUYSAKGHUVLCQTUYSUYRUYQUUOUUPYTYT $.
+    $}
+
+    evl1deg2.p $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
+    ${
+      $d .^ i j k $.  $d .^ k x $.  $d .x. i j $.  $d .x. k x $.  $d A k $.
+      $d B i j $.  $d B k x $.  $d C k $.  $d E i j $.  $d F i j $.
+      $d F k x $.  $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.
+      $d R i j $.  $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.
+      $d i j ph $.  $d k ph x $.
+      evl1deg2.f $e |- F = ( coe1 ` M ) $.
+      evl1deg2.e $e |- E = ( deg1 ` R ) $.
+      evl1deg2.a $e |- A = ( F ` 2 ) $.
+      evl1deg2.b $e |- B = ( F ` 1 ) $.
+      evl1deg2.c $e |- C = ( F ` 0 ) $.
+      evl1deg2.r $e |- ( ph -> R e. CRing ) $.
+      evl1deg2.m $e |- ( ph -> M e. U ) $.
+      evl1deg2.1 $e |- ( ph -> ( E ` M ) = 2 ) $.
+      evl1deg2.x $e |- ( ph -> X e. K ) $.
+      $( Evaluation of a univariate polynomial of degree 2.  (Contributed by
+         Thierry Arnoux, 22-Jun-2025.) $)
+      evl1deg2 $p |- ( ph -> ( ( O ` M ) ` X )
+                        = ( ( A .x. ( 2 .^ X ) ) .+ ( ( B .x. X ) .+ C ) ) ) $=
+        ( vk vx vj vi cfv cn0 cv co cmpt cgsu cc0 c3 cfzo cuz c2 cvv wceq oveq2
+        oveq2d mpteq2dv evl1fpws ovexd fvmptd4 c0g eqid crngringd ringcmnd wcel
+        nn0ex a1i wa crg adantr coe1fvalcl sylan cmgp mgpbas cmnd ringmgp simpr
+        syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wi wral imbi1d
+        breq1 ralbidv 2nn0 eqeltrd ad2antrr simplr deg1lt syl3anc ringlzd eqtrd
+        oveq1d ex ralrimiva rspcedvdw mptnn0fsuppd cin fzouzdisj cun nn0uz 3nn0
+        eleqtri fzouzsplit ax-mp eqtri wss sselda eqtr4di 0nn0 1nn0 wne sylancl
+        c0 c1 eqeltrid cmncom 3eqtrd gsumsplit2 fzo0to3tp mpteq1d uzss sseqtrri
+        caddc 2p1e3 fveq2i eleq2i cz 2z eluzp1l sylbir adantl eqbrtrd mpteq2dva
+        ctp mpan crnggrpd grpmndd syl2anc tpex wf fzo0ssnn0 eqsstrrdi ffvelcdmd
+        gsumz coe1f syldan fmpttd cfn fzofi eqeltrrdi fdmfifsupp gsumcl grpridd
+        0ne1 1ne2 0ne2 gsumtp ccmn grpcld mulg1 cur ringidval mulg0 ringridmd )
+        APNOUQZUQGUMURUMUSZLUQZUWIPKUTZHUTZVAZVBUTZGUMVCVDVEUTZUWLVAZVBUTZGUMVD
+        VFUQZUWLVAZVBUTZFUTZBVGPKUTZHUTZCPHUTZDFUTZFUTZAUNPGUMURUWJUWIUNUSZKUTZ
+        HUTZVAZVBUTUWNMUWHVHUXGPVIZUXJUWMGVBUXKUMURUXIUWLUXKUXHUWKUWJHUXGPUWIKV
+        JVKVLVKAUNLMGHIUMKNOERQSTUIUJUAUCUDVMULAGUWMVBVNVOAURMUWOUWRFUMGVHUWLGV
+        PUQZSUXLVQZUBAGAGUIVRZVSZURVHVTAWAWBAUWIURVTZWCZMGHUWJUWKSUAAGWDVTZUXPU
+        XNWEANIVTZUXPUWJMVTUJLIEGNMUWIUDTQSWFWGUXQMKGWHUQZUWIPMGUXTUXTVQZSWIZUC
+        AUXTWJVTZUXPAUXRUYCUXNGUXTUYAWKZWMZWEAUXPWLAPMVTZUXPULWEWNZWOZAUOMUWLUO
+        USZLUQZUYIPKUTZHUTZUMVHUXLUPAGVPWPZUYHUWIUYIVIUWJUYJUWKUYKHUWIUYILWQUWI
+        UYIPKWRWSAUPUSZUYIWTXAZUYLUXLVIZXBZUOURXCNJUQZUYIWTXAZUYPXBZUOURXCUPUYR
+        URUYNUYRVIZUYQUYTUOURVUAUYOUYSUYPUYNUYRUYIWTXEXDXFAUYRVGURUKVGURVTZAXGW
+        BZXHAUYTUOURAUYIURVTZWCZUYSUYPVUEUYSWCZUYLUXLUYKHUTUXLVUFUYJUXLUYKHVUFU
+        XSVUDUYSUYJUXLVIAUXSVUDUYSUJXIAVUDUYSXJZVUEUYSWLLIJEGNUYIUXLUEQTUXMUDXK
+        XLXOVUFMGHUYKUXLSUAUXMAUXRVUDUYSUXNXIZVUFMKUXTUYIPUYBUCVUFUXRUYCVUHUYDW
+        MVUGAUYFVUDUYSULXIWNXMXNXPXQXRXSUWOUWRXTYPVIAVCVDYAWBURUWOUWRYBZVIAURVC
+        VFUQZVUIYCVDVUJVTZVUJVUIVIVDURVUJYDYCYEZVCVDYFYGYHWBUUAAUXAGUMVCYQVGUUQ
+        ZUWLVAZVBUTZUXLFUTVUOUXFAUWQVUOUWTUXLFAUWPVUNGVBAUMUWOVUMUWLUWOVUMVIAUU
+        BWBZUUCVKAUWTGUMUWRUXLVAZVBUTZUXLAUWSVUQGVBAUMUWRUWLUXLAUWIUWRVTZWCZUWL
+        UXLUWKHUTUXLVUTUWJUXLUWKHVUTUXSUXPUYRUWIWTXAUWJUXLVIAUXSVUSUJWEAUWRURUW
+        IUWRURYIAUWRVUJURVUKUWRVUJYIVULVCVDUUDYGYCUUEWBYJZVUTUYRVGUWIWTAUYRVGVI
+        VUSUKWEVUSVGUWIWTXAZAVUSUWIVGYQUUFUTZVFUQZVTZVVBVVDUWRUWIVVCVDVFUUGUUHU
+        UIVGUUJVTVVEVVBUUKVGUWIUULUURUUMUUNUUOLIJEGNUWIUXLUEQTUXMUDXKXLXOVUTMGH
+        UWKUXLSUAUXMAUXRVUSUXNWEZVUTMKUXTUWIPUYBUCVUTUXRUYCVVFUYDWMVVAAUYFVUSUL
+        WEWNXMXNUUPVKAGWJVTUWRVHVTVURUXLVIAGAGUIUUSZUUTAVDVFWPUWRUMGVHUXLUXMUVG
+        UVAXNWSAMFGVUOUXLSUBUXMVVGAVUMMVUNGVHUXLSUXMUXOVUMVHVTAVCYQVGUVBWBAUMVU
+        MUWLMAUWIVUMVTZWCZMGHUWJUWKSUAAUXRVVHUXNWEVVIURMUWILAURMLUVCZVVHAUXSVVJ
+        UJLIEGNMUDTQSUVHWMWEAVUMURUWIAVUMUWOURVUPVDUVDUVEYJZUVFAVVHUXPUWKMVTVVK
+        UYGUVIWOUVJZAVUMMVUNVHUXLVVLAVUMUWOUVKVUPVCVDUVLUVMUYMUVNUVOUVPAVUODVCP
+        KUTZHUTZCYQPKUTZHUTZFUTZUXCFUTZUXCVVQFUTZUXFAUWLMVVNVVPFUMUXCGVCYQVGURU
+        RURSUBUWIVCVIZUWJDUWKVVMHVVTUWJVCLUQZDUWIVCLWQUHYKUWIVCPKWRWSUWIYQVIZUW
+        JCUWKVVOHVWBUWJYQLUQZCUWIYQLWQUGYKUWIYQPKWRWSUWIVGVIZUWJBUWKUXBHVWDUWJV
+        GLUQZBUWIVGLWQUFYKUWIVGPKWRWSUXOVCURVTZAYLWBZYQURVTZAYMWBZVUCVCYQYNAUVQ
+        WBYQVGYNAUVRWBVCVGYNAUVSWBAMGHDVVMSUAUXNADVWAMUHAUXSVWFVWAMVTUJYLLIEGNM
+        VCUDTQSWFYOYRZAMKUXTVCPUYBUCUYEVWGULWNWOZAMGHCVVOSUAUXNACVWCMUGAUXSVWHV
+        WCMVTUJYMLIEGNMYQUDTQSWFYOYRAMKUXTYQPUYBUCUYEVWIULWNWOZAMGHBUXBSUAUXNAB
+        VWEMUFAUXSVUBVWEMVTUJXGLIEGNMVGUDTQSWFYOYRAMKUXTVGPUYBUCUYEVUCULWNWOZUV
+        TAGUWAVTZVVQMVTUXCMVTVVRVVSVIUXOAMFGVVNVVPSUBVVGVWKVWLUWBVWMMFGVVQUXCSU
+        BYSXLAVVQUXEUXCFAVVQVVPVVNFUTZUXEAVWNVVNMVTVVPMVTVVQVWOVIUXOVWKVWLMFGVV
+        NVVPSUBYSXLAVVPUXDVVNDFAVVOPCHAUYFVVOPVIULMKUXTPUYBUCUWCWMVKAVVNDGUWDUQ
+        ZHUTDAVVMVWPDHAUYFVVMVWPVIULMKUXTPVWPUYBGVWPUXTUYAVWPVQZUWEUCUWFWMVKAMG
+        HVWPDSUAVWQUXNVWJUWGXNWSXNVKYTYTYT $.
+    $}
+
+    ${
+      $d .^ i j k $.  $d .^ k x $.  $d .x. i j $.  $d .x. k x $.  $d A k $.
+      $d B k $.  $d C i j $.  $d C k x $.  $d E i j $.  $d F i j $.
+      $d F k x $.  $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.
+      $d R i j $.  $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.
+      $d i j ph $.  $d k ph x $.
+      evl1deg3.f $e |- F = ( coe1 ` M ) $.
+      evl1deg3.e $e |- E = ( deg1 ` R ) $.
+      evl1deg3.a $e |- A = ( F ` 3 ) $.
+      evl1deg3.b $e |- B = ( F ` 2 ) $.
+      evl1deg3.c $e |- C = ( F ` 1 ) $.
+      evl1deg3.d $e |- D = ( F ` 0 ) $.
+      evl1deg3.r $e |- ( ph -> R e. CRing ) $.
+      evl1deg3.m $e |- ( ph -> M e. U ) $.
+      evl1deg3.1 $e |- ( ph -> ( E ` M ) = 3 ) $.
+      evl1deg3.x $e |- ( ph -> X e. K ) $.
+      $( Evaluation of a univariate polynomial of degree 3.  (Contributed by
+         Thierry Arnoux, 14-Jun-2025.) $)
+      evl1deg3 $p |- ( ph -> ( ( O ` M ) ` X ) = ( ( ( A .x. ( 3 .^ X ) )
+                       .+ ( B .x. ( 2 .^ X ) ) ) .+ ( ( C .x. X ) .+ D ) ) ) $=
+        ( vk vx vj vi cfv cn0 cv co cmpt cgsu cc0 c4 cfzo cuz c3 cvv wceq oveq2
+        oveq2d mpteq2dv evl1fpws ovexd fvmptd4 c0g eqid crngringd ringcmnd wcel
+        c2 nn0ex a1i crg adantr coe1fvalcl sylan cmgp mgpbas cmnd ringmgp simpr
+        wa syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wral imbi1d
+        breq1 ralbidv 3nn0 eqeltrd ad2antrr deg1lt syl3anc oveq1d ringlzd eqtrd
+        wi cin c0 cun nn0uz ax-mp c1 cpr wss sselda wne ltneii 0nn0 1nn0 gsumpr
+        sylancl syl132anc eqeltrid eqcomd 2nn0 eqtr4di cmncom grpcld 3eqtrd cfn
+        simplr ex ralrimiva rspcedvdw mptnn0fsuppd fzouzdisj eleqtri fzouzsplit
+        4nn0 eqtri gsumsplit2 fzofi fzo0ssnn0 syldan 0ne2 1ne2 0re 3pos disjpr2
+        1lt3 mp4an fzo0to42pr gsummptfidmsplit uzss sseqtrri caddc 3p1e4 fveq2i
+        1re eleq2i cz 3z eluzp1l mpan sylbir adantl eqbrtrd mpteq2dva ccmn 0ne1
+        cur ringridmd ringidval mulg0 ringcom 3eqtr3d 2re 2lt3 crnggrpd grpmndd
+        mulg1 gsumz syl2anc grpridd ) AQOPUSZUSHUOUTUOVAZMUSZUWQQLVBZIVBZVCZVDV
+        BZHUOVEVFVGVBZUWTVCVDVBZHUOVFVHUSZUWTVCZVDVBZGVBZBVIQLVBZIVBZCWCQLVBZIV
+        BZGVBZDQIVBZEGVBZGVBZAUPQHUOUTUWRUWQUPVAZLVBZIVBZVCZVDVBUXBNUWPVJUXQQVK
+        ZUXTUXAHVDUYAUOUTUXSUWTUYAUXRUWSUWRIUXQQUWQLVLVMVNVMAUPMNHIJUOLOPFSRTUA
+        UKULUBUDUEVOUNAHUXAVDVPVQAUTNUXCUXEGUOHVJUWTHVRUSZTUYBVSZUCAHAHUKVTZWAZ
+        UTVJWBAWDWEAUWQUTWBZWOZNHIUWRUWSTUBAHWFWBZUYFUYDWGAOJWBZUYFUWRNWBULMJFH
+        ONUWQUEUARTWHWIUYGNLHWJUSZUWQQNHUYJUYJVSZTWKZUDAUYJWLWBZUYFAUYHUYMUYDHU
+        YJUYKWMZWPZWGAUYFWNAQNWBZUYFUNWGWQWRZAUQNUWTUQVAZMUSZUYRQLVBZIVBZUOVJUY
+        BURAHVRWSUYQUWQUYRVKUWRUYSUWSUYTIUWQUYRMWTUWQUYRQLXAXBAURVAZUYRXCXDZVUA
+        UYBVKZXQZUQUTXEOKUSZUYRXCXDZVUDXQZUQUTXEURVUFUTVUBVUFVKZVUEVUHUQUTVUIVU
+        CVUGVUDVUBVUFUYRXCXGXFXHAVUFVIUTUMVIUTWBZAXIWEZXJAVUHUQUTAUYRUTWBZWOZVU
+        GVUDVUMVUGWOZVUAUYBUYTIVBUYBVUNUYSUYBUYTIVUNUYIVULVUGUYSUYBVKAUYIVULVUG
+        ULXKAVULVUGUUBZVUMVUGWNMJKFHOUYRUYBUFRUAUYCUEXLXMXNVUNNHIUYTUYBTUBUYCAU
+        YHVULVUGUYDXKZVUNNLUYJUYRQUYLUDVUNUYHUYMVUPUYNWPVUOAUYPVULVUGUNXKWQXOXP
+        UUCUUDUUEUUFUXCUXEXRXSVKAVEVFUUGWEUTUXCUXEXTZVKAUTVEVHUSZVUQYAVFVURWBZV
+        URVUQVKVFUTVURUUJYAUUHZVEVFUUIYBUUKWEUULAUXHHUOVEYCYDZUWTVCVDVBZHUOWCVI
+        YDZUWTVCVDVBZGVBZHUOUXEUYBVCZVDVBZGVBUXPUYBGVBUXPAUXDVVEUXGVVGGAUXCNVVA
+        VVCGUOHUWTTUCUYEUXCUUAWBAVEVFUUMWEAUWQUXCWBUYFUWTNWBAUXCUTUWQUXCUTYEAVF
+        UUNWEYFUYQUUOVVAVVCXRXSVKZAVEWCYGYCWCYGVEVIYGYCVIYGVVHUUPUUQVEVIUURUUSY
+        HYCVIUVJUVAYHVEYCWCVIUUTUVBWEUXCVVAVVCXTVKAUVCWEUVDAUXFVVFHVDAUOUXEUWTU
+        YBAUWQUXEWBZWOZUWTUYBUWSIVBUYBVVJUWRUYBUWSIVVJUYIUYFVUFUWQXCXDUWRUYBVKA
+        UYIVVIULWGAUXEUTUWQUXEUTYEAUXEVURUTVUSUXEVURYEVUTVEVFUVEYBYAUVFWEYFZVVJ
+        VUFVIUWQXCAVUFVIVKVVIUMWGVVIVIUWQXCXDZAVVIUWQVIYCUVGVBZVHUSZWBZVVLVVNUX
+        EUWQVVMVFVHUVHUVIUVKVIUVLWBVVOVVLUVMVIUWQUVNUVOUVPUVQUVRMJKFHOUWQUYBUFR
+        UAUYCUEXLXMXNVVJNHIUWSUYBTUBUYCAUYHVVIUYDWGZVVJNLUYJUWQQUYLUDVVJUYHUYMV
+        VPUYNWPVVKAUYPVVIUNWGWQXOXPUVSVMXBAVVEUXPVVGUYBGAVVEUXOUXMGVBZUXPAVVBUX
+        OVVDUXMGAVVBVEMUSZVEQLVBZIVBZYCMUSZYCQLVBZIVBZGVBZUXOAHUVTWBZVEUTWBZYCU
+        TWBZVEYCYGZVVTNWBVWCNWBVVBVWDVKUYEVWFAYIWEZVWGAYJWEZVWHAUWAWEANHIVVRVVS
+        TUBUYDAUYIVWFVVRNWBULYIMJFHONVEUEUARTWHYLZANLUYJVEQUYLUDUYOVWIUNWQWRANH
+        IVWAVWBTUBUYDAUYIVWGVWANWBULYJMJFHONYCUEUARTWHYLANLUYJYCQUYLUDUYOVWJUNW
+        QWRZUWTNVVTVWCGUOHVEYCUTUTTUCUWQVEVKUWRVVRUWSVVSIUWQVEMWTUWQVEQLXAXBUWQ
+        YCVKUWRVWAUWSVWBIUWQYCMWTUWQYCQLXAXBYKYMAEHUWBUSZIVBZUXNGVBEUXNGVBZVWDU
+        XOAVWNEUXNGANHIVWMETUBVWMVSZUYDAEVVRNUJVWKYNZUWCXNAVWNVVTUXNVWCGAEVVRVW
+        MVVSIEVVRVKAUJWEAVVSVWMAUYPVVSVWMVKUNNLUYJQVWMUYLHVWMUYJUYKVWPUWDUDUWEW
+        PYOXBADVWAQVWBIDVWAVKAUIWEAVWBQAUYPVWBQVKUNNLUYJQUYLUDUWLWPYOXBZXBAUYHE
+        NWBUXNNWBVWOUXOVKUYDVWQAUXNVWCNVWRVWLXJZNGHEUXNTUCUWFXMUWGXPAVVDUXLUXJG
+        VBZUXMAVWEWCUTWBZVUJWCVIYGZUXLNWBZUXJNWBZVVDVWTVKUYEVXAAYPWEZVUKVXBAWCV
+        IUWHUWIYHWEANHICUXKTUBUYDACWCMUSZNUHAUYIVXAVXFNWBULYPMJFHONWCUEUARTWHYL
+        YNANLUYJWCQUYLUDUYOVXEUNWQWRZANHIBUXITUBUYDABVIMUSZNUGAUYIVUJVXHNWBULXI
+        MJFHONVIUEUARTWHYLYNANLUYJVIQUYLUDUYOVUKUNWQWRZUWTNUXLUXJGUOHWCVIUTUTTU
+        CUWQWCVKZUWRCUWSUXKIVXJUWRVXFCUWQWCMWTUHYQUWQWCQLXAXBUWQVIVKZUWRBUWSUXI
+        IVXKUWRVXHBUWQVIMWTUGYQUWQVIQLXAXBYKYMAVWEVXCVXDVWTUXMVKUYEVXGVXINGHUXL
+        UXJTUCYRXMXPXBAVWEUXONWBUXMNWBVVQUXPVKUYEANGHUXNETUCAHUKUWJZVWSVWQYSZAN
+        GHUXJUXLTUCVXLVXIVXGYSZNGHUXOUXMTUCYRXMXPAHWLWBUXEVJWBVVGUYBVKAHVXLUWKA
+        VFVHWSUXEUOHVJUYBUYCUWMUWNXBANGHUXPUYBTUCUYCVXLANGHUXMUXOTUCVXLVXNVXMYS
+        UWOYTYT $.
+    $}
+  $}
+
+  ${
+    $d .x. i j k $.  $d .x. k x $.  $d C i j k $.  $d C x $.  $d D i j $.
+    $d K k $.  $d K x $.  $d M i j k $.  $d P k $.  $d P x $.  $d R i j k $.
+    $d R x $.  $d U k $.  $d U x $.  $d X i j k $.  $d X x $.  $d i j k ph $.
+    $d ph x $.
+    evls1degle1.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
+    evls1degle1.q $e |- Q = ( R evalSub1 S ) $.
+    evls1degle1.v $e |- V = ( Base ` R ) $.
+    evls1degle1.u $e |- U = ( Base ` P ) $.
+    evls1degle1.m $e |- .x. = ( .r ` R ) $.
+    evls1degle1.t $e |- .+ = ( +g ` R ) $.
+    evls1degle1.c $e |- C = ( coe1 ` F ) $.
+    evls1degle1.d $e |- D = ( deg1 ` R ) $.
+    evls1degle1.a $e |- A = ( C ` 1 ) $.
+    evls1degle1.b $e |- B = ( C ` 0 ) $.
+    evls1degle1.r $e |- ( ph -> R e. CRing ) $.
+    evls1degle1.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
+    evls1degle1.f $e |- ( ph -> F e. U ) $.
+    evls1degle1.1 $e |- ( ph -> ( D ` F ) <_ 1 ) $.
+    evls1degle1.x $e |- ( ph -> X e. V ) $.
+    $( Evaluation of a univariate polynomial of degree at most 1.  (Contributed
+       by Thierry Arnoux, 8-Nov-2026.) $)
+    evls1degle1 $p |- ( ph -> ( ( Q ` F ) ` X ) = ( ( A .x. X ) .+ B ) ) $=
+      ( cfv cc0 cle wbr co wceq c1 wa c0g eqid crg wcel crngringd adantr csubrg
+      ringgrpd wss subrgss syl cress 0nn0 coe1fvalcl subrgbas eleqtrrd eqeltrid
+      cbs cn0 sylancl grplidd cpl1 clt subrgply1 3syl 1nn0 a1i cxr deg1xrcl 0xr
+      sseldd 1xr simpr 0lt1 xrlelttrd deg1lt syl3anc eqtrid ringlzd eqtrd cascl
+      oveq1d cco1 deg1le0 biimpa fveq1i eqtri fveq2i eqtr4di fveq2d fveq1d cres
+      syl21anc subrg1ascl fvresd eqtr2d evls1scafv 3eqtrd 3eqtr4rd ce1 evl1deg1
+      ccrg ressply1evl deg1le1 mpjaodan ) AMEUKZULUMUNZOMHUKZUKZBOKUOZCGUOZUPYD
+      UQUPZAYEURZIUSUKZCGUOCYIYGYKNGICYLRUAYLUTZYKIAIVAVBZYEAIUFVCVDZVFACNVBYEA
+      JNCAJIVEUKVBZJNVGUGJNIRVHVIACULDUKZJUEAYQIJVJUOZVPUKZJAMLVBULVQVBYQYSVBUH
+      VKDLFYRMYSULUBSPYSUTVLVRAYPJYSUPUGJIYRYRUTZVMVIVNVOZWIVDVSYKYHYLCGYKYHYLO
+      KUOYLYKBYLOKYKBUQDUKZYLUDYKMIVTUKZVPUKZVBZUQVQVBZYDUQWAUNUUBYLUPAUUEYEALU
+      UDMAYPLUUCVEUKVBLUUDVGUGLIUUCJFYRUUCUTZYTPSWBLUUDUUCUUDUTZVHWCUHWIZVDZUUF
+      YKWDWEYKYDULUQAYDWFVBZYEAUUEUUKUUIUUDEUUCIMUCUUGUUHWGVIVDULWFVBYKWHWEUQWF
+      VBYKWJWEAYEWKZULUQWAUNYKWLWEWMDUUDEUUCIMUQYLUCUUGUUHYMUBWNWOWPWTYKNIKOYLR
+      TYMYOAONVBZYEUJVDZWQWRWTYKYGOCUUCWSUKZUKZHUKZUKOCFWSUKZUKZHUKZUKCYKOYFUUQ
+      YKMUUPHYKMULMXAUKZUKZUUOUKZUUPYKYNUUEYEMUVCUPZYOUUJUULYNUUEURYEUVDUUOUUDE
+      UUCIMUCUUGUUHUUOUTZXBXCXKCUVBUUOCYQUVBUEULDUVAUBXDXEXFXGXHXIYKOUUQUUTYKUU
+      PUUSHYKUUSCUUOJXJZUKUUPYKCUURUVFYKUUOUURUUCIJFYRUUGUVEYTPAYPYEUGVDZUURUTZ
+      XLXIYKCJUUOACJVBYEUUAVDZXMXNXHXIYKUURNOHJIYRFCQPYTRUVHAIXTVBZYEUFVDUVGUVI
+      UUNXOXPXQAYJURZYGOMIXRUKZUKZUKZYIAYGUVNUPYJAOYFUVMAYFMUVLLXJZUKUVMAMHUVOA
+      LHJIYRUVLNFQRPYTSUVLUTZUFUGYAXIAMLUVLUHXMWRXIVDUVKBCDEUUCGIKUUDNMUVLOUUGU
+      VPRUUHTUAUBUCUDUEAUVJYJUFVDAUUEYJUUIVDAYJWKAUUMYJUJVDXSWRAUUDEUUCIMUCUUGU
+      UHUUIUIYBYC $.
   $}
 
   ${
@@ -378285,6 +379209,118 @@ $)
         HZHUAZUTBQZUTRQZQZESZTUSOFAGUTFSZVAUNVEURUTFHUCVFVDUQEVFVBUOVCUPUTFRUDU
         TFBUDUEUIUFABCDEOGHIJKLMNUGUJUMUNURUKUL $.
     $}
+  $}
+
+  ${
+    ressply.1 $e |- S = ( Poly1 ` R ) $.
+    ressply.2 $e |- H = ( R |`s T ) $.
+    ressply.3 $e |- U = ( Poly1 ` H ) $.
+    ressply.4 $e |- B = ( Base ` U ) $.
+    ressply.5 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
+    ${
+      ressply10g.6 $e |- Z = ( 0g ` S ) $.
+      $( A restricted polynomial algebra has the same group identity (zero
+         polynomial).  (Contributed by Thierry Arnoux, 20-Jan-2025.) $)
+      ressply10g $p |- ( ph -> Z = ( 0g ` U ) ) $=
+        ( c0g cfv cascl eqid wcel syl subrg1ascl fveq1d crg subrgring ply1ascl0
+        cres csubrg wceq subrg0 csubg subrgsubg subg0cl eqeltrrd fvresd 3eqtr3d
+        3syl fveq2d subrgrcl 3eqtr2rd ) AFOPZGOPZDQPZPZCOPZVBPHAVAFQPZPVAVBEUFZ
+        PUTVCAVAVEVFAVBVEDCEFGIVBRZJKMVERZUAUBAVEGVAFUTKVHVARUTRAECUGPSZGUCSMEC
+        GJUDTUEAVAEVBAVDVAEAVIVDVAUHMECGVDJVDRZUITZAVIECUJPSVDESMECUKECVDVJULUP
+        UMUNUOAVDVAVBVKUQAVBCVDDHIVGVJNAVICUCSMECURTUEUS $.
+    $}
+
+    ${
+      $d B p $.  $d M p $.  $d N p $.  $d p ph $.
+      ressply1mon1p.m $e |- M = ( Monic1p ` R ) $.
+      ressply1mon1p.n $e |- N = ( Monic1p ` H ) $.
+      $( The monic polynomials of a restricted polynomial algebra.
+         (Contributed by Thierry Arnoux, 21-Jan-2025.) $)
+      ressply1mon1p $p |- ( ph -> N = ( B i^i M ) ) $=
+        ( wcel cfv wa eqid vp cin cv c0g wne cdg1 cco1 cur wceq w3a cbs ismon1p
+        anbi2i cress co ressply1bas ressbasss eqsstrdi sseld anbi1d 13an22anass
+        pm4.71d wb ressply10g neeq2d adantr simpr csubrg ressdeg1 fveq2d subrg1
+        bitr4di syl eqeq12d anbi12d pm5.32da 3anass bitr3d bitr2id elin 3bitr4g
+        eqrdv ) AUAIBHUBZAUAUCZBQZWDFUDRZUEZWDGUFRZRZWDUGRZRZGUHRZUIZUJZWEWDHQZ
+        SZWDIQWDWCQWPWEWDDUKRZQZWDDUDRZUEZWDCUFRZRZWJRZCUHRZUIZUJZSZAWNWOXFWEWQ
+        XADCXDWDHWSJWQTZWSTZXATZOXDTZULUMAWEWTXESZSZXGWNAXMWEWRSZXLSXGAWEXNXLAW
+        EWRABWQWDABDBUNUOZUKRWQABXOCDEFGJKLMNXOTZUPBWQXODXPXHUQURUSVBUTWEWRWTXE
+        VAVLAXMWEWGWMSZSWNAWEXLXQAWESZWTWGXEWMAWTWGVCWEAWSWFWDABCDEFGWSJKLMNXIV
+        DVEVFXRXCWKXDWLXRXBWIWJXRBXAWDCEFGKXJLMAWEVGAECVHRQZWENVFVIVJAXDWLUIZWE
+        AXSXTNECGXDKXKVKVMVFVNVOVPWEWGWMVQVLVRVSBWHFGWLWDIWFLMWFTWHTPWLTULWDBHV
+        TWAWB $.
+    $}
+
+    ressply1.1 $e |- P = ( S |`s B ) $.
+    ${
+      $d B y $.  $d P y $.  $d U y $.  $d X y $.  $d ph y $.
+      ressply1invg.1 $e |- ( ph -> X e. B ) $.
+      $( An element of a restricted polynomial algebra has the same group
+         inverse.  (Contributed by Thierry Arnoux, 30-Jan-2025.) $)
+      ressply1invg $p |- ( ph -> ( ( invg ` U ) ` X ) = ( ( invg ` P ) ` X ) )
+        $=
+        ( cfv wceq wcel eqid vy cplusg c0g crio cminusg ressply1bas ressply1add
+        cv cbs anassrs mpidan ressply10g cmnd wss csubrg crg subrgply1 subrgrcl
+        co ringmnd 4syl csubg subrgsubg subg0cl cin ressply1bas2 inss2 eqsstrdi
+        wa cps1 ress0g syl3anc eqtr3d adantr eqeq12d riotaeqbidva grpinvval syl
+        eleqtrd 3eqtr4d ) AUAUHZIGUBQZUSZGUCQZRZUABUDZWAICUBQZUSZCUCQZRZUACUIQZ
+        UDZIGUEQZQZICUEQZQZAWEWJUABWKABCDEFGHJKLMNOUFZAWABSZVIWCWHWDWIAWRIBSZWC
+        WHRZPAWRWSWTABCDEFGHWAIJKLMNOUGUJUKAWDWIRWRAEUCQZWDWIABDEFGHXAJKLMNXATZ
+        ULAEUMSZXABSZBEUIQZUNXAWIRAFDUOQSZBEUOQSZEUPSXCNBDEFGHJKLMUQZBEUREUTVAA
+        XFXGBEVBQSXDNXHBEVCBEXAXBVDVAABHVJQZUIQZXEVEXEABXJDEFGHXEXIJKLMNXITXJTX
+        ETZVFXJXEVGVHBXEECXAOXKXBVKVLVMVNVOVPAWSWNWFRPUABWBGWMIWDMWBTWDTWMTVQVR
+        AIWKSWPWLRAIBWKPWQVSUAWKWGCWOIWIWKTWGTWITWOTVQVRVT $.
+    $}
+
+    ${
+      ressply1sub.1 $e |- ( ph -> X e. B ) $.
+      ressply1sub.2 $e |- ( ph -> Y e. B ) $.
+      $( A restricted polynomial algebra has the same subtraction operation.
+         (Contributed by Thierry Arnoux, 30-Jan-2025.) $)
+      ressply1sub $p |- ( ph -> ( X ( -g ` U ) Y ) = ( X ( -g ` P ) Y ) ) $=
+        ( cfv wcel cminusg cplusg co csg ressply1invg oveq2d wa wceq cbs csubrg
+        cgrp subrgply1 subrgsubg subggrp 4syl ressply1bas eleqtrd eqid grpinvcl
+        csubg syl2anc eleqtrrd jca ressply1add mpdan eqtrd grpsubval 3eqtr4d )
+        AIJGUASZSZGUBSZUCZIJCUASZSZCUBSZUCZIJGUDSZUCZIJCUDSZUCZAVLIVNVKUCZVPAVJ
+        VNIVKABCDEFGHJKLMNOPRUEUFAIBTZVNBTZUGWAVPUHAWBWCQAVNCUISZBACUKTZJWDTZVN
+        WDTAFDUJSTBEUJSTBEUTSTWEOBDEFGHKLMNULBEUMBECPUNUOAJBWDRABCDEFGHKLMNOPUP
+        ZUQZWDCVMJWDURZVMURZUSVAWGVBVCABCDEFGHIVNKLMNOPVDVEVFAWBJBTVRVLUHQRBVKG
+        VIVQIJNVKURVIURVQURVGVAAIWDTWFVTVPUHAIBWDQWGUQWHWDVOCVMVSIJWIVOURWJVSUR
+        VGVAVH $.
+    $}
+  $}
+
+  ${
+    evls1subd.q $e |- Q = ( S evalSub1 R ) $.
+    evls1subd.k $e |- K = ( Base ` S ) $.
+    evls1subd.w $e |- W = ( Poly1 ` U ) $.
+    evls1subd.u $e |- U = ( S |`s R ) $.
+    evls1subd.b $e |- B = ( Base ` W ) $.
+    evls1subd.1 $e |- D = ( -g ` W ) $.
+    evls1subd.2 $e |- .- = ( -g ` S ) $.
+    evls1subd.s $e |- ( ph -> S e. CRing ) $.
+    evls1subd.r $e |- ( ph -> R e. ( SubRing ` S ) ) $.
+    evls1subd.m $e |- ( ph -> M e. B ) $.
+    evls1subd.n $e |- ( ph -> N e. B ) $.
+    evls1subd.y $e |- ( ph -> C e. K ) $.
+    $( Univariate polynomial evaluation of a difference of polynomials.
+       (Contributed by Thierry Arnoux, 25-Apr-2025.) $)
+    evls1subd $p |- ( ph -> ( ( Q ` ( M D N ) ) ` C )
+                            = ( ( ( Q ` M ) ` C ) .- ( ( Q ` N ) ` C ) ) ) $=
+      ( co ce1 cfv cpl1 csg cress oveqi eqid ressply1sub eqtrid csubg wcel wceq
+      csubrg subrgply1 subrgsubg 3syl subgsub syl3anc eqtr4d fveq2d fveq1d cres
+      ressply1evl cgrp crg subrgring ply1ring ringgrpd grpsubcl fvresd cbs cps1
+      eqtr2d cin ressply1bas2 inss2 eqsstrdi sseldd jca evl1subd simprd 3eqtr3d
+      ) ACJLDUFZGUGUHZUHZUHCJLGUIUHZUJUHZUFZWJUHZUHZCWIEUHZUHCJEUHZUHZCLEUHZUHZ
+      KUFZACWKWOAWIWNWJAWIJLWLBUKUFZUJUHZUFZWNAWIJLMUJUHZUFXEDXFJLSULABXCGWLFMH
+      JLWLUMZQPRUBXCUMZUCUDUNUOABWLUPUHUQZJBUQZLBUQZWNXEURAFGUSUHUQZBWLUSUHUQXI
+      UBBGWLFMHXGQPRUTBWLVAVBUCUDBWLXCWMXDJLWMUMZXHXDUMVCVDVEVFVGACWKWQAWQWIWJB
+      VHZUHWKAWIEXNABEFGHWJIMNOPQRWJUMZUAUBVIZVGAWIBWJAMVJUQXJXKWIBUQAMAXLHVKUQ
+      MVKUQUBFGHQVLMHPVMVBVNUCUDBMDJLRSVOVDVPVSVGAWNWLVQUHZUQWPXBURAIKWLGXQJWML
+      WJWSXACXOXGOXQUMZUAUEAJXQUQCJWJUHZUHWSURABXQJABHVRUHZVQUHZXQVTXQABYAGWLFM
+      HXQXTXGQPRUBXTUMYAUMXRWAYAXQWBWCZUCWDACXSWRAWRJXNUHXSAJEXNXPVGAJBWJUCVPVS
+      VGWEALXQUQCLWJUHZUHXAURABXQLYBUDWDACYCWTAWTLXNUHYCALEXNXPVGALBWJUDVPVSVGW
+      EXMTWFWGWH $.
   $}
 
   ${
@@ -382633,6 +383669,516 @@ $)
       WDKUXIBUWFUWDEAUWDUWRKUXHAUWBPLUWDUWCUWOUWQUXBUXCUXDUVMWFAUXHXJAEUWDKUXHA
       UWAUWDEABUWAUWDAUWBPLUWDUWCUWOUWQUXBUXCUXDUVNZUVOAUXKEUWAKHEPUVPUSWRWFABU
       WDUQUXHABUWAUWDVXQUVQWFUVRDUWGUWDVPVQVRUVSUVT $.
+  $}
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Polynomial quotient and polynomial remainder
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  ${
+    r1padd1.p $e |- P = ( Poly1 ` R ) $.
+    r1padd1.u $e |- U = ( Base ` P ) $.
+    r1padd1.n $e |- N = ( Unic1p ` R ) $.
+    ${
+      q1pdir.d $e |- ./ = ( quot1p ` R ) $.
+      q1pdir.r $e |- ( ph -> R e. Ring ) $.
+      q1pdir.a $e |- ( ph -> A e. U ) $.
+      q1pdir.c $e |- ( ph -> C e. N ) $.
+      ${
+        q1pdir.b $e |- ( ph -> B e. U ) $.
+        q1pdir.1 $e |- .+ = ( +g ` P ) $.
+        $( Distribution of univariate polynomial quotient over addition.
+           (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+        q1pdir $p |- ( ph -> ( ( A .+ B ) ./ C ) = ( ( A ./ C ) .+ ( B ./ C ) )
+          ) $=
+          ( wcel crg co cmulr cfv csg cdg1 clt wbr ply1ring syl ringgrpd grpcld
+          wceq q1pcl syl3anc uc1pcl eqid ringdir syl13anc cabl ringabld ringcld
+          oveq2d ablsub4 syl122anc eqtrd fveq2d cr1p syl2anc r1pcl eqeltrrd cxr
+          r1pval deg1xrcl r1pdeglt eqbrtrrd deg1addlt eqbrtrd w3a q1peqb biimpa
+          wa syl32anc ) AHUATZBCGUBZITZDJTZBDEUBZCDEUBZGUBZITZWEWJDFUCUDZUBZFUE
+          UDZUBZHUFUDZUDZDWPUDZUGUHZWEDEUBWJUMZOAIGFBCLSAFAWDFUATZOFHKUIUJZUKZP
+          RULQAIGFWHWILSXCAWDBITZWGWHITZOPQIJFEHBDNKLMUNUOZAWDCITZWGWIITZORQIJF
+          EHCDNKLMUNUOZULAWQBWHDWLUBZWNUBZCWIDWLUBZWNUBZGUBZWPUDWRUGAWOXNWPAWOW
+          EXJXLGUBZWNUBZXNAWMXOWEWNAXAXEXHDITZWMXOUMXBXFXIAWGXQQIJFHDKLMUPUJZIG
+          FWLWHWIDLSWLUQZURUSVCAFUTTXDXGXJITXLITXPXNUMAFXBVAPRAIFWLWHDLXSXBXFXR
+          VBAIFWLWIDLXSXBXIXRVBIGFWNXLBCXJLSWNUQZVDVEVFVGAIWPGHXKXMWRFKWPUQZOLS
+          ABDHVHUDZUBZXKIAXDXQYCXKUMPXRIFEHWLYBBDWNYBUQZKLNXSXTVMVIZAWDXDWGYCIT
+          OPQIJFHYBBDYDKLMVJUOVKACDYBUBZXMIAXGXQYFXMUMRXRIFEHWLYBCDWNYDKLNXSXTV
+          MVIZAWDXGWGYFITORQIJFHYBCDYDKLMVJUOVKAXQWRVLTXRIWPFHDYAKLVNUJAYCWPUDZ
+          XKWPUDWRUGAYCXKWPYEVGAWDXDWGYHWRUGUHOPQIJWPFHYBBDYDKLMYAVOUOVPAYFWPUD
+          ZXMWPUDWRUGAYFXMWPYGVGAWDXGWGYIWRUGUHORQIJWPFHYBCDYDKLMYAVOUOVPVQVRWD
+          WFWGVSWKWSWBWTIJWPFEHWLWEDWNWJNKLYAXTXSMVTWAWC $.
+      $}
+
+      ${
+        q1pvsca.1 $e |- .X. = ( .s ` P ) $.
+        q1pvsca.k $e |- K = ( Base ` R ) $.
+        q1pvsca.8 $e |- ( ph -> B e. K ) $.
+        $( Scalar multiplication property of the polynomial division.
+           (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+        q1pvsca $p |- ( ph -> ( ( B .X. A ) ./ C ) = ( B .X. ( A ./ C ) ) ) $=
+          ( crg wcel co cmulr cfv csg cdg1 clt wbr wceq csca cbs clmod ply1lmod
+          eqid syl ply1sca fveq2d eleqtrd lmodvscld q1pcl syl3anc cr1p cxr cgrp
+          eqtrid lmodgrpd ply1ring uc1pcl ringcld grpsubcl deg1xrcl syl2anc cle
+          r1pval eqeltrd deg1vscale ply1ass23l syl13anc oveq2d lmodsubdi eqtr4d
+          3brtr4d r1pdeglt xrlelttrd w3a wa q1peqb biimpa syl32anc ) AGUBUCZCBH
+          UDZIUCZDKUCZCBDEUDZHUDZIUCZWMWQDFUEUFZUDZFUGUFZUDZGUHUFZUFZDXCUFZUIUJ
+          ZWMDEUDWQUKZPACHFULUFZXHUMUFZIFBMXHUPZSXIUPZAWLFUNUCPFGLUOUQZACJXIUAA
+          JGUMUFXITAGXHUMAWLGXHUKPFGUBLURUQUSVGUTZQVAZRACHXHXIIFWPMXJSXKXLXMAWL
+          BIUCZWOWPIUCZPQRIKFEGBDOLMNVBVCZVAZAXDBDGVDUFZUDZXCUFZXEAXBIUCZXDVEUC
+          AFVFUCZWNWTIUCYBAFXLVHZXNAIFWSWQDMWSUPZAWLFUBUCPFGLVIUQZXRAWODIUCZRIK
+          FGDLMNVJUQZVKIFXAWMWTMXAUPZVLVCIXCFGXBXCUPZLMVMUQAXTIUCYAVEUCAXTBWPDW
+          SUDZXAUDZIAXOYGXTYLUKQYHIFEGWSXSBDXAXSUPZLMOYEYIVPVNZAYCXOYKIUCYLIUCY
+          DQAIFWSWPDMYEYFXQYHVKZIFXABYKMYIVLVCZVQIXCFGXTYJLMVMUQAYGXEVEUCYHIXCF
+          GDYJLMVMUQACYLHUDZXCUFYLXCUFXDYAVOAIXCGHCYLJFLYJPMTSUAYPVRAXBYQXCAXBW
+          MCYKHUDZXAUDYQAWTYRWMXAAWLCJUCXPYGWTYRUKPUAXQYHCIFGHWSJWPDLYEMTSVSVTW
+          AACHXHXIXAIFBYKMSXJXKYIXLXMQYOWBWCUSAXTYLXCYNUSWDAWLXOWOYAXEUIUJPQRIK
+          XCFGXSBDYMLMNYJWEVCWFWLWNWOWGWRXFWHXGIKXCFEGWSWMDXAWQOLMYJYIYENWIWJWK
+          $.
+      $}
+    $}
+
+    r1padd1.e $e |- E = ( rem1p ` R ) $.
+    ${
+      r1pvsca.6 $e |- ( ph -> R e. Ring ) $.
+      r1pvsca.7 $e |- ( ph -> A e. U ) $.
+      r1pvsca.10 $e |- ( ph -> D e. N ) $.
+      r1pvsca.1 $e |- .X. = ( .s ` P ) $.
+      r1pvsca.k $e |- K = ( Base ` R ) $.
+      r1pvsca.2 $e |- ( ph -> B e. K ) $.
+      $( Scalar multiplication property of the polynomial remainder operation.
+         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      r1pvsca $p |- ( ph -> ( ( B .X. A ) E D ) = ( B .X. ( A E D ) ) ) $=
+        ( cq1p cfv cmulr csg crg wcel wceq eqid q1pcl syl3anc uc1pcl ply1ass23l
+        co syl syl13anc oveq2d q1pvsca oveq1d cbs clmod ply1lmod ply1sca fveq2d
+        csca eqtrid eleqtrd ply1ring ringcld lmodsubdi 3eqtr4d lmodvscld r1pval
+        syl2anc ) ACBGUNZVODFUBUCZUNZDEUDUCZUNZEUEUCZUNZCBBDVPUNZDVRUNZVTUNZGUN
+        ZVODIUNZCBDIUNZGUNAVOCWBGUNZDVRUNZVTUNVOCWCGUNZVTUNWAWEAWIWJVOVTAFUFUGZ
+        CJUGWBHUGZDHUGZWIWJUHPUAAWKBHUGZDKUGZWLPQRHKEVPFBDVPUIZLMNUJUKZAWOWMRHK
+        EFDLMNULUOZCHEFGVRJWBDLVRUIZMTSUMUPUQAVSWIVOVTAVQWHDVRABCDVPEFGHJKLMNWP
+        PQRSTUAURUSUQACGEVEUCZWTUTUCZVTHEBWCMSWTUIZXAUIZVTUIZAWKEVAUGPEFLVBUOZA
+        CJXAUAAJFUTUCXATAFWTUTAWKFWTUHPEFUFLVCUOVDVFVGZQAHEVRWBDMWSAWKEUFUGPEFL
+        VHUOWQWRVIVJVKAVOHUGWMWFWAUHACGWTXAHEBMXBSXCXEXFQVLWRHEVPFVRIVODVTOLMWP
+        WSXDVMVNAWGWDCGAWNWMWGWDUHQWRHEVPFVRIBDVTOLMWPWSXDVMVNUQVK $.
+    $}
+
+    ${
+      r1p0.r $e |- ( ph -> R e. Ring ) $.
+      r1p0.d $e |- ( ph -> D e. N ) $.
+      r1p0.0 $e |- .0. = ( 0g ` P ) $.
+      $( Polynomial remainder operation of a division of the zero polynomial.
+         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      r1p0 $p |- ( ph -> ( .0. E D ) = .0. ) $=
+        ( c0g cfv co wcel eqid csca crg wceq ply1sca syl fveq2d oveq1d ply1lmod
+        cvsca clmod ply1ring ring0cl 3syl lmod0vs syl2anc eqtrd r1pvsca syl3anc
+        cbs r1pcl 3eqtrd eqtr3d ) ADPQZHCUIQZRZBFRZHBFRZHAVEHBFAVECUAQZPQZHVDRZ
+        HAVCVIHVDADVHPADUBSZDVHUCMCDUBIUDUEUFZUGACUJSZHESZVJHUCAVKVMMCDIUHUEZAV
+        KCUBSVNMCDIUKECHJOULUMZVDVHVIECHHJVHTZVDTZVITZOUNUOUPUGAVFVCVGVDRVIVGVD
+        RZHAHVCBCDVDEFDUSQZGIJKLMVPNVRWATZAVKVCWASMWADVCWBVCTULUEUQAVCVIVGVDVLU
+        GAVMVGESZVTHUCVOAVKVNBGSWCMVPNEGCDFHBLIJKUTURVDVHVIECVGHJVQVRVSOUNUOVAV
+        B $.
+    $}
+
+    ${
+      r1pcyc.p $e |- .+ = ( +g ` P ) $.
+      r1pcyc.m $e |- .x. = ( .r ` P ) $.
+      r1pcyc.r $e |- ( ph -> R e. Ring ) $.
+      r1pcyc.a $e |- ( ph -> A e. U ) $.
+      r1pcyc.b $e |- ( ph -> B e. N ) $.
+      r1pcyc.c $e |- ( ph -> C e. U ) $.
+      $( The polynomial remainder operation is periodic.  See ~ modcyc .
+         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      r1pcyc $p |- ( ph -> ( ( A .+ ( C .x. B ) ) E B ) = ( A E B ) ) $=
+        ( co cq1p cfv csg cgrp wcel wceq crg ply1ring syl ringgrpd eqid syl3anc
+        uc1pcl ringcld grppnpcan2 syl13anc grpcld r1pval syl2anc ringdir q1pdir
+        q1pcl oveq1d cdsr wbr dvdsrmul wb dvdsq1p mpbid oveq2d 3eqtr4d eqtrd )
+        ABDCHUBZFUBZBCGUCUDZUBZCHUBZVOFUBZEUEUDZUBZBVSWAUBZVPCJUBZBCJUBZAEUFUGB
+        IUGZVSIUGVOIUGZWBWCUHAEAGUIUGZEUIUGZREGLUJUKZULZSAIEHVRCMQWJAWHWFCKUGZV
+        RIUGZRSTIKEVQGBCVQUMZLMNVDUNZAWLCIUGZTIKEGCLMNUOUKZUPAIEHDCMQWJUAWQUPZI
+        FEWABVSVOMPWAUMZUQURAWDVPVPCVQUBZCHUBZWAUBZWBAVPIUGWPWDXBUHAIFEBVOMPWKS
+        WRUSWQIEVQGHJVPCWAOLMWNQWSUTVAAXAVTVPWAAVRVOCVQUBZFUBZCHUBZVSXCCHUBZFUB
+        ZXAVTAWIWMXCIUGZWPXEXGUHWJWOAWHWGWLXHRWRTIKEVQGVOCWNLMNVDUNWQIFEHVRXCCM
+        PQVBURAWTXDCHABVOCVQEFGIKLMNWNRSTWRPVCVEAVOXFVSFACVOEVFUDZVGZVOXFUHZAWP
+        DIUGXJWQUAIXIEHCDMXIUMZQVHVAAWHWGWLXJXKVIRWRTIKXIEVQGHVOCLXLMNQWNVJUNVK
+        VLVMVLVNAWFWPWEWCUHSWQIEVQGHJBCWAOLMWNQWSUTVAVM $.
+    $}
+
+    ${
+      r1padd1.r $e |- ( ph -> R e. Ring ) $.
+      r1padd1.a $e |- ( ph -> A e. U ) $.
+      r1padd1.d $e |- ( ph -> D e. N ) $.
+      r1padd1.1 $e |- ( ph -> ( A E D ) = ( B E D ) ) $.
+      r1padd1.2 $e |- .+ = ( +g ` P ) $.
+      r1padd1.b $e |- ( ph -> B e. U ) $.
+      r1padd1.c $e |- ( ph -> C e. U ) $.
+      $( Addition property of the polynomial remainder operation, similar to
+         ~ modadd1 .  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+      r1padd1 $p |- ( ph -> ( ( A .+ C ) E D ) = ( ( B .+ C ) E D ) ) $=
+        ( co cq1p cfv cminusg cmulr csg wcel wceq uc1pcl r1pval syl2anc 3eqtr3d
+        syl eqid oveq1d ply1ring q1pcl syl3anc ringmneg1 oveq2d ringgrpd grpcld
+        crg ringcld grpsubval cabl ringabld abladdsub 3eqtr2d 3eqtr4d grpinvcld
+        syl13anc r1pcyc ) ABDGUCZBEHUDUEZUCZFUFUEZUEZEFUGUEZUCZGUCZEJUCCDGUCZCE
+        VQUCZVSUEZEWAUCZGUCZEJUCVPEJUCWDEJUCAWCWHEJABVREWAUCZFUHUEZUCZDGUCZCWEE
+        WAUCZWJUCZDGUCZWCWHAWKWNDGABEJUCZCEJUCZWKWNSABIUIZEIUIZWPWKUJQAEKUIZWSR
+        IKFHELMNUKUOZIFVQHWAJBEWJOLMVQUPZWAUPZWJUPZULUMACIUIZWSWQWNUJUAXAIFVQHW
+        AJCEWJOLMXBXCXDULUMUNUQAWCVPWIVSUEZGUCZVPWIWJUCZWLAWBXFVPGAIFWAVSVREMXC
+        VSUPZAHVEUIZFVEUIPFHLURUOZAXJWRWTVRIUIPQRIKFVQHBEXBLMNUSUTZXAVAVBAVPIUI
+        WIIUIZXHXGUJAIGFBDMTAFXKVCZQUBVDZAIFWAVREMXCXKXLXAVFZIGFVSWJVPWIMTXIXDV
+        GUMAFVHUIZWRDIUIZXMXHWLUJAFXKVIZQUBXPIGFWJBDWIMTXDVJVNVKAWHWDWMVSUEZGUC
+        ZWDWMWJUCZWOAWGXTWDGAIFWAVSWEEMXCXIXKAXJXEWTWEIUIPUARIKFVQHCEXBLMNUSUTZ
+        XAVAVBAWDIUIWMIUIZYBYAUJAIGFCDMTXNUAUBVDZAIFWAWEEMXCXKYCXAVFZIGFVSWJWDW
+        MMTXIXDVGUMAXQXEXRYDYBWOUJXSUAUBYFIGFWJCDWMMTXDVJVNVKVLUQAVPEVTFGHWAIJK
+        LMNOTXCPXORAIFVSVRMXIXNXLVMVOAWDEWFFGHWAIJKLMNOTXCPYERAIFVSWEMXIXNYCVMV
+        OUN $.
+    $}
+  $}
+
+  ${
+    $d E f p $.  $d F a b k p q $.  $d K q $.  $d M f p $.  $d P a b f k p q $.
+    $d Q q $.  $d U a b f k p q $.  $d a b f k p ph q $.
+    r1plmhm.1 $e |- P = ( Poly1 ` R ) $.
+    r1plmhm.2 $e |- U = ( Base ` P ) $.
+    r1plmhm.4 $e |- E = ( rem1p ` R ) $.
+    r1plmhm.5 $e |- N = ( Unic1p ` R ) $.
+    r1plmhm.6 $e |- F = ( f e. U |-> ( f E M ) ) $.
+    r1plmhm.9 $e |- ( ph -> R e. Ring ) $.
+    r1plmhm.10 $e |- ( ph -> M e. N ) $.
+    $( The univariate polynomial remainder function ` F ` is a module
+       homomorphism.  Its image ` ( F "s P ) ` is sometimes called the "ring of
+       remainders".  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
+    r1plmhm $p |- ( ph -> F e. ( P LMHom ( F "s P ) ) ) $=
+      ( co wcel cfv wa vk vq vp va vb cimas clmod clmhm cplusg cvsca cbs cv crg
+      csca adantr simpr r1pcl syl3anc fmptd eqid wceq wi ad6antr simp-6r simplr
+      anass cvv oveq1 fvmptd3 simp-4r 3eqtr3d simp-5r r1padd1 cgrp ply1ring syl
+      ovexd ringgrpd grpcld 3eqtr4d ringabld ablcom fveq2d eqtrd simpllr 3eqtrd
+      cabl expl anasss sylanbr w3a simpr2 simpr3 oveq2d ad2antrr simpr1 ply1sca
+      3impa eleqtrrd r1pvsca ply1lmod lmodvscld an32s ex imaslmhm simprd ) AGBU
+      FQZUGRGBXGUHQRADDBUNSZBUISZBUJSZUAGXHUKSZBUBUCUDUEKAEDEULZHFQZDGAXLDRZTCU
+      MRZXNHIRZXMDRAXOXNOUOAXNUPAXPXNPUODIBCFXLHLJKMUQURNUSXIUTZAUDULZDRZUEULZD
+      RZTZUCULZDRZUBULZDRZTZXRGSZYCGSZVAZXTGSZYEGSZVAZTXRXTXIQZGSZYCYEXIQZGSZVA
+      ZVBZAYBTAXSTZYATZYGYSAXSYAVFUUAYDYFYSUUAYDTZYFTZYJYMYRUUCYJTZYMTZYOXTYCXI
+      QZGSZYEYCXIQZGSZYQUUEYOYCXTXIQZGSZUUGUUEYNHFQZUUJHFQZYOUUKUUEXRYCXTHBXICD
+      FIJKMLAXOXSYAYDYFYJYMOVCZAXSYAYDYFYJYMVDZAXPXSYAYDYFYJYMPVCZUUEYHYIXRHFQZ
+      YCHFQZUUCYJYMVEUUEEXRXMUUQDGVGNXLXRHFVHZUUOUUEXRHFVQVIUUEEYCXMUURDGVGNXLY
+      CHFVHUUAYDYFYJYMVJZUUEYCHFVQVIVKXQUUTYTYAYDYFYJYMVLZVMUUEEYNXMUULDGVGNXLY
+      NHFVHUUEDXIBXRXTKXQABVNRXSYAYDYFYJYMABAXOBUMROBCJVOVPZVRVCZUUOUVAVSUUEYNH
+      FVQVIUUEEUUJXMUUMDGVGNXLUUJHFVHUUEDXIBYCXTKXQUVCUUTUVAVSUUEUUJHFVQVIVTUUE
+      UUJUUFGUUEBWGRZYDYAUUJUUFVAAUVDXSYAYDYFYJYMABUVBWAVCZUUTUVADXIBYCXTKXQWBU
+      RWCWDUUEUUFHFQZUUHHFQZUUGUUIUUEXTYEYCHBXICDFIJKMLUUNUVAUUPUUEYKYLXTHFQZYE
+      HFQZUUDYMUPUUEEXTXMUVHDGVGNXLXTHFVHZUVAUUEXTHFVQVIUUEEYEXMUVIDGVGNXLYEHFV
+      HUUBYFYJYMWEZUUEYEHFVQVIVKXQUVKUUTVMUUEEUUFXMUVFDGVGNXLUUFHFVHUUEDXIBXTYC
+      KXQUVCUVAUUTVSUUEUUFHFVQVIUUEEUUHXMUVGDGVGNXLUUHHFVHUUEDXIBYEYCKXQUVCUVKU
+      UTVSUUEUUHHFVQVIVTUUEUUHYPGUUEUVDYFYDUUHYPVAUVEUVKUUTDXIBYEYCKXQWBURWCWFW
+      HWIWJWRXHUTZXKUTZAUAULZXKRZXSYAWKZTYHYKVAZUVNXRXJQZGSZUVNXTXJQZGSZVAZAUVQ
+      UVPUWBAUVQTZUVPTZUVRHFQZUVTHFQZUVSUWAUWDUVNUUQXJQUVNUVHXJQUWEUWFUWDUUQUVH
+      UVNXJUWDYHYKUUQUVHAUVQUVPVEUWDEXRXMUUQDGVGNUUSUWCUVOXSYAWLZUWDXRHFVQVIUWD
+      EXTXMUVHDGVGNUVJUWCUVOXSYAWMZUWDXTHFVQVIVKWNUWDXRUVNHBCXJDFCUKSZIJKMLAXOU
+      VQUVPOWOZUWGAXPUVQUVPPWOZXJUTZUWIUTZUWDUVNXKUWIUWCUVOXSYAWPZAUWIXKVAUVQUV
+      PACXHUKAXOCXHVAOBCUMJWQVPWCWOWSZWTUWDXTUVNHBCXJDFUWIIJKMLUWJUWHUWKUWLUWMU
+      WOWTVTUWDEUVRXMUWEDGVGNXLUVRHFVHUWDUVNXJXHXKDBXRKUVLUWLUVMUWDXOBUGRZUWJBC
+      JXAZVPZUWNUWGXBUWDUVRHFVQVIUWDEUVTXMUWFDGVGNXLUVTHFVHUWDUVNXJXHXKDBXTKUVL
+      UWLUVMUWRUWNUWHXBUWDUVTHFVQVIVTXCXDAXOUWPOUWQVPUWLXEXF $.
+
+    $d .0. f q $.  $d E f $.  $d F a b f q $.  $d K q $.  $d M f $.
+    $d P a b f q $.  $d Q f q $.  $d U a b f q $.  $d a b f ph q $.
+    r1pquslmic.0 $e |- .0. = ( 0g ` P ) $.
+    r1pquslmic.k $e |- K = ( `' F " { .0. } ) $.
+    r1pquslmic.q $e |- Q = ( P /s ( P ~QG K ) ) $.
+    $( The univariate polynomial remainder ring ` ( F "s P ) ` is module
+       isomorphic with the quotient ring.  (Contributed by Thierry Arnoux,
+       2-Apr-2025.) $)
+    r1pquslmic $p |- ( ph -> Q ~=m ( F "s P ) ) $=
+      ( vq va vb ccnv cimas co c0g cfv csn cima cqg cqus clmic cmnd wcel cplusg
+      wceq eqidd cbs a1i eqid wf wfo cv wa crg adantr simpr r1pcl syl3anc fmptd
+      fimadmfo syl wi anass simplr oveq12d cghm r1plmhm ad6antr simp-6r simp-5r
+      lmhmghmd ghmlin simp-4r simpllr 3eqtr4d expl anasss sylanbr 3impa grpmndd
+      ply1ring imasmnd simprd oveq1 r1p0 sylan9eqr ring0cl fvmptd2 eqtr3d sneqd
+      ringgrpd imaeq2d eqtr4di oveq2d crn wfn ffnd fnima cvv cpl1 fvexi imasbas
+      lmicqusker eqbrtrrd ) ABBHUFZHBUGUHZUIUJZUKZULZUMUHZUNUHZCXTUOAYEBBIUMUHZ
+      UNUHCAYDYFBUNAYCIBUMAYCXSLUKZULIAYBYGXSAYALALHUJZYALAXTUPUQYHYAUSAHEULZBU
+      RUJZBXTHELUCFUDUEAXTUTZEBVAUJUSANVBZYJVCZAEEHVDEYIHVEAFEFVFZJGUHZEHAYNEUQ
+      ZVGDVHUQZYPJKUQZYOEUQAYQYPRVIAYPVJAYRYPSVIEKBDGYNJOMNPVKVLQVMZEEHVNVOZAUD
+      VFZEUQZUEVFZEUQZVGZYPUCVFZEUQZVGZUUAHUJZYNHUJZUSZUUCHUJZUUFHUJZUSZVGUUAUU
+      CYJUHHUJZYNUUFYJUHHUJZUSZVPZAUUEVGAUUBVGZUUDVGZUUHUURAUUBUUDVQUUTYPUUGUUR
+      UUTYPVGZUUGVGZUUKUUNUUQUVBUUKVGZUUNVGZUUIUULXTURUJZUHZUUJUUMUVEUHZUUOUUPU
+      VDUUIUUJUULUUMUVEUVBUUKUUNVRUVCUUNVJVSUVDHBXTVTUHUQZUUBUUDUUOUVFUSAUVHUUB
+      UUDYPUUGUUKUUNABXTHABDEFGHJKMNOPQRSWAZWEWBZAUUBUUDYPUUGUUKUUNWCUUSUUDYPUU
+      GUUKUUNWDYJUVEBXTUUAHUUCENYMUVEVCZWFVLUVDUVHYPUUGUUPUVGUSUVJUUTYPUUGUUKUU
+      NWGUVAUUGUUKUUNWHYJUVEBXTYNHUUFENYMUVKWFVLWIWJWKWLWMABABAYQBVHUQZRBDMWOVO
+      ZXEWNTWPWQAFLYOLEHEQYNLUSAYOLJGUHLYNLJGWRAJBDEGKLMNPORSTWSWTAUVLLEUQUVMEB
+      LNTXAVOZUVNXBXCXDXFUAXGXHXHUBXGAYEHBXTYCYAYAVCUVIYCVCYEVCAYIHXIZXTVAUJAHE
+      XJYIUVOUSAEEHYSXKEHXLVOAYIBXTHEXMYKYLYTBXMUQABDXNMXOVBXPXCXQXR $.
+  $}
+
+  ${
+    rngunsnply1.b $e |- B = ( Base ` R ) $.
+    rngunsnply1.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
+    rngunsnply1.u $e |- U = ( Base ` P ) $.
+    rngunsnply1.q $e |- Q = ( R evalSub1 S ) $.
+    rngunsnply1.r $e |- ( ph -> R e. CRing ) $.
+    rngunsnply1.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
+    rngunsnply1.x $e |- ( ph -> X e. B ) $.
+    rngunsnply1.n $e |- N = ( RingSpan ` R ) $.
+    ${
+      $d B a f g w $.  $d B i x $.  $d F i x $.  $d N i $.  $d P i x $.
+      $d Q i x $.  $d R a f g w $.  $d R i x $.  $d S a f g w $.  $d S i x $.
+      $d U i $.  $d X a f g w $.  $d X i x $.  $d a f g ph w $.  $d i ph x $.
+      evls1rgspncl.f $e |- ( ph -> F e. U ) $.
+      $( Closure of the subring polynomial evaluation in a generated ring.
+         Generic version of ~ cnsrplycl .  See also ~ evls1fldgencl .
+         (Contributed by Thierry Arnoux, 8-Nov-2026.) $)
+      evls1rgspncl $p |- ( ph -> ( ( Q ` F ) ` X ) e. ( N ` ( S u. { X } ) ) )
+        $=
+        ( wcel vi vx cfv cn0 cv cco1 cmgp cmg cmulr cmpt cgsu csn cun cvv oveq2
+        co wceq oveq2d mpteq2dv cress eqid evls1fpws ovexd fvmptd4 c0g ringabld
+        crngringd nn0ex a1i csubrg csubg cbs wss subrgss syl snssd unssd crgspn
+        eqidd subrgsubg wa adantr rgspnssid unssad coe1fvalcl ressbas2 eleqtrrd
+        rgspncl sylan sseldd csubmnd subrgsubm simpr ssun2 snidg sselid syl3anc
+        submmulgcl subrgmcld fmpttd crg wbr subrgring mptcoe1fsupp syl2anc cmnd
+        cfsupp ringmnd subgsubm subm0cl 3syl ress0g breqtrrd ringlzd fsuppssov1
+        gsumsubgcl eqeltrd ) AJHDUCZUCEUAUDUAUEZHUFUCZUCZXSJEUGUCZUHUCZUPZEUIUC
+        ZUPZUJZUKUPZFJULZUMZIUCZAUBJEUAUDYAXSUBUEZYCUPZYEUPZUJZUKUPYHBXRUNYLJUQ
+        ZYOYGEUKYPUAUDYNYFYPYMYDYAYEYLJXSYCUOURUSURAUBXTGDFEYEEFUTUPZUAYCBHCNKL
+        YQVAZMOPSYEVAZYCVAZXTVAZVBQAEYGUKVCVDAUDYKYGEUNEVEUCZUUBVAZAEAEOVGZVFUD
+        UNTAVHVIAYKEVJUCZTZYKEVKUCZTAYJBEYKIUUDBEVLUCUQAKVIZAFYIBAFUUETZFBVMZPF
+        BEKVNVOZAJBQVPVQZIEVRUCUQARVIZAYKVSZWHZYKEVTVOAUAUDYFYKAXSUDTZWAZYKEYEY
+        AYDYSAUUFUUPUUOWBUUQFYKYAUUQFYIYKAYJYKVMUUPAYJBEYKIUUDUUHUULUUMUUNWCZWB
+        WDUUQYAYQVLUCZFAHGTZUUPYAUUSTSXTGCYQHUUSXSUUAMLUUSVAWEWIZAFUUSUQZUUPAUU
+        JUVBUUKFBYQEYRKWFVOWBWGWJUUQYKYBWKUCTZUUPJYKTZYDYKTAUVCUUPAUUFUVCUUOYKE
+        YBYBVAWLVOWBAUUPWMAUVDUUPAYJYKJUURAYIYJJYIFWNAJBTJYITQJBWOVOWPWJWBYKYCY
+        BXSJYTWRWQZWSWTAUAUBYAYDUDBYEUUSFUUBUUBAUAUDYAUJZYQVEUCZUUBXGAYQXATZUUT
+        UVFUVGXGXBAUUIUVHPFEYQYRXCVOSGCYQUAHUVGLMUVGVAXDXEAEXFTZUUBFTZUUJUUBUVG
+        UQAEXATZUVIUUDEXHVOAFUUGTZFEWKUCTUVJAUUIUVLPFEVTVOFEXIFEUUBUUCXJXKZUUKF
+        BEYQUUBYRKUUCXLWQXMAYLBTZWABEYEYLUUBKYSUUCAUVKUVNUUDWBAUVNWMXNUVAUUQYKB
+        YDAYKBVMZUUPAUUFUVOUUOYKBEKVNVOWBUVEWJUVMXOXPXQ $.
+    $}
+
+    $d B a b p $.  $d N p $.  $d P a b c d e p $.  $d Q a b c d e p $.
+    $d R a b c d e p $.  $d S a b c d e p $.  $d U a b c d e p $.
+    $d V a b c d e p $.  $d X a b c d e p $.  $d a b c d e p ph $.
+    $( Adjoining one element to a ring results in a set of polynomial
+       evaluations.  Generalization of ~ rngunsnply .  (Contributed by Thierry
+       Arnoux, 8-Nov-2026.) $)
+    rngunsnply1 $p |- ( ph -> ( V e. ( N ` ( S u. { X } ) )
+                                     <-> E. p e. U V = ( ( Q ` p ) ` X ) ) ) $=
+      ( cfv csn cun wcel cv wceq wrex cmpt crn crngringd cbs a1i csubrg subrgss
+      wss syl snssd unssd crgspn eqidd eqid evls1maprhm rnrhmsubrg evls1maprnss
+      crh co cv1 cress subrgvr1cl wa cid subrgvr1 fveq2d fveq1d evls1var fvresi
+      cres 3eqtrrd adantr fveq2 adantl eqtr4d elrnmptdv rgspnmin sseld elrnmpti
+      fvex imbitrdi ccrg simpr evls1rgspncl eleq1 syl5ibrcom rexlimdva impbid )
+      AIFJUAZUBZHTZUCZIJKUDZDTZTZUEZKGUFZAWRIKGXAUGZUHZUCXCAWQXEIAWPBEXEWQHAEPU
+      IBEUJTUEALUKAFWOBAFEULTZUCZFBUNQFBELUMUOAJBRUPUQHEURTUEASUKAWQUSAXDCEVDVE
+      UCXEXFUCABCEFGXDDJKOMLNPQRXDUTZVAXDCEVBUOAFWOXEABCEFGXDDJKOMLNPQRXHVCAJXE
+      AKGXAEVFTZJXDBXHAGEFCEFVGVEZXIXIUTZQXJUTZMNVHRAWSXIUEZVIJJXIDTZTZXAAJXOUE
+      XMAXOJXJVFTZDTZTJVJBVPZTZJAJXNXQAXIXPDAEFXJXIXKQXLVKVLVMAJXQXRABDFEXJXPOX
+      PUTXLLPQVNVMAJBUCZXSJUERBJVOUOVQVRXMXAXOUEAXMJWTXNWSXIDVSVMVTWAWBUPUQWCWD
+      KGXAIXDXHJWTWFWEWGAXBWRKGAWSGUCZVIZWRXBXAWQUCYBBCDEFGWSHJLMNOAEWHUCYAPVRA
+      XGYAQVRAXTYARVRSAYAWIWJIXAWQWKWLWMWN $.
+  $}
+
+  ${
+    rngunsnply1chr2.v $e |- V = ( Base ` R ) $.
+    rngunsnply1chr2.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
+    rngunsnply1chr2.u $e |- U = ( Base ` P ) $.
+    rngunsnply1chr2.q $e |- Q = ( R evalSub1 S ) $.
+    rngunsnply1chr2.r $e |- ( ph -> R e. CRing ) $.
+    rngunsnply1chr2.1 $e |- ( ph -> R e. NzRing ) $.
+    rngunsnply1chr2.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
+    rngunsnply1chr2.x $e |- ( ph -> X e. V ) $.
+    rngunsnply1chr2.y $e |- ( ph -> Y e. ( N ` ( S u. { X } ) ) ) $.
+    rngunsnply1chr2.n $e |- N = ( RingSpan ` R ) $.
+    rngunsnply1chr2.2 $e |- .+ = ( +g ` R ) $.
+    rngunsnply1chr2.3 $e |- .x. = ( .r ` R ) $.
+    rngunsnply1chr2.4 $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
+    rngunsnply1chr2.a $e |- ( ph -> A e. S ) $.
+    rngunsnply1chr2.b $e |- ( ph -> B e. S ) $.
+    rngunsnply1chr2.5 $e |- ( ph -> ( 2 .^ X ) = ( ( A .x. X ) .+ B ) ) $.
+    ${
+      rngunsnply1chr2lem.d $e |- D = ( deg1 ` R ) $.
+      rngunsnply1chr2lem.e $e |- E = ( rem1p ` ( R |`s S ) ) $.
+      rngunsnply1chr2lem.g $e |- G = ( ( 2 ( .g ` ( mulGrp ` P ) ) ( var1 ` R )
+        ) ( -g ` P ) ( ( A ( .s ` P ) ( var1 ` R ) ) ( +g ` P ) ( ( algSc ` P )
+        ` B ) ) ) $.
+      rngunsnply1chr2lem.h $e |- H = ( F E G ) $.
+      rngunsnply1chr2lem.f $e |- ( ph -> F e. U ) $.
+      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
+         8-Nov-2026.) $)
+      rngunsnply1chr2lem1 $p |- ( ph -> ( D ` G ) = 2 ) $=
+        ( cfv cress co cdg1 cv1 cmgp cmg cvsca cascl cplusg csg eqid crg csubrg
+        wcel subrgring syl ply1ring ringgrpd mgpbas cmnd ringmgp cn0 subrgvr1cl
+        c2 2nn0 a1i mulgnn0cld csca cbs ply1lmod wceq subrgbas cvv ovex ply1sca
+        clmod ax-mp fveq2i eqtrdi eleqtrd lmodvscld ressasclcl grpcld grpsubcld
+        eqeltrid ressdeg1 c1 cxr deg1xrcl subrgvr1 eqeltrrd mulg1 eqtr4d oveq2d
+        1xr cle fveq2d wbr 1nn0 deg1tmle syl3anc eqbrtrrd cc0 deg1sclle syl2anc
+        0xr clt 0lt1 xrlelttrd xrltled deg1addle2 1lt2 subrgnzr eqtrd breqtrrid
+        cnzr deg1pw deg1sub 3eqtrd ) AODVBOHIVCVDZVEVBZVBZWFHVFVBZEVGVBZVHVBZVD
+        ZBUUEEVIVBZVDZCEVJVBZVBZEVKVBZVDZEVLVBZVDZUUCVBZWFAKDOHIEUUBUUBVMZUQUBU
+        CAOUUPKUSAKEUUOUUHUUNUCUUOVMZAEAUUBVNVPZEVNVPZAIHVOVBVPZUUTUGIHUUBUURVQ
+        VRZEUUBUBVSVRZVTZAKUUGUUFWFUUEKEUUFUUFVMZUCWAZUUGVMZAUVAUUFWBVPUVDEUUFU
+        VFWCVRWFWDVPZAWGWHZAKHIEUUBUUEUUEVMZUGUURUBUCWEZWIZAKUUMEUUJUULUCUUMVMZ
+        UVEABUUIEWJVBZUVOWKVBZKEUUEUCUVOVMUUIVMZUVPVMAUUTEWRVPUVCEUUBUBWLVRABIU
+        VPUNAIUUBWKVBZUVPAUVBIUVRWMUGIHUUBUURWNVRZUUBUVOWKUUBWOVPUUBUVOWMHIVCWP
+        EUUBWOUBWQWSWTXAXBUVLXCZAUUKKIHUUBECUBUURUUKVMZUCUEUGUOXDZXEZXFXGUGXHUU
+        DUUQWMAOUUPUUCUSWTWHAUUQUUHUUCVBZWFAKUUCUUBUUHUUNUUOEUBUUCVMZUVCUCUUSUV
+        MUWCAUUNUUCVBZXIUWDAUUNKVPUWFXJVPUWCKUUCEUUBUUNUWEUBUCXKVRXIXJVPAXQWHZA
+        UUHKVPUWDXJVPUVMKUUCEUUBUUHUWEUBUCXKVRAKUUCUUMUUBUUJUULXIEUBUWEUVCUCUVN
+        UVTUWBUWGABXIUUBVFVBZUUGVDZUUIVDZUUCVBZUUJUUCVBXIXRAUWJUUJUUCAUWIUUEBUU
+        IAUWIUWHUUEAUWHKVPUWIUWHWMAUUEUWHKAHIUUBUUEUVKUGUURXLZUVLXMKUUGUUFUWHUV
+        GUVHXNVRUWLXOXPXSAUUTBUVRVPXIWDVPZUWKXIXRXTUVCABIUVRUNUVSXBUWMAYAWHBUUC
+        EUUBUUIUUGXIUVRUUFUWHUWEUVRVMZUBUWHVMZUVQUVFUVHYBYCYDAUULUUCVBZXIAUULKV
+        PUWPXJVPUWBKUUCEUUBUULUWEUBUCXKVRZUWGAUWPYEXIUWQYEXJVPAYHWHUWGAUUTCUVRV
+        PUWPYEXRXTUVCACIUVRUOUVSXBUUKUUCEUUBCUVRUWEUBUWNUWAYFYGYEXIYIXTAYJWHYKY
+        LYMAXIWFUWDYIYNAUWDWFUWHUUGVDZUUCVBZWFAUUHUWRUUCAUUEUWHWFUUGUWLXPXSAUUB
+        YRVPZUVIUWSWFWMAHYRVPUVBUWTUFUGIHUUBUURYOYGUVJUUCEUUBUUGWFUUFUWHUWEUBUW
+        OUVFUVHYSYGYPZYQYKYTUXAYPUUA $.
+
+      $d B i $.  $d P i $.  $d R i $.  $d S i $.  $d i ph $.
+      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
+         8-Nov-2026.) $)
+      rngunsnply1chr2lem2 $p |- ( ph -> G e. ( Unic1p ` ( R |`s S ) ) ) $=
+        ( vi cress co crg wcel cmn1 cfv cuc1p csubrg eqid subrgring syl cin cv1
+        c2 cmgp cmg cvsca cascl cplusg csg ply1ring ringgrpd mgpbas ringmgp cn0
+        cmnd 2nn0 a1i subrgvr1cl mulgnn0cld csca cbs ply1lmod wceq subrgbas cvv
+        clmod ovex ply1sca fveq2i eqtrdi eleqtrd lmodvscld ressasclcl grpsubcld
+        ax-mp grpcld eqeltrid cpl1 c0g wne cco1 cur cps1 ressply1bas2 crngringd
+        elin2d rngunsnply1chr2lem1 eqeltrdi deg1nn0clb biimpar syl21anc fveq12d
+        coe1subfv syl31anc subrgvr1 syl2anc oveq2d fveq2d fveq1d syl3anc eqtr3d
+        wa c1 eqtr4d cc0 oveq12d 3eqtrd eqeltrrd lmodvs1 subrg1 oveq1d subrg1cl
+        3eqtr4d coe1tmfv1 coe1addfv wss grpmndd csubg subrgsubg subg0cl subrgss
+        ress0g 1nn0 1ne2 coe1tmfv2 mulg1 3eqtr2rd cv cmpt coe1scl simpr eqnetrd
+        cif 2ne0 neneqd iffalsed adantr fvexd fvmptd ressplusg grpidcld grplidd
+        oveqd subgsub ringidcld grpsubid1 3eqtr2d syl3anbrc elind ressply1mon1p
+        cgrp ismon1p eleqtrrd mon1puc1p ) AHIVCVDZVEVFZOUWHVGVHZVFOUWHVIVHZVFAI
+        HVJVHZVFZUWIUGIHUWHUWHVKZVLVMZAOKHVGVHZVNUWJAKUWPOAOVPHVOVHZEVQVHZVRVHZ
+        VDZBUWQEVSVHZVDZCEVTVHZVHZEWAVHZVDZEWBVHZVDZKUSAKEUXGUWTUXFUCUXGVKZAEAU
+        WIEVEVFZUWOEUWHUBWCVMZWDZAKUWSUWRVPUWQKEUWRUWRVKZUCWEZUWSVKZAUXJUWRWHVF
+        UXKEUWRUXMWFVMZVPWGVFZAWIWJZAKHIEUWHUWQUWQVKZUGUWNUBUCWKZWLZAKUXEEUXBUX
+        DUCUXEVKZUXLABUXAEWMVHZUYCWNVHZKEUWQUCUYCVKZUXAVKZUYDVKAUWIEWSVFZUWOEUW
+        HUBWOVMZABIUYDUNAIUWHWNVHZUYDAUWMIUYIWPUGIHUWHUWNWQVMZUWHUYCWNUWHWRVFUW
+        HUYCWPHIVCWTEUWHWRUBXAXHZXBXCXDUXTXEZAUXCKIHUWHECUBUWNUXCVKZUCUEUGUOXFZ
+        XIZXGXJZAOHXKVHZWNVHZVFZOUYQXLVHZXMZODVHZOXNVHZVHZHXOVHZWPOUWPVFAUWHXPV
+        HZWNVHZUYROAOKVUGUYRVNUYPAKVUGHUYQIEUWHUYRVUFUYQVKZUWNUBUCUGVUFVKVUGVKU
+        YRVKZXQXDXSZAHVEVFZUYSVUBWGVFZVUAAHUEXRZVUJAVUBVPWGABCDEFGHIJKLMNOPQRST
+        UAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAXTZWIYAVUKUYSYOVUAVULUYRDUYQH
+        OUYTUQVUHUYTVKZVUIYBYCYDAVUDVPUXHXNVHZVHZVPUWTXNVHZVHZVPUXFXNVHVHZUWHWB
+        VHZVDZVUEAVUBVPVUCVUPVUCVUPWPAOUXHXNUSXBWJVUNYEAUWIUWTKVFUXFKVFUXQVUQVV
+        BWPUWOUYAUYOUXRKUWHUWTUXFUXGVVAVPEUBUCUXIVVAVKZYFYGAVVBVUEHXLVHZVVAVDZV
+        UEVVDHWBVHZVDZVUEAVUSVUEVUTVVDVVAAVPVUEVPUWHVOVHZUWSVDZUXAVDZXNVHZVHZVU
+        SVUEAVPVVKVURAVVJUWTXNAUYCXOVHZVVIUXAVDZVVIVVJUWTAUYGVVIKVFVVNVVIWPUYHA
+        KUWSUWRVPVVHUXNUXOUXPUXRAUWQVVHKAHIUWHUWQUXSUGUWNYHZUXTUUAZWLUXAVVMUYCK
+        EVVIUCUYEUYFVVMVKUUBYIAVUEVVMVVIUXAAVUEUWHXOVHZVVMAUWMVUEVVQWPUGIHUWHVU
+        EUWNVUEVKZUUCVMUWHUYCXOUYKXBXCUUDAUWQVVHVPUWSVVOYJUUFYKYLAUWIVUEUYIVFUX
+        QVVLVUEWPUWOAVUEIUYIAUWMVUEIVFZUGIHVUEVVRUUEVMZUYJXDUXRVUEVPEUWHUXAUWSU
+        YIUWRVVHUWHXLVHZVWAVKZUYIVKZUBVVHVKZUYFUXMUXOUUGYMYNAVUTVPUXBXNVHZVHZVP
+        UXDXNVHZVHZUWHWAVHZVDZVVDVVDVWIVDZVVDAUWIUXBKVFUXDKVFUXQVUTVWJWPUWOUYLU
+        YNUXRKVWIUXEUWHUXBUXDVPEUBUCUYBVWIVKUUHYGAVWFVVDVWHVVDVWIAVVDVWAVPBYPVV
+        HUWSVDZUXAVDZXNVHZVHVWFAHWHVFVVDIVFZIRUUIZVVDVWAWPZAHAHVUMWDZUUJAIHUUKV
+        HVFZVWOAUWMVWSUGIHUULVMZIHVVDVVDVKZUUMVMZAUWMVWPUGIRHUAUUNVMIRHUWHVVDUW
+        NUAVXAUUOYMZABYPEUWHUXAUWSVPUYIUWRVVHVWAVWBVWCUBVWDUYFUXMUXOUWOABIUYIUN
+        UYJXDYPWGVFAUUPWJUXRYPVPXMAUUQWJUURAVPVWNVWEAVWMUXBXNAVWLUWQBUXAAVWLVVH
+        UWQAVVHKVFVWLVVHWPVVPKUWSUWRVVHUXNUXOUUSVMVVOYQYJYKYLUUTAVBVPVBUVAZYRWP
+        ZCVWAUVFZVVDWGVWGWRAUWICUYIVFVWGVBWGVXFUVBWPUWOACIUYIUOUYJXDVBUXCEUWHUY
+        ICVWAUBUYMVWCVWBUVCYIAVXDVPWPZYOZVXFVWAVVDVXHVXECVWAVXHVXDYRVXHVXDVPYRA
+        VXGUVDVPYRXMVXHUVGWJUVEUVHUVIAVWQVXGVXCUVJYQUXRAHXLUVKUVLYSAVVDVVDFVDVW
+        KVVDAFVWIVVDVVDAUWMFVWIWPUGIFHUWHUWLUWNUKUVMVMUVPARFHVVDVVDUAUKVXAVWRAR
+        HVVDUAVXAVWRUVNUVOYNYTYSAVWSVVSVWOVVGVVEWPVWTVVTVXBIHUWHVVFVVAVUEVVDVVF
+        VKZUWNVVCUVQYMAHUWDVFVUERVFVVGVUEWPVWRARHVUEUAVVRVUMUVRRHVVFVUEVVDUAVXA
+        VXIUVSYIUVTYTUYRDUYQHVUEOUWPUYTVUHVUIVUOUQUWPVKZVVRUWEUWAUWBAKHUYQIEUWH
+        UWPUWJVUHUWNUBUCUGVXJUWJVKZUWCUWFUWKUWHUWJOUWKVKVXKUWGYI $.
+
+      $d .^ x $.  $d B i p $.  $d B i x $.  $d F x $.  $d N p $.  $d P i $.
+      $d P p $.  $d P x $.  $d Q i $.  $d Q p $.  $d Q x $.  $d R i $.
+      $d R p $.  $d R x $.  $d S a b $.  $d S i $.  $d S p $.  $d S x $.
+      $d U i $.  $d U p $.  $d U x $.  $d V p $.  $d X i $.  $d X p $.
+      $d X x $.  $d i ph $.  $d ph x $.
+      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
+         8-Nov-2026.) $)
+      rngunsnply1chr2lem3 $p |- ( ph -> ( ( D ` H ) <_ 1
+                                /\ ( ( Q ` H ) ` X ) = ( ( Q ` F ) ` X ) ) ) $=
+        ( cfv c1 cle wbr wceq cress cdg1 fveq2i eqid crg cuc1p csubrg subrgring
+        co wcel syl rngunsnply1chr2lem2 r1pcl syl3anc ressdeg1 eqtrid cn0 caddc
+        cmnf wa clt simpr 1nn0 a1i r1pdeglt adantr c2 1p1e2 rngunsnply1chr2lem1
+        uc1pcl eqtr3d eqtr4id breqtrrd nn0leltp1 biimpar syl21anc cxr 1xr mnfle
+        ax-mp eqbrtrdi csn cun wo deg1cl cvv fvex elunsn sylib mpjaodan eqbrtrd
+        wb cq1p cmulr cplusg c0g ply1ring evls1addd cv1 cmgp fveq1i mgpbas cmnd
+        csg ringmgp mulgnn0cld cbs fveq2d fveq1d 3eqtrd eqtrd oveq12d evls1fvcl
+        oveq2d q1pcl ringcld evls1muld cmg cvsca cascl 2nn0 subrgvr1cl ringgrpd
+        csca ply1lmod subrgbas ovex ply1sca eqtrdi eleqtrd lmodvscld ressasclcl
+        clmod grpcld evls1subd evls1expd cid subrgvr1 evls1var fvresi evls1vsca
+        cres evls1scafv cgrp crnggrpd crngringd eqeltrrd w3a grpsubeq0 syl31anc
+        ringrzd oveq1d grplidd r1pid 3eqtr4rd jca ) APDVBZVCVDVESPGVBZVBZSNGVBZ
+        VBZVFAUWCNOLVOZHIVGVOZVHVBZVBZVCVDAUWCUWHDVBUWKPUWHDUTVIAKDUWHHIEUWIUWI
+        VJZUQUBUCAUWIVKVPZNKVPZOUWIVLVBZVPZUWHKVPZAIHVMVBVPZUWMUGIHUWIUWLVNVQZV
+        AABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAVRZKUWOE
+        UWILNOURUBUCUWOVJZVSVTZUGWAWBAUWKWCVPZUWKVCVDVEZUWKWEVFZAUXCWFZUXCVCWCV
+        PZUWKVCVCWDVOZWGVEZUXDAUXCWHUXGUXFWIWJUXFUWKOUWJVBZUXHWGAUWKUXJWGVEZUXC
+        AUWMUWNUWPUXKUWSVAUWTKUWOUWJEUWILNOURUBUCUXAUWJVJZWKVTWLAUXHUXJVFUXCAUX
+        HWMUXJWNAODVBUXJWMAKDOHIEUWIUWLUQUBUCAUWPOKVPUWTKUWOEUWIOUBUCUXAWPVQZUG
+        WAABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAWOWQWRW
+        LWSUXCUXGWFUXDUXIUWKVCWTXAXBAUXEWFUWKWEVCVDAUXEWHVCXCVPWEVCVDVEXDVCXEXF
+        XGAUWKWCWEXHXIVPZUXCUXEXJZAUWQUXNUXBKUWJEUWIUWHUXLUBUCXKVQUWKXLVPUXNUXO
+        XRUWHUWJXMUWKWCWEXLXNXFXOXPXQASNOUWIXSVBZVOZOEXTVBZVOZUWHEYAVBZVOZGVBZV
+        BZSUWHGVBZVBZUWGUWEAUYCSUXSGVBVBZUYEFVOHYBVBZUYEFVOUYEAKSFUXTGIHUWIRUXS
+        UWHEUDUAUBUWLUCUXTVJZUKUEUGAKEUXRUXQOUCUXRVJZAUWMEVKVPZUWSEUWIUBYCVQZAU
+        WMUWNUWPUXQKVPUWSVAUWTKUWOEUXPUWINOUXPVJZUBUCUXAUUAVTZUXMUUBUXBUHYDAUYF
+        UYGUYEFAUYFSUXQGVBVBZSOGVBZVBZJVOUYNUYGJVOUYGAKSGIHJUXRUWIRUXQOEUDUAUBU
+        WLUCUYIULUEUGUYMUXMUHUUCAUYPUYGUYNJAUYPSWMHYEVBZEYFVBZUUDVBZVOZBUYQEUUE
+        VBZVOZCEUUFVBZVBZUXTVOZEYJVBZVOZGVBZVBZSUYTGVBVBZSVUEGVBVBZHYJVBZVOZUYG
+        UYPVUIVFASUYOVUHOVUGGUSVIYGWJAKSVUFGIHUWIRUYTVULVUEEUDUAUBUWLUCVUFVJVUL
+        VJZUEUGAKUYSUYRWMUYQKEUYRUYRVJZUCYHUYSVJZAUYJUYRYIVPUYKEUYRVUOYKVQWMWCV
+        PAUUGWJZAKHIEUWIUYQUYQVJZUGUWLUBUCUUHZYLAKUXTEVUBVUDUCUYHAEUYKUUIABVUAE
+        UUJVBZVUTYMVBZKEUYQUCVUTVJVUAVJZVVAVJAUWMEUUSVPUWSEUWIUBUUKVQABIVVAUNAI
+        UWIYMVBZVVAAUWRIVVCVFUGIHUWIUWLUULVQUWIVUTYMUWIXLVPUWIVUTVFHIVGUUMEUWIX
+        LUBUUNXFVIUUOUUPVUSUUQZAVUCKIHUWIECUBUWLVUCVJZUCUEUGUOUURZUUTUHUVAAVUMW
+        MSMVOZBSJVOZCFVOZVULVOZUYGAVUJVVGVUKVVIVULAVUJWMSUYQGVBZVBZMVOVVGAKSGIH
+        UWIMRUYQUYSWMEUDUAUBUWLUCUEUGVUPUMVUQVUSUHUVBAVVLSWMMAVVLSUWIYEVBZGVBZV
+        BSUVCRUVHZVBZSASVVKVVNAUYQVVMGAHIUWIUYQVURUGUWLUVDYNYOASVVNVVOARGIHUWIV
+        VMUDVVMVJUWLUAUEUGUVEYOASRVPVVPSVFUHRSUVFVQYPZYTYQAVUKSVUBGVBVBZSVUDGVB
+        VBZFVOVVIAKSFUXTGIHUWIRVUBVUDEUDUAUBUWLUCUYHUKUEUGVVDVVFUHYDAVVRVVHVVSC
+        FAVVRBVVLJVOVVHABKSGIHJVUAUWIRUYQEUDUAUBUWLUCVVBULUEUGUNVUSUHUVGAVVLSBJ
+        VVQYTYQAVUCRSGIHUWIECUDUBUWLUAVVEUEUGUOUHUVIYRYQYRAHUVJVPZVVGRVPZVVIRVP
+        ZVVGVVIVFZVVJUYGVFZAHUEUVKZARMHYFVBZWMSRHVWFVWFVJZUAYHUMAHVKVPVWFYIVPAH
+        UEUVLZHVWFVWGYKVQVUQUHYLZAVVGVVIRUPVWIUVMUPVVTVWAVWBUVNVWDVWCRHVULVVGVV
+        IUYGUAUYGVJZVUNUVOXAUVPYQYPYTARHJUYNUYGUAULVWJVWHAREHIKUXQGSUDUBUAUCUEU
+        GUHUYMYSUVQYPUVRARFHUYEUYGUAUKVWJVWEAREHIKUWHGSUDUBUAUCUEUGUHUXBYSUVSYP
+        ASUWFUYBANUYAGAUWMUWNUWPNUYAVFUWSVAUWTKUWOEUXTUXPUWIUXRLNOUBUCUXAUYLURU
+        YIUYHUVTVTYNYOUWEUYEVFASUWDUYDPUWHGUTVIYGWJUWAUWB $.
+    $}
+
+    $d .+ a b p $.  $d .^ x $.  $d .x. a b p $.  $d A a b $.  $d B a b p $.
+    $d B i p x $.  $d N p $.  $d P a b p $.  $d P i p x $.  $d Q i $.
+    $d Q p $.  $d Q x $.  $d R a b p $.  $d R i p x $.  $d S a b p $.
+    $d S i p x $.  $d U i $.  $d U p $.  $d U x $.  $d V i $.  $d V p $.
+    $d V x $.  $d X a b p $.  $d X i p x $.  $d Y a b p $.  $d i ph $.
+    $d p ph $.  $d ph x $.
+    $( When adjoining an element ` X ` with characteristic polynomial of degree
+       2 to a subring ` S ` , the elements ` Y ` of the generated subring can
+       be written as a linear form.  (Contributed by Thierry Arnoux,
+       8-Nov-2026.) $)
+    rngunsnply1chr2 $p |- ( ph -> E. a e. S E. b e. S Y = ( ( a .x. X ) .+ b )
+       ) $=
+      ( vp cv cfv wceq co wrex wcel wa c1 cv1 cmgp cmg cvsca cascl cplusg cress
+      csg cr1p cco1 cc0 oveq1 oveq1d eqeq2d oveq2 cbs cn0 crg cuc1p csubrg eqid
+      c2 subrgring syl adantr simpr cdg1 ccrg csn cun rngunsnply1chr2lem2 r1pcl
+      cnzr syl3anc coe1fvalcl sylancl subrgbas eleqtrrd cle rngunsnply1chr2lem3
+      1nn0 wbr simprd simpld evls1degle1 3eqtr2d 2rspcedvdw rngunsnply1 r19.29a
+      0nn0 mpbid ) AONUNUOZFUPUPZUQZOPUOZNIURZQUOZEURZUQZQHUSPHUSUNJAXNJUTZVAZX
+      PVAZYAOVBXNWDGVCUPZDVDUPVEUPURBYEDVFUPURCDVGUPUPDVHUPURDVJUPURZGHVIURZVKU
+      PZURZVLUPZUPZNIURZXSEURZUQOYLVMYJUPZEURZUQPQYKYNHHXQYKUQZXTYMOYPXRYLXSEXQ
+      YKNIVNVOVPXSYNUQYMYOOXSYNYLEVQVPYCYKHUTXPYCYKYGVRUPZHYCYIJUTZVBVSUTYKYQUT
+      YCYGVTUTZYBYFYGWAUPZUTYRAYSYBAHGWBUPUTZYSUDHGYGYGWCZWEWFWGAYBWHZYCBCGWIUP
+      ZDEFGHIJYHKXNYFYILMNORSTUAAGWJUTYBUBWGZAGWOUTYBUCWGZAUUAYBUDWGZANMUTYBUEW
+      GZAOHNWKWLLUPUTZYBUFWGZUGUHUIUJABHUTYBUKWGZACHUTYBULWGZAWDNKURBNIURCEURUQ
+      YBUMWGZUUDWCZYHWCZYFWCZYIWCZUUCWMJYTDYGYHXNYFUUOSTYTWCWNWPZXCYJJDYGYIYQVB
+      YJWCZTSYQWCZWQWRYCUUAHYQUQUUGHGYGUUBWSWFZWTWGYCYNHUTXPYCYNYQHYCYRVMVSUTYN
+      YQUTUURXLYJJDYGYIYQVMUUSTSUUTWQWRUVAWTWGYDOXONYIFUPUPZYOYCXPWHYCUVBXOUQZX
+      PYCYIUUDUPVBXAXDZUVCYCBCUUDDEFGHIJYHKXNYFYILMNORSTUAUUEUUFUUGUUHUUJUGUHUI
+      UJUUKUULUUMUUNUUOUUPUUQUUCXBZXEWGYCUVBYOUQXPYCYKYNYJUUDDEFGHIJYIMNSUARTUI
+      UHUUSUUNYKWCYNWCUUEUUGUURYCUVDUVCUVEXFUUHXGWGXHXIAUUIXPUNJUSUFAMDFGHJLONU
+      NRSTUAUBUDUEUGXJXMXK $.
   $}
 
 
@@ -391808,172 +393354,6 @@ $)
       VTVTUVQUWCVQSUVJUXTUYAYQUXFUYIUWCUUHUUAXGUUBYTVTWMWN $.
   $}
 
-  $( Property of an ` N ` -th root of unity.  (Contributed by Mario Carneiro,
-     23-Apr-2015.) $)
-  root1id $p |- ( N e. NN -> ( ( -u 1 ^c ( 2 / N ) ) ^ N ) = 1 ) $=
-    ( cn wcel c1 cneg c2 cdiv co cmul ccxp cexp cc neg1cn a1i 2re nndivre recnd
-    cr mpan wceq nnnn0 cxpmul2d 2cnd nncn nnne0 divcan1d oveq2d cn0 2nn0 cxpexp
-    mp2an ax-1cn sqneg ax-mp sq1 3eqtri eqtrdi eqtr3d ) ABCZDEZFAGHZAIHZJHZUTVA
-    JHAKHDUSUTVAAUTLCZUSMNUSVAFRCUSVARCOFAPSQAUAUBUSVCUTFJHZDUSVBFUTJUSFAUSUCAU
-    DAUEUFUGVEUTFKHZDFKHZDVDFUHCVEVFTMUIUTFUJUKDLCVFVGTULDUMUNUOUPUQUR $.
-
-  $( The only powers of an ` N ` -th root of unity that equal ` 1 ` are the
-     multiples of ` N ` .  In other words, ` -u 1 ^c ( 2 / N ) ` has order
-     ` N ` in the multiplicative group of nonzero complex numbers.  (In fact,
-     these and their powers are the only elements of finite order in the
-     complex numbers.)  (Contributed by Mario Carneiro, 28-Apr-2016.) $)
-  root1eq1 $p |- ( ( N e. NN /\ K e. ZZ ) ->
-      ( ( ( -u 1 ^c ( 2 / N ) ) ^ K ) = 1 <-> N || K ) ) $=
-    ( wcel cz c1 c2 cdiv co cexp wceq ci cpi cmul ce cfv cc ax-icn picn a1i 2cn
-    cn wa cneg cdvds wbr cr 2re simpl nndivre sylancr recnd mulcli mulcld efexp
-    ccxp sylancom zcn adantl nncn adantr cc0 nnne0 div32d oveq1d divcld mulassd
-    wne 3eqtr3d fveq2d clog neg1cn neg1ne0 cxpefd oveq2i fveq2i eqtrdi 3eqtr4rd
-    logm1 eqeq1d wb mulcl sylancl efeq1 syl mul12i 2ne0 ine0 pire pipos mulne0i
-    gt0ne0ii divcan4d eqtrid eleq1d nnz simpr dvdsval2 syl3anc bitr4d 3bitrd )
-    BUACZADCZUBZEUCZFBGHZUOHZAIHZEJABGHZFKLMHZMHZMHZNOZEJZXKKFLMHMHZGHZDCZBAUDU
-    EZXCXGXLEXCAXEXIMHZMHZNOZXRNOZAIHZXLXGXAXBXRPCXTYBJXCXEXIXCXEXCFUFCXAXEUFCU
-    GXAXBUHFBUIUJUKZXIPCXCKLQRULZSZUMXRAUNUPXCXKXSNXCXHFMHZXIMHAXEMHZXIMHXKXSXC
-    YFYGXIMXCABFXBAPCXAAUQURZXABPCXBBUSUTZFPCXCTSZXABVAVGZXBBVBUTZVCVDXCXHFXIXC
-    ABYHYIYLVEZYJYEVFXCAXEXIYHYCYEVFVHVIXCXFYAAIXCXFXEXDVJOZMHZNOYAXCXDXEXDPCXC
-    VKSXDVAVGXCVLSYCVMYOXRNYNXIXEMVRVNVOVPVDVQVSXCXKPCZXMXPVTXCXHPCXJPCZYPYMFXI
-    TYDULZXHXJWAWBXKWCWDXCXPXHDCZXQXCXOXHDXCXOXKXJGHXHXNXJXKGKFLQTRWEVNXCXHXJYM
-    YQXCYRSXJVAVGXCFXITYDWFKLQRWGLWHWIWKWJWJSWLWMWNXCBDCZYKXBXQYSVTXAYTXBBWOUTY
-    LXAXBWPBAWQWRWSWT $.
-
-  $( Within the ` N ` -th roots of unity, the conjugate of the ` K ` -th root
-     is the ` N - K ` -th root.  (Contributed by Mario Carneiro,
-     23-Apr-2015.) $)
-  root1cj $p |- ( ( N e. NN /\ K e. ZZ ) ->
-      ( * ` ( ( -u 1 ^c ( 2 / N ) ) ^ K ) ) =
-            ( ( -u 1 ^c ( 2 / N ) ) ^ ( N - K ) ) ) $=
-    ( wcel cz c1 c2 cdiv co ccxp cexp cfv cc neg1cn sylancr cc0 wne wceq oveq1d
-    cr cabs cn wa cneg cmin ccj 2re simpl nndivre recnd cxpcl a1i neg1ne0 simpr
-    cxpne0d nnz expsubd root1id expclzd expne0d syl2anc absexpz syl3anc abscxp2
-    adantr recval ax-1cn absnegi abs1 eqtri oveq1i eqtrdi 1cxpd 1exp adantl sq1
-    eqtrd 3eqtrd oveq2d cjcld div1d 3eqtrrd ) BUACZADCZUBZEUCZFBGHZIHZBAUDHJHWG
-    BJHZWGAJHZGHEWIGHZWIUEKZWDWGBAWDWELCZWFLCWGLCZMWDWFWDFSCWBWFSCZUFWBWCUGFBUH
-    NZUIZWEWFUJNZWDWEWFWLWDMUKWEOPWDULUKWPUNZWBWCUMZWBBDCWCBUOVDUPWDWHEWIGWBWHE
-    QWCBUQVDRWDWJWKWITKZFJHZGHZWKEGHWKWDWILCWIOPWJXBQWDWGAWQWRWSURZWDWGAWQWRWSU
-    SWIVEUTWDXAEWKGWDXAEFJHEWDWTEFJWDWTWGTKZAJHZEAJHZEWDWMWGOPWCWTXEQWQWRWSWGAV
-    AVBWDXDEAJWDXDEWFIHZEWDXDWETKZWFIHZXGWDWLWNXDXIQMWOWEWFVCNXHEWFIXHETKEEVFVG
-    VHVIVJVKWDWFWPVLVPRWCXFEQWBAVMVNVQRVOVKVRWDWKWDWIXCVSVTVQWA $.
-
-  ${
-    $d m n A $.  $d m n B $.  $d m n N $.
-    $( Solve an equation involving an ` N ` -th power.  The expression
-       ` -u 1 ^c ( 2 / N ) = exp ( 2 _pi _i / N ) ` is a way to write the
-       primitive ` N ` -th root of unity with the smallest positive argument.
-       (Contributed by Mario Carneiro, 23-Apr-2015.) $)
-    cxpeq $p |- ( ( A e. CC /\ N e. NN /\ B e. CC ) -> ( ( A ^ N ) = B <->
-      E. n e. ( 0 ... ( N - 1 ) ) A = ( ( B ^c ( 1 / N ) ) x.
-        ( ( -u 1 ^c ( 2 / N ) ) ^ n ) ) ) ) $=
-      ( cc wcel cexp co wceq c1 cdiv ccxp c2 cmul cc0 cfv syl adantr oveq1d ce
-      vm cn w3a cneg cv cmin cfz wrex wi wa cuz simpl2 nnm1nn0 eleqtrdi eluzfz1
-      cn0 nn0uz neg1cn 2re simp2 nndivre sylancr recnd cxpcl 0nn0 expcl sylancl
-      cr mul02d simprl simprr 0expd 3eqtr3d wne nncn nnne0 reccl recne0 syl2anc
-      0cxpd eqtrd 3eqtr4rd oveq2 oveq2d rspceeqv expr ci cpi caddc simpl1 simpr
-      clog cz nnzd explog syl3anc eqcomd wb logcld mulcld nnnn0d expcld expne0d
-      nncnd eflogeq mpbid ax-icn 2cn picn mulcli zcn adantl mulcl addcld nnne0d
-      ad2antrr divmuld fveq2 reccld efadd divdird divrec2d div23d mul12i oveq1i
-      cmo eqtrid mul32d 3eqtrd oveq12d cxpefd neg1ne0 cxpcld nn0cnd 1exp eqeq1d
-      a1i rexlimdva oveq1 expmuld fveq2d cxpmul2zd oveq2i fveq2i eqtrdi cxpne0d
-      logm1 expclzd zmodcld nn0zd expsubd crp zre nnrpd moddifz syl2an2 expmulz
-      syl22anc subcld root1id eqtr3d diveq1d 3eqtr4d eflog eqeq12d zmodfz eqcom
-      divcan2d 3eqtr3rd bitrid rspcev ex sylbid syl5 sylbird mpd eqeq2d rexbidv
-      syl5ibcom pm2.61dane simp3 nnrecre elfznn0 syl2an mulexpd cxproot mulcomd
-      3ad2ant2 elfzelz mulridd syl5ibrcom impbid ) AEFZDUBFZBEFZUCZADGHZBIZABJD
-      KHZLHZJUDZMDKHZLHZCUEZGHZNHZIZCODJUFHZUGHZUHZUWPUWRUXJUIAOUWPAOIZUWRUXJUW
-      PUXKUWRUJZUJZOUXIFZAUWTUXCOGHZNHZIUXJUXMUXHOUKPZFUXNUXMUXHUPUXQUXMUWNUXHU
-      PFUWMUWNUWOUXLULZDUMQUQUNOUXHUOQUXMOUXONHOUXPAUXMUXOUXMUXCEFZOUPFUXOEFUWP
-      UXSUXLUWPUXAEFZUXBEFZUXSURUWPUXBUWPMVHFUWNUXBVHFUSUWMUWNUWOUTZMDVAVBVCZUX
-      AUXBVDVBZRVEUXCOVFVGVIUXMUWTOUXONUXMUWTOUWSLHZOUXMBOUWSLUXMUWQODGHBOUXMAO
-      DGUWPUXKUWRVJZSUWPUXKUWRVKUXMDUXRVLVMSUXMUWNUYEOIZUXRUWNDEFZDOVNZUYGDVODV
-      PUYHUYIUJUWSDVQDVRVTVSQWASUYFWBCOUXIUXFUXPAUXDOIUXEUXOUWTNUXDOUXCGWCWDWEV
-      SWFUWPAOVNZUJZAUWQUWSLHZUXENHZIZCUXIUHZUWRUXJUYKDAWLPZNHZUWQWLPZWGMWHNHZN
-      HZUAUEZNHZWIHZIZUAWMUHZUYOUYKUYQTPZUWQIZVUEUYKUWQVUFUYKUWMUYJDWMFZUWQVUFI
-      UWMUWNUWOUYJWJZUWPUYJWKZUYKDUWMUWNUWOUYJULZWNZADWOWPWQUYKUYQEFUWQEFZUWQOV
-      NZVUGVUEWRUYKDUYPUWPUYHUYJUWPDUYBXDRZUYKAVUIVUJWSZWTUYKADVUIUYKDVUKXAXBZU
-      YKADVUIVUJVULXCZUYQUWQUAXEWPXFUYKVUDUYOUAWMUYKVUAWMFZUJZVUDVUCDKHZUYPIZUY
-      OVUTVUCDUYPVUTUYRVUBUYKUYREFVUSUYKUWQVUQVURWSRZVUTUYTEFZVUAEFZVUBEFWGUYSX
-      GMWHXHXIXJXJZVUSVVEUYKVUAXKXLZUYTVUAXMVBZXNUYKUYHVUSVUORZUYKUYPEFVUSVUPRU
-      WPUYIUYJVUSUWPDUYBXOXPZXQVVBVVATPZUYPTPZIZVUTUYOVVAUYPTXRVUTVVMUYLUXCVUAD
-      YFHZGHZNHZAIZUYOVUTVVKVVPVVLAVUTUWSUYRNHZUXBVUANHZWGWHNHZNHZWIHZTPZVVRTPZ
-      VWATPZNHZVVKVVPVUTVVREFVWAEFZVWCVWFIVUTUWSUYRVUTDVVIVVJXSZVVCWTVUTVVSEFVV
-      TEFZVWGVUTUXBVUAUWPUYAUYJVUSUYCXPZVVGWTZWGWHXGXIXJZVVSVVTXMVGVVRVWAXTVSVU
-      TVVAVWBTVUTVVAUYRDKHZVUBDKHZWIHVWBVUTUYRVUBDVVCVVHVVIVVJYAVUTVWMVVRVWNVWA
-      WIVUTUYRDVVCVVIVVJYBVUTVWNUYTDKHZVUANHUXBVVTNHZVUANHVWAVUTUYTVUADVVDVUTVV
-      FYQVVGVVIVVJYCVUTVWOVWPVUANVUTVWOMVVTNHZDKHVWPUYTVWQDKWGMWHXGXHXIYDYEVUTM
-      VVTDMEFVUTXHYQVWIVUTVWLYQZVVIVVJYCYGSVUTUXBVVTVUAVWJVWRVVGYHYIYJWAUUAVUTU
-      YLVWDVVOVWENVUTUWQUWSUYKVUMVUSVUQRUYKVUNVUSVURRVWHYKVUTUXAVVSLHZUXCVUAGHZ
-      VWEVVOVUTUXAUXBVUAUXTVUTURYQZUXAOVNZVUTYLYQZVWJUYKVUSWKZUUBVUTVWSVVSUXAWL
-      PZNHZTPVWEVUTUXAVVSVXAVXCVWKYKVXFVWATVXEVVTVVSNUUGUUCUUDUUEVUTVWTVVOVUTUX
-      CVUAVUTUXAUXBVXAVWJYMZUWPUXCOVNZUYJVUSUWPUXAUXBUXTUWPURYQVXBUWPYLYQUYCUUF
-      XPZVXDUUHVUTUXCVVNVXGVUTVUADVXDUYKUWNVUSVUKRZUUIZXBVUTUXCVVNVXGVXIVUTVVNV
-      XKUUJZXCVUTUXCVUAVVNUFHZGHZVWTVVOKHJVUTUXCVUAVVNVXGVXIVXLVXDUUKVUTUXCDVXM
-      DKHZNHZGHZUXCDGHZVXOGHZVXNJVUTUXSVXHVUHVXOWMFZVXQVXSIVXGVXIVUTDVXJWNVUSVU
-      AVHFUYKDUULFVXTVUAUUMVUTDVXJUUNVUADUUOUUPZUXCDVXOUUQUURVUTVXPVXMUXCGVUTVX
-      MDVUTVUAVVNVVGVUTVVNVXKYNUUSVVIVVJUVHWDVUTVXSJVXOGHZJVUTVXRJVXOGVUTUWNVXR
-      JIZVXJDUUTZQSVUTVXTVYBJIVYAVXOYOQWAVMUVAUVBUVIYJUVCUYKVVLAIZVUSUYKUWMUYJV
-      YEVUIVUJAUVDVSRUVEVUTVVNUXIFZVVQUYOUIVUTVUSUWNVYFVXDVXJVUADUVFVSVYFVVQUYO
-      UYNVVQCVVNUXIUYNUYMAIUXDVVNIZVVQAUYMUVGVYGUYMVVPAVYGUXEVVOUYLNUXDVVNUXCGW
-      CWDYPUVJUVKUVLQUVMUVNUVOYRUVPUWRUYNUXGCUXIUWRUYMUXFAUWRUYLUWTUXENUWQBUWSL
-      YSSUVQUVRUVSUVTUWPUXGUWRCUXIUWPUXDUXIFZUJZUWRUXGUXFDGHZBIVYIVYJUWTDGHZUXE
-      DGHZNHBJNHBVYIUWTUXEDUWPUWTEFVYHUWPBUWSUWMUWNUWOUWAZUWPUWSUWNUWMUWSVHFUWO
-      DUWBUWHVCYMRUWPUXSUXDUPFZUXEEFVYHUYDUXDUXHUWCZUXCUXDVFUWDVYIDUWPUWNVYHUYB
-      RZXAZUWEVYIVYKBVYLJNVYIUWOUWNVYKBIUWPUWOVYHVYMRZVYPBDUWFVSVYIVYLVXRUXDGHZ
-      JUXDGHZJVYIUXCUXDDNHZGHUXCDUXDNHZGHVYLVYSVYIWUAWUBUXCGVYIUXDDVYIUXDVYHVYN
-      UWPVYOXLZYNVYIDVYPXDUWGWDVYIUXCUXDDUWPUXSVYHUYDRZVYQWUCYTVYIUXCDUXDWUDWUC
-      VYQYTVMVYIVXRJUXDGVYIUWNVYCVYPVYDQSVYIUXDWMFZVYTJIVYHWUEUWPUXDOUXHUWIXLUX
-      DYOQYIYJVYIBVYRUWJYIUXGUWQVYJBAUXFDGYSYPUWKYRUWL $.
-  $}
-
-  $( If the ` N ` -th root of an integer ` A ` is rational, that root must be
-     an integer.  Generalization of ~ zsqrtelqelz to positive integer roots.
-     (Contributed by Steven Nguyen, 6-Apr-2023.) $)
-  zrtelqelz $p |- ( ( A e. ZZ /\ N e. NN /\ ( A ^c ( 1 / N ) ) e. QQ ) ->
-                    ( A ^c ( 1 / N ) ) e. ZZ ) $=
-    ( cz wcel cn c1 cdiv co ccxp cdenom cfv wceq 3ad2ant3 cexp 3ad2ant1 syl2anc
-    cq syl wb qden1elz w3a qdencl nnrpd crp 1rp a1i simp2 nnzd 1exp zcn cxproot
-    cc fveq2d zq ibir eqtrd cn0 simp3 nnnn0d denexp 3eqtr2rd exp11nnd mpbid ) A
-    CDZBEDZAFBGHIHZQDZUAZVFJKZFLZVFCDZVHVIFBVHVIVGVDVIEDVEVFUBMUCFUDDVHUEUFVDVE
-    VGUGZVHFBNHZFVFBNHZJKZVIBNHZVHBCDVMFLVHBVLUHBUIRVHVOAJKZFVHVNAJVHAULDZVEVNA
-    LVDVEVRVGAUJOVLABUKPUMVDVEVQFLZVGVDVSVDAQDVSVDSAUNATRUOOUPVHVGBUQDVOVPLVDVE
-    VGURVHBVLUSVFBUTPVAVBVGVDVJVKSVEVFTMVC $.
-
-  $( A positive integer root divides its integer.  (Contributed by Steven
-     Nguyen, 6-Apr-2023.) $)
-  zrtdvds $p |- ( ( A e. ZZ /\ N e. NN /\ ( A ^c ( 1 / N ) ) e. NN ) ->
-                    ( A ^c ( 1 / N ) ) || A ) $=
-    ( cz wcel cn c1 cdiv ccxp w3a cexp cdvds wbr nnz 3ad2ant3 iddvdsexp syl2anc
-    co simp2 cc wceq zcn 3ad2ant1 cxproot breqtrd ) ACDZBEDZAFBGQHQZEDZIZUGUGBJ
-    QZAKUIUGCDZUFUGUJKLUHUEUKUFUGMNUEUFUHRZUGBOPUIASDZUFUJATUEUFUMUHAUAUBULABUC
-    PUD $.
-
-  $( NB: With more infrastructure, the prime ` P ` in ~ rtprmirr could be
-     generalized to any positive integer ` A ` where ` N ` does not divide the
-     greatest common divisor of the exponents in the prime factorization of
-     ` A ` . $)
-  $( The root of a prime number is irrational.  (Contributed by Steven Nguyen,
-     6-Apr-2023.) $)
-  rtprmirr $p |- ( ( P e. Prime /\ N e. ( ZZ>= ` 2 ) ) ->
-                      ( P ^c ( 1 / N ) ) e. ( RR \ QQ ) ) $=
-    ( wcel c2 wa c1 co ccxp cn adantr cc0 adantl wbr wn clt w3a 3ad2ant1 3expia
-    3ad2ant2 mtod cprime cuz cfv cdiv cr prmnn nnred 0red nngt0d ltled eluzelre
-    cq wne eluz2n0 rereccld recxpcld cdvds wceq eluz2gt1 recgt1i syl2anc simprd
-    cz prmgt1 1red cxpltd mpbid nncnd cxp1d breqtrd ltned neneqd cxp0d eqbrtrrd
-    wi simpld gtned wo wb dvdsprime adantlr biimpd mtord nan mpbir prmz eluz2nn
-    simp3 zrtdvds syl3anc ancld nnrpd cxpgt0d elnnz imbitrrdi zrtelqelz eldifd
-    crp ) AUACZBDUBUCCZEZAFBUDGZHGZUEULXAAXBXAAWSAICWTAUFZJZUGZXAKAXAUHZXFXAAXE
-    UIUJXABWTBUECZWSDBUKZLWTBKUMZWSBUNZLUOZUPZXAXCULCZXCVCCZXAXOXCICZXAXPXPXCAU
-    QMZEZXAXRNVOXAXPEZXQNVOXSXQXCAURZXCFURZXAXTNXPXAXCAXAXCAXMXAXCAFHGZAOXAXBFO
-    MZXCYBOMWTYCWSWTKXBOMZYCWTXHFBOMYDYCEXIBUSBUTVAZVBLXAAXBFXFWSFAOMWTAVDJZXLX
-    AVEZVFVGXAAXAAXEVHZVIVJVKVLJXAYANXPXAXCFXAFXCYGXAAKHGZFXCOXAAYHVMXAYDYIXCOM
-    WTYDWSWTYDYCYEVPLXAAKXBXFYFXGXLVFVGVNVQVLJXSXQXTYAVRZWSXPXQYJVSWTAXCVTWAWBW
-    CXAXPXQWDWEXAXPXQWSWTXPXQWSWTXPPAVCCZBICZXPXQWSWTYKXPAWFZQWTWSYLXPBWGZSWSWT
-    XPWHABWIWJRWKTXAXOXOKXCOMZEXPXAXOYOWSWTXOYOWSWTXOPZAXBWSWTAWRCXOWSAXDWLQYPB
-    WTWSXHXOXISWTWSXJXOXKSUOWMRWKXCWNWOTWSWTXNXOWSWTXNPYKYLXNXOWSWTYKXNYMQWTWSY
-    LXNYNSWSWTXNWHABWPWJRTWQ $.
-
   ${
     $d x y A $.
     $( An upper bound on the logarithm.  (Contributed by Mario Carneiro,
@@ -392067,6 +393447,355 @@ $)
     KWOXFWJNZTCZXMWOXOXFWOWSWTXOXFUQXAXBWJURRUSWOXNXLTKBCWBWCXNXLOUTKAVDVAVBVEW
     BXJBCZWCXJDEZXMXKVFAVGWBWCXQWBADXJDAVHVIVNXMKXLLMZTCXPXQPZXKXLVJXSXRXJTXJUF
     VBVKVLVMAURVEVOVPVQWBWCWKXCCZXGXEWOWSWTXTXAXBWJUMRWKVRVSVTWLUNSWA $.
+
+  $( If the ` N ` -th root of an integer ` A ` is rational, that root must be
+     an integer.  Generalization of ~ zsqrtelqelz to positive integer roots.
+     (Contributed by Steven Nguyen, 6-Apr-2023.) $)
+  zrtelqelz $p |- ( ( A e. ZZ /\ N e. NN /\ ( A ^c ( 1 / N ) ) e. QQ ) ->
+                    ( A ^c ( 1 / N ) ) e. ZZ ) $=
+    ( cz wcel cn c1 cdiv co ccxp cdenom cfv wceq 3ad2ant3 cexp 3ad2ant1 syl2anc
+    cq syl wb qden1elz w3a qdencl nnrpd crp 1rp a1i simp2 nnzd 1exp zcn cxproot
+    cc fveq2d zq ibir eqtrd cn0 simp3 nnnn0d denexp 3eqtr2rd exp11nnd mpbid ) A
+    CDZBEDZAFBGHIHZQDZUAZVFJKZFLZVFCDZVHVIFBVHVIVGVDVIEDVEVFUBMUCFUDDVHUEUFVDVE
+    VGUGZVHFBNHZFVFBNHZJKZVIBNHZVHBCDVMFLVHBVLUHBUIRVHVOAJKZFVHVNAJVHAULDZVEVNA
+    LVDVEVRVGAUJOVLABUKPUMVDVEVQFLZVGVDVSVDAQDVSVDSAUNATRUOOUPVHVGBUQDVOVPLVDVE
+    VGURVHBVLUSVFBUTPVAVBVGVDVJVKSVEVFTMVC $.
+
+  $( A positive integer root divides its integer.  (Contributed by Steven
+     Nguyen, 6-Apr-2023.) $)
+  zrtdvds $p |- ( ( A e. ZZ /\ N e. NN /\ ( A ^c ( 1 / N ) ) e. NN ) ->
+                    ( A ^c ( 1 / N ) ) || A ) $=
+    ( cz wcel cn c1 cdiv ccxp w3a cexp cdvds wbr nnz 3ad2ant3 iddvdsexp syl2anc
+    co simp2 cc wceq zcn 3ad2ant1 cxproot breqtrd ) ACDZBEDZAFBGQHQZEDZIZUGUGBJ
+    QZAKUIUGCDZUFUGUJKLUHUEUKUFUGMNUEUFUHRZUGBOPUIASDZUFUJATUEUFUMUHAUAUBULABUC
+    PUD $.
+
+  $( NB: With more infrastructure, the prime ` P ` in ~ rtprmirr could be
+     generalized to any positive integer ` A ` where ` N ` does not divide the
+     greatest common divisor of the exponents in the prime factorization of
+     ` A ` . $)
+  $( The root of a prime number is irrational.  (Contributed by Steven Nguyen,
+     6-Apr-2023.) $)
+  rtprmirr $p |- ( ( P e. Prime /\ N e. ( ZZ>= ` 2 ) ) ->
+                      ( P ^c ( 1 / N ) ) e. ( RR \ QQ ) ) $=
+    ( wcel c2 wa c1 co ccxp cn adantr cc0 adantl wbr wn clt w3a 3ad2ant1 3expia
+    3ad2ant2 mtod cprime cuz cfv cdiv cr prmnn nnred 0red nngt0d ltled eluzelre
+    cq wne eluz2n0 rereccld recxpcld cdvds wceq eluz2gt1 recgt1i syl2anc simprd
+    cz prmgt1 1red cxpltd mpbid nncnd cxp1d breqtrd ltned neneqd cxp0d eqbrtrrd
+    wi simpld gtned wo wb dvdsprime adantlr biimpd mtord nan mpbir prmz eluz2nn
+    simp3 zrtdvds syl3anc ancld nnrpd cxpgt0d elnnz imbitrrdi zrtelqelz eldifd
+    crp ) AUACZBDUBUCCZEZAFBUDGZHGZUEULXAAXBXAAWSAICWTAUFZJZUGZXAKAXAUHZXFXAAXE
+    UIUJXABWTBUECZWSDBUKZLWTBKUMZWSBUNZLUOZUPZXAXCULCZXCVCCZXAXOXCICZXAXPXPXCAU
+    QMZEZXAXRNVOXAXPEZXQNVOXSXQXCAURZXCFURZXAXTNXPXAXCAXAXCAXMXAXCAFHGZAOXAXBFO
+    MZXCYBOMWTYCWSWTKXBOMZYCWTXHFBOMYDYCEXIBUSBUTVAZVBLXAAXBFXFWSFAOMWTAVDJZXLX
+    AVEZVFVGXAAXAAXEVHZVIVJVKVLJXAYANXPXAXCFXAFXCYGXAAKHGZFXCOXAAYHVMXAYDYIXCOM
+    WTYDWSWTYDYCYEVPLXAAKXBXFYFXGXLVFVGVNVQVLJXSXQXTYAVRZWSXPXQYJVSWTAXCVTWAWBW
+    CXAXPXQWDWEXAXPXQWSWTXPXQWSWTXPPAVCCZBICZXPXQWSWTYKXPAWFZQWTWSYLXPBWGZSWSWT
+    XPWHABWIWJRWKTXAXOXOKXCOMZEXPXAXOYOWSWTXOYOWSWTXOPZAXBWSWTAWRCXOWSAXDWLQYPB
+    WTWSXHXOXISWTWSXJXOXKSUOWMRWKXCWNWOTWSWTXNXOWSWTXNPYKYLXNXOWSWTYKXNYMQWTWSY
+    LXNYNSWSWTXNWHABWPWJRTWQ $.
+
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Basic ` N ` -th root of unity
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( Property of an ` N ` -th root of unity.  (Contributed by Mario Carneiro,
+     23-Apr-2015.) $)
+  root1id $p |- ( N e. NN -> ( ( -u 1 ^c ( 2 / N ) ) ^ N ) = 1 ) $=
+    ( cn wcel c1 cneg c2 cdiv co cmul ccxp cexp cc neg1cn a1i 2re nndivre recnd
+    cr mpan wceq nnnn0 cxpmul2d 2cnd nncn nnne0 divcan1d oveq2d cn0 2nn0 cxpexp
+    mp2an ax-1cn sqneg ax-mp sq1 3eqtri eqtrdi eqtr3d ) ABCZDEZFAGHZAIHZJHZUTVA
+    JHAKHDUSUTVAAUTLCZUSMNUSVAFRCUSVARCOFAPSQAUAUBUSVCUTFJHZDUSVBFUTJUSFAUSUCAU
+    DAUEUFUGVEUTFKHZDFKHZDVDFUHCVEVFTMUIUTFUJUKDLCVFVGTULDUMUNUOUPUQUR $.
+
+  $( The only powers of an ` N ` -th root of unity that equal ` 1 ` are the
+     multiples of ` N ` .  In other words, ` -u 1 ^c ( 2 / N ) ` has order
+     ` N ` in the multiplicative group of nonzero complex numbers.  (In fact,
+     these and their powers are the only elements of finite order in the
+     complex numbers.)  (Contributed by Mario Carneiro, 28-Apr-2016.) $)
+  root1eq1 $p |- ( ( N e. NN /\ K e. ZZ ) ->
+      ( ( ( -u 1 ^c ( 2 / N ) ) ^ K ) = 1 <-> N || K ) ) $=
+    ( wcel cz c1 c2 cdiv co cexp wceq ci cpi cmul ce cfv cc ax-icn picn a1i 2cn
+    cn wa cneg cdvds wbr cr 2re simpl nndivre sylancr recnd mulcli mulcld efexp
+    ccxp sylancom zcn adantl nncn adantr cc0 nnne0 div32d oveq1d divcld mulassd
+    wne 3eqtr3d fveq2d clog neg1cn neg1ne0 cxpefd oveq2i fveq2i eqtrdi 3eqtr4rd
+    logm1 eqeq1d wb mulcl sylancl efeq1 syl mul12i 2ne0 ine0 pire pipos mulne0i
+    gt0ne0ii divcan4d eqtrid eleq1d nnz simpr dvdsval2 syl3anc bitr4d 3bitrd )
+    BUACZADCZUBZEUCZFBGHZUOHZAIHZEJABGHZFKLMHZMHZMHZNOZEJZXKKFLMHMHZGHZDCZBAUDU
+    EZXCXGXLEXCAXEXIMHZMHZNOZXRNOZAIHZXLXGXAXBXRPCXTYBJXCXEXIXCXEXCFUFCXAXEUFCU
+    GXAXBUHFBUIUJUKZXIPCXCKLQRULZSZUMXRAUNUPXCXKXSNXCXHFMHZXIMHAXEMHZXIMHXKXSXC
+    YFYGXIMXCABFXBAPCXAAUQURZXABPCXBBUSUTZFPCXCTSZXABVAVGZXBBVBUTZVCVDXCXHFXIXC
+    ABYHYIYLVEZYJYEVFXCAXEXIYHYCYEVFVHVIXCXFYAAIXCXFXEXDVJOZMHZNOYAXCXDXEXDPCXC
+    VKSXDVAVGXCVLSYCVMYOXRNYNXIXEMVRVNVOVPVDVQVSXCXKPCZXMXPVTXCXHPCXJPCZYPYMFXI
+    TYDULZXHXJWAWBXKWCWDXCXPXHDCZXQXCXOXHDXCXOXKXJGHXHXNXJXKGKFLQTRWEVNXCXHXJYM
+    YQXCYRSXJVAVGXCFXITYDWFKLQRWGLWHWIWKWJWJSWLWMWNXCBDCZYKXBXQYSVTXAYTXBBWOUTY
+    LXAXBWPBAWQWRWSWT $.
+
+  $( Within the ` N ` -th roots of unity, the conjugate of the ` K ` -th root
+     is the ` N - K ` -th root.  (Contributed by Mario Carneiro,
+     23-Apr-2015.) $)
+  root1cj $p |- ( ( N e. NN /\ K e. ZZ ) ->
+      ( * ` ( ( -u 1 ^c ( 2 / N ) ) ^ K ) ) =
+            ( ( -u 1 ^c ( 2 / N ) ) ^ ( N - K ) ) ) $=
+    ( wcel cz c1 c2 cdiv co ccxp cexp cfv cc neg1cn sylancr cc0 wne wceq oveq1d
+    cr cabs cn wa cneg cmin ccj 2re simpl nndivre recnd cxpcl a1i neg1ne0 simpr
+    cxpne0d nnz expsubd root1id expclzd expne0d syl2anc absexpz syl3anc abscxp2
+    adantr recval ax-1cn absnegi abs1 eqtri oveq1i eqtrdi 1cxpd 1exp adantl sq1
+    eqtrd 3eqtrd oveq2d cjcld div1d 3eqtrrd ) BUACZADCZUBZEUCZFBGHZIHZBAUDHJHWG
+    BJHZWGAJHZGHEWIGHZWIUEKZWDWGBAWDWELCZWFLCWGLCZMWDWFWDFSCWBWFSCZUFWBWCUGFBUH
+    NZUIZWEWFUJNZWDWEWFWLWDMUKWEOPWDULUKWPUNZWBWCUMZWBBDCWCBUOVDUPWDWHEWIGWBWHE
+    QWCBUQVDRWDWJWKWITKZFJHZGHZWKEGHWKWDWILCWIOPWJXBQWDWGAWQWRWSURZWDWGAWQWRWSU
+    SWIVEUTWDXAEWKGWDXAEFJHEWDWTEFJWDWTWGTKZAJHZEAJHZEWDWMWGOPWCWTXEQWQWRWSWGAV
+    AVBWDXDEAJWDXDEWFIHZEWDXDWETKZWFIHZXGWDWLWNXDXIQMWOWEWFVCNXHEWFIXHETKEEVFVG
+    VHVIVJVKWDWFWPVLVPRWCXFEQWBAVMVNVQRVOVKVRWDWKWDWIXCVSVTVQWA $.
+
+  ${
+    $d m n A $.  $d m n B $.  $d m n N $.
+    $( Solve an equation involving an ` N ` -th power.  The expression
+       ` -u 1 ^c ( 2 / N ) = exp ( 2 _pi _i / N ) ` is a way to write the
+       primitive ` N ` -th root of unity with the smallest positive argument,
+       see also ~ bruval2 .  (Contributed by Mario Carneiro, 23-Apr-2015.) $)
+    cxpeq $p |- ( ( A e. CC /\ N e. NN /\ B e. CC ) -> ( ( A ^ N ) = B <->
+      E. n e. ( 0 ... ( N - 1 ) ) A = ( ( B ^c ( 1 / N ) ) x.
+        ( ( -u 1 ^c ( 2 / N ) ) ^ n ) ) ) ) $=
+      ( cc wcel cexp co wceq c1 cdiv ccxp c2 cmul cc0 cfv syl adantr oveq1d ce
+      vm cn w3a cneg cv cmin cfz wrex wi wa cuz simpl2 nnm1nn0 eleqtrdi eluzfz1
+      cn0 nn0uz neg1cn 2re simp2 nndivre sylancr recnd cxpcl 0nn0 expcl sylancl
+      cr mul02d simprl simprr 0expd 3eqtr3d wne nncn nnne0 reccl recne0 syl2anc
+      0cxpd eqtrd 3eqtr4rd oveq2 oveq2d rspceeqv expr ci cpi caddc simpl1 simpr
+      clog cz nnzd explog syl3anc eqcomd wb logcld mulcld nnnn0d expcld expne0d
+      nncnd eflogeq mpbid ax-icn 2cn picn mulcli zcn adantl mulcl addcld nnne0d
+      ad2antrr divmuld fveq2 reccld efadd divdird divrec2d div23d mul12i oveq1i
+      cmo eqtrid mul32d 3eqtrd oveq12d cxpefd neg1ne0 cxpcld nn0cnd 1exp eqeq1d
+      a1i rexlimdva oveq1 expmuld fveq2d cxpmul2zd oveq2i fveq2i eqtrdi cxpne0d
+      logm1 expclzd zmodcld nn0zd expsubd crp zre nnrpd moddifz syl2an2 expmulz
+      syl22anc subcld root1id eqtr3d diveq1d 3eqtr4d eflog eqeq12d zmodfz eqcom
+      divcan2d 3eqtr3rd bitrid rspcev ex sylbid syl5 sylbird mpd eqeq2d rexbidv
+      syl5ibcom pm2.61dane simp3 nnrecre elfznn0 syl2an mulexpd cxproot mulcomd
+      3ad2ant2 elfzelz mulridd syl5ibrcom impbid ) AEFZDUBFZBEFZUCZADGHZBIZABJD
+      KHZLHZJUDZMDKHZLHZCUEZGHZNHZIZCODJUFHZUGHZUHZUWPUWRUXJUIAOUWPAOIZUWRUXJUW
+      PUXKUWRUJZUJZOUXIFZAUWTUXCOGHZNHZIUXJUXMUXHOUKPZFUXNUXMUXHUPUXQUXMUWNUXHU
+      PFUWMUWNUWOUXLULZDUMQUQUNOUXHUOQUXMOUXONHOUXPAUXMUXOUXMUXCEFZOUPFUXOEFUWP
+      UXSUXLUWPUXAEFZUXBEFZUXSURUWPUXBUWPMVHFUWNUXBVHFUSUWMUWNUWOUTZMDVAVBVCZUX
+      AUXBVDVBZRVEUXCOVFVGVIUXMUWTOUXONUXMUWTOUWSLHZOUXMBOUWSLUXMUWQODGHBOUXMAO
+      DGUWPUXKUWRVJZSUWPUXKUWRVKUXMDUXRVLVMSUXMUWNUYEOIZUXRUWNDEFZDOVNZUYGDVODV
+      PUYHUYIUJUWSDVQDVRVTVSQWASUYFWBCOUXIUXFUXPAUXDOIUXEUXOUWTNUXDOUXCGWCWDWEV
+      SWFUWPAOVNZUJZAUWQUWSLHZUXENHZIZCUXIUHZUWRUXJUYKDAWLPZNHZUWQWLPZWGMWHNHZN
+      HZUAUEZNHZWIHZIZUAWMUHZUYOUYKUYQTPZUWQIZVUEUYKUWQVUFUYKUWMUYJDWMFZUWQVUFI
+      UWMUWNUWOUYJWJZUWPUYJWKZUYKDUWMUWNUWOUYJULZWNZADWOWPWQUYKUYQEFUWQEFZUWQOV
+      NZVUGVUEWRUYKDUYPUWPUYHUYJUWPDUYBXDRZUYKAVUIVUJWSZWTUYKADVUIUYKDVUKXAXBZU
+      YKADVUIVUJVULXCZUYQUWQUAXEWPXFUYKVUDUYOUAWMUYKVUAWMFZUJZVUDVUCDKHZUYPIZUY
+      OVUTVUCDUYPVUTUYRVUBUYKUYREFVUSUYKUWQVUQVURWSRZVUTUYTEFZVUAEFZVUBEFWGUYSX
+      GMWHXHXIXJXJZVUSVVEUYKVUAXKXLZUYTVUAXMVBZXNUYKUYHVUSVUORZUYKUYPEFVUSVUPRU
+      WPUYIUYJVUSUWPDUYBXOXPZXQVVBVVATPZUYPTPZIZVUTUYOVVAUYPTXRVUTVVMUYLUXCVUAD
+      YFHZGHZNHZAIZUYOVUTVVKVVPVVLAVUTUWSUYRNHZUXBVUANHZWGWHNHZNHZWIHZTPZVVRTPZ
+      VWATPZNHZVVKVVPVUTVVREFVWAEFZVWCVWFIVUTUWSUYRVUTDVVIVVJXSZVVCWTVUTVVSEFVV
+      TEFZVWGVUTUXBVUAUWPUYAUYJVUSUYCXPZVVGWTZWGWHXGXIXJZVVSVVTXMVGVVRVWAXTVSVU
+      TVVAVWBTVUTVVAUYRDKHZVUBDKHZWIHVWBVUTUYRVUBDVVCVVHVVIVVJYAVUTVWMVVRVWNVWA
+      WIVUTUYRDVVCVVIVVJYBVUTVWNUYTDKHZVUANHUXBVVTNHZVUANHVWAVUTUYTVUADVVDVUTVV
+      FYQVVGVVIVVJYCVUTVWOVWPVUANVUTVWOMVVTNHZDKHVWPUYTVWQDKWGMWHXGXHXIYDYEVUTM
+      VVTDMEFVUTXHYQVWIVUTVWLYQZVVIVVJYCYGSVUTUXBVVTVUAVWJVWRVVGYHYIYJWAUUAVUTU
+      YLVWDVVOVWENVUTUWQUWSUYKVUMVUSVUQRUYKVUNVUSVURRVWHYKVUTUXAVVSLHZUXCVUAGHZ
+      VWEVVOVUTUXAUXBVUAUXTVUTURYQZUXAOVNZVUTYLYQZVWJUYKVUSWKZUUBVUTVWSVVSUXAWL
+      PZNHZTPVWEVUTUXAVVSVXAVXCVWKYKVXFVWATVXEVVTVVSNUUGUUCUUDUUEVUTVWTVVOVUTUX
+      CVUAVUTUXAUXBVXAVWJYMZUWPUXCOVNZUYJVUSUWPUXAUXBUXTUWPURYQVXBUWPYLYQUYCUUF
+      XPZVXDUUHVUTUXCVVNVXGVUTVUADVXDUYKUWNVUSVUKRZUUIZXBVUTUXCVVNVXGVXIVUTVVNV
+      XKUUJZXCVUTUXCVUAVVNUFHZGHZVWTVVOKHJVUTUXCVUAVVNVXGVXIVXLVXDUUKVUTUXCDVXM
+      DKHZNHZGHZUXCDGHZVXOGHZVXNJVUTUXSVXHVUHVXOWMFZVXQVXSIVXGVXIVUTDVXJWNVUSVU
+      AVHFUYKDUULFVXTVUAUUMVUTDVXJUUNVUADUUOUUPZUXCDVXOUUQUURVUTVXPVXMUXCGVUTVX
+      MDVUTVUAVVNVVGVUTVVNVXKYNUUSVVIVVJUVHWDVUTVXSJVXOGHZJVUTVXRJVXOGVUTUWNVXR
+      JIZVXJDUUTZQSVUTVXTVYBJIVYAVXOYOQWAVMUVAUVBUVIYJUVCUYKVVLAIZVUSUYKUWMUYJV
+      YEVUIVUJAUVDVSRUVEVUTVVNUXIFZVVQUYOUIVUTVUSUWNVYFVXDVXJVUADUVFVSVYFVVQUYO
+      UYNVVQCVVNUXIUYNUYMAIUXDVVNIZVVQAUYMUVGVYGUYMVVPAVYGUXEVVOUYLNUXDVVNUXCGW
+      CWDYPUVJUVKUVLQUVMUVNUVOYRUVPUWRUYNUXGCUXIUWRUYMUXFAUWRUYLUWTUXENUWQBUWSL
+      YSSUVQUVRUVSUVTUWPUXGUWRCUXIUWPUXDUXIFZUJZUWRUXGUXFDGHZBIVYIVYJUWTDGHZUXE
+      DGHZNHBJNHBVYIUWTUXEDUWPUWTEFVYHUWPBUWSUWMUWNUWOUWAZUWPUWSUWNUWMUWSVHFUWO
+      DUWBUWHVCYMRUWPUXSUXDUPFZUXEEFVYHUYDUXDUXHUWCZUXCUXDVFUWDVYIDUWPUWNVYHUYB
+      RZXAZUWEVYIVYKBVYLJNVYIUWOUWNVYKBIUWPUWOVYHVYMRZVYPBDUWFVSVYIVYLVXRUXDGHZ
+      JUXDGHZJVYIUXCUXDDNHZGHUXCDUXDNHZGHVYLVYSVYIWUAWUBUXCGVYIUXDDVYIUXDVYHVYN
+      UWPVYOXLZYNVYIDVYPXDUWGWDVYIUXCUXDDUWPUXSVYHUYDRZVYQWUCYTVYIUXCDUXDWUDWUC
+      VYQYTVMVYIVXRJUXDGVYIUWNVYCVYPVYDQSVYIUXDWMFZVYTJIVYHWUEUWPUXDOUXHUWIXLUX
+      DYOQYIYJVYIBVYRUWJYIUXGUWQVYJBAUXFDGYSYPUWKYRUWL $.
+  $}
+
+  $c bRoU $.
+
+  $( Extend class notation with the mapping yielding the basic ` N ` -th root
+     of unity. $)
+  cbru $a class bRoU $.
+
+  $( Define the mapping yielding the basic ` N ` -th root of unity.  In
+     ~ cxpeq , this is called "the primitive ` N ` -th root of unity with the
+     smallest positive argument".  (Contributed by AV, 24-Oct-2026.) $)
+  df-bru $a |- bRoU = ( n e. NN
+                        |-> ( exp ` ( ( 2 x. ( _pi x. _i ) ) / n ) ) ) $.
+
+  ${
+    $d N n $.
+    $( The basic ` N ` -th root of unity.  (Contributed by AV, 24-Oct-2026.) $)
+    bruval $p |- ( N e. NN
+                -> ( bRoU ` N ) = ( exp ` ( ( 2 x. ( _pi x. _i ) ) / N ) ) ) $=
+      ( vn c2 cpi ci cmul co cv cdiv ce cfv cbru wceq oveq2 fveq2d df-bru fvmpt
+      cn fvex ) BACDEFGFGZBHZIGZJKTAIGZJKRLUAAMUBUCJUAATINOBPUCJSQ $.
+  $}
+
+  $( The basic ` N ` -th root of unity is a complex number.  (Contributed by
+     AV, 24-Oct-2026.) $)
+  brucn $p |- ( N e. NN -> ( bRoU ` N ) e. CC ) $=
+    ( cn wcel cbru cfv c2 cpi ci cmul co cdiv bruval 2cn picn ax-icn mulcli a1i
+    ce cc nncn nnne0 divcld efcld eqeltrd ) ABCZADEFGHIJZIJZAKJZRESALUEUHUEUGAU
+    GSCUEFUFMGHNOPPQATAUAUBUCUD $.
+
+  $( An alternate way to express the basic ` N ` -th root of unity, see
+     ~ cxpeq .  (Contributed by AV, 24-Oct-2026.) $)
+  bruval2 $p |- ( N e. NN -> ( bRoU ` N ) = ( -u 1 ^c ( 2 / N ) ) ) $=
+    ( cn wcel c2 cpi ci cmul co cdiv ce cfv cneg clog cbru ccxp a1i picn ax-icn
+    c1 cc 2cn mulcli nncn nnne0 div23d logm1 mulcomi eqtr2i oveq2d eqtrd fveq2d
+    wceq bruval neg1cn cc0 wne neg1ne0 divcld cxpefd 3eqtr4d ) ABCZDEFGHZGHAIHZ
+    JKDAIHZSLZMKZGHZJKANKVEVDOHVAVCVGJVAVCVDVBGHVGVADVBADTCVAUAPZVBTCVAEFQRUBPA
+    UCZAUDZUEVAVBVFVDGVBVFULVAVFFEGHVBUFFERQUGUHPUIUJUKAUMVAVEVDVETCVAUNPVEUOUP
+    VAUQPVADAVHVIVJURUSUT $.
+
+  $( An alternate way to express the basic ` N ` -th root of unity.
+     (Contributed by AV, 24-Oct-2026.) $)
+  bruval3 $p |- ( N e. NN -> ( bRoU ` N ) = ( ( cos ` ( ( 2 x. _pi ) / N ) )
+                              + ( _i x. ( sin ` ( ( 2 x. _pi ) / N ) ) ) ) ) $=
+    ( cn wcel cbru cfv c2 cpi ci cmul co cdiv ce ccos csin wceq picn ax-icn a1i
+    cc 3eqtrd caddc bruval mulcomi oveq2d 2cnd mul12d eqtrd oveq1d 2picn div23d
+    nncn nnne0 div32d fveq2d divcld efival syl ) ABCZADEFGHIJZIJZAKJZLEHFGIJZAK
+    JZIJZLEZVCMEHVCNEIJUAJZAUBURVAVDLURVAHVBIJZAKJHAKJVBIJVDURUTVGAKURUTFHGIJZI
+    JVGURUSVHFIUSVHOURGHPQUCRUDURFHGURUEHSCURQRZGSCURPRUFUGUHURHVBAVIVBSCURUIRZ
+    AUKZAULZUJURHAVBVIVKVJVLUMTUNURVCSCVEVFOURVBAVJVKVLUOVCUPUQT $.
+
+  $( The ` N ` -th power of the basic ` N ` -th root of unity is 1.
+     (Contributed by AV, 24-Oct-2026.) $)
+  bruvalexp $p |- ( N e. NN -> ( ( bRoU ` N ) ^ N ) = 1 ) $=
+    ( cn wcel cbru cfv cexp co c1 cneg cdiv ccxp bruval2 oveq1d root1id eqtrd
+    c2 ) ABCZADEZAFGHIPAJGKGZAFGHQRSAFALMANO $.
+
+  $( The basic (and only) 1st root of unity is 1.  (Contributed by AV,
+     24-Oct-2026.) $)
+  bru1 $p |- ( bRoU ` 1 ) = 1 $=
+    ( c1 cbru cfv cneg c2 cdiv co ccxp cn wcel wceq 1nn bruval2 ax-mp 2cn div1i
+    oveq2i cexp cc eqtri cc0 wne cz neg1cn neg1ne0 2z cxpexpz mp3an neg1sqe1 )
+    ABCZADZEAFGZHGZAAIJUJUMKLAMNUMUKEHGZAULEUKHEOPQUNUKERGZAUKSJUKUAUBEUCJUNUOK
+    UDUEUFUKEUGUHUITTT $.
+
+  $( The basic 2nd root of unity is ` -u 1 ` .  (Contributed by AV,
+     24-Oct-2026.) $)
+  bru2 $p |- ( bRoU ` 2 ) = -u 1 $=
+    ( c2 cbru cfv c1 cneg cdiv co ccxp cn wcel 2nn bruval2 ax-mp 2div2e1 oveq2i
+    wceq cc neg1cn cxp1 3eqtri ) ABCZDEZAAFGZHGZUBDHGZUBAIJUAUDPKALMUCDUBHNOUBQ
+    JUEUBPRUBSMT $.
+
+  $( The basic 4th root of unity is ` _i ` .  (Contributed by AV,
+     27-Oct-2026.) $)
+  bru4 $p |- ( bRoU ` 4 ) = _i $=
+    ( c1 cneg c2 c4 cdiv co ccxp csqrt cbru ci cmul 2t1e2 2t2e4 oveq12i cc wcel
+    cfv wceq 2cnne0 ax-mp cc0 wne wa ax-1cn divcan5 mp3an eqtr3i oveq2i cxpsqrt
+    neg1cn eqtri cn 4nn bruval2 sqrtm1 3eqtr4i ) ABZCDEFZGFZUQHQZDIQZJUSUQACEFZ
+    GFZUTURVBUQGCAKFZCCKFZEFZURVBVDCVEDELMNAOPCOPCUAUBUCZVGVFVBRUDSSACCUEUFUGUH
+    UQOPVCUTRUJUQUITUKDULPVAUSRUMDUNTUOUP $.
+
+  ${
+    bru3eq.w $e |- W = ( bRoU ` 3 ) $.
+    $( An alternate way to express the basic 3rd root of unity (called "basic
+       cube root of unity" in the following).  (Contributed by AV,
+       24-Oct-2026.) $)
+    bru3val $p |- W = ( ( -u 1 + ( _i x. ( sqrt ` 3 ) ) ) / 2 ) $=
+      ( c3 cfv c2 cpi cmul co cdiv ccos ci csin caddc wceq 2cn 2ne0 oveq2i cmin
+      c1 3eqtri cbru cneg csqrt cn wcel 3nn bruval3 ax-mp ax-icn 3pos sqrtpclii
+      3re recni divassi neg1cn mulcli divdiri cexp picn 3cn fveq2i divcli cos2t
+      3ne0 cc sincos3rdpi simpri oveq1i sqrecii eqtri sqvali ax-1cn c4 cc0 4ne0
+      2t2e4 eqnetri wne wa 2cnne0 divcan5 mp3an eqtr3i 2div2e1 eqcomi divsubdir
+      eqtr4i negsubdi2i 2m1e1 negeqi oveq12 divreci divcan2i oveq12i 3eqtr4ri
+      sin2t ) ACUADZEFGHCIHZJDZKWRLDZGHZMHZSUBZKCUCDZGHZMHEIHZBCUDUEWQXBNUFCUGU
+      HXCEIHZXEEIHZMHXGKXDEIHZGHZMHXFXBXHXJXGMKXDEUIXDCULUJUKUMZOPUNQXCXEEUOKXD
+      UIXKUPOPUQWSXGXAXJMWSEFCIHZGHZJDZESEEURHZIHZGHZSRHZXGWRXMJEFCOUSUTVDUNZVA
+      XNEXLJDZEURHZGHZSRHZXRXLVEUEZXNYCNFCUSUTVDVBZXLVCUHYBXQSRYAXPEGYASEIHZEUR
+      HXPXTYFEURXLLDZXINZXTYFNZVFVGVHEOPVIVJQVHVJXRYFSRHZSERHZEIHZXGXQYFSRXQESE
+      EGHZIHZGHZYFXPYNEGXOYMSIEOVKQQESGHYMIHZYOYFESYMOVLEEOOUPYMVMVNVPVOVQUNSVE
+      UEZEVEUEZEVNVRVSZYSYPYFNVLVTVTSEEWAWBWCVJVHYJYFEEIHZRHZYLSYTYFRYTSWDWEQYQ
+      YRYSYLUUANVLOVTSEEWFWBWGYKXCEIESRHZUBYKXCESOVLWHUUBSWIWJWCVHTTWTXIKGWTXML
+      DZEYGXTGHZGHZXIWRXMLXSVAYDUUCUUENYEXLWPUHUUEEXIYFGHZGHEXIEIHZGHXIUUDUUFEG
+      YHYIVSUUDUUFNVFYGXIXTYFGWKUHQUUFUUGEGUUGUUFXIEXDEXKOPVBZOPWLWEQXIEUUHOPWM
+      TTQWNWOT $.
+
+    $( The complex conjugate of the basic cube root of unity.  (Contributed by
+       AV, 24-Oct-2026.) $)
+    bru3cj $p |- ( * ` W ) = ( W ^ 2 ) $=
+      ( ccj cfv c1 cneg c2 c3 co cexp wcel wceq ax-mp eqtri fveq2i cc wa pm3.2i
+      3nn eqcomi cdiv ccxp cmin cbru cn bruval2 neg1cn 2cn 3cn 3ne0 divcli exp1
+      cxpcl cz 1z root1cj 3m1e2 oveq12i 3eqtri ) ACDEFZGHUAIZUBIZCDZVBHEUCIZJIZ
+      AGJIAVBCAHUDDZVBBHUEKZVFVBLSHUFMNZOVCVBEJIZCDZVEVBVICVIVBVBPKZVIVBLUTPKZV
+      APKZQVKVLVMUGGHUHUIUJUKRUTVAUMMVBULMTOVGEUNKZQVJVELVGVNSUOREHUPMNVBAVDGJA
+      VBVHTUQURUS $.
+
+    $( The square of the basic cube root of unity.  (Contributed by AV,
+       24-Oct-2026.) $)
+    bru3sq $p |- ( W ^ 2 ) = ( ( -u 1 / 2 )
+                               - ( _i x. ( ( sqrt ` 3 ) / 2 ) ) ) $=
+      ( ccj cfv c2 cexp co c1 cdiv ci c3 cmul caddc fveq2i ax-icn 2cn 2ne0 wcel
+      cr rehalfcli cneg csqrt cmin bru3cj bru3val neg1cn sqrtpclii recni mulcli
+      3pos divdiri divassi oveq2i eqtri wceq neg1rr cjreim mp2an 3eqtri eqtr3i
+      3re ) ACDZAEFGHUAZEIGZJKUBDZEIGZLGZUCGZABUDVBVCJVELGZMGEIGZCDVDVGMGZCDZVH
+      AVJCABUENVJVKCVJVDVIEIGZMGVKVCVIEUFJVEOVEKVAUJUGZUHZUIPQUKVMVGVDMJVEEOVOP
+      QULUMUNNVDSRVFSRVLVHUOVCUPTVEVNTVDVFUQURUSUT $.
+
+    $( The basic cube root of unity ` _om ` satisfies the equation
+       ` _om ^ 2 + _om + 1 = 0 ` .  (Contributed by AV, 24-Oct-2026.) $)
+    bru3eq $p |- ( ( ( W ^ 2 ) + W ) + 1 ) = 0 $=
+      ( c2 co caddc c1 cneg cdiv ci cmul cc0 oveq1i wcel ax-1cn 2cn 2ne0 oveq2i
+      cc eqtri ax-icn cexp c3 csqrt cfv cmin bru3sq bru3val oveq12i wceq divneg
+      mp3an halfcn mulneg2i 2thalfe1 negeqi neg1cn divcli 2timesi 3eqtr3ri 3pos
+      wne sqrtpclii recni mulcli divdiri divassi nppcan3 negsubdii 3eqtr4i neg0
+      3re 1m1e0 3eqtri ) ACUADZAEDZFEDFGZCHDZIUBUCUDZCHDZJDZUEDZVPIVRJDZEDCHDZE
+      DZFEDZFFUEDZGZKVOWDFEVNWAAWCEABUFABUGUHLVQVQEDZFEDVPFEDWEWGWHVPFECFCHDZGZ
+      JDZCVQJDVPWHWJVQCJFRMCRMCKVAWJVQUINOPFCUJUKQWKCWIJDZGVPCWIOULUMWLFUNUOSVQ
+      VPCUPOPUQZURUSLWDWHFEWDWAVQVTEDZEDZWHWCWNWAEWCVQWBCHDZEDWNVPWBCUPIVRTVRUB
+      VKUTVBVCZVDOPVEWPVTVQEIVRCTWQOPVFQSQVQRMZVTRMWRWOWHUIWMIVSTVRCWQOPUQVDWMV
+      QVTVQVGUKSLFFNNVHVIWGKGKWFKVLUOVJSVM $.
+
+    $( The square of the basic cube root of unity expressed by the basic cube
+       root of unity.  (Contributed by AV, 24-Oct-2026.) $)
+    bru3sqbru $p |- ( W ^ 2 ) = ( -u 1 - W ) $=
+      ( c2 cexp co c1 caddc cneg cmin cc0 wceq ax-1cn c3 cbru cfv cc wcel mp2an
+      cn 3nn brucn ax-mp eqeltri addcomi oveq2i sqcli addassi bru3eq 3eqtr2i wb
+      addcli addeq0 mpbi negdi2 eqtri ) ACDEZFAGEZHZFHAIEZUPUQGEZJKZUPURKZUTUPA
+      FGEZGEUPAGEFGEJUQVCUPGFALAMNOZPBMSQVDPQTMUAUBUCZUDUEUPAFAVEUFZVELUGABUHUI
+      UPPQUQPQVAVBUJVFFALVEUKUPUQULRUMFPQAPQURUSKLVEFAUNRUO $.
+
+    $( The square of the basic cube root of unity expressed by the basic cube
+       root of unity.  (Contributed by AV, 21-Nov-2026.) $)
+    bru3sqbru2 $p |- ( W ^ 2 ) = ( ( -u 1 x. W ) + -u 1 ) $=
+      ( c2 cexp co c1 cneg cmin caddc cmul bru3sqbru neg1cn c3 cbru cfv cc wcel
+      cn 3nn brucn eqeltri negsubi negcli mulm1i eqcomi oveq1i addcomli 3eqtr2i
+      ax-mp ) ACDEFGZAHEUJAGZIEUJAJEZUJIEZABKUJALAMNOZPBMRQUNPQSMTUIUAZUBUKUJUM
+      AUOUCLUKULUJIULUKAUOUDUEUFUGUH $.
+
+    $( The basic cubic root of unity plus its conjugate is minus 1.
+       (Contributed by AV, 27-Nov-2026.) $)
+    bru3cjadd $p |- ( W + ( * ` W ) ) = -u 1 $=
+      ( ccj caddc co c1 cneg cmin c2 cexp bru3cj bru3sqbru eqtri oveq2i c3 cbru
+      cfv cc cn wcel 3nn brucn ax-mp eqeltri neg1cn pncan3i ) AACQZDEAFGZAHEZDE
+      UHUGUIADUGAIJEUIABKABLMNAUHAOPQZRBOSTUJRTUAOUBUCUDUEUFM $.
+
+    $( The basic cubic root of unity multiplied by its conjugate is 1.
+       (Contributed by AV, 27-Nov-2026.) $)
+    bru3cjmul $p |- ( W x. ( * ` W ) ) = 1 $=
+      ( cfv cmul co c1 c2 c3 ccxp wcel wceq eqtri cexp oveq1i cc neg1cn 2cn 3cn
+      mp3an caddc ccj cneg cdiv cbru cn 3nn bruval2 bru3cj cn0 3ne0 divcli 2nn0
+      ax-mp cxpmul2 3eqtr4i oveq12i mulridi eqcomi 1p2e3 oveq2i ax-1cn divcan1i
+      adddii 3eqtr3i cc0 wa neg1ne0 pm3.2i mulcli cxpadd cz 2z cxpexpz neg1sqe1
+      wne ) AAUACZDEFUBZGHUCEZIEZVQVRGDEZIEZDEZFAVSVPWADAHUDCZVSBHUEJWCVSKUFHUG
+      UMLZAGMEVSGMEZVPWAAVSGMWDNABUHVQOJZVROJZGUIJWAWEKPGHQRUJUKZULVQVRGUNSUOUP
+      VQVRVTTEZIEZVQGIEZWBFWIGVQIWIVRFDEZVTTEZGVRWLVTTWLVRVRWHUQURNVRFGTEZDEVRH
+      DEWMGWNHVRDUSUTVRFGWHVAQVCGHQRUJVBVDLUTWFVQVEVOZVFWGVTOJWJWBKWFWOPVGVHWHV
+      RGWHQVIVQVRVTVJSWKVQGMEZFWFWOGVKJWKWPKPVGVLVQGVMSVNLVDL $.
+  $}
 
 
 $(
@@ -424797,6 +426526,36 @@ $)
   $}
 
   ${
+    $d A x $.
+    $( Left and right sets are disjoint.  (Contributed by Scott Fenton,
+       27-Nov-2026.) $)
+    lrdisj $p |- ( ( _Left ` A ) i^i ( _Right ` A ) ) = (/) $=
+      ( vx csur wcel cleft cfv cright cin c0 wceq cv clts wa cbday cold leftval
+      wbr crab rightval wn ineq12i inrab eqtri wral wi oldno sylan imnan ancoms
+      ltsasym sylib ralrimiva rabeq0 sylibr eqtrid cdm rightf fdmi eleq2i ndmfv
+      cpw sylnbir ineq2d in0 eqtrdi pm2.61i ) ACDZAEFZAGFZHZIJVGVJBKZALQZAVKLQZ
+      MZBANFZOFZRZIVJVLBVPRZVMBVPRZHVQVHVRVIVSBAPBASUAVLVMBVPUBUCVGVNTZBVPUDVQI
+      JVGVTBVPVKVPDZVGVTWAVGMVLVMTUEZVTWAVKCDVGWBVKVOUFVKAUJUGVLVMUHUKUIULVNBVP
+      UMUNUOVGTZVJVHIHIWCVIIVHVGAGUPZDVIIJWDCACCVAGUQURUSAGUTVBVCVHVDVEVF $.
+  $}
+
+  $( The difference of an old set and a left set is a right set.  (Contributed
+     by Scott Fenton, 27-Nov-2026.) $)
+  olddifl $p |- ( ( _Old ` ( bday ` A ) ) \ ( _Left ` A ) ) = ( _Right ` A ) $=
+    ( cleft cfv cright cun cdif cbday cold difundir lrold difeq1i c0 uneq1i 0un
+    difid cin wceq lrdisj ineqcomi disjdif2 ax-mp 3eqtri 3eqtr3i ) ABCZADCZEZUD
+    FUDUDFZUEUDFZEZAGCHCZUDFUEUDUEUDIUFUJUDAJKUILUHEUHUEUGLUHUDOMUHNUEUDPLQUHUE
+    QUDUELARSUEUDTUAUBUC $.
+
+  $( The difference of an old set and a right set is a left set.  (Contributed
+     by Scott Fenton, 27-Nov-2026.) $)
+  olddifr $p |- ( ( _Old ` ( bday ` A ) ) \ ( _Right ` A ) ) = ( _Left ` A ) $=
+    ( cleft cfv cright cun cdif cbday cold difundir lrold difeq1i c0 uneq2i un0
+    difid cin wceq lrdisj disjdif2 ax-mp 3eqtri 3eqtr3i ) ABCZADCZEZUDFUCUDFZUD
+    UDFZEZAGCHCZUDFUCUCUDUDIUEUIUDAJKUHUFLEUFUCUGLUFUDOMUFNUCUDPLQUFUCQARUCUDST
+    UAUB $.
+
+  ${
     $d A b $.  $d b y $.  $d X b $.  $d X y $.
     $( Lemma for ~ madebday .  If the inductive hypothesis of ~ madebday is
        satisfied, the converse of ~ oldbdayim holds.  (Contributed by Scott
@@ -425134,6 +426893,198 @@ $)
       ZVTDNOZVTUHUIVSHIACQGUJEVTDUKULJEDUMSAVJVQTZVRVJUNKQUOVPQUNACVPTWCUPVOJQU
       QAVOWAWBPJCQVKCRZVMWAVNWBWDVLVTENVKCURZUSWDVLVTDNWEUTVAGAWAWBHIVBVCQVPKCV
       DVEVJVQVFSVGVG $.
+  $}
+
+  ${
+    $d A x $.  $d X x $.  $d ph x $.
+    noapprox.1 $e |- ( ph -> A e. No ) $.
+    noapprox.2 $e |- ( ph -> X e. ( bday ` A ) ) $.
+
+    ${
+      nogtapprox.3 $e |- ( ph -> ( A |` X ) <s A ) $.
+      $( An "approximation" to a surreal ` A ` is its restriction to an ordinal
+         less than its birthday.  If ` A ` is greater than a restriction of
+         ` A ` , then its sign at the restriction's domain is positive.
+         (Contributed by Scott Fenton, 27-Nov-2026.) $)
+      nogtapprox $p |- ( ph -> ( A ` X ) = 2o ) $=
+        ( vx cfv wne con0 c2o wcel wss c0 wn wceq syl c1o wa cop cres crab cint
+        cbday word bdayon onordi ordelon sylancr cdm eloni ordirr resdmss sseli
+        cv nsyl ndmfv cpr nosgnn0 wi wf csur elno3 sylib simpld bdayval eleqtrd
+        ffvelcdmd eleq1a mtoi neqned eqnetrd fveq2 neeq12d sylanbrc intss1 wral
+        elrab wb ontri1 sylan con2bid fvres biimtrrdi necon1ad ralrimiva sylibr
+        ssintrab eqssd fveq2d eqtrd 1n0 necomi a1i neneqd intnanrd ctp wbr clts
+        w3o noreson syl2anc ltsval2 mpbid fvex brtp ecase33d simprd eqtr3d ) AG
+        UOZBCUAZHZXJBHZIZGJUBZUCZBHZCBHZKAXPCBAXPCACXOLZXPCMACJLZCXKHZXRIZXSABU
+        DHZUECYCLXTYCBUFUGEYCCUHUIZAYANXRACXKUJZLZOYANPACCLZYFACUEZYGOAXTYHYDCU
+        KQCULQYECCBCUMUNUPCXKUQQZANXRANXRPZNRKURZLZUSAXRYKLYJYLUTABUJZYKCBAYMYK
+        BVAZYMJLZABVBLZYNYOSDBVCVDVEACYCYMEAYPYCYMPDBVFQVGVHXRYKNVIQVJVKVLXNYBG
+        CJXJCPXLYAXMXRXJCXKVMXJCBVMVNVRVOCXOVPQAXNCXJMZUTZGJVQCXPMAYRGJAXJJLZSZ
+        YQXLXMYTYQOXJCLZXLXMPYTYQUUAAXTYSYQUUAOVSYDCXJVTWAWBXJCBWCWDWEWFXNGCJWH
+        WGWIZWJAXPXKHZNPZXQKPZAUUCRPZXQNPZSZUUFUUESZUUDUUESZAUUFUUGAUUCRAUUCNRA
+        UUCYANAXPCXKUUBWJYIWKNRIARNWLWMWNVLWOZWPAUUFUUEUUKWPAUUCXQRNTRKTNKTWQWR
+        ZUUHUUIUUJWTAXKBWSWRZUULFAXKVBLZYPUUMUULVSAYPXTUUNDYDBCXAXBDXKBGXCXBXDR
+        NRKNKUUCXQXPXKXEXPBXEXFVDXGXHXI $.
+    $}
+
+    ${
+      noltapprox.3 $e |- ( ph -> A <s ( A |` X ) ) $.
+      $( If ` A ` is less-than an approximation to ` A ` at ` X ` , then the
+         sign of ` A ` at ` X ` is negative.  (Contributed by Scott Fenton,
+         27-Nov-2026.) $)
+      noltapprox $p |- ( ph -> ( A ` X ) = 1o ) $=
+        ( vx cfv wne con0 c1o wcel wss wceq c0 c2o wa syl wn cop cres crab cint
+        cv fveq2 neeq12d cbday bdayon onordi ordelon sylancr cpr nosgnn0 cdm wf
+        word csur elno3 sylib simpld bdayval eleqtrd ffvelcdmd syl5ibcom neqned
+        eleq1 mtoi eloni ordirr resdmss sseli nsyl ndmfv neeqtrrd elrabd intss1
+        wi wb ontri1 sylan con2bid eqcomd biimtrrdi necon1ad ralrimiva ssintrab
+        wral fvres sylibr eqssd fveq2d w3o eqnetrd neneqd intnanrd ctp wbr clts
+        wo noreson syl2anc ltsval2 mpbid fvex brtp 3orel3 sylc andi eqtr3d ) AG
+        UDZBHZXJBCUAZHZIZGJUBZUCZBHZCBHZKAXPCBAXPCACXOLXPCMAXNXRCXLHZIGCJXJCNXK
+        XRXMXSXJCBUEXJCXLUEUFABUGHZUPCXTLCJLZXTBUHUIEXTCUJUKZAXROXSAXROAXRONZOK
+        PULZLZUMAXRYDLYCYEABUNZYDCBAYFYDBUOZYFJLZABUQLZYGYHQDBURUSUTACXTYFEAYIX
+        TYFNDBVARVBVCXROYDVFVDVGVEZACXLUNZLZSXSONACCLZYLACUPZYMSAYAYNYBCVHRCVIR
+        YKCCBCVJVKVLCXLVMRVNVOCXOVPRAXNCXJMZVQZGJWGCXPMAYPGJAXJJLZQZYOXKXMYRYOS
+        XJCLZXKXMNYRYOYSAYAYQYOYSSVRYBCXJVSVTWAYSXMXKXJCBWHWBWCWDWEXNGCJWFWIWJW
+        KZAXQKNZXPXLHZONZUUBPNZWSZAUUAUUCQZUUAUUDQZWSZUUAUUEQAXQONZUUDQZSUUFUUG
+        UUJWLZUUHAUUIUUDAXQOAXQXROYTYJWMWNWOAXQUUBKOTKPTOPTWPWQZUUKABXLWRWQZUUL
+        FAYIXLUQLZUUMUULVRDAYIYAUUNDYBBCWTXABXLGXBXAXCKOKPOPXQUUBXPBXDXPXLXDXEU
+        SUUFUUGUUJXFXGUUAUUCUUDXHWIUTXI $.
+    $}
+
+    $( The birthday of an approximation is the level of the approximation.
+       (Contributed by Scott Fenton, 28-Nov-2026.) $)
+    bdayapprox $p |- ( ph -> ( bday ` ( A |` X ) ) = X ) $=
+      ( cres cbday cfv cdm cin csur wcel wceq con0 bdayon oneli noreson bdayval
+      syl wss syl2anc dmres eqtrdi onelssi sseqtrd dfss2 sylib eqtrd ) ABCFZGHZ
+      CBIZJZCAUJUIIZULAUIKLZUJUMMABKLZCNLZUNDACBGHZLZUPEUQCBOZPSBCQUAUIRSBCUBUC
+      ACUKTULCMACUQUKAURCUQTEUQCUSUDSAUOUQUKMDBRSUECUKUFUGUH $.
+
+    $d A x a b c $.  $d X x a b c $.  $d ph x a b c $.
+    $( The left set of an approximation is the intersection of a left set and
+       the old set at the level of the approximation.  (Contributed by Scott
+       Fenton, 28-Nov-2026.) $)
+    leftapprox $p |- ( ph -> ( _Left ` ( A |` X ) ) =
+    ( ( _Left ` A ) i^i ( _Old ` X ) ) ) $=
+      ( vb va vc cfv wcel wa wss wceq syl con0 adantr c1o c0 c2o ad4antlr cleft
+      vx cres cold cin cbday clts wbr bdayapprox fveq2d eleq2d anbi1d wrel csur
+      cv cdm wfun oldno adantl nofun funrel 3syl bdayval bdayon oneli oldbdayim
+      onelss imp syl2an eqsstrrd relssres syl2anc breq1d ltsres syl3anc sylbird
+      wi wral cop ctp wrex w3o wel weq fveq2 eqeq12d simpllr rspcdva wne simprl
+      simpr 1n0 eqnetrd ndmfv necon1ai eqeltrrd ontr1 mp2and sylc sselda fvresd
+      a1i eqtr4d ralrimiva wn cpr nosgnn0 simplrr elno3 sylib simpld ffvelcdmda
+      wf ex mtoi dmresss sseli jca 3mix1d simprr eqtrd 3mix2d wo simplbi nodmon
+      nsyl 2on0 ffvelcdmd eleq1 syl5ibcom neqned wb onsseleq fvex anbi2i ltsval
+      ssrdv brtp bitrd elleft mpbid mt2d orcnd eqeltrd 3jaodan 3imtr4g reximdva
+      3mix3d noreson 3imtr4d impbid onelssi sylancr biantrurd pm5.32da biancomd
+      expl oldss elin bianbi 3bitr4g eqrdv ) AUBBCUCZUAIZBUAIZCUDIZUEZAUBUOZUVC
+      UFIZUDIZJZUVHUVCUGUHZKZUVHBUFIZUDIZJZUVHBUGUHZKZUVHUVFJZKZUVHUVDJUVHUVGJZ
+      AUVMUVSUVLKZUVTAUVKUVSUVLAUVJUVFUVHAUVICUDABCDEUIUJUKULAUWBUVRUVSAUVSUVLU
+      VRAUVSKZUVLUVQUVRUWCUVLUVQUWCUVLUVHCUCZUVCUGUHZUVQUWCUWDUVHUVCUGUWCUVHUMZ
+      UVHUPZCLUWDUVHMUWCUVHUNJZUVHUQUWFUVSUWHAUVHCURZUSZUVHUTUVHVAVBUWCUWGUVHUF
+      IZCUWCUWHUWKUWGMZUWJUVHVCZNACOJZUWKCJZUWKCLZUVSACUVNJZUWNEUVNCBVDZVENZCUV
+      HVFZUWNUWOUWPCUWKVGVHVIVJUVHCVKVLVMUWCUWHBUNJZUWNUWEUVQVQUWJAUXAUVSDPZAUW
+      NUVSUWSPZUVHBCVNVOVPUWCFUOZUVHIZUXDBIZMZFGUOZVRZUXHUVHIZUXHBIZQRVSQSVSRSV
+      SVTZUHZKZGOWAZHUOZUVHIZUXPUVCIZMZHUXHVRZUXJUXHUVCIZUXLUHZKZGOWAZUVQUVLUWC
+      UXNUYCGOUWCUXHOJZKZUXIUXJQMZUXKRMZKZUYGUXKSMZKZUXJRMZUYJKZWBZKUXTUYGUYARM
+      ZKZUYGUYASMZKZUYLUYQKZWBZKZUXNUYCUYFUXIUYNVUAUYFUXIKZUYIVUAUYKUYMVUBUYIKZ
+      UXTUYTVUCUXSHUXHVUCHGWCZKZUXQUXPBIZUXRVUEUXGUXQVUFMZFUXHUXPFHWDUXEUXQUXFV
+      UFUXDUXPUVHWEUXDUXPBWEWFZUYFUXIUYIVUDWGVUCVUDWKWHVUEUXPCBVUCUXHCUXPVUCUWN
+      UXHCJZUXHCLZVUBUWNUYIUYFUWNUXIUWCUWNUYEUXCPPZPZVUCUXHUWGJZUWGCJZVUIVUCUXJ
+      RWIZVUMVUCUXJQRVUBUYGUYHWJZQRWIZVUCWLXBWMVUMUXJRUXHUVHWNWOZNVUCUWKUWGCVUC
+      UWHUWLUVSUWHAUYEUXIUYIUWITUWMNUVSUWOAUYEUXIUYIUWTTWPVUCUWNVUMVUNKVUIVQZVU
+      LUXHUWGCWQZNWRCUXHVGZWSWTXAXCXDVUCUYPUYRUYSVUCUYGUYOVUPVUCUXHUVCUPZJZXEUY
+      OVUCUXHBUPZJZVVCVUCVVERQSXFZJZXGVUCVVEVVGVUCVVEKUXKRVVFVUBUYGUYHVVEXHVUCV
+      VDVVFUXHBVUCVVDVVFBXMZVVDOJZVUCUXAVVHVVIKVUBUXAUYIUYFUXAUXIUWCUXAUYEUXBPP
+      ZPBXIZXJXKXLWPXNXOVVBVVDUXHBCXPXQYFUXHUVCWNNXRXSXRVUBUYKKZUXTUYTVVLUXSHUX
+      HVVLVUDKZUXQVUFUXRVVMUXGVUGFUXHUXPVUHUYFUXIUYKVUDWGVVLVUDWKWHVVMUXPCBVVLU
+      XHCUXPVVLUWNVUIVUJVUBUWNUYKVUKPZVVLVUMVUNVUIVVLVUOVUMVVLUXJQRVUBUYGUYJWJZ
+      VUQVVLWLXBWMVURNVVLUWKUWGCVVLUWHUWLUVSUWHAUYEUXIUYKUWITUWMNUVSUWOAUYEUXIU
+      YKUWTTWPVVLUWNVUSVVNVUTNWRZVVAWSWTXAXCXDVVLUYRUYPUYSVVLUYGUYQVVOVVLUYAUXK
+      SVVLUXHCBVVPXAVUBUYGUYJXTYAXRYBXRVUBUYMKZUXTUYTVVQUXSHUXHVVQVUDKZUXQVUFUX
+      RVVRUXGVUGFUXHUXPVUHUYFUXIUYMVUDWGVVQVUDWKWHZVVRUXPCBVVQUXHCUXPVVQUWNVUIV
+      UJVUBUWNUYMVUKPVVQUXHUWGCVVQVUMUXHUWGMZVVQUXHUWGLZVUMVVTYCZVVQHUXHUWGVVQV
+      UDUXPUWGJZVVRUXQRWIVWCVVRUXQVUFRVVSVVRVUFRVVRVUFRMZVVGXGVVRVUFVVFJVWDVVGV
+      VRVVDVVFUXPBVVRUXAVVHVVQUXAVUDVUBUXAUYMVVJPZPUXAVVHVVIVVKYDNVVQUXHVVDUXPV
+      VQVVIVVEUXHVVDLVVQUXAVVIVWEBYENVVQUXKRWIVVEVVQUXKSRVUBUYLUYJXTZSRWIVVQYGX
+      BWMVVEUXKRUXHBWNWONVVDUXHVGWSWTYHVUFRVVFYIYJXOYKWMVWCUXQRUXPUVHWNWONXNYQV
+      VQUYEUWGOJZVWAVWBYLUWCUYEUXIUYMWGVVQUWHVWGUVSUWHAUYEUXIUYMUWITZUVHYENUXHU
+      WGYMVLUUAVVQVUMUYLVUBUYLUYJWJZVVQVUMUYLXEVVQVUMKZUYLVVGXGVWJUXJVVFJUYLVVG
+      VWJUWGVVFUXHUVHVWJUWHUWGVVFUVHXMZVVQUWHVUMVWHPUWHVWKVWGUVHXIYDNVVQVUMWKYH
+      UXJRVVFYIYJXOXNUUBUUCVVQUWKUWGCVVQUWHUWLVWHUWMNUVSUWOAUYEUXIUYMUWTTWPUUDZ
+      VVAWSWTXAXCXDVVQUYSUYPUYRVVQUYLUYQVWIVVQUYAUXKSVVQUXHCBVWLXAVWFYAXRUUHXRU
+      UEUUQUXMUYNUXIQRQSRSUXJUXKUXHUVHYNZUXHBYNYRYOUYBUYTUXTQRQSRSUXJUYAVWMUXHU
+      VCYNYRYOUUFUUGUWCUWHUXAUVQUXOYLUWJUXBGFUVHBYPVLUWCUWHUVCUNJZUVLUYDYLUWJAV
+      WNUVSAUXAUWNVWNDUWSBCUUIVLPGHUVHUVCYPVLUUJUUKUWCUVPUVQAUVFUVOUVHAUVNOJCUV
+      NLZUVFUVOLUWRAUWQVWOEUVNCUWRUULNCUVNUURUUMWTUUNYSUUOUUPYSUVHUVCYTUWAUVHUV
+      EJUVSUVRUVHUVEUVFUUSUVHBYTUUTUVAUVB $.
+
+    $( The right set of an approximation is the intersection of a right set and
+       the old set at the level of the approximation.  (Contributed by Scott
+       Fenton, 28-Nov-2026.) $)
+    rightapprox $p |- ( ph -> ( _Right ` ( A |` X ) ) =
+    ( ( _Right ` A ) i^i ( _Old ` X ) ) ) $=
+      ( vb va vc cfv wcel wa wceq con0 adantr syl c1o c0 c2o ad4antlr jca vx cv
+      cres cright cold cin cbday clts wbr bdayapprox fveq2d eleq2d wrel cdm wss
+      anbi1d csur wfun oldno funrel 3syl adantl bdayon onelon sylancr oldbdayim
+      nofun bdayval eqeltrrd onelss sylc relssres syl2anc breq2d ltsres syl3anc
+      wi sylbird wral cop ctp wrex w3o fvex brtp wel wo wne weq eqeq12d simpllr
+      fveq2 simpr rspcdva cpr nosgnn0 wf elno3 simplbi simprl 1n0 eqnetrd ndmfv
+      a1i necon1ai nodmon ontr1 mpan2d imp ffvelcdmd eleq1 mtoi neqned eqnetrrd
+      syl5ibcom ex ssrdv wb onsseleq mpbid simprr ffvelcdmda mt2d orcnd eqeltrd
+      wn sselda fvresd eqtrd ralrimiva 3mix1d sylibr 2on0 mp2and 3mix2d dmresss
+      ltsval syl2an bitrd elright nsyl 3mix3d 3jaodan biimtrid expimpd reximdva
+      sseli noreson 3imtr4d onelssi oldss biantrurd pm5.32da elin anbi2ci bitri
+      impbid 3bitr4g eqrdv ) AUABCUCZUDIZBUDIZCUEIZUFZAUAUBZUUTUGIZUEIZJZUUTUVE
+      UHUIZKZUVEUVCJZUVEBUGIZUEIZJZBUVEUHUIZKZKZUVEUVAJUVEUVDJZAUVJUVKUVIKUVQAU
+      VHUVKUVIAUVGUVCUVEAUVFCUEABCDEUJUKULUPAUVKUVIUVPAUVKKZUVIUVOUVPUVSUVIUVOU
+      VSUVIUUTUVECUCZUHUIZUVOUVSUVTUVEUUTUHUVSUVEUMZUVEUNZCUOZUVTUVELUVKUWBAUVK
+      UVEUQJZUVEURUWBUVECUSZUVEVGUVEUTVAVBUVSCMJZUWCCJZUWDAUWGUVKAUVLMJZCUVLJZU
+      WGBVCZEUVLCVDVEZNZUVSUVEUGIZUWCCUVSUWEUWNUWCLZUVKUWEAUWFVBZUVEVHZOUVKUWNC
+      JZACUVEVFZVBVICUWCVJVKUVECVLVMVNUVSBUQJZUWEUWGUWAUVOVQAUWTUVKDNZUWPUWMBUV
+      ECVOVPVRUVSFUBZBIZUXBUVEIZLZFGUBZVSZUXFBIZUXFUVEIZPQVTPRVTQRVTWAZUIZKZGMW
+      BZHUBZUUTIZUXNUVEIZLZHUXFVSZUXFUUTIZUXIUXJUIZKZGMWBZUVOUVIUVSUXLUYAGMUVSU
+      XFMJZKZUXGUXKUYAUXKUXHPLZUXIQLZKZUYEUXIRLZKZUXHQLZUYHKZWCZUYDUXGKZUYAPQPR
+      QRUXHUXIUXFBWDUXFUVEWDZWEUYMUYLUYAUYMUYGUYAUYIUYKUYMUYGKZUXRUXTUYOUXQHUXF
+      UYOHGWFZKZUXOUXNBIZUXPUYQUXNCBUYOUXFCUXNUYOUWGUXFCJZUXFCUOZUYMUWGUYGUYDUW
+      GUXGUVSUWGUYCUWMNNZNUYOUXFUWCCUYOUXFUWCJZUXFUWCLZUYOUXFUWCUOZVUBVUCWGZUYO
+      HUXFUWCUYOUYPUXNUWCJZUYQUXPQWHVUFUYQUYRUXPQUYQUXEUYRUXPLZFUXFUXNFHWIUXCUY
+      RUXDUXPUXBUXNBWLUXBUXNUVEWLWJZUYDUXGUYGUYPWKUYOUYPWMWNZUYQUYRQUYQUYRQLZQP
+      RWOZJZWPUYQUYRVUKJVUJVULUYQBUNZVUKUXNBUYQUWTVUMVUKBWQZUYOUWTUYPUYMUWTUYGU
+      YDUWTUXGUVSUWTUYCUXANNZNZNUWTVUNVUMMJZBWRWSZOUYOUYPUXNVUMJZUYOUYPUXFVUMJZ
+      VUSUYOUXHQWHVUTUYOUXHPQUYMUYEUYFWTZPQWHUYOXAXDXBVUTUXHQUXFBXCXEOUYOUWTVUQ
+      UYPVUTKVUSVQVUPBXFUXNUXFVUMXGVAXHXIXJUYRQVUKXKXOXLXMXNVUFUXPQUXNUVEXCXEOX
+      PXQUYOUYCUWCMJZVUDVUEXRUVSUYCUXGUYGWKUYOUWEVVBUVKUWEAUYCUXGUYGUWFSZUVEXFO
+      UXFUWCXSVMXTUYOVUBUYFUYMUYEUYFYAZUYOVUBUYFYFUYOVUBKZUYFVULWPVVEUXIVUKJUYF
+      VULUYOUWCVUKUXFUVEUYOUWEUWCVUKUVEWQZVVCUWEVVFVVBUVEWRWSOYBUXIQVUKXKXOXLXP
+      YCYDUYOUWNUWCCUYOUWEUWOVVCUWQOUVKUWRAUYCUXGUYGUWSSVIYEZCUXFVJZVKYGYHVUIYI
+      YJUYOUXSPLZUYFKZVVIUYHKZUXSQLZUYHKZWCZUXTUYOVVJVVKVVMUYOVVIUYFUYOUXSUXHPU
+      YOUXFCBVVGYHVVAYIVVDTYKPQPRQRUXSUXIUXFUUTWDUYNWEZYLTUYMUYIKZUXRUXTVVPUXQH
+      UXFVVPUYPKZUXOUYRUXPVVQUXNCBVVPUXFCUXNVVPUWGUYSUYTUYMUWGUYIVUANZVVPVUBUWH
+      UYSVVPUXIQWHZVUBVVPUXIRQUYMUYEUYHYAZRQWHZVVPYMXDXBVUBUXIQUXFUVEXCXEZOVVPU
+      WNUWCCVVPUWEUWOUVKUWEAUYCUXGUYIUWFSUWQOUVKUWRAUYCUXGUYIUWSSVIVVPUWGVUBUWH
+      KUYSVQZVVRUXFUWCCXGZOYNZVVHVKYGYHVVQUXEVUGFUXFUXNVUHUYDUXGUYIUYPWKVVPUYPW
+      MWNYIYJVVPVVNUXTVVPVVKVVJVVMVVPVVIUYHVVPUXSUXHPVVPUXFCBVWEYHUYMUYEUYHWTYI
+      VVTTYOVVOYLTUYMUYKKZUXRUXTVWFUXQHUXFVWFUYPKZUXOUYRUXPVWGUXNCBVWFUXFCUXNVW
+      FUWGUYSUYTUYMUWGUYKVUANZVWFVUBUWHUYSVWFVVSVUBVWFUXIRQUYMUYJUYHYAZVWAVWFYM
+      XDXBVWBOVWFUWNUWCCVWFUWEUWOUVKUWEAUYCUXGUYKUWFSUWQOUVKUWRAUYCUXGUYKUWSSVI
+      VWFUWGVWCVWHVWDOYNVVHVKYGYHVWGUXEVUGFUXFUXNVUHUYDUXGUYKUYPWKVWFUYPWMWNYIY
+      JVWFVVNUXTVWFVVMVVJVVKVWFVVLUYHVWFUXFUUTUNZJZYFVVLVWFVUTVWKVWFVUTUYJUYMUY
+      JUYHWTVWFVUTUYJYFVWFVUTKZUYJVULWPVWLUXHVUKJUYJVULVWFVUMVUKUXFBVWFUWTVUNUY
+      MUWTUYKVUONVUROYBUXHQVUKXKXOXLXPYCVWJVUMUXFBCYPUUGUUAUXFUUTXCOVWITUUBVVOY
+      LTUUCXPUUDUUEUUFAUWTUWEUVOUXMXRUVKDUWFGFBUVEYQYRAUUTUQJZUWEUVIUYBXRUVKAUW
+      TUWGVWMDUWLBCUUHVMUWFGHUUTUVEYQYRUUIUUQUVSUVNUVOAUVCUVMUVEAUWICUVLUOZUVCU
+      VMUOUWKAUWJVWNEUVLCUWKUUJOCUVLUUKVEYGUULYSUUMYSUVEUUTYTUVRUVEUVBJZUVKKUVQ
+      UVEUVBUVCUUNVWOUVPUVKUVEBYTUUOUUPUURUUS $.
+
+    $( A cut restricted to old sets yields an approximation.  (Contributed by
+       Scott Fenton, 28-Nov-2026.) $)
+    cutapprox $p |- ( ph -> ( A |` X ) =
+    ( ( ( _Left ` A ) i^i ( _Old ` X ) ) |s
+      ( ( _Right ` A ) i^i ( _Old ` X ) ) ) ) $=
+      ( cres cleft cfv cright ccuts cold cin csur wcel wceq cbday bdayon onelon
+      co con0 sylancr noreson syl2anc syl leftapprox rightapprox oveq12d eqtr3d
+      lrcut ) ABCFZGHZUJIHZJSZUJBGHCKHZLZBIHUNLZJSAUJMNZUMUJOABMNCTNZUQDABPHZTN
+      CUSNURBQEUSCRUABCUBUCUJUIUDAUKUOULUPJABCDEUEABCDEUFUGUH $.
   $}
 
 $(
@@ -427734,6 +429685,124 @@ $)
       HAVELXQXLWHDEZYDYEMXMXPYFWAWHAVFLZWPWHNOPXQYFYAYCHYGWHQRWAXJXPXKSUNXQXFWI
       DEXSYBMXHXQWHYGTXBWINOUOXQWHAJKZXTXPYHWAWHAVILXQWHAYGWAXPUQURPWIWBVGVBWIW
       FWCVHVJVKVLFDVMWDDVNWLWKMVSAVOCDWDWFFVPVQVRVT $.
+  $}
+
+  ${
+    $d A x y $.
+    $( Old sets are preserved under negation.  (Contributed by Scott Fenton,
+       28-Nov-2026.) $)
+    negold $p |- ( -us " ( _Old ` A ) ) = ( _Old ` A ) $=
+      ( vx vy con0 wcel cnegs cold cfv cima wceq cv csur wi wa a1i oldno negsfn
+      wb cbday c0 crn imassrn wf wfo negsfo dffo2 mpbi simpri sseqtri sseli wss
+      wrex oldssno wfn fvelimab mpan negbday syl oldbdayim eqeltrd fveq2 eleq1d
+      mp1i rexlimiv biimtrdi simplr negnegs negscld negscl oldbday sylan2 bitrd
+      syl5ibcom adantl biimpar fnfvimad eqeltrrd ex impbid pm5.21ndd eqrdv ima0
+      bitr4d wn cdm cpw oldf fdmi eleq2i ndmfv sylnbir imaeq2d 3eqtr4a pm2.61i
+      ) ADEZFAGHZIZWPJWOBWQWPWOBKZLEZWRWQEZWRWPEZWTWSMWOWQLWRWQFUAZLFWPUBLLFUCZ
+      XBLJZLLFUDXCXDNUELLFUFUGUHUIUJOXAWSMWOWRAPOWOWSWTXARWOWSNZWTWRSHZAEZXAXEW
+      TXGXEWTCKZFHZWRJZCWPULZXGWPLUKZWTXKRZXEAUMFLUNZXLXMQCLWPWRFUOUPVCXJXGCWPX
+      HWPEZXISHZAEXJXGXOXPXHSHZAXOXHLEXPXQJXHAPXHUQURAXHUSUTXJXPXFAXIWRSVAVBVMV
+      DVEXEXGWTXEXGNZWRFHZFHZWRWQXRWSXTWRJWOWSXGVFZWRVGURXRLXSWPFXNXRQOXRWRYAVH
+      XEXSWPEZXGXEYBXSSHZAEZXGWSWOXSLEYBYDRWRVIAXSVJVKXEYCXFAWSYCXFJWOWRUQVNVBV
+      LVOVPVQVRVSAWRVJWCVRVTWAWOWDZFTITWQWPFWBYEWPTFWOAGWEZEWPTJYFDADLWFGWGWHWI
+      AGWJWKZWLYGWMWN $.
+  $}
+
+  ${
+    negapprox.1 $e |- ( ph -> A e. No ) $.
+    negapprox.2 $e |- ( ph -> X e. ( bday ` A ) ) $.
+    $( Negation can be moved in and out of an approximation.  (Contributed by
+       Scott Fenton, 28-Nov-2026.) $)
+    negapprox $p |- ( ph -> ( -us ` ( A |` X ) ) = ( ( -us ` A ) |` X ) ) $=
+      ( cnegs cfv cres cleft cin cright ccuts negscld csur wcel wceq cima ax-mp
+      co syl cold negbday eleqtrrd cutapprox con0 bdayon onelon sylancr noreson
+      cbday syl2anc negleft rightapprox imaeq2d ccnv wfun negsf1o f1ocnv f1ofun
+      wf1o imain eqtrdi eqcomd negold ineq12d 3eqtrd negright leftapprox eqtrid
+      a1i oveq12d lrcut 3eqtr2rd ) ABFGZCHVNIGZCUAGZJZVNKGZVPJZLSBCHZFGZIGZWAKG
+      ZLSZWAAVNCABDMACBUJGZVNUJGZEABNOZWFWEPDBUBTUCUDAWBVQWCVSLAWBFVTKGZQZFBKGZ
+      QZFVPQZJZVQAVTNOZWBWIPAWGCUEOZWNDAWEUEOCWEOWOBUFEWECUGUHBCUIUKZVTULTAWIFW
+      JVPJZQZWMAWHWQFABCDEUMUNFUOZUPZWRWMPNNWSUTZWTNNFUTXAUQNNFURRNNWSUSRZWJVPF
+      VARVBAWKVOWLVPAVOWKAWGVOWKPDBULTVCWLVPPACVDVJZVEVFAWCFVTIGZQZFBIGZVPJZQZV
+      SAWNWCXEPWPVTVGTAXDXGFABCDEVHUNAXHFXFQZWLJZVSWTXHXJPXBXFVPFVARAXIVRWLVPAV
+      RXIAWGVRXIPDBVGTVCXCVEVIVFVKAWANOWDWAPAVTWPMWAVLTVM $.
+  $}
+
+  ${
+    $d A x $.  $d X x $.  $d ph x $.
+    negvsal3lem.1 $e |- ( ph -> A e. No ) $.
+    negsval3lem.2 $e |- ( ph -> X e. ( bday ` A ) ) $.
+    ${
+      negsval3lem1.3 $e |- ( ph -> ( A ` X ) = 1o ) $.
+      $( Lemma for ~ negsval3 .  If the sign of a surreal at a point is
+         negative, then its negation's sign is positive.  (Contributed by Scott
+         Fenton, 28-Nov-2026.) $)
+      negsval3lem1 $p |- ( ph -> ( ( -us ` A ) ` X ) = 2o ) $=
+        ( vx cfv wcel wceq syl clts wbr wne con0 c1o c0 c2o wa wn cnegs negscld
+        cbday csur negbday eleqtrrd cres negapprox crab cint cop ctp w3o pm3.2i
+        cv eqid 3mix1i 1oex 0ex brtp mpbir a1i word bdayon onelon sylancr eloni
+        cdm ordirr resdmss sseli ndmfv 3brtr4d wss fveq2 neeq12d 3netr4d elrabd
+        nsyl 1n0 intss1 wi wral wb ontri1 sylan fvres eqcomd biimtrrdi necon1ad
+        con2bid ralrimiva ssintrab sylibr fveq2d noreson syl2anc ltsval2 mpbird
+        eqssd ltnegsd mpbid eqbrtrrd nogtapprox ) ABUAHZCABDUBACBUCHZXEUCHZEABU
+        DIZXGXFJDBUEKUFABCUGZUAHZXECUGXELABCDEUHABXILMZXJXELMAXKGUOZBHZXLXIHZNZ
+        GOUIZUJZBHZXQXIHZPQUKPRUKQRUKULZMZACBHZCXIHZXRXSXTAPQYBYCXTPQXTMZAYDPPJ
+        ZQQJZSZYEQRJZSZPQJYHSZUMYGYIYJYEYFPUPQUPUNUQPQPRQRPQURUSUTVAVBFACXIVHZI
+        ZTYCQJACCIZYLACVCZYMTACOIZYNAXFOICXFIYOBVDEXFCVEVFZCVGKCVIKYKCCBCVJVKVS
+        CXIVLKZVMAXQCBAXQCACXPIXQCVNAXOYBYCNGCOXLCJXMYBXNYCXLCBVOXLCXIVOVPYPAPQ
+        YBYCPQNAVTVBFYQVQVRCXPWAKAXOCXLVNZWBZGOWCCXQVNAYSGOAXLOIZSZYRXMXNUUAYRT
+        XLCIZXMXNJUUAYRUUBAYOYTYRUUBTWDYPCXLWEWFWKUUBXNXMXLCBWGWHWIWJWLXOGCOWMW
+        NWTZWOAXQCXIUUCWOVMAXHXIUDIZXKYAWDDAXHYOUUDDYPBCWPWQZBXIGWRWQWSABXIDUUE
+        XAXBXCXD $.
+    $}
+
+    ${
+      negsval3lem2.3 $e |- ( ph -> ( A ` X ) = 2o ) $.
+      $( Lemma for ~ negsval3 .  If the sign of a surreal at a point is
+         positive, then its negation's sign is negative.  (Contributed by Scott
+         Fenton, 28-Nov-2026.) $)
+      negsval3lem2 $p |- ( ph -> ( ( -us ` A ) ` X ) = 1o ) $=
+        ( vx cfv wcel wceq syl clts wbr wne con0 c1o c0 c2o wa wn cnegs negscld
+        cbday csur negbday eleqtrrd cres cv crab cint cop ctp w3o pm3.2i 3mix3i
+        eqid 0ex 2oex brtp mpbir a1i bdayon onelon sylancr eloni ordirr resdmss
+        cdm word sseli nsyl ndmfv 3brtr4d wss fveq2 neeq12d 2on0 necomi 3netr4d
+        elrabd intss1 wi wral wb ontri1 sylan con2bid fvres biimtrrdi ralrimiva
+        necon1ad ssintrab sylibr eqssd fveq2d noreson syl2anc ltsval2 negapprox
+        mpbird ltnegsd mpbid breqtrd noltapprox ) ABUAHZCABDUBACBUCHZXEUCHZEABU
+        DIZXGXFJDBUEKUFAXEBCUGZUAHZXECUGLAXIBLMZXEXJLMAXKGUHZXIHZXLBHZNZGOUIZUJ
+        ZXIHZXQBHZPQUKPRUKQRUKULZMZACXIHZCBHZXRXSXTAQRYBYCXTQRXTMZAYDQPJZRQJSZY
+        ERRJZSZQQJZYGSZUMYJYFYHYIYGQUPRUPUNUOPQPRQRQRUQURUSUTVAACXIVHZIZTYBQJAC
+        CIZYLACVIZYMTACOIZYNAXFOICXFIYOBVBEXFCVCVDZCVEKCVFKYKCCBCVGVJVKCXIVLKZF
+        VMAXQCXIAXQCACXPIXQCVNAXOYBYCNGCOXLCJXMYBXNYCXLCXIVOXLCBVOVPYPAQRYBYCQR
+        NARQVQVRVAYQFVSVTCXPWAKAXOCXLVNZWBZGOWCCXQVNAYSGOAXLOIZSZYRXMXNUUAYRTXL
+        CIZXMXNJUUAYRUUBAYOYTYRUUBTWDYPCXLWEWFWGXLCBWHWIWKWJXOGCOWLWMWNZWOAXQCB
+        UUCWOVMAXIUDIZXHXKYAWDAXHYOUUDDYPBCWPWQZDXIBGWRWQWTAXIBUUEDXAXBABCDEWSX
+        CXD $.
+    $}
+
+  $}
+
+  ${
+    $d A x $.
+    $( The negation of a surreal is the surreal obtained by flipping all its
+       signs.  Definition of [Gonshor] p. 16.  (Contributed by Scott Fenton,
+       28-Nov-2026.) $)
+    negsval3 $p |- ( A e. No -> ( -us ` A ) =
+     ( { <. 1o , 2o >. , <. 2o , 1o >. } o. A ) ) $=
+      ( vx csur wcel cfv c1o c2o cop cpr wceq cdm cbday syl 2oex 1oex eqtr4d wa
+      1one2o ax-mp wfun cnegs ccom wral negbday negscl bdayval 3eqtr3d crn norn
+      cv wss dmprop sseqtrrdi dmcosseq eleq2d eleqtrrd simpr negsval3lem1 fveq2
+      simpll simplr adantl wne fvpr1 eqtrdi negsval3lem2 fvpr2 wo wf con0 elno3
+      simplbi ffvelcdmda fvex elpr sylib mpjaodan nofun sylan sylbida ralrimiva
+      fvco wb funpr funco sylancr eqfunfv syl2anc mpbir2and ) ACDZAUAEZFGHGFHIZ
+      AUBZJZWKKZWMKZJZBUJZWKEZWRWMEZJZBWOUCZWJWOAKZWPWJWKLEZALEZWOXCAUDWJWKCDZX
+      DWOJAUEZWKUFMAUFZUGZWJAUHZWLKZUKWPXCJWJXJFGIZXKAUIFGGFNOULUMWLAUNMPWJXABW
+      OWJWRWODWRXCDZXAWJWOXCWRXIUOWJXMQZWSWRAEZWLEZWTXNXOFJZWSXPJXOGJZXNXQQZWSG
+      XPXSAWRWJXMXQUTZXSWRXCXEWJXMXQVAXSWJXEXCJZXTXHMUPXNXQUQURXSXPFWLEZGXQXPYB
+      JXNXOFWLUSVBFGVCZYBGJRFGGFONVDSVEPXNXRQZWSFXPYDAWRWJXMXRUTZYDWRXCXEWJXMXR
+      VAYDWJYAYEXHMUPXNXRUQVFYDXPGWLEZFXRXPYFJXNXOGWLUSVBYCYFFJRFGGFNOVGSVEPXNX
+      OXLDXQXRVHWJXCXLWRAWJXCXLAVIXCVJDAVKVLVMXOFGWRAVNVOVPVQWJATZXMWTXPJAVRZWR
+      WLAWBVSPVTWAWJWKTZWMTZWNWQXBQWCWJXFYIXGWKVRMWJWLTZYGYJYCYKRFGGFONNOWDSYHW
+      LAWEWFBWKWMWGWHWI $.
   $}
 
   ${
@@ -432847,6 +434916,61 @@ $)
     ZDZHZBQFZAIJZAQFZBIJZUQUTVBUSDZVCVAVFVBEFZURKZVAVGBEFZURVABLDZVGVIMUTVJUQBU
     RNOZBPRUTVIURKUQURBSOUAVAURUBDVBLDVFVHUCAUDVABVKTURVBUEUFUGAVBUHUIVAVEVBVDQ
     FZIJVCVAVDBVAAUQALDZUTAUJUKZTVKULVAVLAVBIVAVMVLAMVNAUMRUNUOUP $.
+
+  $( The surreals below a given birthday are strictly less than that birthday's
+     ordinal.  (Contributed by Scott Fenton, 27-Nov-2026.) $)
+  onssbnd $p |- ( ( A e. On_s /\ B e. ( _Old ` ( bday ` A ) ) ) -> B <s A ) $=
+    ( cons wcel cbday cfv cold wa clts wbr cles wne cmade oldmade onsbnd sylan2
+    wceq oldirr adantl csur eleq1 mtbii con2i neqned oldno onno adantr ltlesnd
+    mpbir2and ) ACDZBAEFZGFZDZHZBAIJBAKJZABLZUMUJBUKMFDUOBUKNABOPUMUPUJUMABABQZ
+    UMUQAULDUMARABULUAUBUCUDSUNBAUMBTDUJBUKUESUJATDUMAUFUGUHUI $.
+
+  ${
+    $d A x a $.
+    $( A surreal ordinal is a surreal with only positive signs.  Definition
+       from [Gonshor] p. 41.  (Contributed by Scott Fenton, 27-Nov-2026.) $)
+    elons4 $p |- ( A e. On_s <-> ( A e. No /\ ran A C_ { 2o } ) ) $=
+      ( vx va wcel csur c2o wss wa cbday cfv syl wceq adantr wbr syl2anc c0 c1o
+      con0 wo fveq2 cons crn csn onno wfn cv wral cdm wfun nofun funfnd bdayval
+      fneq2d mpbird simpr cres cold bdayon oneli noreson syl2an cin dmres inss1
+      clts wi eqtrdi eqeltrrdi ontr2 mp2and eqeltrid eqeltrd wb oldbday sylancr
+      a1i onssbnd syldan nogtapprox fvex sylibr ralrimiva fnfvrnss cright cleft
+      elsn jca cdif oldno adantl mpbid ad2antrr 3eltr3d wne crab cop ctp wn w3o
+      cint wrex neeq12d word eloni ordirr ndmfv 3syl cpr nosgnn0 wf elno3 sylib
+      simplll simpld ffvelcdmd eleq1 syl5ibrcom neqned eqnetrd rspcedvdw nfrab1
+      mtoi nfcv nffv nfne onminsb simpllr elrabd intss1 onintrab2 fvelrn sseldd
+      nfint elsnd neeqtrd neneqd nofv 3orel3 sylc ex orcomd 2oex 3orass biantru
+      brtp eqid 2on0 neii intnan biorfi 3bitrri 3bitri breqtrrd ltsval2 pm4.71d
+      andir mpdan elleft bitr4di eqrdv difeq1d olddifl 3eqtr3g imdistani impbii
+      difid elons ) AUADZAEDZAUBZFUCZGZHZUVHUVIUVLAUDZUVHAAIJZUEZBUFZAJZUVKDZBU
+      VOUGUVLUVHUVPAAUHZUEUVHAUVHUVIAUIZUVNAUJZKUKUVHUVOUVTAUVHUVIUVOUVTLZUVNAU
+      LZKUMUNUVHUVSBUVOUVHUVQUVODZHZUVRFLUVSUWFAUVQUVHUVIUWEUVNMUVHUWEUOZUVHUWE
+      AUVQUPZUVOUQJZDZUWHAVENUWFUWJUWHIJZUVODZUWFUWKUWHUHZUVOUWFUWHEDZUWKUWMLUV
+      HUVIUVQRDUWNUWEUVNUVOUVQAURZUSAUVQUTVAZUWHULKZUWFUWMUVQUVTVBZUVOAUVQVCZUW
+      FUWRUVQGZUWEUWRUVODZUWTUWFUVQUVTVDVPUWGUWFUWRRDUVORDZUWTUWEHUXAVFUWFUWRUW
+      KRUWFUWKUWMUWRUWQUWSVGUWHURVHUXBUWFUWOVPUWRUVQUVOVIOVJVKVLUWFUXBUWNUWJUWL
+      VMUWOUWPUVOUWHVNVOUNAUWHVQVRVSUVRFUVQAVTWFWAWBBUVOUVKAWCOWGUVMUVIAWDJZPLZ
+      HUVHUVIUVLUXDUVIUVLUXDUVMUWIAWEJZWHUXEUXEWHUXCPUVMUWIUXEUXEUVMBUWIUXEUVMU
+      VQUWIDZUXFUVQAVENZHUVQUXEDUVMUXFUXGUVMUXFUXGUVMUXFHZUVQUHZUVTDZUXGUXHUVQI
+      JZUVOUXIUVTUXHUXFUXKUVODZUVMUXFUOUXHUXBUVQEDZUXFUXLVMUWOUXFUXMUVMUVQUVOWI
+      WJZUVOUVQVNVOWKUXHUXMUXKUXILZUXNUVQULKZUVIUWCUVLUXFUWDWLZWMUXHUXJHZUXGCUF
+      ZUVQJZUXSAJZWNZCRWOZWTZUVQJZUYDAJZQPWPQFWPPFWPWQZNZUXRUYEFUYFUYGUXRUYEQLZ
+      UYEPLZSZUYEFUYGNZUXRUYJUYIUXRUYEFLZWRUYJUYIUYMWSZUYJUYISUXRUYEFUXRUYEUYFF
+      UXRUYBCRXAZUYEUYFWNZUXRUYBUXIUVQJZUXIAJZWNZCUXIRUXSUXILUXTUYQUYAUYRUXSUXI
+      UVQTUXSUXIATXBZUXRUXIUXKRUXHUXOUXJUXPMUVQURVHZUXRUYQPUYRUXRUXIXCZUXIUXIDW
+      RUYQPLUXRUXIRDVUBVUAUXIXDKUXIXEUXIUVQXFXGUXRPUYRUXRPUYRLZPQFXHZDZXIUXRVUE
+      VUCUYRVUDDUXRUVTVUDUXIAUXRUVTVUDAXJZUVTRDZUXRUVIVUFVUGHUVIUVLUXFUXJXMZAXK
+      XLXNUXHUXJUOZXOPUYRVUDXPXQYBXRXSZXTZUYBUYPCCUYEUYFCUYDUVQCUVQYCCUYCUYBCRY
+      AYMZYDCUYDACAYCVULYDYEUXSUYDLUXTUYEUYAUYFUXSUYDUVQTUXSUYDATXBYFKUXRUYFFUX
+      RUVJUVKUYFUVIUVLUXFUXJYGUXRUWAUYDUVTDZUYFUVJDUXRUVIUWAVUHUWBKUXRUYDUXIGZU
+      XJVUMUXRUXIUYCDVUNUXRUYBUYSCUXIRUYTVUAVUJYHUXIUYCYIKVUIUXRUYDRDZVUGVUNUXJ
+      HVUMVFUXRUYOVUOVUKUYBCYJXLUXRUVTUVORUXHUWCUXJUXQMUWOVHUYDUXIUVTVIOVJUYDAY
+      KOYLYNZYOYPUXRUXMUYNUXHUXMUXJUXNMZUVQUYDYQKUYJUYIUYMYRYSUUAUYLUYIFPLZHZUY
+      IFFLZHZUYJVUTHZWSVUSVVAVVBSZSZUYKQPQFPFUYEFUYDUVQVTUUBUUEVUSVVAVVBUUCUYKU
+      YKVUTHVVCVVDVUTUYKFUUFUUDUYIUYJVUTUUPVUSVVCVURUYIFPUUGUUHUUIUUJUUKUULWAVU
+      PUUMUXRUXMUVIUXGUYHVMVUQVUHUVQACUUNOUNUUQYTUUOUVQAUURUUSUUTUVAAUVBUXEUVFU
+      VCYTUVDAUVGWAUVE $.
+  $}
 
 $(
 =-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
@@ -493988,6 +496112,18 @@ htmldef "suppos" as
     "suppos";
   althtmldef "suppos" as "suppos";
   latexdef "suppos" as "\mathrm{suppos}";
+htmldef "PolTop" as
+    "PolTop";
+  althtmldef "PolTop" as "PolTop";
+  latexdef "PolTop" as "\mathrm{PolTop}";
+htmldef "Sgm0" as
+    "Sgm0";
+  althtmldef "Sgm0" as "Sgm0";
+  latexdef "Sgm0" as "\mathbf\Sigma^0";
+htmldef "Pi0" as
+    "Pi0";
+  althtmldef "Pi0" as "Pi0";
+  latexdef "Pi0" as "\mathbf\Pi^0";
 /* End of Adrian Ducourtial's mathbox */
 
 /* Mathbox of Scott Fenton */
@@ -515389,6 +517525,13 @@ $(
 #*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#*#
 $)
 
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Exterior-angle theorem and AAS congruence
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
 $( Exterior-angle theorem and AAS congruence in Tarski geometry.
 
    The main results are the exterior-angle theorem ~ tgexta and the AAS
@@ -516296,7 +518439,6 @@ $( Angle order ( ` leA ` ) and its witnesses: passing between "inside the
       VFWCVMVQWDVFVHVIABCDFGHJLMNOPQRSTUAUBUCUDUEUFUJUKUMVJVK $.
   $}
 
-
   ${
     $d ph w $.  $d A w $.  $d B w $.  $d C w $.  $d D w $.  $d E w $.
     $d F w $.  $d G w $.  $d P w $.  $d X w $.  $d Y w $.  $d Z w $.
@@ -516494,7 +518636,6 @@ $( The exterior-angle theorem ~ tgexta and its route.  Throughout, the
     $}
   $}
 
-
   ${
     tgextancd.p $e |- P = ( Base ` G ) $.
     tgextancd.m $e |- .- = ( dist ` G ) $.
@@ -516522,7 +518663,6 @@ $( The exterior-angle theorem ~ tgexta and its route.  Throughout, the
       UNAEVJUDVMAFGHIDCEKNMORQSACDEFGHJKLMOQRSTUOUQVPURUSUTVAADEUBVBVCVFVHUIVD
       $.
   $}
-
 
   ${
     $d a b $.  $d a t $.  $d b t $.  $d u v $.  $d u w $.  $d v w $.  $d u a $.
@@ -516887,7 +519027,6 @@ $( The exterior-angle theorem ~ tgexta and its route.  Throughout, the
     $}
   $}
 
-
   ${
     tgextaoa.p $e |- P = ( Base ` G ) $.
     tgextaoa.m $e |- .- = ( dist ` G ) $.
@@ -517236,7 +519375,6 @@ $( The AAS assembly proper.  ~ tgaas1 reduces AAS to SAS by proving
     $}
   $}
 
-
   ${
   $( ` x ` is the point copied onto ray ` E F ` , a proof-internal dummy of
      ~ tgaas1 : mandatory $d. $)
@@ -517293,6 +519431,1202 @@ $( The AAS assembly proper.  ~ tgaas1 reduces AAS to SAS by proving
       UEUFUGUHUI $.
   $}
 
+
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Morley's trisector theorem
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+  $( The sine of the argument of a nonzero complex number ` A ` is the
+     imaginary part of the unit vector ` ( A / ( abs `` A ) ) ` .  The argument
+     is written ` ( Im `` ( log `` A ) ) ` , as in ~ efiarg .  (Contributed by
+     JAG, 13-Oct-2026.) $)
+  sinarg $p |- ( ( A e. CC /\ A =/= 0 ) -> ( sin ` ( Im ` ( log ` A ) ) )
+      = ( Im ` ( A / ( abs ` A ) ) ) ) $=
+    ( cc wcel cc0 wne wa clog cfv csin ci cmul co ce cabs cdiv wceq logcl imcld
+    cim cr resinval syl efiarg fveq2d eqtrd ) ABCADEFAGHSHIHJAGHSHKLMHSHAANHOLS
+    HABCADEFAGHSHTCAGHSHIHJAGHSHKLMHSHPABCADEFAGHAQRAGHSHUAUBABCADEFJAGHSHKLMHA
+    ANHOLSAUCUDUE $.
+
+  $( Division by a nonzero complex number ` A ` is multiplication by its
+     conjugate followed by division by the square of its absolute value.
+     (Contributed by JAG, 13-Oct-2026.) $)
+  divcjabs2 $p |- ( ( ( A e. CC /\ A =/= 0 ) /\ B e. CC ) -> ( B / A )
+      = ( ( ( * ` A ) x. B ) / ( ( abs ` A ) ^ 2 ) ) ) $=
+    ( cc wcel cc0 wne wa ccj cmul co cdiv cabs c2 cexp simpr simpll cjcld simpl
+    cfv simprd cjne0d divcan5d absvalsqd mulcomd eqtrd eqcomd oveq2d eqtr3d ) A
+    CDAEFGBCDGAHSBIJAHSAIJKJBAKJAHSBIJALSMNJKJACDAEFGBCDGBAAHSACDAEFGBCDOACDAEF
+    BCDPACDAEFGBCDGAACDAEFBCDPQACDAEFGBCDGACDAEFACDAEFGBCDRTACDAEFGBCDGAACDAEFB
+    CDPACDAEFGBCDGACDAEFACDAEFGBCDRTUAUBACDAEFGBCDGAHSAIJALSMNJAHSBIJKACDAEFGBC
+    DGALSMNJAHSAIJACDAEFGBCDGALSMNJAAHSIJAHSAIJACDAEFGBCDGAACDAEFBCDPUCACDAEFGB
+    CDGAAHSACDAEFBCDPACDAEFGBCDGAACDAEFBCDPQUDUEUFUGUH $.
+
+  $( The imaginary part of a quotient ` ( B / A ) ` of complex numbers is the
+     imaginary part of ` ( ( * `` A ) x. B ) ` divided by the square of the
+     absolute value of ` A ` .  See ~ divcjabs2 .  (Contributed by JAG,
+     13-Oct-2026.) $)
+  imdivcjabs2 $p |- ( ( ( A e. CC /\ A =/= 0 ) /\ B e. CC )
+      -> ( Im ` ( B / A ) )
+      = ( ( Im ` ( ( * ` A ) x. B ) ) / ( ( abs ` A ) ^ 2 ) ) ) $=
+    ( cc wcel cc0 wne wa cdiv co cim cfv ccj cmul cabs c2 cexp divcjabs2 fveq2d
+    simpll abscld resqcld cjcld simpr mulcld simpl simprd wb recnd sqne0 mpbird
+    absne0d syl imdivd eqtrd ) ACDAEFGBCDGBAHIJKALKBMIANKOPIHIJKALKBMIJKANKOPIH
+    IACDAEFGBCDGBAHIALKBMIANKOPIHIJABQRACDAEFGBCDGANKOPIALKBMIACDAEFGBCDGANKACD
+    AEFGBCDGAACDAEFBCDSTUAACDAEFGBCDGALKBACDAEFGBCDGAACDAEFBCDSUBACDAEFGBCDUCUD
+    ACDAEFGBCDGANKOPIEFANKEFACDAEFGBCDGAACDAEFBCDSACDAEFGBCDGACDAEFACDAEFGBCDUE
+    UFUKACDAEFGBCDGANKCDANKOPIEFANKEFUGACDAEFGBCDGANKACDAEFGBCDGAACDAEFBCDSTUHA
+    NKUIULUJUMUN $.
+
+  $( The imaginary part of ` ( ( * `` A ) x. B ) ` is the determinant of the
+     real and imaginary parts of ` A ` and ` B ` , that is, twice the signed
+     area of the triangle with vertices ` 0 ` , ` A ` and ` B ` .  (Contributed
+     by JAG, 13-Oct-2026.) $)
+  imcjmul $p |- ( ( A e. CC /\ B e. CC ) -> ( Im ` ( ( * ` A ) x. B ) )
+      = ( ( ( Re ` A ) x. ( Im ` B ) ) - ( ( Im ` A ) x. ( Re ` B ) ) ) ) $=
+    ( cc wcel wa ccj cfv cmul co cim cre caddc wceq simpl simpr syl imcld recnd
+    cneg recld cmin cjcld immul recj oveq1d imcj mulneg1d eqtrd oveq12d negsubd
+    jca mulcld ) ACDBCDEAFGBHIJGAFGKGBJGHIAFGJGBKGHILIAKGBJGHIAJGBKGHIUAIACDBCD
+    EAFGCDBCDEAFGBHIJGAFGKGBJGHIAFGJGBKGHILIMACDBCDEAFGCDBCDACDBCDEAACDBCDNUBAC
+    DBCDOUKAFGBUCPACDBCDEAFGKGBJGHIAFGJGBKGHILIAKGBJGHIAJGBKGHISLIAKGBJGHIAJGBK
+    GHIUAIACDBCDEAFGKGBJGHIAKGBJGHIAFGJGBKGHIAJGBKGHISLACDBCDEAFGKGAKGBJGHACDBC
+    DEACDAFGKGAKGMACDBCDNAUDPUEACDBCDEAFGJGBKGHIAJGSBKGHIAJGBKGHISACDBCDEAFGJGA
+    JGSBKGHACDBCDEACDAFGJGAJGSMACDBCDNAUFPUEACDBCDEAJGBKGACDBCDEAJGACDBCDEAACDB
+    CDNQRACDBCDEBKGACDBCDEBACDBCDOTRUGUHUIACDBCDEAKGBJGHIAJGBKGHIACDBCDEAKGBJGA
+    CDBCDEAKGACDBCDEAACDBCDNTRACDBCDEBJGACDBCDEBACDBCDOQRULACDBCDEAJGBKGACDBCDE
+    AJGACDBCDEAACDBCDNQRACDBCDEBKGACDBCDEBACDBCDOTRULUJUHUH $.
+
+  $( Adding the first row of a two-by-two determinant to its second row leaves
+     the determinant unchanged: with rows ` A ` , ` B ` and ` C ` , ` D ` , the
+     determinant ` ( ( A x. D ) - ( B x. C ) ) ` equals the one with rows
+     ` A ` , ` B ` and ` ( A + C ) ` , ` ( B + D ) ` .  (Contributed by JAG,
+     13-Oct-2026.) $)
+  detaddsub $p |- ( ( ( A e. CC /\ B e. CC ) /\ ( C e. CC /\ D e. CC ) )
+      -> ( ( A x. ( B + D ) ) - ( B x. ( A + C ) ) )
+      = ( ( A x. D ) - ( B x. C ) ) ) $=
+    ( cc wcel wa caddc co cmul cmin cc0 simpll adddid mulcl mulcld oveq1d eqtrd
+    jca syl simplr simprr simprl oveq12d addsub4d mulcomd eqcomd subidd addlidd
+    3eqtrd subcld ) AEFZBEFZGZCEFZDEFZGZGZABDHIJIZBACHIJIZKIZLADJIZBCJIZKIZHIZV
+    DURVAABJIZVBHIZBAJIZVCHIZKIVFVHKIZVDHIVEURUSVGUTVIKURABDULUMUQMZULUMUQUAZUN
+    UOUPUBZNURBACVLVKUNUOUPUCZNUDURVFVBVHVCURUNVFEFURULUMVKVLSABOTURADVKVMPZURU
+    MULGVHEFURUMULVLVKSBAOTZURBCVLVNPZUEURVJLVDHURVJVHVHKILURVFVHVHKURVHVFURBAV
+    LVKUFUGQURVHVPUHRQUJURVDURVBVCVOVQUKUIR $.
+
+  $( Twice the signed area of a triangle given by coordinates is the same
+     whether it is computed from the first vertex or from the second.  The
+     vertices have coordinates ` A ` , ` B ` , then ` C ` , ` D ` , then
+     ` E ` , ` F ` ; each side of the equation is a determinant of coordinate
+     differences.  (Contributed by JAG, 13-Oct-2026.) $)
+  det3cyc $p |- ( ( ( A e. CC /\ B e. CC /\ C e. CC )
+      /\ ( D e. CC /\ E e. CC /\ F e. CC ) )
+      -> ( ( ( C - A ) x. ( F - B ) ) - ( ( D - B ) x. ( E - A ) ) )
+      = ( ( ( E - C ) x. ( B - D ) ) - ( ( F - D ) x. ( A - C ) ) ) ) $=
+    ( cc wcel wa cmin co cmul cneg caddc subcld 3eqtrd eqcomd oveq12d eqtrd jca
+    simpl3 simpl1 negcld simpr2 addcomd negsubd simpr1 simpl2 negsubdi2d addcld
+    w3a nnncan2d mulcomd simpr3 wceq detaddsub syl mulneg1d mulcld neg2subd ) A
+    GHZBGHZCGHZUKZDGHZEGHZFGHZUKZIZECJKZBDJKZLKZFDJKZACJKZLKZJKZCAJKZFBJKZLKZDB
+    JKZEAJKZLKZJKZVIVPVTMZWALKZVQMZVRLKZJKZWBMZVSMZJKWCVIVPWDWFWANKZLKZWFWDVRNK
+    ZLKZJKZWHVIVLWLVOWNJVIVLWKWDLKWLVIVJWKVKWDLVIWKVJVIWKWAWFNKWAVQJKVJVIWFWAVI
+    VQVICAVAVBVCVHUAZVAVBVCVHUBZOZUCZVIEAVDVEVFVGUDZWQOZUEVIWAVQXAWRUFVIECAWTWP
+    WQULPQVIWDVKVIDBVDVEVFVGUGZVAVBVCVHUHZUIQRVIWKWDVIWFWAWSXAUJVIVTVIDBXBXCOZU
+    CZUMSVIVOWMWFLKWNVIVMWMVNWFLVIWMVMVIWMVRWDNKVRVTJKVMVIWDVRXEVIFBVDVEVFVGUNZ
+    XCOZUEVIVRVTXGXDUFVIFDBXFXBXCULPQVIWFVNVICAWPWQUIQRVIWMWFVIWDVRXEXGUJWSUMSR
+    VIWDGHZWFGHZIZVRGHZWAGHZIZIWOWHUOVIXJXMVIXHXIXEWSTVIXKXLXGXATTWDWFVRWAUPUQS
+    VIWEWIWGWJJVIVTWAXDXAURVIVQVRWRXGURRVIWBVSVIVTWAXDXAUSVIVQVRWRXGUSUTPQ $.
+
+  $( The signed area of a triangle with complex vertices ` A ` , ` B ` , ` C `
+     does not depend on the vertex it is computed from: the imaginary part of
+     ` ( ( * `` ( B - A ) ) x. ( C - A ) ) ` is invariant under the cyclic
+     shift of the vertices.  The products themselves differ in general; only
+     their imaginary parts agree.  (Contributed by JAG, 13-Oct-2026.) $)
+  lawsinarea $p |- ( ( A e. CC /\ B e. CC /\ C e. CC )
+      -> ( Im ` ( ( * ` ( B - A ) ) x. ( C - A ) ) )
+      = ( Im ` ( ( * ` ( C - B ) ) x. ( A - B ) ) ) ) $=
+    ( cc wcel w3a cmin co ccj cfv cmul cim cre simp2 simp1 subcld simp3 oveq12d
+    resubd recnd wa wceq jca imcjmul syl imsubd eqtrd recld 3jca det3cyc eqcomd
+    imcld ) ADEBDECDEFBAGHIJCAGHKHLJCBGHMJABGHLJKHCBGHLJABGHMJKHGHCBGHIJABGHKHL
+    JADEBDECDEFBAGHIJCAGHKHLJCMJBMJGHALJBLJGHKHCLJBLJGHAMJBMJGHKHGHCBGHMJABGHLJ
+    KHCBGHLJABGHMJKHGHADEBDECDEFBAGHIJCAGHKHLJBMJAMJGHCLJALJGHKHBLJALJGHCMJAMJG
+    HKHGHCMJBMJGHALJBLJGHKHCLJBLJGHAMJBMJGHKHGHADEBDECDEFBAGHIJCAGHKHLJBAGHMJCA
+    GHLJKHBAGHLJCAGHMJKHGHBMJAMJGHCLJALJGHKHBLJALJGHCMJAMJGHKHGHADEBDECDEFBAGHD
+    ECAGHDEUABAGHIJCAGHKHLJBAGHMJCAGHLJKHBAGHLJCAGHMJKHGHUBADEBDECDEFBAGHDECAGH
+    DEADEBDECDEFBAADEBDECDENADEBDECDEOPADEBDECDEFCAADEBDECDEQADEBDECDEOPUCBAGHC
+    AGHUDUEADEBDECDEFBAGHMJCAGHLJKHBMJAMJGHCLJALJGHKHBAGHLJCAGHMJKHBLJALJGHCMJA
+    MJGHKHGADEBDECDEFBAGHMJBMJAMJGHCAGHLJCLJALJGHKADEBDECDEFBAADEBDECDENADEBDEC
+    DEOSADEBDECDEFCAADEBDECDEQADEBDECDEOUFRADEBDECDEFBAGHLJBLJALJGHCAGHMJCMJAMJ
+    GHKADEBDECDEFBAADEBDECDENADEBDECDEOUFADEBDECDEFCAADEBDECDEQADEBDECDEOSRRUGA
+    DEBDECDEFAMJDEALJDEBMJDEFBLJDECMJDECLJDEFUABMJAMJGHCLJALJGHKHBLJALJGHCMJAMJ
+    GHKHGHCMJBMJGHALJBLJGHKHCLJBLJGHAMJBMJGHKHGHUBADEBDECDEFAMJDEALJDEBMJDEFBLJ
+    DECMJDECLJDEFADEBDECDEFAMJDEALJDEBMJDEADEBDECDEFAMJADEBDECDEFAADEBDECDEOUHT
+    ADEBDECDEFALJADEBDECDEFAADEBDECDEOULTADEBDECDEFBMJADEBDECDEFBADEBDECDENUHTU
+    IADEBDECDEFBLJDECMJDECLJDEADEBDECDEFBLJADEBDECDEFBADEBDECDENULTADEBDECDEFCM
+    JADEBDECDEFCADEBDECDEQUHTADEBDECDEFCLJADEBDECDEFCADEBDECDEQULTUIUCAMJALJBMJ
+    BLJCMJCLJUJUEUGADEBDECDEFCBGHMJABGHLJKHCBGHLJABGHMJKHGHCMJBMJGHALJBLJGHKHCL
+    JBLJGHAMJBMJGHKHGHADEBDECDEFCBGHMJABGHLJKHCMJBMJGHALJBLJGHKHCBGHLJABGHMJKHC
+    LJBLJGHAMJBMJGHKHGADEBDECDEFCBGHMJCMJBMJGHABGHLJALJBLJGHKADEBDECDEFCBADEBDE
+    CDEQADEBDECDENSADEBDECDEFABADEBDECDEOADEBDECDENUFRADEBDECDEFCBGHLJCLJBLJGHA
+    BGHMJAMJBMJGHKADEBDECDEFCBADEBDECDEQADEBDECDENUFADEBDECDEFABADEBDECDEOADEBD
+    ECDENSRRUKUGADEBDECDEFCBGHIJABGHKHLJCBGHMJABGHLJKHCBGHLJABGHMJKHGHADEBDECDE
+    FCBGHDEABGHDEUACBGHIJABGHKHLJCBGHMJABGHLJKHCBGHLJABGHMJKHGHUBADEBDECDEFCBGH
+    DEABGHDEADEBDECDEFCBADEBDECDEQADEBDECDENPADEBDECDEFABADEBDECDEOADEBDECDENPU
+    CCBGHABGHUDUEUKUG $.
+
+  ${
+    cnrflinv.a $e |- ( ph -> A e. CC ) $.
+    cnrflinv.w $e |- ( ph -> W e. CC ) $.
+    cnrflinv.z $e |- ( ph -> Z e. CC ) $.
+    cnrflinv.n $e |- ( ph -> W =/= A ) $.
+    cnrflinv.e $e |- E = ( ( W - A ) / ( * ` ( W - A ) ) ) $.
+    $( The reflection of the complex plane across the line through distinct
+       points ` A ` and ` W ` maps ` Z ` to
+       ` ( A + ( E x. ( * `` ( Z - A ) ) ) ) ` , where ` E ` is the number
+       ` ( ( W - A ) / ( * `` ( W - A ) ) ) ` of absolute value ` 1 ` .  This
+       theorem shows that the reflection is an involution: applying it twice
+       returns ` Z ` .  (Contributed by JAG, 13-Oct-2026.) $)
+    cnrflinv $p |- ( ph
+        -> ( A + ( E x. ( * ` ( ( A + ( E x. ( * ` ( Z - A ) ) ) ) - A ) ) ) )
+        = Z ) $=
+      ( cmin co ccj cfv cmul caddc c1 cdiv oveq2d eqtrd wceq a1i subcld subne0d
+      cc cjcld cjne0d divcld eqeltrd mulcld pncan2d fveq2d cjmuld cjcjd mulassd
+      3eqtrd eqcomd cjdivd oveq12d divmuldivd mulcomd mulne0d mullidd pncan3d
+      dividd oveq1d ) ABCBCEBKLZMNZOLZPLBKLZMNZOLZPLBVGPLEAVLVGBPAVLQVGOLZVGAVL
+      CCMNZVGOLZOLZCVNOLZVGOLZVMAVKVOCOAVKVIMNVNVHMNZOLVOAVJVIMABVIFACVHACDBKLZ
+      VTMNZRLZUECWBUAAJUBZAVTWAADBGFUCZAVTWDUFZAVTWDADBGFIUDZUGZUHUIZAVGAEBHFUC
+      ZUFZUJUKULACVHWHWJUMAVSVGVNOAVGWIUNSUPSAVRVPACVNVGWHACWHUFWIUOUQAVQQVGOAV
+      QVTWAOLZWKRLZQAVQWBWAVTRLZOLWKWAVTOLZRLWLACWBVNWMOWCAVNWBMNZWMACWBMWCULAW
+      OWAWAMNZRLWMAVTWAWDWEWGURAWPVTWARAVTWDUNSTTUSAVTWAWAVTWDWEWEWDWGWFUTAWNWK
+      WKRAWAVTWEWDVASUPAWKAVTWAWDWEUJAVTWAWDWEWFWGVBVETVFUPAVGWIVCTSABEFHVDT $.
+  $}
+
+  ${
+    cnrflfix.a $e |- ( ph -> A e. CC ) $.
+    cnrflfix.w $e |- ( ph -> W e. CC ) $.
+    cnrflfix.n $e |- ( ph -> W =/= A ) $.
+    cnrflfix.e $e |- E = ( ( W - A ) / ( * ` ( W - A ) ) ) $.
+    $( The reflection across the line through distinct points ` A ` and ` W `
+       (see ~ cnrflinv ) fixes both ` A ` and ` W ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    cnrflfix $p |- ( ph
+        -> ( ( A + ( E x. ( * ` ( A - A ) ) ) ) = A
+        /\ ( A + ( E x. ( * ` ( W - A ) ) ) ) = W ) ) $=
+      ( cmin co ccj cfv cmul caddc wceq cc0 subidd a1i eqtrd oveq2d fveq2d cdiv
+      cj0 cc subcld cjcld subne0d cjne0d divcld eqeltrd mul01d addridd divcan1d
+      oveq1d pncan3d jca ) ABCBBIJZKLZMJZNJZBOBCDBIJZKLZMJZNJZDOAUTBPNJBAUSPBNA
+      USCPMJPAURPCMAURPKLZPAUQPKABEQUAVEPOAUCRSTACACVAVBUBJZUDCVFOAHRZAVAVBADBF
+      EUEZAVAVHUFZAVAVHADBFEGUGUHZUIUJUKSTABEULSAVDBVANJDAVCVABNAVCVFVBMJVAACVF
+      VBMVGUNAVAVBVHVIVJUMSTABDEFUOSUP $.
+  $}
+
+  ${
+    cnrflsw.a $e |- ( ph -> A e. CC ) $.
+    cnrflsw.b $e |- ( ph -> B e. CC ) $.
+    cnrflsw.z $e |- ( ph -> Z e. CC ) $.
+    cnrflsw.n $e |- ( ph -> B =/= A ) $.
+    cnrflsw.d $e |- D = ( ( B - A ) / ( * ` ( B - A ) ) ) $.
+    cnrflsw.e $e |- E = ( ( A - B ) / ( * ` ( A - B ) ) ) $.
+    $( The reflection across the line through distinct points ` A ` and ` B `
+       (see ~ cnrflinv ) takes the same value at every point ` Z ` whether it
+       is written from ` A ` or from ` B ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    cnrflsw $p |- ( ph -> ( B + ( E x. ( * ` ( Z - B ) ) ) )
+        = ( A + ( D x. ( * ` ( Z - A ) ) ) ) ) $=
+      ( cmin co ccj cfv cmul caddc eqcomd eqtrd cdiv cneg a1i negsubdi2d fveq2d
+      subcld cjnegd oveq12d cjcld subne0d cjne0d div2negd 3eqtrd oveq1d npncand
+      wceq oveq2d cjaddd cc divcld eqeltrd adddid mulcld addassd add32d pncan3d
+      divcan1d ) ACEFCMNZOPZQNZRNCDVIQNZRNZBDFBMNZOPZQNZRNZAVJVKCRAEDVIQAECBMNZ
+      VQOPZUANZDAEBCMNZVTOPZUANZVQUBZVRUBZUANVSEWBUPALUCAVTWCWAWDUAAWCVTACBHGUD
+      SZAWAWCOPWDAVTWCOWEUEAVQACBHGUFZUGTUHAVQVRWFAVQWFUIZAVQWFACBHGJUJUKZULUMA
+      DVSDVSUPAKUCZSTUNUQAVPVLAVPBVQRNZVKRNZVLAVPBVKVQRNZRNZBVKRNVQRNZWKAVOWLBR
+      AVODVIVRRNZQNVKDVRQNZRNWLAVNWODQAVNVHVQRNZOPWOAVMWQOAWQVMAFCBIHGUOSUEAVHV
+      QAFCIHUFZWFURTUQADVIVRADVSUSWIAVQVRWFWGWHUTVAZAVHWRUIZWGVBAWPVQVKRAWPVSVR
+      QNVQADVSVRQWIUNAVQVRWFWGWHVGTUQUMUQAWNWMABVKVQGADVIWSWTVCZWFVDSABVKVQGXAW
+      FVEUMAWJCVKRABCGHVFUNTST $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.
+    ang2exp.1 $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    ang2exp.a $e |- ( ph -> A e. CC ) $.
+    ang2exp.an $e |- ( ph -> A =/= 0 ) $.
+    ang2exp.b $e |- ( ph -> B e. CC ) $.
+    ang2exp.bn $e |- ( ph -> B =/= 0 ) $.
+    $( The rotation by twice the signed angle from a nonzero complex number
+       ` A ` to a nonzero ` B ` has coefficient
+       ` ( ( B / A ) / ( * `` ( B / A ) ) ) ` , a rational expression in ` A `
+       and ` B ` .  Here ` F ` is the signed angle function, which maps nonzero
+       ` x ` and ` y ` to ` ( Im `` ( log `` ( y / x ) ) ) ` , so that
+       ` ( A F B ) ` is the angle from ` A ` to ` B ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    ang2exp $p |- ( ph -> ( exp ` ( _i x. ( 2 x. ( A F B ) ) ) )
+        = ( ( B / A ) / ( * ` ( B / A ) ) ) ) $=
+      ( ci c2 co cmul ce cfv cdiv cexp wcel ccj cabs clog angvald oveq2d fveq2d
+      cim cc ax-icn a1i divcld divne0d logcld imcld recnd mul12d cz wceq mulcld
+      2cn 2z efexp syl2anc 3eqtrd cc0 wne efiarg oveq1d abscld sqdivd absvalsqd
+      absne0d sqvald cjcld cjne0d divcan5d eqtrd ) ALMDEFNZONZONZPQZEDRNZWBONZW
+      BWBUAQZONZRNZWBWDRNAWAWBMSNZWBUBQZMSNZRNZWCWIRNWFAWALWBUCQZUGQZONZPQZMSNZ
+      WBWHRNZMSNWJAWALMWLONZONZPQMWMONZPQZWOAVTWRPAVSWQLOAVRWLMOABCFDEGHIJKUDUE
+      UEUFAWRWSPALMWLLUHTAUIUJZMUHTAUTUJAWLAWKAWBAEDJHIUKZAEDJHKIULZUMUNUOZUPUF
+      AWMUHTMUQTZWTWOURALWLXAXDUSXEAVAUJWMMVBVCVDAWNWPMSAWBUHTWBVEVFWNWPURXBXCW
+      BVGVCVHAWBWHXBAWHAWBXBVIUOAWBXBXCVLVJVDAWGWCWIRAWBXBVMVHAWIWEWCRAWBXBVKUE
+      VDAWBWDWBXBAWBXBVNXBAWBXBXCVOXCVPVQ $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.
+    cnrfl2.1 $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    cnrfl2.a $e |- ( ph -> A e. CC ) $.
+    cnrfl2.b $e |- ( ph -> B e. CC ) $.
+    cnrfl2.c $e |- ( ph -> C e. CC ) $.
+    cnrfl2.z $e |- ( ph -> Z e. CC ) $.
+    cnrfl2.bn $e |- ( ph -> B =/= A ) $.
+    cnrfl2.cn $e |- ( ph -> C =/= A ) $.
+    cnrfl2.d $e |- D = ( ( B - A ) / ( * ` ( B - A ) ) ) $.
+    cnrfl2.e $e |- E = ( ( C - A ) / ( * ` ( C - A ) ) ) $.
+    $( The reflection across the line through ` A ` and ` B ` followed by the
+       reflection across the line through ` A ` and ` C ` is the rotation about
+       ` A ` by twice the signed angle from ` ( B - A ) ` to ` ( C - A ) ` .
+       ` F ` is the signed angle function, as in ~ ang2exp .  (Contributed by
+       JAG, 13-Oct-2026.) $)
+    cnrfl2 $p |- ( ph
+        -> ( A + ( E x. ( * ` ( ( A + ( D x. ( * ` ( Z - A ) ) ) ) - A ) ) ) )
+        = ( A
+        + ( ( exp ` ( _i x. ( 2 x. ( ( B - A ) F ( C - A ) ) ) ) )
+        x. ( Z - A ) ) ) ) $=
+      ( co cmin ccj cfv cmul caddc ci c2 ce cdiv wceq a1i subcld subne0d cjne0d
+      cc cjcld divcld eqeltrd mulcld pncan2d fveq2d cjmuld cjcjd oveq2d mulassd
+      3eqtrd eqcomd cjdivd oveq12d divmuldivd mulcomd ang2exp divdivdivd oveq1d
+      eqtrd ) AHDGJDUATZUBUCZUDTZUETDUATZUBUCZUDTZUFUGEDUATZFDUATZITUDTUDTUHUCZ
+      VPUDTZDUEAWAHGUBUCZUDTZVPUDTZWEAWAHWFVPUDTZUDTZWHAVTWIHUDAVTVRUBUCWFVQUBU
+      CZUDTWIAVSVRUBADVRLAGVQAGWBWBUBUCZUITZUOGWMUJARUKZAWBWLAEDMLULZAWBWOUPZAW
+      BWOAEDMLPUMZUNZUQURZAVPAJDOLULZUPZUSUTVAAGVQWSXAVBAWKVPWFUDAVPWTVCVDVFVDA
+      WHWJAHWFVPAHWCWCUBUCZUITZUOHXCUJASUKZAWCXBAFDNLULZAWCXEUPZAWCXEAFDNLQUMZU
+      NZUQURAGWSUPWTVEVGVOAWGWDVPUDAWGWCWLUDTZWBXBUDTZUITZWDAWGXCWLWBUITZUDTXIX
+      BWBUDTZUITXKAHXCWFXLUDXDAWFWMUBUCWLWLUBUCZUITXLAGWMUBWNVAAWBWLWOWPWRVHAXN
+      WBWLUIAWBWOVCVDVFVIAWCXBWLWBXEXFWPWOXHWQVJAXMXJXIUIAXBWBXFWOVKVDVFAWDXKAW
+      DWCWBUITZXOUBUCZUITXOXBWLUITZUITXKABCWBWCIKWOWQXEXGVLAXPXQXOUIAWCWBXEWOWQ
+      VHVDAWCWBXBWLXEWOXFWPWQWRXHVMVFVGVOVNVOVD $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.
+    angioo.1 $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    angioo.a $e |- ( ph -> A e. CC ) $.
+    angioo.an $e |- ( ph -> A =/= 0 ) $.
+    angioo.b $e |- ( ph -> B e. CC ) $.
+    angioo.bn $e |- ( ph -> B =/= 0 ) $.
+    $( The signed angle from a nonzero complex number ` A ` to a nonzero ` B `
+       lies in the open interval ` ( 0 (,) _pi ) ` exactly when the imaginary
+       part of ` ( B / A ) ` is positive. ` F ` is the signed angle function,
+       as in ~ ang2exp .  (Contributed by JAG, 13-Oct-2026.) $)
+    angioo $p |- ( ph
+        -> ( ( A F B ) e. ( 0 (,) _pi ) <-> 0 < ( Im ` ( B / A ) ) ) ) $=
+      ( co cc0 wcel cdiv cfv cim clt wbr adantr cpi cioo clog angvald eleq1d wa
+      cabs csin simpr sinq12gt0 syl cc wne divcld divne0d sinarg syl2anc abscld
+      wceq cr absne0d imdivd eqtrd breqtrd wb crp absrpcl rpgt0d gt0div syl3anc
+      imcld mpbird ex wi argimgt0 impbid bitrd ) ADEFLZMUAUBLZNEDOLZUCPQPZVSNZM
+      VTQPZRSZAVRWAVSABCFDEGHIJKUDUEAWBWDAWBWDAWBUFZWDMWCVTUGPZOLZRSZWEMWAUHPZW
+      GRWEWBMWIRSAWBUIWAUJUKWEWIVTWFOLQPZWGWEVTULNZVTMUMZWIWJUSAWKWBAEDJHIUNZTZ
+      AWLWBAEDJHKIUOZTVTUPUQWEWFVTAWFUTNZWBAVTWMURTZWNAWFMUMWBAVTWMWOVATVBVCVDW
+      EWCUTNZWPMWFRSZWDWHVEAWRWBAVTWMVKTWQAWSWBAWFAWKWLWFVFNWMWOVTVGUQVHTWCWFVI
+      VJVLVMAWKWDWBVNWMWKWDWBVTVOVMUKVPVQ $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.
+    ang180pos.1 $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    ang180pos.a $e |- ( ph -> A e. CC ) $.
+    ang180pos.b $e |- ( ph -> B e. CC ) $.
+    ang180pos.c $e |- ( ph -> C e. CC ) $.
+    ang180pos.ab $e |- ( ph -> A =/= B ) $.
+    ang180pos.bc $e |- ( ph -> B =/= C ) $.
+    ang180pos.ca $e |- ( ph -> C =/= A ) $.
+    ang180pos.o $e |- ( ph -> ( ( B - A ) F ( C - A ) ) e. ( 0 (,) _pi ) ) $.
+    $( If the angle at ` A ` of the triangle with vertices ` A ` , ` B ` ,
+       ` C ` , measured from ` ( B - A ) ` to ` ( C - A ) ` , lies in
+       ` ( 0 (,) _pi ) ` , so that the triangle is positively oriented, then so
+       do its angles at ` B ` and at ` C ` taken in the same cyclic order, and
+       the three angles sum to ` _pi ` . ` F ` is the signed angle function, as
+       in ~ ang2exp .  (Contributed by JAG, 13-Oct-2026.) $)
+    ang180pos $p |- ( ph
+        -> ( ( ( C - B ) F ( A - B ) ) e. ( 0 (,) _pi )
+        /\ ( ( A - C ) F ( B - C ) ) e. ( 0 (,) _pi )
+        /\ ( ( ( ( C - B ) F ( A - B ) ) + ( ( A - C ) F ( B - C ) ) )
+        + ( ( B - A ) F ( C - A ) ) ) = _pi ) ) $=
+      ( co cc0 wcel clt wbr cmin cpi cioo caddc wceq cdiv cim cfv ccj cmul cabs
+      c2 cexp subcld necomd subne0d angioo mpbid cc wne jca imdivcjabs2 syl2anc
+      wa breqtrd cr wb cjcld mulcld imcld abscld resqcld absne0d sqgt0d syl3anc
+      gt0div mpbird lawsinarea breqtrrd cneg wo cpr w3a 3jca ang180 elpri wn wi
+      syl pire renegcl ax-mp a1i 0re elioore readdcld pipos lt0neg2 mpbi simpld
+      eliooord addgt0d lttrd ltned neneqd orel1 mpd ) AFEUAPZDEUAPZGPZQUBUCPZRZ
+      DFUAPZEFUAPZGPZXKRZXJXOUDPZEDUAPZFDUAPZGPZUDPZUBUEZAXLQXIXHUFPUGUHZSTAQXH
+      UIUHZXIUJPZUGUHZXHUKUHZULUMPZUFPZYCSAQYFSTZQYISTZAQXRUIUHZXSUJPZUGUHZYFSA
+      QYNSTZQYNXRUKUHZULUMPZUFPZSTZAQXSXRUFPUGUHZYRSAXTXKRZQYTSTOABCXRXSGHAEDJI
+      UNZAEDJIADELUOUPZAFDKIUNZAFDKINUPUQURAXRUSRZXRQUTZVDXSUSRYTYRUEAUUEUUFUUB
+      UUCVAUUDXRXSVBVCVEAYNVFRYQVFRQYQSTYOYSVGAYMAYLXSAXRUUBVHUUDVIVJAYPAXRUUBV
+      KZVLAYPUUGAXRUUBUUCVMVNYNYQVPVOVQADUSRZEUSRZFUSRZYNYFUEIJKDEFVRVOVEZAYFVF
+      RYHVFRQYHSTYJYKVGAYEAYDXIAXHAFEKJUNZVHADEIJUNZVIVJAYGAXHUULVKZVLAYGUUNAXH
+      UULAFEKJAEFMUOUPZVMVNYFYHVPVOURAXHUSRZXHQUTZVDXIUSRYCYIUEAUUPUUQUULUUOVAU
+      UMXHXIVBVCVSABCXHXIGHUULUUOUUMADEIJLUPUQVQZAXPQXNXMUFPUGUHZSTAQXMUIUHZXNU
+      JPZUGUHZXMUKUHZULUMPZUFPZUUSSAQUVBSTZQUVESTZAQYFUVBSUUKAUUIUUJUUHYFUVBUEJ
+      KIEFDVRVOVEAUVBVFRUVDVFRQUVDSTUVFUVGVGAUVAAUUTXNAXMADFIKUNZVHAEFJKUNZVIVJ
+      AUVCAXMUVHVKZVLAUVCUVJAXMUVHADFIKAFDNUOZUPZVMVNUVBUVDVPVOURAXMUSRZXMQUTZV
+      DXNUSRUUSUVEUEAUVMUVNUVHUVLVAUVIXMXNVBVCVSABCXMXNGHUVHUVLUVIAEFJKMUPUQVQZ
+      AYAUBVTZUEZYBWAZYBAYAUVPUBWBRZUVRAUUHUUIUUJWCDEUTZEFUTZDFUTZWCUVSAUUHUUIU
+      UJIJKWDAUVTUWAUWBLMUVKWDBCDEFGHWEVCYAUVPUBWFWIAUVQWGUVRYBWHAYAUVPAUVPYAAU
+      VPYAUVPVFRZAUBVFRZUWCWJUBWKWLWMZAUVPQYAUWEQVFRAWNWMAXQXTAXJXOAXLXJVFRUURX
+      JQUBWOWIZAXPXOVFRUVOXOQUBWOWIZWPZAUUAXTVFROXTQUBWOWIZWPUVPQSTZAQUBSTZUWJW
+      QUWDUWKUWJVGWJUBWRWLWSWMAXQXTUWHUWIAXJXOUWFUWGAQXJSTZXJUBSTZAXLUWLUWMVDUU
+      RXJQUBXAWIWTAQXOSTZXOUBSTZAXPUWNUWOVDUVOXOQUBXAWIWTXBAQXTSTZXTUBSTZAUUAUW
+      PUWQVDOXTQUBXAWIWTXBXCXDUOXEUVQYBXFWIXGWD $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d R x y $.
+    morlemfix.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemfix.a $e |- ( ph -> A e. CC ) $.
+    morlemfix.b $e |- ( ph -> B e. CC ) $.
+    morlemfix.r $e |- ( ph -> R e. CC ) $.
+    morlemfix.ba $e |- ( ph -> B =/= A ) $.
+    morlemfix.ra $e |- ( ph -> R =/= A ) $.
+    morlemfix.rb $e |- ( ph -> R =/= B ) $.
+    morlemfix.1 $e |- ( ph -> ( ( B - A ) F ( R - A ) ) = X ) $.
+    morlemfix.2 $e |- ( ph -> ( ( R - B ) F ( A - B ) ) = Y ) $.
+    $( Let ` X ` be the signed angle at ` A ` from ` ( B - A ) ` to
+       ` ( R - A ) ` , and ` Y ` the signed angle at ` B ` from ` ( R - B ) `
+       to ` ( A - B ) ` .  Then the rotation about ` B ` by ` ( 2 x. Y ) `
+       followed by the rotation about ` A ` by ` ( 2 x. X ) ` fixes ` R ` :
+       each rotation is the composite of two reflections ( ~ cnrfl2 ), and the
+       reflections across the line through ` A ` and ` B ` cancel.
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemfix $p |- ( ph
+        -> ( A
+        + ( ( exp ` ( _i x. ( 2 x. X ) ) )
+        x. ( ( B + ( ( exp ` ( _i x. ( 2 x. Y ) ) ) x. ( R - B ) ) ) - A ) ) )
+        = R ) $=
+      ( cmul co ci c2 ce cfv cmin caddc ccj cdiv oveq2d fveq2d wceq eqid simprd
+      cnrflfix oveq1d eqcomd necomd cnrfl2 oveq12d subcld subne0d cjne0d divcld
+      eqtrd cjcld mulcld addcld cnrflsw cnrflinv ) ADUAUBHSTZSTZUCUDZEUAUBISTZS
+      TZUCUDZFEUETZSTZUFTZDUETZSTZUFTZDUAUBEDUETZFDUETZGTZSTZSTZUCUDZEDEUETZWHU
+      GUDZUHTZVPUGUDZSTZUFTZDUETZSTZUFTZFAWPWAAWOVTDUFAWGVLWNVSSAWFVKUCAWEVJUAS
+      AWDHUBSQUIUIUJAWMVRDUEAWMEUAUBVPWHGTZSTZSTZUCUDZVPSTZUFTZVRAWMEWJEVPWKUHT
+      ZWKSTUFTZEUETZUGUDZSTZUFTZXBAXHWMAXGWLEUFAXFWKWJSAXEVPUGAXDFEUEAEXCEEUETU
+      GUDSTUFTEUKXDFUKAEXCFLMPXCULZUNUMUOUJUIUIUPABCEFDXCWJGFJLMKMPAEDNUQZXIWJU
+      LZURVDAXAVQEUFAWTVOVPSAWSVNUCAWRVMUASAWQIUBSRUIUIUJUOUIVDUOUSUIUPAWPDWCWC
+      UGUDZUHTZDWBWBUGUDUHTZWNUGUDZSTZUFTZDUETZUGUDZSTZUFTZFAYAWPABCDEFXNXMGWMJ
+      KLMAEWLLAWJWKAWHWIADEKLUTZAWHYBVEAWHYBADEKLXJVAVBVCAVPAFEMLUTVEVFVGNOXNUL
+      ZXMULZURUPAYADXMXLSTZUFTZFAXTYEDUFAXSXLXMSAXRWCUGAXQFDUEAXQDXNDXNXLSTUFTZ
+      DUETZUGUDZSTZUFTFAXPYJDUFAXOYIXNSAWNYHUGAWMYGDUEADEXNWJFKLMNYCXKVHUOUJUIU
+      IADXNEFKLMNYCVIVDUOUJUIUIADXMDDUETUGUDSTUFTDUKYFFUKADXMFKMOYDUNUMVDVDVD
+      $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.  $d P x y $.  $d Q x y $.
+    $d R x y $.
+    morlemfix3.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemfix3.a $e |- ( ph -> A e. CC ) $.
+    morlemfix3.b $e |- ( ph -> B e. CC ) $.
+    morlemfix3.c $e |- ( ph -> C e. CC ) $.
+    morlemfix3.p $e |- ( ph -> P e. CC ) $.
+    morlemfix3.q $e |- ( ph -> Q e. CC ) $.
+    morlemfix3.r $e |- ( ph -> R e. CC ) $.
+    morlemfix3.ab $e |- ( ph -> A =/= B ) $.
+    morlemfix3.bc $e |- ( ph -> B =/= C ) $.
+    morlemfix3.ca $e |- ( ph -> C =/= A ) $.
+    morlemfix3.ra $e |- ( ph -> R =/= A ) $.
+    morlemfix3.rb $e |- ( ph -> R =/= B ) $.
+    morlemfix3.pb $e |- ( ph -> P =/= B ) $.
+    morlemfix3.pc $e |- ( ph -> P =/= C ) $.
+    morlemfix3.qc $e |- ( ph -> Q =/= C ) $.
+    morlemfix3.qa $e |- ( ph -> Q =/= A ) $.
+    morlemfix3.1 $e |- ( ph -> ( ( B - A ) F ( R - A ) ) = X ) $.
+    morlemfix3.2 $e |- ( ph -> ( ( Q - A ) F ( C - A ) ) = X ) $.
+    morlemfix3.3 $e |- ( ph -> ( ( C - B ) F ( P - B ) ) = Y ) $.
+    morlemfix3.4 $e |- ( ph -> ( ( R - B ) F ( A - B ) ) = Y ) $.
+    morlemfix3.5 $e |- ( ph -> ( ( A - C ) F ( Q - C ) ) = Z ) $.
+    morlemfix3.6 $e |- ( ph -> ( ( P - C ) F ( B - C ) ) = Z ) $.
+    $( The fixed-point equations of ~ morlemfix at all three sides of the
+       triangle with vertices ` A ` , ` B ` , ` C ` .  The lines from ` A ` to
+       ` R ` and to ` Q ` make the equal angles ` X ` with the sides at ` A ` ;
+       likewise ` Y ` at ` B ` for ` P ` and ` R ` , and ` Z ` at ` C ` for
+       ` Q ` and ` P ` .  The rotations about consecutive vertices by twice
+       these angles compose to maps fixing ` R ` , ` P ` and ` Q `
+       respectively.  (Contributed by JAG, 13-Oct-2026.) $)
+    morlemfix3 $p |- ( ph
+        -> ( ( A
+        + ( ( exp ` ( _i x. ( 2 x. X ) ) )
+        x. ( ( B + ( ( exp ` ( _i x. ( 2 x. Y ) ) ) x. ( R - B ) ) ) - A ) ) )
+        = R
+        /\ ( B
+        + ( ( exp ` ( _i x. ( 2 x. Y ) ) )
+        x. ( ( C + ( ( exp ` ( _i x. ( 2 x. Z ) ) ) x. ( P - C ) ) ) - B ) ) )
+        = P
+        /\ ( C
+        + ( ( exp ` ( _i x. ( 2 x. Z ) ) )
+        x. ( ( A + ( ( exp ` ( _i x. ( 2 x. X ) ) ) x. ( Q - A ) ) ) - C ) ) )
+        = Q ) ) $=
+      ( ci c2 cmul co ce cfv cmin caddc wceq necomd morlemfix 3jca ) ADUPUQKURU
+      SURUSUTVAZEUPUQLURUSURUSUTVAZIEVBUSURUSVCUSDVBUSURUSVCUSIVDEVIFUPUQMURUSU
+      RUSUTVAZGFVBUSURUSVCUSEVBUSURUSVCUSGVDFVJDVHHDVBUSURUSVCUSFVBUSURUSVCUSHV
+      DABCDEIJKLNOPTADEUAVEUDUEUJUMVFABCEFGJLMNPQRAEFUBVEUFUGULUOVFABCFDHJMKNQO
+      SAFDUCVEUHUIUNUKVFVG $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.
+    morlemcub.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemcub.a $e |- ( ph -> A e. CC ) $.
+    morlemcub.an $e |- ( ph -> A =/= 0 ) $.
+    morlemcub.b $e |- ( ph -> B e. CC ) $.
+    morlemcub.bn $e |- ( ph -> B =/= 0 ) $.
+    morlemcub.x $e |- X = ( ( A F B ) / 3 ) $.
+    $( If ` X ` is one third of the signed angle ` ( A F B ) ` , the cube of
+       the rotation coefficient ` ( exp `` ( _i x. ( 2 x. X ) ) ) ` is the
+       rotation coefficient for twice the whole angle. ` F ` is the signed
+       angle function, as in ~ ang2exp .  (Contributed by JAG, 13-Oct-2026.) $)
+    morlemcub $p |- ( ph -> ( ( exp ` ( _i x. ( 2 x. X ) ) ) ^ 3 )
+        = ( exp ` ( _i x. ( 2 x. ( A F B ) ) ) ) ) $=
+      ( ci c2 cmul co c3 cc a1i cfv cexp wcel wceq ax-icn 2cn cdiv clog angvald
+      ce cz cim divcld divne0d logcld imcld recnd eqeltrd 3cn cc0 wne mulcld 3z
+      3ne0 efexp syl2anc eqcomd mul12d oveq2d divcan2d eqtrd fveq2d ) ANOGPQZPQ
+      ZUJUARUBQZRVNPQZUJUAZNODEFQZPQZPQZUJUAAVQVOAVNSUCRUKUCZVQVOUDANVMNSUCAUET
+      ZAOGOSUCAUFTZAGVRRUGQZSGWDUDAMTZAVRRAVREDUGQZUHUAZULUAZSABCFDEHIJKLUIAWHA
+      WGAWFAEDKIJUMAEDKILJUNUOUPUQURZRSUCAUSTZRUTVAAVDTZUMURZVBZVBWAAVCTVNRVEVF
+      VGAVPVTUJAVPNRVMPQZPQVTARNVMWJWBWMVHAWNVSNPAWNORGPQZPQVSAROGWJWCWLVHAWOVR
+      OPAWORWDPQVRAGWDRPWEVIAVRRWIWJWKVJVKVIVKVIVKVLVK $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.
+    morlemid.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemid.x $e |- X = ( ( ( B - A ) F ( C - A ) ) / 3 ) $.
+    morlemid.y $e |- Y = ( ( ( C - B ) F ( A - B ) ) / 3 ) $.
+    morlemid.z $e |- Z = ( ( ( A - C ) F ( B - C ) ) / 3 ) $.
+    morlemid.a $e |- ( ph -> A e. CC ) $.
+    morlemid.b $e |- ( ph -> B e. CC ) $.
+    morlemid.c $e |- ( ph -> C e. CC ) $.
+    morlemid.w $e |- ( ph -> W e. CC ) $.
+    morlemid.ab $e |- ( ph -> A =/= B ) $.
+    morlemid.bc $e |- ( ph -> B =/= C ) $.
+    morlemid.ca $e |- ( ph -> C =/= A ) $.
+    $( Let ` X ` , ` Y ` , ` Z ` be one third of the angles of the triangle
+       with vertices ` A ` , ` B ` , ` C ` .  The rotations about ` C ` , ` B `
+       and ` A ` by six times these angles, applied in that order, compose to
+       the identity: by ~ cnrfl2 each is the composite of two reflections in
+       sides of the triangle, and the reflections cancel in pairs.
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemid $p |- ( ph
+        -> ( A
+        + ( ( ( exp ` ( _i x. ( 2 x. X ) ) ) ^ 3 )
+        x. ( ( B
+        + ( ( ( exp ` ( _i x. ( 2 x. Y ) ) ) ^ 3 )
+        x. ( ( C + ( ( ( exp ` ( _i x. ( 2 x. Z ) ) ) ^ 3 ) x. ( W - C ) ) )
+        - B ) ) ) - A ) ) ) = W ) $=
+      ( ci c2 cmul co ce cfv c3 cexp cmin caddc subcld necomd subne0d morlemcub
+      oveq1d oveq2d oveq12d ccj cdiv cc cjcld cjne0d divcld mulcld eqid cnrflsw
+      addcld cnrfl2 eqtrd eqcomd fveq2d cnrflinv eqeltrrd ) ADUCUDIUEUFUEUFUGUH
+      UIUJUFZEUCUDJUEUFUEUFUGUHUIUJUFZFUCUDKUEUFUEUFUGUHUIUJUFZHFUKUFZUEUFZULUF
+      ZEUKUFZUEUFZULUFZDUKUFZUEUFZULUFDUCUDEDUKUFZFDUKUFZGUFUEUFUEUFUGUHZEUCUDF
+      EUKUFZDEUKUFZGUFUEUFUEUFUGUHZFUCUDDFUKUFZEFUKUFZGUFUEUFUEUFUGUHZVSUEUFZUL
+      UFZEUKUFZUEUFZULUFZDUKUFZUEUFZULUFZHAWFXBDULAVPWIWEXAUEABCWGWHGILAEDQPUMA
+      EDQPADETUNZUOAFDRPUMAFDRPUBUOMUPAWDWTDUKAWCWSEULAVQWLWBWRUEABCWJWKGJLAFER
+      QUMAFERQAEFUAUNZUOADEPQUMZADEPQTUOZNUPAWAWQEUKAVTWPFULAVRWOVSUEABCWMWNGKL
+      ADFPRUMZADFPRAFDUBUNZUOZAEFQRUMZAEFQRUAUOZOUPUQURUQUSURUQUSURAXCDWHWHUTUH
+      VAUFZDWGWGUTUHVAUFZXAUTUHZUEUFZULUFZDUKUFZUTUHZUEUFZULUFZHAYAXCABCDEFXNXM
+      GWTLPQRAEWKWKUTUHZVAUFZFWMWMUTUHZVAUFZVSUTUHZUEUFZULUFZEUKUFZUTUHZUEUFZUL
+      UFZWTVBAYLEYCEWJWJUTUHVAUFZWRUTUHZUEUFZULUFZEUKUFZUTUHZUEUFZULUFZWTAYTYLA
+      YSYKEULAYRYJYCUEAYQYIUTAYPYHEUKAYPEYMEYMYJUEUFULUFZEUKUFZUTUHZUEUFZULUFYH
+      AYOUUDEULAYNUUCYMUEAWRUUBUTAWQUUAEUKAUUAWQAUUAFWNWNUTUHZVAUFZYHFUKUFZUTUH
+      ZUEUFZULUFZWQAFEUUFYMYHRQAFYGRAYEYFAWMYDXHAWMXHVCAWMXHXJVDVEAVSAHFSRUMVCV
+      FVIZUAUUFVGZYMVGZVHABCFDEYEUUFGHLRPQSXIUAYEVGZUULVJZVKVLUQVMURURAEYMFYHQR
+      UUKXEUUMVNVKUQVMURURVLABCEFDYMYCGWQLQRPAUUJWQVBUUOAFUUIRAUUFUUHAWNUUEXKAW
+      NXKVCAWNXKXLVDVEAUUGAYHFUUKRUMVCVFVIVOXETUUMYCVGZVJVKZAEYKQAYCYJAWKYBXFAW
+      KXFVCAWKXFXGVDVEAYIAYHEUUKQUMVCVFVIVOXDUBXNVGZXMVGZVJVLAYADXMYHDUKUFZUTUH
+      ZUEUFZULUFZHAXTUVBDULAXSUVAXMUEAXRUUTUTAXQYHDUKAXQDXNDXNUVAUEUFULUFZDUKUF
+      ZUTUHZUEUFZULUFZYHAUVHXQAUVGXPDULAUVFXOXNUEAUVEXAUTAUVDWTDUKAUVDYLWTAYLUV
+      DADEXNYCYHPQUUKXDUURUUPVHVLUUQVKUQVMURURVLADXNEYHPQUUKXDUURVNVKUQVMURURAU
+      VCDXMDXMHDUKUFUTUHUEUFULUFZDUKUFZUTUHZUEUFZULUFHAUVBUVLDULAUVAUVKXMUEAUUT
+      UVJUTAYHUVIDUKADFXMYEHPRSUBUUSUUNVHUQVMURURADXMFHPRSUBUUSVNVKVKVKVK $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.
+    morlemj.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemj.x $e |- X = ( ( ( B - A ) F ( C - A ) ) / 3 ) $.
+    morlemj.y $e |- Y = ( ( ( C - B ) F ( A - B ) ) / 3 ) $.
+    morlemj.z $e |- Z = ( ( ( A - C ) F ( B - C ) ) / 3 ) $.
+    morlemj.a $e |- ( ph -> A e. CC ) $.
+    morlemj.b $e |- ( ph -> B e. CC ) $.
+    morlemj.c $e |- ( ph -> C e. CC ) $.
+    morlemj.ab $e |- ( ph -> A =/= B ) $.
+    morlemj.bc $e |- ( ph -> B =/= C ) $.
+    morlemj.ca $e |- ( ph -> C =/= A ) $.
+    morlemj.o $e |- ( ph -> ( ( B - A ) F ( C - A ) ) e. ( 0 (,) _pi ) ) $.
+    morlemj.j $e |- J
+        = ( ( ( exp ` ( _i x. ( 2 x. X ) ) )
+        x. ( exp ` ( _i x. ( 2 x. Y ) ) ) )
+        x. ( exp ` ( _i x. ( 2 x. Z ) ) ) ) $.
+    $( Let ` X ` , ` Y ` , ` Z ` be one third of the angles of a positively
+       oriented triangle with vertices ` A ` , ` B ` , ` C ` .  The product
+       ` J ` of the rotation coefficients for twice these angles is the
+       rotation by ` ( 2 x. ( _pi / 3 ) ) ` , which is the basic cube root of
+       unity ` ( bRoU `` 3 ) ` ; in particular it is a cube root of unity other
+       than ` 1 ` .  (Contributed by JAG, 13-Oct-2026.) $)
+    morlemj $p |- ( ph -> ( J = ( bRoU ` 3 ) /\ ( J ^ 3 ) = 1 /\ J =/= 1 ) )
+      $=
+      ( c3 cbru cfv wceq cexp co c1 wne ci c2 cpi cdiv cmul ce a1i cmin oveq12d
+      caddc cc0 cioo cr elioore syl recnd ang180pos simp1d addcld simp2d cc 3cn
+      wcel divdird oveq1d eqtrd eqcomd addassd addcomd simp3d 3eqtrd oveq2d 2cn
+      divcld eqeltrd adddid ax-icn mulcld fveq2d efadd syl2anc 3nn bruval ax-mp
+      3ne0 picn mulcomi oveq2i mul12i eqtri oveq1i mulcli divassi 3eqtri fveq2i
+      cn eqtr4d bruvalexp wa simpr sq1 1p1e2 2p1e3 eqid bru3eq adantr eqtr3d ex
+      necon3d mpd 3jca ) AHUDUEUFZUGHUDUHUIZUJUGHUJUKZAHULUMUNUDUOUIZUPUIZUPUIZ
+      UQUFZYCAHULUMIUPUIZUPUIZUQUFULUMJUPUIZUPUIZUQUFUPUIZULUMKUPUIZUPUIZUQUFZU
+      PUIZYIHYRUGAUCURAYIYRAYIYKYMVAUIZYPVAUIZUQUFZYRAYHYTUQAYHULYJYLVAUIZYOVAU
+      IZUPUIZYTAYGUUCULUPAYGUMIJVAUIZKVAUIZUPUIZUUCAUUGYGAUUFYFUMUPAUUFEDUSUIFD
+      USUIGUIZUDUOUIZFEUSUIDEUSUIGUIZUDUOUIZVAUIZDFUSUIEFUSUIGUIZUDUOUIZVAUIZUU
+      HUUJVAUIZUUMVAUIZUDUOUIZYFAUUEUULKUUNVAAIUUIJUUKVAIUUIUGAMURZJUUKUGANURZU
+      TKUUNUGAOURZUTAUURUUOAUURUUPUDUOUIZUUNVAUIUUOAUUPUUMUDAUUHUUJAUUHAUUHVBUN
+      VCUIZVNUUHVDVNUBUUHVBUNVEVFVGZAUUJAUUJUVCVNZUUJVDVNAUVEUUMUVCVNZUUJUUMVAU
+      IZUUHVAUIZUNUGZABCDEFGLPQRSTUAUBVHZVIUUJVBUNVEVFVGZVJAUUMAUVFUUMVDVNAUVEU
+      VFUVIUVJVKUUMVBUNVEVFVGZUDVLVNAVMURZUDVBUKZAWPURZVOAUVBUULUUNVAAUUHUUJUDU
+      VDUVKUVMUVOVOVPVQVRAUUQUNUDUOAUUQUUHUVGVAUIUVHUNAUUHUUJUUMUVDUVKUVLVSAUUH
+      UVGUVDAUUJUUMUVKUVLVJVTAUVEUVFUVIUVJWAWBVPWBWCVRAUUGUMUUEUPUIZYOVAUIUUCAU
+      MUUEKUMVLVNAWDURZAIJAIUUIVLUUSAUUHUDUVDUVMUVOWEWFZAJUUKVLUUTAUUJUDUVKUVMU
+      VOWEWFZVJAKUUNVLUVAAUUMUDUVLUVMUVOWEWFZWGAUVPUUBYOVAAUMIJUVQUVRUVSWGVPVQV
+      QWCAUUDULUUBUPUIZYPVAUIYTAULUUBYOULVLVNAWHURZAYJYLAUMIUVQUVRWIZAUMJUVQUVS
+      WIZVJAUMKUVQUVTWIZWGAUWAYSYPVAAULYJYLUWBUWCUWDWGVPVQVQWJAUUAYSUQUFZYQUPUI
+      ZYRAYSVLVNYPVLVNUUAUWGUGAYKYMAULYJUWBUWCWIZAULYLUWBUWDWIZVJAULYOUWBUWEWIY
+      SYPWKWLAUWFYNYQUPAYKVLVNYMVLVNUWFYNUGUWHUWIYKYMWKWLVPVQVQVRVQYCYIUGAYCUMU
+      NULUPUIZUPUIZUDUOUIZUQUFZYIUDXGVNZYCUWMUGWMUDWNWOUWLYHUQUWLULUMUNUPUIZUPU
+      IZUDUOUIULUWOUDUOUIZUPUIYHUWKUWPUDUOUWKUMULUNUPUIZUPUIUWPUWJUWRUMUPUNULWQ
+      WHWRWSUMULUNWDWHWQWTXAXBULUWOUDWHUMUNWDWQXCVMWPXDUWQYGULUPUMUNUDWDWQVMWPX
+      DWSXEXFXAURXHZAYDYCUDUHUIZUJAHYCUDUHUWSVPUWTUJUGZAUWNUXAWMUDXIWOURVQAUVNY
+      EUVOAHUJUDVBAHUJUGZUDVBUGAUXBXJZHUMUHUIZHVAUIZUJVAUIZUDVBUXCUXFUJUMUHUIZU
+      JVAUIZUJVAUIZUDUXCUXEUXHUJVAUXCUXDUXGHUJVAUXCHUJUMUHAUXBXKZVPUXJUTVPUXIUD
+      UGUXCUXIUMUJVAUIUDUXHUMUJVAUXHUJUJVAUIUMUXGUJUJVAXLXBXMXAXBXNXAURVQAUXFVB
+      UGUXBAUXFYCUMUHUIZYCVAUIZUJVAUIZVBAUXEUXLUJVAAUXDUXKHYCVAAHYCUMUHUWSVPUWS
+      UTVPUXMVBUGAYCYCXOXPURVQXQXRXSXTYAYB $.
+  $}
+
+  ${
+    mul1subeqd.s $e |- ( ph -> S e. CC ) $.
+    mul1subeqd.t $e |- ( ph -> T e. CC ) $.
+    mul1subeqd.1 $e |- ( ph -> ( S x. T ) = U ) $.
+    $( If ` ( S x. T ) = U ` , then ` ( S x. ( 1 - T ) ) = ( S - U ) ` .
+       (Deduction form.)  (Contributed by JAG, 13-Oct-2026.) $)
+    mul1subeqd $p |- ( ph -> ( S x. ( 1 - T ) ) = ( S - U ) ) $=
+      ( c1 cmin co cmul 1cnd subdid mulridd oveq12d eqtrd ) ABHCIJKJBHKJZBCKJZI
+      JBDIJABHCEALFMAQBRDIABENGOP $.
+  $}
+
+  ${
+    cubm1d.s $e |- ( ph -> S e. CC ) $.
+    $( The factorization of ` ( ( S ^ 3 ) - 1 ) ` over its root ` 1 ` .
+       (Deduction form.)  (Contributed by JAG, 13-Oct-2026.) $)
+    cubm1d $p |- ( ph -> ( ( S - 1 ) x. ( ( ( S ^ 2 ) + S ) + 1 ) )
+        = ( ( S ^ 3 ) - 1 ) ) $=
+      ( c1 cmin co c2 cexp caddc cmul c3 1cnd addcld subdird adddid a1i oveq12d
+      sqcld eqtrd cc0 mulcomd wceq 2p1e3 oveq2i cn0 expp1d eqtr3d eqtr4d sqvald
+      wcel 2nn0 eqcomd mulridd mullidd cc mulcld eqeltrd addassd addcomd subidd
+      addsub4d oveq2d 3eqtrd subcld addridd ) ABDEFBGHFZBIFZDIFZJFZBKHFZVFIFZBI
+      FZVHEFZVJDEFZAVIBVHJFZDVHJFZEFVMABDVHCALZAVGDAVFBABCRZCMZVQMZNAVOVLVPVHEA
+      VOBVGJFZBDJFZIFVLABVGDCVSVQOAWAVKWBBIAWABVFJFZBBJFZIFVKABVFBCVRCOAWCVJWDV
+      FIAWCVFBJFZVJABVFCVRUAABGDIFZHFZVJWEWGVJUBAWFKBHUCUDPABGCGUEUJAUKPUFUGZUH
+      AVFWDABCUIULQSABCUMQSAVHVTUNQSAVMVNTIFZVNAVMVJVGIFZDVGIFZEFVNVGVGEFZIFWIA
+      VLWJVHWKEAVJVFBAVJWEUOWHAVFBVRCUPUQZVRCURAVGDVSVQUSQAVJVGDVGWMVSVQVSVAAWL
+      TVNIAVGVSUTVBVCAVNAVJDWMVQVDVESS $.
+  $}
+
+  ${
+    morlemcyc.j $e |- ( ph -> J e. CC ) $.
+    morlemcyc.c $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemcyc.n $e |- ( ph -> J =/= 1 ) $.
+    morlemcyc.s $e |- ( ph -> S e. CC ) $.
+    $( For a cube root of unity ` J ` other than ` 1 ` , ` ( ( S ^ 3 ) - 1 ) `
+       factors into the linear factors ` ( 1 - S ) ` , ` ( S - J ) ` and
+       ` ( ( J ^ 2 ) - S ) ` , whose roots are the three cube roots of unity.
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemcyc $p |- ( ph -> ( ( 1 - S ) x. ( ( S - J ) x. ( ( J ^ 2 ) - S ) ) )
+        = ( ( S ^ 3 ) - 1 ) ) $=
+      ( c1 cmin co c2 cexp cmul caddc cneg cc wcel wceq cc0 eqtrd mulsub adddid
+      c3 sqcld syl22anc wn subne0d neneqd cubm1d oveq1d 1m1e0 a1i subcld addcld
+      wo mul0ord mpbid ord mpd wb addeq0 syl2anc oveq2d mulneg2d mulridd negeqd
+      1cnd eqtr3d sqvald eqcomd 2p1e3 oveq2i cn0 expp1d oveq12d addcomd addassd
+      negdid negcld negsubd 3eqtrd eqtr4d negsubdi2d mulneg1d mulcld negnegd
+      2nn0 ) AHBIJZBCIJCKLJZBIJMJZMJZBHIJZBKLJZBNJZHNJZMJZBUCLJHIJAWKWHWOOZMJWH
+      WOMJZOZWPAWJWQWHMAWJBOZWMHNJZIJZWQAWJBWIMJBCMJNJZBBMJZWICMJZNJZIJZXBABPQZ
+      CPQWIPQXHWJXGRGDACDUDZGBCWIBUAUEAXCWTXFXAIABWICNJZMJZXCWTABWICGXIDUBAXKBH
+      OZMJZWTAXJXLBMAXJHNJZSRZXJXLRZACHIJZSRZUFXOAXQSACHDAVGZFUGUHAXRXOAXQXNMJZ
+      SRXRXOUOAXTCUCLJZHIJZSACDUIAYBHHIJZSAYAHHIEUJYCSRAUKULTTAXQXNACHDXSUMAXJH
+      AWICXIDUNZXSUNUPUQURUSAXJPQHPQXOXPUTYDXSXJHVAVBUQVCAXMBHMJZOWTABHGXSVDAYE
+      BABGVEVFTTVHAXDWMXEHNAWMXDABGVIVJAXEYAHAYAXEACKHNJZLJZYAXEYGYARAYFUCCLVKV
+      LULACKDKVMQAWGULVNVHVJETVOVOTAWQBXANJZOWTXAONJXBAWOYHABWMNJZHNJWOYHAYIWNH
+      NABWMGABGUDZVPUJABWMHGYJXSVQVHVFABXAGAWMHYJXSUNZVRAWTXAABGVSYKVTWAWBVCAWH
+      WOAHBXSGUMAWNHAWMBYJGUNXSUNZVDAWSWPOZOWPAWRYMAWLOZWOMJWRYMAYNWHWOMABHGXSW
+      CUJAWLWOABHGXSUMZYLWDVHVFAWPAWLWOYOYLWEWFTWAABGUIT $.
+  $}
+
+  ${
+    morlemne1.s $e |- ( ph -> S e. ( 0 (,) _pi ) ) $.
+    $( A rotation by an angle ` S ` in the open interval ` ( 0 (,) _pi ) ` is
+       not the identity: its coefficient ` ( exp `` ( _i x. S ) ) ` is not
+       ` 1 ` .  (Contributed by JAG, 13-Oct-2026.) $)
+    morlemne1 $p |- ( ph -> ( exp ` ( _i x. S ) ) =/= 1 ) $=
+      ( ci cmul co ce cfv c1 wceq cim cc0 csin ccos caddc wcel cpi cr syl a1i
+      cioo elioore recnd efival fveq2d recoscld resincld crim syl2anc eqtrd clt
+      cc wbr sinq12gt0 gt0ne0d eqnetrd im1 eqcomi neeqtrd neneqd wi mtod neqned
+      fveq2 ) ADBEFGHZIAVEIJZVEKHZIKHZJZAVGVHAVGLVHAVGBMHZLAVGBNHZDVJEFOFZKHZVJ
+      AVEVLKABULPVEVLJABABLQUAFPZBRPCBLQUBSZUCBUDSUEAVKRPVJRPVMVJJABVOUFABVOUGV
+      KVJUHUIUJAVJAVNLVJUKUMCBUNSUOUPLVHJAVHLUQURTUSUTVFVIVAAVEIKVDTVBVC $.
+  $}
+
+  ${
+    morlemdne0.s $e |- ( ph -> S e. RR ) $.
+    morlemdne0.t $e |- ( ph -> T e. RR ) $.
+    morlemdne0.u $e |- ( ph -> U e. RR ) $.
+    morlemdne0.ps $e |- ( ph -> 0 < S ) $.
+    morlemdne0.pt $e |- ( ph -> 0 < T ) $.
+    morlemdne0.pu $e |- ( ph -> 0 < U ) $.
+    morlemdne0.1 $e |- ( ph -> ( ( S + T ) + U ) = ( _pi / 3 ) ) $.
+    $( If ` S ` , ` T ` and ` U ` are positive reals summing to
+       ` ( _pi / 3 ) ` , then 1 minus the product of
+       ` ( exp `` ( _i x. ( 2 x. S ) ) ) ` and
+       ` ( exp `` ( _i x. ( 2 x. T ) ) ) ` is nonzero: the rotation by
+       ` ( 2 x. ( S + T ) ) ` is not the identity.  (Contributed by JAG,
+       13-Oct-2026.) $)
+    morlemdne0 $p |- ( ph
+        -> ( 1 - ( ( exp ` ( _i x. ( 2 x. S ) ) )
+        x. ( exp ` ( _i x. ( 2 x. T ) ) ) ) ) =/= 0 ) $=
+      ( c2 cmul co wcel a1i cpi clt wbr c3 c1 ci ce 1cnd cc ax-icn recnd mulcld
+      cfv efcld caddc adddid oveq2d eqtrd fveq2d wceq efadd syl2anc eqcomd cioo
+      2cn cc0 w3a 2re readdcld remulcld 2pos addgt0d mulgt0d cdiv pire 3re 3ne0
+      cr wne redivcld wb ltaddpos mpbid breqtrd crp 2rp ltmul2d 2lt3 pipos 3pos
+      divgt0d elrpd ltmul1d 3cn divcan2d lttrd 3jca cxr 0xr rexrd elioo2 mpbird
+      morlemne1 eqnetrd necomd subne0d ) AUAUBLBMNZMNZUCUIZUBLCMNZMNZUCUIZMNZAU
+      DAXEXHAXDAUBXCUBUEOAUFPZALBLUEOAVAPZABEUGZUHZUHZUJAXGAUBXFXJALCXKACFUGZUH
+      ZUHZUJUHAXIUAAXIUBLBCUKNZMNZMNZUCUIZUAAYAXIAYAXDXGUKNZUCUIZXIAXTYBUCAXTUB
+      XCXFUKNZMNYBAXSYDUBMALBCXKXLXOULUMAUBXCXFXJXMXPULUNUOAXDUEOXGUEOYCXIUPXNX
+      QXDXGUQURUNUSAXSAXSVBQUTNOZXSVNOZVBXSRSZXSQRSZVCZAYFYGYHALXRLVNOAVDPZABCE
+      FVEZVFZALXRYJYKVBLRSAVGPABCEFHIVHVIAXSLQTVJNZMNZQYLALYMYJAQTQVNOAVKPZTVNO
+      AVLPZTVBVOAVMPZVPZVFYOAXRYMRSXSYNRSAXRXRDUKNZYMRAVBDRSZXRYSRSZJADVNOXRVNO
+      YTUUAVQGYKDXRVRURVSKVTAXRYMLYKYRLWAOAWBPWCVSAYNTYMMNZQRALTRSZYNUUBRSUUCAW
+      DPALTYMYJYPAYMYRAQTYOYPVBQRSAWEPVBTRSAWFPWGWHWIVSAQTAQYOUGTUEOAWJPYQWKVTW
+      LWMAVBWNOZQWNOYEYIVQUUDAWOPAQYOWPVBQXSWQURWRWSWTXAXB $.
+  $}
+
+  ${
+    morlemclr.a $e |- ( ph -> A e. CC ) $.
+    morlemclr.b $e |- ( ph -> B e. CC ) $.
+    morlemclr.r $e |- ( ph -> R e. CC ) $.
+    morlemclr.e $e |- ( ph -> E e. CC ) $.
+    morlemclr.d $e |- ( ph -> D e. CC ) $.
+    morlemclr.1 $e |- ( ph
+        -> ( A + ( E x. ( ( B + ( D x. ( R - B ) ) ) - A ) ) ) = R ) $.
+    $( Clearing the denominator of a fixed-point equation.  If the similarity
+       about ` B ` with factor ` D ` , followed by the similarity about ` A `
+       with factor ` E ` , fixes ` R ` , then ` ( R x. ( 1 - ( E x. D ) ) ) `
+       is a combination of ` A ` and ` B ` .  No division is needed.
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemclr $p |- ( ph -> ( R x. ( 1 - ( E x. D ) ) )
+        = ( ( ( 1 - E ) x. A ) + ( E x. ( ( 1 - D ) x. B ) ) ) ) $=
+      ( c1 cmul co cmin caddc mulcld eqtrd wceq mulridd mulcomd oveq12d addcomd
+      1cnd subdid subcld addcld affineequiv4 mpbird oveq1d oveq2d eqtr3d adddid
+      mulassd eqcomd addassd eqtr4d subaddd ) AEMFDNOZPONOZEUTENOZPOZMFPOZBNOZF
+      MDPOZCNOZNOZQOZAVAEMNOZEUTNOZPOVCAEMUTIAUEZAFDJKRZUFAVJEVKVBPAEIUAAEUTIVM
+      UBUCSAVCVITVBVIQOZETAEVNAEVIVBQOZVNABFVGDENOZQOZBPOZNOZQOZEVOABFCDECPOZNO
+      ZQOZBPOZNOZQOVTEAWEVSBQAWDVRFNAWCVQBPAWCVQTWCWBCQOTACWBHADWAKAECIHUGRZUDA
+      WCCEDACWBHWFUHHIKUIUJUKULULLUMAVTVEFVQNOZQOZVOAVTWHTVTVSBQOTABVSGAFVRJAVQ
+      BAVGVPAVFCAMDVLKUGHRZADEKIRZUHZGUGRZUDAVTBVQFABVSGWLUHGWKJUIUJAWHVEVHVBQO
+      ZQOVOAWGWMVEQAWGVHFVPNOZQOWMAFVGVPJWIWJUNAWNVBVHQAVBWNAFDEJKIUOUPULSULAVE
+      VHVBAVDBAMFVLJUGGRZAFVGJWIRZAUTEVMIRZUQURSUMAVIVBAVEVHWOWPUHZWQUDSUPAEVBV
+      IIWQWRUSUJS $.
+  $}
+
+  ${
+    morlemka.e $e |- ( ph -> E e. CC ) $.
+    morlemka.d $e |- ( ph -> D e. CC ) $.
+    morlemka.g $e |- ( ph -> G e. CC ) $.
+    morlemka.j $e |- ( ph -> J = ( ( E x. D ) x. G ) ) $.
+    morlemka.c $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemka.n $e |- ( ph -> J =/= 1 ) $.
+    $( An identity used by ~ morlemlinalg to collect the terms in ` A ` .  Let
+       ` E ` , ` D ` , ` G ` be complex numbers whose product ` J ` is a cube
+       root of unity other than ` 1 ` .  Then a polynomial in ` E ` , ` D ` ,
+       ` G ` and ` J ` with the factor ` ( 1 - E ) ` equals
+       ` ( ( E ^ 3 ) - 1 ) ` .  (Contributed by JAG, 13-Oct-2026.) $)
+    morlemka $p |- ( ph
+        -> ( ( ( ( ( E ^ 2 ) x. D ) x. ( 1 - ( D x. G ) ) )
+        x. ( ( ( J x. G ) x. ( 1 - ( E x. D ) ) )
+        + ( ( J ^ 2 ) x. ( 1 - ( G x. E ) ) ) ) ) x. ( 1 - E ) )
+        = ( ( E ^ 3 ) - 1 ) ) $=
+      ( cexp co cmul c1 cmin mulcld eqtrd oveq2d 3eqtrd eqeltrd mulassd mulcomd
+      c2 caddc c3 cc eqcomd sqvald mul1subeqd sqcld eqidd oveq12d npncand mul4d
+      oveq1d eqtr4d 1cnd subcld mul12d wceq 2p1e3 oveq2i a1i wcel expp1d eqtr3d
+      cn0 2nn0 mulridd morlemcyc ) ACUDLMZBNMZOBDNMZPMZNMZEDNMZOCBNMZPMNMZEUDLM
+      ZODCNMZPMNMZUEMZNMZOCPMZNMCEPMZVTCPMZNMZWENMWEWHNMCUFLMOPMAWDWHWENAWDCVTN
+      MZVOOCENMZPMZNMZNMZCVONMZVTWKNMZNMWHAWDVPVQWKNMZNMVMVQNMZWLNMWMAWCWPVPNAW
+      CVQVQWJNMZPMZWPAWCVQVTWANMZPMZWSAWCVQVTPMZVTWTPMZUEMXAAVSXBWBXCUEAVQVRVTA
+      EDAEVRDNMZUGIAVRDACBFGQZHQUAZHQZXEAVQVRNMEDVRNMZNMEENMZVTAEDVRXFHXEUBAXHE
+      ENAXHXDEADVRHXEUCAEXDIUHZRSAVTXIAEXFUIZUHZTUJAVTWAWTAEXFUKZADCHFQZAWTULUJ
+      UMAVQVTWTXGXMAVTWAXMXNQUNRAWTWRVQPAWTXIWANMVQECNMZNMWRAVTXIWANXKUPAEEDCXF
+      XFHFUOAXOWJVQNAECXFFUCSTSRAVQWJWRXGACEFXFQZAWRULUJUQSAVMVOVQWKAVLBACFUKGQ
+      AOVNAURZABDGHQZUSZXGAOWJXQXPUSZUOAWQWIWLNAWQCVRNMZVQNMCVRVQNMZNMWIAVMYAVQ
+      NAVMCCNMZBNMYAAVLYCBNACFUIUPACCBFFGUBRUPACVRVQFXEXGUBAYBVTCNAYBEXDNMXIVTA
+      VREDXEXFHUTAXDEENXJSXLTSTUPTACVTVOWKFXMXSXTUOAWNWFWOWGNACVNEFXRACVNNMZXDE
+      AXDYDACBDFGHUBUHXJRUJAVTWJCXMXPAVTWJNMCVTENMZNMCONMCAVTCEXMFXFUTAYEOCNAYE
+      EUFLMZOAYFYEAEUDOUEMZLMZYFYEYHYFVAAYGUFELVBVCVDAEUDXFUDVHVEAVIVDVFVGUHJRS
+      ACFVJTUJUMTUPAWHWEAWFWGACEFXFUSAVTCXMFUSQAOCXQFUSUCACEXFJKFVKT $.
+  $}
+
+  ${
+    morlemkb.e $e |- ( ph -> E e. CC ) $.
+    morlemkb.d $e |- ( ph -> D e. CC ) $.
+    morlemkb.g $e |- ( ph -> G e. CC ) $.
+    morlemkb.j $e |- ( ph -> J = ( ( E x. D ) x. G ) ) $.
+    morlemkb.c $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemkb.n $e |- ( ph -> J =/= 1 ) $.
+    $( An identity used by ~ morlemlinalg to collect the terms in ` B ` .  Let
+       ` E ` , ` D ` , ` G ` be complex numbers whose product ` J ` is a cube
+       root of unity other than ` 1 ` .  Then a polynomial in ` E ` , ` D ` ,
+       ` G ` and ` J ` with the factor ` ( 1 - D ) ` equals
+       ` ( ( E ^ 3 ) x. ( ( D ^ 3 ) - 1 ) ) ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    morlemkb $p |- ( ph
+        -> ( ( ( ( ( E ^ 2 ) x. D ) x. ( 1 - ( G x. E ) ) )
+        x. ( ( 1 - ( E x. D ) )
+        + ( ( 1 - ( D x. G ) ) x. ( ( J ^ 2 ) x. E ) ) ) ) x. ( 1 - D ) )
+        = ( ( E ^ 3 ) x. ( ( D ^ 3 ) - 1 ) ) ) $=
+      ( cexp co cmul c1 cmin c3 mulcld subcld mulassd c2 caddc cc eqeltrd sqcld
+      1cnd mulcomd eqcomd eqtrd oveq2d wceq 2p1e3 oveq2i a1i wcel expp1d eqtr3d
+      cn0 3eqtrd mul1subeqd addcomd npncand oveq1d subdid eqtr4d mul32d oveq12d
+      2nn0 3nn0 expcld morlemcyc ) ACUALMZBNMZODCNMZPMZNMZOCBNMZPMZOBDNMZPMZEUA
+      LMZCNMZNMZUBMZNMZOBPMZNMCQLMZBEPMZWABPMZNMZNMZWFNMWGWJWFNMZNMWGBQLMOPMZNM
+      AWEWKWFNAWEVPCWINMZNMZWGWHNMZWINMZWKAWDWNVPNAWDCWANMZVQPMZWNAWDWBVQPMZWSA
+      WDVRWBOPMZUBMXAVRUBMWTAWCXAVRUBAWCWBVTNMXAAVTWBAOVSAUFZABDGHRZSAWACAEAEVQ
+      DNMZUCIAVQDACBFGRZHRUDZUEZFRZUGAWBVSOXHXCAWBVSNMWACVSNMZNMWAENMZOAWACVSXG
+      FXCTAXIEWANAXIXDEAXDXIACBDFGHTUHAEXDIUHUIZUJAXJEQLMZOAXLXJAEUAOUBMZLMZXLX
+      JXNXLUKAXMQELULUMUNAEUAXFUAURUOAVHUNZUPUQUHJUIUSUTUIUJAVRXAAOVQXBXESAWBOX
+      HXBSVAAWBOVQXHXBXEVBUSAWBWRVQPAWACXGFUGVCUIACWABFXGGVDVEUJAVPCNMZWINMWOWQ
+      AVPCWIAVMVOAVLBACFUEZGRAOVNXBADCHFRZSZRFAWABXGGSZTAXPWPWINAXPVLBVONMZNMZC
+      NMVLCNMZYANMWPAVPYBCNAVLBVOXQGXSTVCAVLYACXQABVOGXSRFVFAYCWGYAWHNAWGYCACXM
+      LMZWGYCYDWGUKAXMQCLULUMUNACUAFXOUPUQUHABVNEGXRABVNNMZXIEAVSCNMYEXIABDCGHF
+      TAVSCXCFUGUQXKUIUTVGUSVCUQAWGWHWIACQFQURUOAVIUNVJZABEGXFSZXTTUSVCAWGWJWFY
+      FAWHWIYGXTRZAOBXBGSZTAWLWMWGNAWLWFWJNMWMAWJWFYHYIUGABEXFJKGVKUIUJUS $.
+  $}
+
+  ${
+    morlemkc.e $e |- ( ph -> E e. CC ) $.
+    morlemkc.d $e |- ( ph -> D e. CC ) $.
+    morlemkc.g $e |- ( ph -> G e. CC ) $.
+    morlemkc.gn $e |- ( ph -> G =/= 0 ) $.
+    morlemkc.j $e |- ( ph -> J = ( ( E x. D ) x. G ) ) $.
+    morlemkc.c $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemkc.n $e |- ( ph -> J =/= 1 ) $.
+    $( An identity used by ~ morlemlinalg to collect the terms in ` C ` .  Let
+       ` E ` , ` D ` , ` G ` be complex numbers, ` G ` nonzero, whose product
+       ` J ` is a cube root of unity other than ` 1 ` .  Then a polynomial in
+       ` E ` , ` D ` , ` G ` and ` J ` with the factor ` ( 1 - G ) ` equals
+       ` ( 1 - ( ( E ^ 3 ) x. ( D ^ 3 ) ) ) ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    morlemkc $p |- ( ph
+        -> ( ( ( ( ( E ^ 2 ) x. D ) x. ( 1 - ( E x. D ) ) )
+        x. ( ( ( 1 - ( G x. E ) ) x. D ) + ( ( 1 - ( D x. G ) ) x. J ) ) )
+        x. ( 1 - G ) ) = ( 1 - ( ( E ^ 3 ) x. ( D ^ 3 ) ) ) ) $=
+      ( cexp co cmul c1 cmin c3 mulcld eqtrd c2 caddc sqcld 1cnd subcld eqeltrd
+      cc addcld cn0 wcel a1i expcld cz 3z expne0d mulcomd mulassd eqtr3d eqcomd
+      mul1subeqd eqidd oveq12d npncand mul12d oveq2d 3eqtrd eqtr4d mul4d oveq1d
+      3nn0 sqvald sqmuld wceq 2p1e3 oveq2i 2nn0 expp1d mullidd morlemcyc subdid
+      mulridd mulexpd mulcanad ) ACUAMNZBONZPCBONZQNZONZPDCONZQNZBONZPBDONZQNZE
+      ONZUBNZONZPDQNZONZPCRMNZBRMNZONZQNZDRMNZAWPWQAWHWOAWEWGAWDBACFUCZGSZAPWFA
+      UDZACBFGSZUEZSAWKWNAWJBAPWIXFADCHFSZUEZGSAWMEAPWLXFABDGHSZUEZAEWFDONZUGJA
+      WFDXGHSUFZSUHSAPDXFHUEZSAPXAXFAWSWTACRFRUIUJAVJUKZULABRGXPULSZUEADRHXPULZ
+      ADRHIRUMUJAUNUKUOAXCWRONZXCPQNZXCXBONZAXSXCWEBONZWGPEDONZQNZONZONZWQONZON
+      ZXTAWRYGXCOAWPYFWQOAWPWHBYDONZONYFAWOYIWHOAWOBBYCONZQNZYIAWOBEQNZEEWLONZQ
+      NZUBNBYMQNYKAWKYLWNYNUBAWKBWJONYLAWJBXJGUPABWIEGXIABWIONZCWLONZEAWLCONYOY
+      PABDCGHFUQAWLCXKFUPURAYPXMEAXMYPACBDFGHUQUSAEXMJUSZTTUTTAWNEWMONYNAWMEXLX
+      NUPAEWLYMXNXKAYMVAUTTVBABEYMGXNAEWLXNXKSVCAYMYJBQAEBDXNGHVDVEVFABYCYJGAED
+      XNHSZAYJVAUTVGVEAWEWGBYDXEXHGAPYCXFYRUEZVHTVIVEAXCYFONZWQONZYHXTAXCYFWQXR
+      AYBYEAWEBXEGSZAWGYDXHYSSZSXOUQAUUADEQNZEUAMNZDQNZONZWQONWQUUGONXTAYTUUGWQ
+      OAXCYBONZYEONZYTUUGAXCYBYEXRUUBUUCUQAUUIDUUEONZYEONDWGONZUUEYDONZONUUGAUU
+      HUUJYEOAUUHXCWDBUAMNZONZONZUUJAYBUUNXCOAYBWDBBONZONUUNAWDBBXDGGUQAUUMUUPW
+      DOABGVKVEVGVEAUUJUUNXCONZUUOAUUJDUUNDUAMNZONZONUUNDUURONZONUUQAUUEUUSDOAU
+      UEXMUAMNWFUAMNZUURONUUSAEXMUAMJVIAWFDXGHVLAUVAUUNUUROACBFGVLVIVFVEADUUNUU
+      RHAWDUUMXDABGUCSZADHUCZVDAUUTXCUUNOAUUTUURDONZXCADUURHUVCUPADUAPUBNZMNZXC
+      UVDUVFXCVMAUVERDMVNVOUKADUAHUAUIUJAVPUKZVQURVGVEVFAUUNXCUVBXRUPTVGVIADUUE
+      WGYDHAEXNUCZXHYSVHAUUKUUDUULUUFOADWFEHXGADWFONXMEADWFHXGUPYQTUTAUUEYCDUVH
+      YRAUUEEONZDONZUUEYCONDAUUEEDUVHXNHUQAUVJPDONDAUVIPDOAUVIERMNZPAUVKUVIAEUV
+      EMNZUVKUVIUVLUVKVMAUVEREMVNVOUKAEUAXNUVGVQURUSKTVIADHVRTURUTVBVFURVIAUUGW
+      QAUUDUUFADEHXNUEAUUEDUVHHUESXOUPADEXNKLHVSVFURTAYAXCPONZXCXAONZQNXTAXCPXA
+      XRXFXQVTAUVMXCUVNPQAXCXRWAAUVNXAXCONZPAXCXAXRXQUPAUVKUVOPAUVKXMRMNWFRMNZX
+      CONUVOAEXMRMJVIAWFDRXGHXPWBAUVPXAXCOACBRFGXPWBVIVFKURTVBTVGWC $.
+  $}
+
+  ${
+    morlemlinalg.a $e |- ( ph -> A e. CC ) $.
+    morlemlinalg.b $e |- ( ph -> B e. CC ) $.
+    morlemlinalg.c $e |- ( ph -> C e. CC ) $.
+    morlemlinalg.p $e |- ( ph -> P e. CC ) $.
+    morlemlinalg.q $e |- ( ph -> Q e. CC ) $.
+    morlemlinalg.r $e |- ( ph -> R e. CC ) $.
+    morlemlinalg.e $e |- ( ph -> E e. CC ) $.
+    morlemlinalg.d $e |- ( ph -> D e. CC ) $.
+    morlemlinalg.g $e |- ( ph -> G e. CC ) $.
+    morlemlinalg.en $e |- ( ph -> E =/= 0 ) $.
+    morlemlinalg.dn $e |- ( ph -> D =/= 0 ) $.
+    morlemlinalg.gn $e |- ( ph -> G =/= 0 ) $.
+    morlemlinalg.j $e |- ( ph -> J = ( ( E x. D ) x. G ) ) $.
+    morlemlinalg.cu $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemlinalg.n $e |- ( ph -> J =/= 1 ) $.
+    morlemlinalg.n1 $e |- ( ph -> ( 1 - ( D x. G ) ) =/= 0 ) $.
+    morlemlinalg.n2 $e |- ( ph -> ( 1 - ( G x. E ) ) =/= 0 ) $.
+    morlemlinalg.n3 $e |- ( ph -> ( 1 - ( E x. D ) ) =/= 0 ) $.
+    morlemlinalg.1 $e |- ( ph
+        -> ( A + ( E x. ( ( B + ( D x. ( R - B ) ) ) - A ) ) ) = R ) $.
+    morlemlinalg.2 $e |- ( ph
+        -> ( B + ( D x. ( ( C + ( G x. ( P - C ) ) ) - B ) ) ) = P ) $.
+    morlemlinalg.3 $e |- ( ph
+        -> ( C + ( G x. ( ( A + ( E x. ( Q - A ) ) ) - C ) ) ) = Q ) $.
+    morlemlinalg.4 $e |- ( ph
+        -> ( A
+        + ( ( E ^ 3 )
+        x. ( ( B
+        + ( ( D ^ 3 ) x. ( ( C + ( ( G ^ 3 ) x. ( 0 - C ) ) ) - B ) ) )
+        - A ) ) ) = 0 ) $.
+    $( The algebraic step of the rotation proof of Morley's theorem, using
+       field operations only.  Let ` E ` , ` D ` , ` G ` be nonzero complex
+       numbers whose product ` J ` is a cube root of unity other than ` 1 ` ,
+       and no product of two of them equal to ` 1 ` .  Let ` R ` , ` P ` ,
+       ` Q ` be fixed by the composite similarities about ` A ` and ` B ` ,
+       about ` B ` and ` C ` , and about ` C ` and ` A ` , with factors ` E ` ,
+       ` D ` and ` G ` about ` A ` , ` B ` and ` C ` .  If the similarities
+       about ` C ` , ` B ` and ` A ` with the cubes of these factors compose to
+       a map fixing ` 0 ` , then
+       ` ( ( P + ( J x. Q ) ) + ( ( J ^ 2 ) x. R ) ) = 0 ` .  (Contributed by
+       JAG, 13-Oct-2026.) $)
+    morlemlinalg $p |- ( ph -> ( ( P + ( J x. Q ) ) + ( ( J ^ 2 ) x. R ) )
+        = 0 ) $=
+      ( c2 cexp co cmul c1 cmin caddc cc0 wceq c3 cneg sqcld mulcld 1cnd subcld
+      cc eqeltrd addcld adddid mulassd oveq2d mul4d eqtr3d eqtr4d 3eqtrd oveq1d
+      mulcomd morlemclr eqcomd mul32d oveq12d addassd addcomd morlemkc morlemka
+      eqtrd add4d adddird morlemkb cn0 wcel 3nn0 a1i expcld negsubdi2d mulneg1d
+      mulneg2d negdid mulexpd mul1subeqd affineequiv4 mpbird 0cnd mul01d negeqd
+      addridd neg0 cz 2z expne0d mulne0d mulcand mpbid ) AIUNUOUPZEUQUPZUREJUQU
+      PZUSUPZURJIUQUPZUSUPZUQUPZURIEUQUPZUSUPZUQUPZUQUPZFKGUQUPZUTUPZKUNUOUPZHU
+      QUPZUTUPZUQUPZYGVAUQUPZVBYLVAVBAYMVAYNAYMIVCUOUPZEVCUOUPZUQUPZURUSUPZDUQU
+      PZVDZURYOUSUPZBUQUPZVDZUTUPZYOURYPUSUPZUQUPZCUQUPZVDZUTUPZVAAYMURYQUSUPZD
+      UQUPZYOURUSUPZBUQUPZUTUPZYOYPURUSUPZUQUPZCUQUPZUTUPZUUIAYMXRYEUQUPZYBEUQU
+      PZUQUPZURJUSUPZDUQUPZUQUPZUUSXTKUQUPZUQUPZUVCUQUPZUTUPZXRXTUQUPZKJUQUPZYE
+      UQUPZUQUPZURIUSUPZBUQUPZUQUPZUVIYJYBUQUPZUQUPZUVNUQUPZUTUPZUTUPZXRYBUQUPZ
+      YEUQUPZUREUSUPZCUQUPZUQUPZUWAXTYJIUQUPZUQUPZUQUPZUWDUQUPZUTUPZUTUPZUURAYM
+      UWEUVDUTUPZUVGUVOUTUPZUTUPZUVRUWIUTUPZUTUPZUWKAYMYGYIUQUPZYGYKUQUPZUTUPUW
+      PAYGYIYKAXRYFAXQEAIRVEZSVFZAYCYEAXTYBAURXSAVGZAEJSTVFVHZAURYAUXAAJITRVFVH
+      ZVFZAURYDUXAAIERSVFZVHZVFZVFZAFYHOAKGAKYDJUQUPZVIUDAYDJUXETVFVJZPVFZVKZAY
+      JHAKUXJVEZQVFZVLAUWQUWNUWRUWOUTAUWQYGFUQUPZYGYHUQUPZUTUPUWNAYGFYHUXHOUXKV
+      LAUXOUWLUXPUWMUTAUXOUWBUWDEUVCUQUPZUTUPZUQUPZUWEUWBUXQUQUPZUTUPUWLAUXOUWB
+      XTUQUPZFUQUPUWBXTFUQUPZUQUPUXSAYGUYAFUQAYGXRXTYBYEUQUPZUQUPZUQUPZUWAXTYEU
+      QUPZUQUPZUYAAYFUYDXRUQAXTYBYEUXBUXCUXFVMVNAUVIUYCUQUPUYEUYGAXRXTUYCUWTUXB
+      AYBYEUXCUXFVFVMAXRXTYBYEUWTUXBUXCUXFVOVPAUYGUWAYEXTUQUPZUQUPUYAAUYFUYHUWA
+      UQAXTYEUXBUXFVTVNAUWAYEXTAXRYBUWTUXCVFZUXFUXBVMVQVRVSAUWBXTFAUWAYEUYIUXFV
+      FZUXBOVMAUYBUXRUWBUQAUYBFXTUQUPUXRAXTFUXBOVTACDJFEMNOSTUKWAWIVNVRAUWBUWDU
+      XQUYJAUWCCAUREUXASVHZMVFZAEUVCSAUVBDAURJUXATVHZNVFZVFVLAUXTUVDUWEUTAUWBEU
+      QUPZUVCUQUPUXTUVDAUWBEUVCUYJSUYNVMAUYOUVAUVCUQAUYOUWAYEEUQUPUQUPUVAAUWAYE
+      EUYIUXFSVMAXRYBYEEUWTUXCUXFSVOWIVSVPVNVRAUXPUVFUVCJUVNUQUPZUTUPZUQUPZUVGU
+      VFUYPUQUPZUTUPUWMAUXPUVFYBGUQUPZUQUPZUYRAUXPYGKUQUPZGUQUPZUVFYBUQUPZGUQUP
+      VUAAVUCUXPAYGKGUXHUXJPVMWBAVUBVUDGUQAVUBUUSXTUQUPZYBUQUPZKUQUPVUEKUQUPZYB
+      UQUPVUDAYGVUFKUQAYGUUSYCUQUPZVUFAYGXRYEYCUQUPZUQUPVUHAYFVUIXRUQAYCYEUXDUX
+      FVTVNAXRYEYCUWTUXFUXDVMVQAUUSXTYBAXRYEUWTUXFVFZUXBUXCVMVQVSAVUEYBKAUUSXTV
+      UJUXBVFUXCUXJWCAVUGUVFYBUQAUUSXTKVUJUXBUXJVMVSVRVSAUVFYBGAUUSUVEVUJAXTKUX
+      BUXJVFZVFZUXCPVMVRAUYTUYQUVFUQAUYTGYBUQUPUYQAYBGUXCPVTADBIGJNLPTRULWAWIVN
+      WIAUVFUVCUYPVULUYNAJUVNTAUVMBAURIUXARVHZLVFZVFVLAUYSUVOUVGUTAUVFJUQUPZUVN
+      UQUPUYSUVOAUVFJUVNVULTVUNVMAVUOUVLUVNUQAVUOUVIYEKUQUPZUQUPZJUQUPUVIVUPJUQ
+      UPZUQUPUVLAUVFVUQJUQAXRYEXTKUWTUXFUXBUXJVOVSAUVIVUPJAXRXTUWTUXBVFZAYEKUXF
+      UXJVFTVMAVURUVKUVIUQAVURYEUVJUQUPUVKAYEKJUXFUXJTVMAYEUVJUXFAKJUXJTVFZVTWI
+      VNVRVSVPVNVRWDWIAUWRUVQUVNIUWDUQUPZUTUPZUQUPZUVRUVQVVAUQUPZUTUPUWOAUWRUVQ
+      YEHUQUPZUQUPZVVCAUWRYGYJUQUPZHUQUPZUVQYEUQUPZHUQUPVVFAVVHUWRAYGYJHUXHUXMQ
+      VMWBAVVGVVIHUQAVVGUVIYBUQUPZYEUQUPZYJUQUPVVJYJUQUPZYEUQUPVVIAYGVVKYJUQAYG
+      XRYCUQUPZYEUQUPZVVKAVVNYGAXRYCYEUWTUXDUXFVMWBAVVJVVMYEUQAXRXTYBUWTUXBUXCV
+      MVSVQVSAVVJYEYJAUVIYBVUSUXCVFUXFUXMWCAVVLUVQYEUQAVVLUVIYBYJUQUPZUQUPUVQAU
+      VIYBYJVUSUXCUXMVMAVVOUVPUVIUQAYBYJUXCUXMVTVNWIVSVRVSAUVQYEHAUVIUVPVUSAYJY
+      BUXMUXCVFZVFZUXFQVMVRAVVEVVBUVQUQAVVEHYEUQUPVVBAYEHUXFQVTABCEHILMQRSUJWAW
+      IVNWIAUVQUVNVVAVVQVUNAIUWDRUYLVFVLAVVDUWIUVRUTAUVQIUQUPZUWDUQUPVVDUWIAUVQ
+      IUWDVVQRUYLVMAVVRUWHUWDUQAVVRUVIUVPIUQUPZUQUPUVIYBUWFUQUPZUQUPUWHAUVIUVPI
+      VUSVVPRVMAVVSVVTUVIUQAVVSUWFYBUQUPVVTAYJYBIUXMUXCRWCAUWFYBAYJIUXMRVFZUXCV
+      TWIVNAXRXTYBUWFUWTUXBUXCVWAVOVRVSVPVNVRWDWIAUWPUVHUVOUTUPZUWEUTUPZUWOUTUP
+      VWBUVRUTUPZUWJUTUPUWKAUWNVWCUWOUTAUWNUWEVWBUTUPZVWCAUWNUWEUVDUWMUTUPZUTUP
+      VWEAUWEUVDUWMAUWBUWDUYJUYLVFZAUVAUVCAUUSUUTVUJAYBEUXCSVFZVFZUYNVFZAUVGUVO
+      AUVFUVCVULUYNVFZAUVLUVNAUVIUVKVUSAUVJYEVUTUXFVFZVFZVUNVFZVKWEAVWFVWBUWEUT
+      AVWBVWFAUVDUVGUVOVWJVWKVWNWEWBVNWIAUWEVWBVWGAUVHUVOAUVDUVGVWJVWKVKZVWNVKZ
+      WFWIVSAVWBUWEUVRUWIVWPVWGAUVQUVNVVQVUNVFZAUWHUWDAUWAUWGUYIAXTUWFUXBVWAVFZ
+      VFZUYLVFWJAVWDUVTUWJUTAUVHUVOUVRVWOVWNVWQWEVSVRWIAUVTUUNUWJUUQUTAUVHUUKUV
+      SUUMUTAUUSUUTUVEUTUPZUQUPZUVCUQUPZUVHUUKAVXBUVAUVFUTUPZUVCUQUPUVHAVXAVXCU
+      VCUQAUUSUUTUVEVUJVWHVUKVLVSAUVAUVFUVCVWIVULUYNWKWIAVXAUVBUQUPZDUQUPVXBUUK
+      AVXAUVBDAUUSVWTVUJAUUTUVEVWHVUKVKVFUYMNVMAVXDUUJDUQAEIJKRSTUCUDUEUFWGVSVP
+      VPAUVIUVKUVPUTUPZUQUPZUVNUQUPZUVSUUMAVXGUVLUVQUTUPZUVNUQUPUVSAVXFVXHUVNUQ
+      AUVIUVKUVPVUSVWLVVPVLVSAUVLUVQUVNVWMVVQVUNWKWIAVXFUVMUQUPZBUQUPVXGUUMAVXF
+      UVMBAUVIVXEVUSAUVKUVPVWLVVPVKVFVUMLVMAVXIUULBUQAEIJKRSTUDUEUFWHVSVPVPWDAU
+      WAYEUWGUTUPZUQUPZUWDUQUPZUWJUUQAVXLUWBUWHUTUPZUWDUQUPUWJAVXKVXMUWDUQAUWAY
+      EUWGUYIUXFVWRVLVSAUWBUWHUWDUYJVWSUYLWKWIAVXKUWCUQUPZCUQUPVXLUUQAVXKUWCCAU
+      WAVXJUYIAYEUWGUXFVWRVKVFUYKMVMAVXNUUPCUQAEIJKRSTUDUEUFWLVSVPVPWDWIAUUNUUD
+      UUQUUHUTAUUKYTUUMUUCUTAUUKYRVDZDUQUPYTAUUJVXODUQAVXOUUJAYQURAYOYPAIVCRVCW
+      MWNAWOWPZWQZAEVCSVXPWQZVFZUXAWRWBVSAYRDAYQURVXSUXAVHZNWSWIAUUMUUAVDZBUQUP
+      UUCAUULVYABUQAVYAUULAURYOUXAVXQWRWBVSAUUABAURYOUXAVXQVHZLWSWIWDAUUQUUFVDZ
+      CUQUPUUHAUUPVYCCUQAUUPYOUUEVDZUQUPVYCAUUOVYDYOUQAVYDUUOAURYPUXAVXRWRWBVNA
+      YOUUEVXQAURYPUXAVXRVHZWTWIVSAUUFCAYOUUEVXQVYEVFZMWSWIWDWIAUUIYSUUBUTUPZUU
+      GUTUPZVDZVAAUUIVYGVDZUUHUTUPVYIAUUDVYJUUHUTAVYJUUDAYSUUBAYRDVXTNVFZAUUABV
+      YBLVFZXAWBVSAVYGUUGAYSUUBVYKVYLVKAUUFCVYFMVFZXAVQAVYIVAVDZVAAVYHVAAVYHUUB
+      UUGYSUTUPZUTUPZVAAVYHUUBYSUTUPZUUGUTUPUUBYSUUGUTUPZUTUPVYPAVYGVYQUUGUTAYS
+      UUBVYKVYLWFVSAUUBYSUUGVYLVYKVYMWEAVYRVYOUUBUTAYSUUGVYKVYMWFVNVRAUUBYOUUEC
+      UQUPZYPURJVCUOUPZUSUPZDUQUPZUQUPZUTUPZUQUPZUTUPZVYPVAAWUEVYOUUBUTAWUEUUGY
+      QWUAUQUPZDUQUPZUTUPZVYOAWUEYOVYSUQUPZYOWUCUQUPZUTUPWUIAYOVYSWUCVXQAUUECVY
+      EMVFZAYPWUBVXRAWUADAURVYTUXAAJVCTVXPWQZVHZNVFZVFZVLAWUJUUGWUKWUHUTAUUGWUJ
+      AYOUUECVXQVYEMVMWBAWUHWUKAWUHYQWUBUQUPWUKAYQWUADVXSWUNNVMAYOYPWUBVXQVXRWU
+      OVMWIWBWDWIAWUHYSUUGUTAWUGYRDUQAYQVYTURVXSWUMAYQVYTUQUPZKVCUOUPZURAWURWUQ
+      AWURUXIVCUOUPZWUQAKUXIVCUOUDVSAWUSYDVCUOUPZVYTUQUPWUQAYDJVCUXETVXPXBAWUTY
+      QVYTUQAIEVCRSVXPXBVSWIWIWBUEWIXCVSVNWIVNABYOWUDBUSUPZUQUPZUTUPZWUFVAAWVCW
+      UFVBWVCWVBBUTUPVBABWVBLAYOWVAVXQAWUDBAVYSWUCWULWUPVKZLVHVFZWFAWVCBWUDYOAB
+      WVBLWVEVKLWVDVXQXDXEABYOCYPDVYTVADUSUPZUQUPZUTUPZCUSUPZUQUPZUTUPZBUSUPZUQ
+      UPZUTUPWVCVAAWVMWVBBUTAWVLWVAYOUQAWVKWUDBUSAWVKCYPWUBCUSUPZUQUPZUTUPZWUDA
+      WVJWVOCUTAWVIWVNYPUQAWVHWUBCUSAWVHWUBVYTVAUQUPZUTUPZWUBVAUTUPWUBAWVHWVRVB
+      WVHWVGDUTUPVBADWVGNAVYTWVFWUMAVADAXFZNVHVFZWFAWVHDVAVYTADWVGNWVTVKNWVSWUM
+      XDXEAWVQVAWUBUTAVYTWUMXGVNAWUBWUOXIVRVSVNVNAWVPWUDVBWVPWVOCUTUPVBACWVOMAY
+      PWVNVXRAWUBCWUOMVHVFZWFAWVPCWUBYPACWVOMWWAVKMWUOVXRXDXEWIVSVNVNUMVPVPVPWI
+      XHVYNVAVBAXJWPWIWIWIAYNVAAYGUXHXGWBWIAYLVAYGAYIYKUXLUXNVKWVSUXHAXRYFUWTUX
+      GAXQEUWSSAIUNRUAUNXKWNAXLWPXMUBXNAYCYEUXDUXFAXTYBUXBUXCUGUHXNUIXNXNXOXP
+      $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.  $d P x y $.  $d Q x y $.
+    $d R x y $.
+    morlemlin.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morlemlin.x $e |- X = ( ( ( B - A ) F ( C - A ) ) / 3 ) $.
+    morlemlin.y $e |- Y = ( ( ( C - B ) F ( A - B ) ) / 3 ) $.
+    morlemlin.z $e |- Z = ( ( ( A - C ) F ( B - C ) ) / 3 ) $.
+    morlemlin.a $e |- ( ph -> A e. CC ) $.
+    morlemlin.b $e |- ( ph -> B e. CC ) $.
+    morlemlin.c $e |- ( ph -> C e. CC ) $.
+    morlemlin.p $e |- ( ph -> P e. CC ) $.
+    morlemlin.q $e |- ( ph -> Q e. CC ) $.
+    morlemlin.r $e |- ( ph -> R e. CC ) $.
+    morlemlin.ab $e |- ( ph -> A =/= B ) $.
+    morlemlin.bc $e |- ( ph -> B =/= C ) $.
+    morlemlin.ca $e |- ( ph -> C =/= A ) $.
+    morlemlin.ra $e |- ( ph -> R =/= A ) $.
+    morlemlin.rb $e |- ( ph -> R =/= B ) $.
+    morlemlin.pb $e |- ( ph -> P =/= B ) $.
+    morlemlin.pc $e |- ( ph -> P =/= C ) $.
+    morlemlin.qc $e |- ( ph -> Q =/= C ) $.
+    morlemlin.qa $e |- ( ph -> Q =/= A ) $.
+    morlemlin.o $e |- ( ph -> ( ( B - A ) F ( C - A ) ) e. ( 0 (,) _pi ) ) $.
+    morlemlin.1 $e |- ( ph -> ( ( B - A ) F ( R - A ) ) = X ) $.
+    morlemlin.2 $e |- ( ph -> ( ( Q - A ) F ( C - A ) ) = X ) $.
+    morlemlin.3 $e |- ( ph -> ( ( C - B ) F ( P - B ) ) = Y ) $.
+    morlemlin.4 $e |- ( ph -> ( ( R - B ) F ( A - B ) ) = Y ) $.
+    morlemlin.5 $e |- ( ph -> ( ( A - C ) F ( Q - C ) ) = Z ) $.
+    morlemlin.6 $e |- ( ph -> ( ( P - C ) F ( B - C ) ) = Z ) $.
+    morlemlin.j $e |- J
+        = ( ( ( exp ` ( _i x. ( 2 x. X ) ) )
+        x. ( exp ` ( _i x. ( 2 x. Y ) ) ) )
+        x. ( exp ` ( _i x. ( 2 x. Z ) ) ) ) $.
+    $( The vertices ` P ` , ` Q ` , ` R ` of the Morley triangle satisfy the
+       linear relation ` ( ( P + ( J x. Q ) ) + ( ( J ^ 2 ) x. R ) ) = 0 ` ,
+       where ` J ` is the product of the rotation coefficients for twice the
+       trisected angles.  The hypotheses are those of ~ morleyConnes .  The
+       relation follows from ~ morlemlinalg , applied to the rotations of
+       ~ morlemfix3 and ~ morlemid , with ` J ` given by ~ morlemj .
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemlin $p |- ( ph -> ( ( P + ( J x. Q ) ) + ( ( J ^ 2 ) x. R ) )
+        = 0 ) $=
+      ( ci c2 cmul co ce cfv cc wcel ax-icn a1i 2cn cmin cdiv wceq cc0 cpi cioo
+      c3 cr elioore syl recnd 3cn wne 3ne0 divcld eqeltrd efcld caddc ang180pos
+      mulcld simp1d simp2d efne0d cbru cexp morlemj simp3d 3re redivcld clt wbr
+      c1 wa eliooord simpld 3pos divgt0d breqtrrd addassd addcld addcomd eqcomd
+      oveq12d divdird oveq1d 3eqtrd morlemdne0 morlemfix3 morlemid morlemlinalg
+      eqtrd 0cnd ) ADEFVBVCMVDVEZVDVEZVFVGZGHIVBVCLVDVEZVDVEZVFVGZVBVCNVDVEZVDV
+      EZVFVGZKSTUAUBUCUDAYIAVBYHVBVHVIAVJVKZAVCLVCVHVIAVLVKZALEDVMVEFDVMVEJVEZV
+      SVNVEZVHLYQVOAPVKZAYPVSAYPAYPVPVQVRVEZVIZYPVTVIUNYPVPVQWAWBZWCZVSVHVIAWDV
+      KZVSVPWEAWFVKZWGWHZWLWLZWIAYFAVBYEYNAVCMYOAMFEVMVEDEVMVEJVEZVSVNVEZVHMUUH
+      VOAQVKZAUUGVSAUUGAUUGYSVIZUUGVTVIAUUJDFVMVEEFVMVEJVEZYSVIZUUGUUKWJVEZYPWJ
+      VEZVQVOZABCDEFJOSTUAUEUFUGUNWKZWMZUUGVPVQWAWBZWCZUUCUUDWGWHZWLWLZWIAYLAVB
+      YKYNAVCNYOANUUKVSVNVEZVHNUVBVOARVKZAUUKVSAUUKAUULUUKVTVIAUUJUULUUOUUPWNZU
+      UKVPVQWAWBZWCZUUCUUDWGWHZWLWLZWIAYIUUFWOAYFUVAWOAYLUVHWOKYJYGVDVEYMVDVEVO
+      AVAVKAKVSWPVGVOZKVSWQVEXDVOZKXDWEZABCDEFJKLMNOPQRSTUAUEUFUGUNVAWRZWNAUVIU
+      VJUVKUVLWSAMNLAMUUHVTUUIAUUGVSUURVSVTVIAWTVKZUUDXAWHZANUVBVTUVCAUUKVSUVEU
+      VMUUDXAWHZALYQVTYRAYPVSUUAUVMUUDXAWHZAVPUUHMXBAUUGVSUURUVMAVPUUGXBXCZUUGV
+      QXBXCZAUUJUVQUVRXEUUQUUGVPVQXFWBXGVPVSXBXCAXHVKZXIUUIXJZAVPUVBNXBAUUKVSUV
+      EUVMAVPUUKXBXCZUUKVQXBXCZAUULUWAUWBXEUVDUUKVPVQXFWBXGUVSXIUVCXJZAVPYQLXBA
+      YPVSUUAUVMAVPYPXBXCZYPVQXBXCZAYTUWDUWEXEUNYPVPVQXFWBXGUVSXIYRXJZAMNWJVEZL
+      WJVEZLMWJVEZNWJVEZVQVSVNVEZAUWJUWHAUWJLUWGWJVEUWHALMNUUEUUTUVGXKALUWGUUEA
+      MNUUTUVGXLXMYCXNAUWJYQUUHWJVEZUVBWJVEZYPUUGWJVEZUUKWJVEZVSVNVEZUWKAUWIUWL
+      NUVBWJALYQMUUHWJYRUUIXOUVCXOAUWPUWMAUWPUWNVSVNVEZUVBWJVEUWMAUWNUUKVSAYPUU
+      GUUBUUSXLUVFUUCUUDXPAUWQUWLUVBWJAYPUUGVSUUBUUSUUCUUDXPXQYCXNAUWOVQVSVNAUW
+      OYPUUMWJVEUUNVQAYPUUGUUKUUBUUSUVFXKAYPUUMUUBAUUGUUKUUSUVFXLXMAUUJUULUUOUU
+      PWSXRXQXRZYCXSANLMUVOUVPUVNUWCUWFUVTANLWJVEMWJVEZUWJUWKAUWSNUWIWJVEUWJANL
+      MUVGUUEUUTXKANUWIUVGALMUUEUUTXLXMYCUWRYCXSALMNUVPUVNUVOUWFUVTUWCUWRXSADYJ
+      EYGIEVMVEVDVEWJVEDVMVEVDVEWJVEIVOZEYGFYMGFVMVEVDVEWJVEEVMVEVDVEWJVEGVOZFY
+      MDYJHDVMVEVDVEWJVEFVMVEVDVEWJVEHVOZABCDEFGHIJLMNOSTUAUBUCUDUEUFUGUHUIUJUK
+      ULUMUOUPUQURUSUTXTZWMAUWTUXAUXBUXCWNAUWTUXAUXBUXCWSABCDEFJVPLMNOPQRSTUAAY
+      DUEUFUGYAYB $.
+  $}
+
+  ${
+    morlemeqrot.u $e |- ( ph -> U e. CC ) $.
+    morlemeqrot.v $e |- ( ph -> V e. CC ) $.
+    morlemeqrot.w $e |- ( ph -> W e. CC ) $.
+    morlemeqrot.j $e |- ( ph -> J e. CC ) $.
+    morlemeqrot.1 $e |- ( ph -> ( J ^ 3 ) = 1 ) $.
+    morlemeqrot.2 $e |- ( ph -> ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) )
+        = 0 ) $.
+    $( For a cube root of unity ` J ` , the relation
+       ` ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) ) = 0 ` is preserved when
+       ` U ` , ` V ` , ` W ` are replaced by ` W ` , ` U ` , ` V ` .
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemeqrot $p |- ( ph -> ( ( W + ( J x. U ) ) + ( ( J ^ 2 ) x. V ) )
+        = 0 ) $=
+      ( cmul co c2 cexp caddc cc0 mulcld eqtrd c1 add32d addcomd oveq1d mulassd
+      sqcld addcld adddid sqvald eqcomd oveq2d c3 mulcomd wceq 2p1e3 oveq2i a1i
+      cn0 wcel 2nn0 expp1d eqtr3d eqtr4d mullidd oveq12d mul01d ) ACBLMZCNOMZDL
+      MZPMZEPMZEVFPMZVHPMZQAVJVFEPMZVHPMVLAVFVHEACBIFRZAVGDACIUEZGRHUAAVMVKVHPA
+      VFEVNHUBUCSACBCDLMZPMZVGELMZPMZLMZVJQAVTCVQLMZCVRLMZPMVJACVQVRIABVPFACDIG
+      RZUFAVGEVOHRUGAWAVIWBEPAWAVFCVPLMZPMVIACBVPIFWCUGAWDVHVFPAVHWDAVHCCLMZDLM
+      WDAVGWEDLACIUHUCACCDIIGUDSUIUJSACVGLMZELMZWBEACVGEIVOHUDAWGTELMEAWFTELAWF
+      CUKOMZTAWFVGCLMZWHACVGIVOULACNTPMZOMZWHWIWKWHUMAWJUKCOUNUOUPACNINUQURAUSU
+      PUTVAVBJSUCAEHVCSVAVDSAVTCQLMQAVSQCLKUJACIVESVAVA $.
+  $}
+
+  ${
+    morlemeqd.u $e |- ( ph -> U e. CC ) $.
+    morlemeqd.v $e |- ( ph -> V e. CC ) $.
+    morlemeqd.w $e |- ( ph -> W e. CC ) $.
+    morlemeqd.j $e |- ( ph -> J = ( bRoU ` 3 ) ) $.
+    morlemeqd.3 $e |- ( ph -> ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) )
+        = 0 ) $.
+    $( If ` ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) ) = 0 ` , where ` J ` is
+       the basic cube root of unity ` ( bRoU `` 3 ) ` , then the side
+       ` ( V - W ) ` of the triangle with vertices ` U ` , ` V ` , ` W ` is
+       ` J ` times its side ` ( U - V ) ` .  (Contributed by JAG,
+       13-Oct-2026.) $)
+    morlemeqd $p |- ( ph -> ( V - W ) = ( J x. ( U - V ) ) ) $=
+      ( cmin co cmul wceq caddc c3 cexp cc0 c1 eqtrd cbru cfv cc wcel 3nn brucn
+      cn ax-mp a1i eqeltrd subdid oveq2d mulcld addsubassd addcld sqcld addcomd
+      c2 oveq1d bruvalexp morlemeqrot 1cnd adddird mullidd oveq12d addassd eqid
+      eqtr3d bru3eq mul02d eqtr4d addcand mpbid pncan2d subcld subaddd mpbird )
+      ADEKLCBDKLZMLZNEVSOLZDNAVTECBMLZCDMLZKLZOLZDAVSWCEOACBDACPUAUBZUCIWEUCUDZ
+      APUGUDZWFUEPUFUHUIUJZFGUKULAEWAOLZWBKLZWDDAEWAWBHACBWHFUMZACDWHGUMZUNAWJW
+      BDOLZWBKLDAWIWMWBKACURQLZDMLZWIOLZWOWMOLZNWIWMNAWPRWQAWIWOOLWPRAWIWOAEWAH
+      WKUOZAWNDACWHUPZGUMZUQABCDEFGHWHACPQLWEPQLZSACWEPQIUSXASNZAWGXBUEPUTUHUIT
+      JVAVHAWNCOLZSOLZDMLZWQRAXEWOWBOLZDOLZWQAXEXCDMLZSDMLZOLXGAXCSDAWNCWSWHUOA
+      VBGVCAXHXFXIDOAWNCDWSWHGVCADGVDVETAWOWBDWTWLGVFTAXERDMLRAXDRDMAXDWEURQLZW
+      EOLZSOLZRAXCXKSOAWNXJCWEOACWEURQIUSIVEUSXLRNAWEWEVGVIUITUSADGVJTVHVKAWOWI
+      WMWTWRAWBDWLGUOVLVMUSAWBDWLGVNTVHTADEVSGHACVRWHABDFGVOUMVPVQ $.
+  $}
+
+  ${
+    morlemeqi.u $e |- ( ph -> U e. CC ) $.
+    morlemeqi.v $e |- ( ph -> V e. CC ) $.
+    morlemeqi.w $e |- ( ph -> W e. CC ) $.
+    morlemeqi.j $e |- ( ph -> J = ( bRoU ` 3 ) ) $.
+    morlemeqi.3 $e |- ( ph -> ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) )
+        = 0 ) $.
+    $( Three complex numbers ` U ` , ` V ` , ` W ` with
+       ` ( ( U + ( J x. V ) ) + ( ( J ^ 2 ) x. W ) ) = 0 ` , for ` J ` the
+       basic cube root of unity ` ( bRoU `` 3 ) ` , form an equilateral
+       triangle: all three sides have the length of ` ( U - V ) ` .
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morlemeqi $p |- ( ph
+        -> ( ( abs ` ( W - U ) ) = ( abs ` ( U - V ) ) /\ ( abs ` ( V - W ) )
+        = ( abs ` ( U - V ) ) ) ) $=
+      ( co cabs cfv wceq c1 cmul c3 ci c2 cpi cmin cbru cc wcel 3nn brucn ax-mp
+      cn a1i eqeltrd oveq1d bruvalexp eqtrd morlemeqrot morlemeqd fveq2d subcld
+      cexp absmuld cdiv ce bruval ax-icn mulcomi oveq2i 2cn mul12i eqtri oveq1i
+      picn mulcli 3cn 3ne0 divassi fveq2i 2re pire 3re redivcli remulcli absefi
+      cr 3eqtrd abscld recnd mullidd eqcomd jca ) AEBUAKZLMZBDUAKZLMZNDEUAKZLMZ
+      WLNAWLWJAWLOWJPKZWJAWLCWIPKZLMCLMZWJPKWOAWKWPLAECBDHFGIABCDEFGHACQUBMZUCI
+      WRUCUDZAQUHUDZWSUEQUFUGUIUJZACQURKWRQURKZOACWRQURIUKXBONZAWTXCUEQULUGUIUM
+      JUNUOUPACWIXAAEBHFUQZUSAWQOWJPAWQRSTQUTKZPKZPKZVAMZLMZOACXHLACWRXHIWRXHNA
+      WRSTRPKZPKZQUTKZVAMZXHWTWRXMNUEQVBUGXLXGVAXLRSTPKZQUTKZPKZXGXLRXNPKZQUTKX
+      PXKXQQUTXKSRTPKZPKXQXJXRSPTRVJVCVDVESRTVFVCVJVGVHVIRXNQVCSTVFVJVKVLVMVNVH
+      XOXFRPSTQVFVJVLVMVNVEVHVOVHUIUMUPXIONZAXFWBUDXSSXEVPTQVQVRVMVSVTXFWAUGUIU
+      MZUKWCAWJAWJAWIXDWDWEWFUMWGAWNOWLPKZWLAWNCWKPKZLMWQWLPKYAAWMYBLABCDEFGHIJ
+      UOUPACWKXAABDFGUQZUSAWQOWLPXTUKWCAWLAWLAWKYCWDWEWFUMWH $.
+  $}
+
+  ${
+    $d A x y $.  $d B x y $.  $d C x y $.  $d P x y $.  $d Q x y $.
+    $d R x y $.
+    morleyConnes.f $e |- F
+        = ( x e. ( CC \ { 0 } ) , y e. ( CC \ { 0 } )
+        |-> ( Im ` ( log ` ( y / x ) ) ) ) $.
+    morleyConnes.x $e |- X = ( ( ( B - A ) F ( C - A ) ) / 3 ) $.
+    morleyConnes.y $e |- Y = ( ( ( C - B ) F ( A - B ) ) / 3 ) $.
+    morleyConnes.z $e |- Z = ( ( ( A - C ) F ( B - C ) ) / 3 ) $.
+    morleyConnes.a $e |- ( ph -> A e. CC ) $.
+    morleyConnes.b $e |- ( ph -> B e. CC ) $.
+    morleyConnes.c $e |- ( ph -> C e. CC ) $.
+    morleyConnes.p $e |- ( ph -> P e. CC ) $.
+    morleyConnes.q $e |- ( ph -> Q e. CC ) $.
+    morleyConnes.r $e |- ( ph -> R e. CC ) $.
+    morleyConnes.ab $e |- ( ph -> A =/= B ) $.
+    morleyConnes.bc $e |- ( ph -> B =/= C ) $.
+    morleyConnes.ca $e |- ( ph -> C =/= A ) $.
+    morleyConnes.ra $e |- ( ph -> R =/= A ) $.
+    morleyConnes.rb $e |- ( ph -> R =/= B ) $.
+    morleyConnes.pb $e |- ( ph -> P =/= B ) $.
+    morleyConnes.pc $e |- ( ph -> P =/= C ) $.
+    morleyConnes.qc $e |- ( ph -> Q =/= C ) $.
+    morleyConnes.qa $e |- ( ph -> Q =/= A ) $.
+    morleyConnes.o $e |- ( ph
+      -> ( ( B - A ) F ( C - A ) ) e. ( 0 (,) _pi ) ) $.
+    morleyConnes.1 $e |- ( ph -> ( ( B - A ) F ( R - A ) ) = X ) $.
+    morleyConnes.2 $e |- ( ph -> ( ( Q - A ) F ( C - A ) ) = X ) $.
+    morleyConnes.3 $e |- ( ph -> ( ( C - B ) F ( P - B ) ) = Y ) $.
+    morleyConnes.4 $e |- ( ph -> ( ( R - B ) F ( A - B ) ) = Y ) $.
+    morleyConnes.5 $e |- ( ph -> ( ( A - C ) F ( Q - C ) ) = Z ) $.
+    morleyConnes.6 $e |- ( ph -> ( ( P - C ) F ( B - C ) ) = Z ) $.
+    $( Morley's trisector theorem in the complex plane: the three points where
+       adjacent angle trisectors of a triangle meet form an equilateral
+       triangle.  The triangle has distinct vertices ` A ` , ` B ` , ` C ` and
+       is positively oriented; ` F ` is the signed angle function, as in
+       ~ ang2exp , and ` X ` , ` Y ` , ` Z ` are one third of the angles at
+       ` A ` , ` B ` , ` C ` .  The point ` R ` is where the trisectors from
+       ` A ` and ` B ` next to the side from ` A ` to ` B ` meet; likewise
+       ` P ` for ` B ` and ` C ` , and ` Q ` for ` C ` and ` A ` .  The proof
+       follows Connes: the composite rotations about consecutive vertices fix
+       ` R ` , ` P ` and ` Q ` ( ~ morlemfix3 ), the rotations by twice the
+       angles compose to the identity ( ~ morlemid ), which forces the linear
+       relation of ~ morlemlin , and that relation says the triangle with
+       vertices ` P ` , ` Q ` , ` R ` is equilateral ( ~ morlemeqi ).
+       (Contributed by JAG, 13-Oct-2026.) $)
+    morleyConnes $p |- ( ph
+        -> ( ( abs ` ( R - P ) ) = ( abs ` ( P - Q ) ) /\ ( abs ` ( Q - R ) )
+        = ( abs ` ( P - Q ) ) ) ) $=
+      ( ci c2 cmul co ce cfv c3 cbru wceq cexp c1 eqid morlemj simp1d morlemlin
+      wne morlemeqi ) AGUTVAKVBVCVBVCVDVEUTVALVBVCVBVCVDVEVBVCUTVAMVBVCVBVCVDVE
+      VBVCZHIUAUBUCAVQVFVGVEVHVQVFVIVCVJVHVQVJVOABCDEFJVQKLMNOPQRSTUDUEUFUMVQVK
+      ZVLVMABCDEFGHIJVQKLMNOPQRSTUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSVRVNVP
+      $.
+  $}
 
 $( (End of Jorge Agra's mathbox.) $)
 $( End $[ set-mbox-jag.mm $] $)
@@ -517965,24 +521299,6 @@ $)
       imp orcom syl elun pm5.32da bicomd mobidv 3bitr4g ) ACGZDEHZIZBJZCKUJDIZB
       JZCKBCUKLBCDLAUMUOCAUMUNBABUNJZUMAUPULBABUNULABJZUNUNUJEIZMZULUQURNZUNUSO
       ABUTAURBAURBNFPQUBUTUNURUNMUSURUNUAUNURUCRUDUJDEUERUFSUGSUHBCUKTBCDTUI $.
-  $}
-
-
-$(
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-  Restricted iota (description binder)
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-$)
-
-  ${
-    $d ph x $.
-    riotaeqbidva.1 $e |- ( ph -> A = B ) $.
-    riotaeqbidva.2 $e |- ( ( ph /\ x e. A ) -> ( ps <-> ch ) ) $.
-    $( Equivalent wff's yield equal restricted definition binders (deduction
-       form).  ( ~ raleqbidva analog.)  (Contributed by Thierry Arnoux,
-       29-Jan-2025.) $)
-    riotaeqbidva $p |- ( ph -> ( iota_ x e. A ps ) = ( iota_ x e. B ch ) ) $=
-      ( crio riotabidva riotaeqdv eqtrd ) ABDEICDEICDFIABCDEHJACDEFGKL $.
   $}
 
 
@@ -523256,19 +526572,6 @@ $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 $)
 
-  $( Split 0 and 1 from the nonnegative integers.  (Contributed by Thierry
-     Arnoux, 8-Jun-2025.) $)
-  nn0split01 $p |- NN0 = ( { 0 , 1 } u. ( ZZ>= ` 2 ) ) $=
-    ( cn0 cc0 cuz cfv c2 cfzo co cun c1 cpr nn0uz wcel wceq 2eluzge0 fzouzsplit
-    ax-mp fzo0to2pr uneq1i 3eqtri ) ABCDZBEFGZECDZHZBIJZUBHKETLTUCMNBEOPUAUDUBQ
-    RS $.
-
-  $( The pair ` { 0 , 1 } ` does not overlap the rest of the nonnegative
-     integers.  (Contributed by Thierry Arnoux, 8-Jun-2025.) $)
-  nn0disj01 $p |- ( { 0 , 1 } i^i ( ZZ>= ` 2 ) ) = (/) $=
-    ( cc0 c2 cfzo co cuz cfv cin c1 cpr c0 fzo0to2pr ineq1i fzouzdisj eqtr3i )
-    ABCDZBEFZGAHIZPGJOQPKLABMN $.
-
   ${
     $d w x y $.  $d x A $.  $d w ph $.  $d x ch $.  $d x ps $.  $d x ta $.
     $d x th $.
@@ -526705,14 +530008,6 @@ $)
   $}
 
   ${
-    lmhmghmd.1 $e |- ( ph -> F e. ( S LMHom T ) ) $.
-    $( A module homomorphism is a group homomorphism.  (Contributed by Thierry
-       Arnoux, 2-Apr-2025.) $)
-    lmhmghmd $p |- ( ph -> F e. ( S GrpHom T ) ) $=
-      ( clmhm co wcel cghm lmghm syl ) ADBCFGHDBCIGHEBCDJK $.
-  $}
-
-  ${
     $d .+ p q $.  $d .+^ a b p q $.  $d B a b p q $.  $d C p q $.
     $d F a b p q $.  $d V p q $.  $d X p $.  $d Y p q $.  $d a b p ph q $.
     mhmimasplusg.w $e |- W = ( F "s V ) $.
@@ -526773,16 +530068,6 @@ $(
 $)
 
   ${
-    grpidcld.1 $e |- B = ( Base ` G ) $.
-    grpidcld.2 $e |- .0. = ( 0g ` G ) $.
-    grpidcld.3 $e |- ( ph -> G e. Grp ) $.
-    $( The identity element of a group belongs to the group.  (Contributed by
-       Thierry Arnoux, 4-May-2026.) $)
-    grpidcld $p |- ( ph -> .0. e. B ) $=
-      ( cgrp wcel grpidcl syl ) ACHIDBIGBCDEFJK $.
-  $}
-
-  ${
     grpinvinvd.1 $e |- B = ( Base ` G ) $.
     grpinvinvd.2 $e |- N = ( invg ` G ) $.
     grpinvinvd.3 $e |- ( ph -> G e. Grp ) $.
@@ -526791,18 +530076,6 @@ $)
        15-Feb-2026.) $)
     grpinvinvd $p |- ( ph -> ( N ` ( N ` X ) ) = X ) $=
       ( cgrp wcel cfv wceq grpinvinv syl2anc ) ACJKEBKEDLDLEMHIBCDEFGNO $.
-  $}
-
-  ${
-    grpsubcld.b $e |- B = ( Base ` G ) $.
-    grpsubcld.m $e |- .- = ( -g ` G ) $.
-    grpsubcld.g $e |- ( ph -> G e. Grp ) $.
-    grpsubcld.x $e |- ( ph -> X e. B ) $.
-    grpsubcld.y $e |- ( ph -> Y e. B ) $.
-    $( Closure of group subtraction.  (Contributed by Thierry Arnoux,
-       3-Aug-2025.) $)
-    grpsubcld $p |- ( ph -> ( X .- Y ) e. B ) $=
-      ( cgrp wcel co grpsubcl syl3anc ) ACLMEBMFBMEFDNBMIJKBCDEFGHOP $.
   $}
 
   ${
@@ -527367,39 +530640,6 @@ $)
       OJCUOZYTZCAUYOUYQVDZUXRAUVPUYPVDUYRAUXIUVPUYPUXKAUWOCJTUUQXNUVPUYPUVAUVBV
       CJCUURUUSUUTUVCUVDUVEYRUVFBUAJUWHUXQUAUWHYPBGUXPUCBGYPBUCYPBFUXOBFYPUYAUV
       GUVKUYMUWGUXPGUCUYMEUXOFUYBUVHYRUVIUVJYRUVL $.
-  $}
-
-  ${
-    $d B k $.  $d C k $.  $d D k $.  $d E k $.  $d G k $.  $d M k $.  $d N k $.
-    $d O k $.  $d V k $.  $d W k $.  $d k ph $.
-    gsumtp.b $e |- B = ( Base ` G ) $.
-    gsumtp.p $e |- .+ = ( +g ` G ) $.
-    gsumtp.s $e |- ( k = M -> A = C ) $.
-    gsumtp.t $e |- ( k = N -> A = D ) $.
-    gsumtp.u $e |- ( k = O -> A = E ) $.
-    gsumtp.1 $e |- ( ph -> G e. CMnd ) $.
-    gsumtp.2 $e |- ( ph -> M e. V ) $.
-    gsumtp.3 $e |- ( ph -> N e. W ) $.
-    gsumtp.4 $e |- ( ph -> O e. X ) $.
-    gsumtp.5 $e |- ( ph -> M =/= N ) $.
-    gsumtp.6 $e |- ( ph -> N =/= O ) $.
-    gsumtp.7 $e |- ( ph -> M =/= O ) $.
-    gsumtp.8 $e |- ( ph -> C e. B ) $.
-    gsumtp.9 $e |- ( ph -> D e. B ) $.
-    gsumtp.10 $e |- ( ph -> E e. B ) $.
-    $( Group sum of an unordered triple.  (Contributed by Thierry Arnoux,
-       22-Jun-2025.) $)
-    gsumtp $p |- ( ph -> ( G gsum ( k e. { M , N , O } |-> A ) )
-                        = ( ( C .+ D ) .+ E ) ) $=
-      ( ctp cmpt cgsu co cpr csn cfn wcel tpfi a1i wceq adantl ad2antrr eqeltrd
-      cv wa w3o eltpi mpjao3dan wne cin disjprsn syl2anc df-tp gsummptfidmsplit
-      c0 cun ccmn gsumpr syl132anc cmnmndd gsumsnd oveq12d eqtrd ) AIGJKLUKZBUL
-      UMUNIGJKUOZBULUMUNZIGLUPZBULUMUNZFUNDEFUNZHFUNAWECWFWHFGIBPQUAWEUQURAJKLU
-      SUTAGVEZWEURZVFZWKJVAZBCURWKKVAZWKLVAZWMWNVFBDCWNBDVAWMRVBADCURZWLWNUHVCV
-      DWMWOVFBECWOBEVAWMSVBAECURZWLWOUIVCVDWMWPVFBHCWPBHVAZWMTVBAHCURWLWPUJVCVD
-      WLWNWOWPVGAWKJKLVHVBVIAJLVJKLVJWFWHVKVPVAUGUFJKLVLVMWEWFWHVQVAAJKLVNUTVOA
-      WGWJWIHFAIVRURJMURKNURJKVJWQWRWGWJVAUAUBUCUEUHUIBCDEFGIJKMNPQRSVSVTABCHGI
-      LOPAIUAWAUDUJWPWSATVBWBWCWD $.
   $}
 
   ${
@@ -531785,17 +535025,6 @@ $)
   $}
 
   ${
-    subrgmcld.1 $e |- .x. = ( .r ` R ) $.
-    subrgmcld.2 $e |- ( ph -> A e. ( SubRing ` R ) ) $.
-    subrgmcld.3 $e |- ( ph -> X e. A ) $.
-    subrgmcld.4 $e |- ( ph -> Y e. A ) $.
-    $( A subring is closed under multiplication.  (Contributed by Thierry
-       Arnoux, 6-Jul-2025.) $)
-    subrgmcld $p |- ( ph -> ( X .x. Y ) e. A ) $=
-      ( csubrg cfv wcel co subrgmcl syl3anc ) ABCKLMEBMFBMEFDNBMHIJBCDEFGOP $.
-  $}
-
-  ${
     $d x .1. $.  $d x A $.  $d x B $.  $d x R $.  $d x S $.
     ress1r.s $e |- S = ( R |`s A ) $.
     ress1r.b $e |- B = ( Base ` R ) $.
@@ -535334,303 +538563,6 @@ $)
   $}
 
   ${
-    ${
-      eqgvscpbl.v $e |- B = ( Base ` M ) $.
-      eqgvscpbl.e $e |- .~ = ( M ~QG G ) $.
-      eqgvscpbl.s $e |- S = ( Base ` ( Scalar ` M ) ) $.
-      eqgvscpbl.p $e |- .x. = ( .s ` M ) $.
-      eqgvscpbl.m $e |- ( ph -> M e. LMod ) $.
-      eqgvscpbl.g $e |- ( ph -> G e. ( LSubSp ` M ) ) $.
-      eqgvscpbl.k $e |- ( ph -> K e. S ) $.
-      $( The left coset equivalence relation is compatible with the scalar
-         multiplication operation.  (Contributed by Thierry Arnoux,
-         18-May-2023.) $)
-      eqgvscpbl $p |- ( ph -> ( X .~ Y -> ( K .x. X ) .~ ( K .x. Y ) ) ) $=
-        ( wcel cfv co cminusg cplusg w3a wbr wa clmod adantr csca eqid lmodvscl
-        simpr1 syl3anc simpr2 wceq ad2antrr lmodgrp syl simplr grpinvcl syl2anc
-        cgrp simpr lmodvsdi syl13anc lmodvsinv2 oveq1d eqtrd anasss clss simpr3
-        3adantr3 lssvscl syl22anc eqeltrrd 3jca ex wss wb lsssubg subgss eqgval
-        csubg 3imtr4d ) AIBRZJBRZIHUASZSZJHUBSZTZFRZUCZGIETZBRZGJETZBRZWLWFSZWN
-        WHTZFRZUCZIJCUDZWLWNCUDZAWKWSAWKUEZWMWOWRXBHUFRZGDRZWDWMAXCWKOUGZAXDWKQ
-        UGZAWDWEWJUKGEHUHSZDBHIKXGUIZNMUJULXBXCXDWEWOXEXFAWDWEWJUMGEXGDBHJKXHNM
-        UJULXBGWIETZWQFAWDWEXIWQUNZWJAWDWEXJAWDUEZWEUEZXIGWGETZWNWHTZWQXLXCXDWG
-        BRZWEXIXNUNAXCWDWEOUOZAXDWDWEQUOZXLHVARZWDXOXLXCXRXPHUPZUQAWDWEURZBHWFI
-        KWFUIZUSUTXKWEVBWHGEXGDBHWGJKWHUIZXHNMVCVDXLXMWPWNWHXLXCXDWDXMWPUNXPXQX
-        TBGEXGDWFHIKXHNYAMVEULVFVGVHVKXBXCFHVISZRZXDWJXIFRXEAYDWKPUGXFAWDWEWJVJ
-        DYCEFXGHGWIXHNMYCUIZVLVMVNVOVPAXRFBVQZWTWKVRAXCXROXSUQZAFHWBSRZYFAXCYDY
-        HOPYCFHYEVSUTBFHKVTUQZIJWHCFHWFVABKYAYBLWAUTAXRYFXAWSVRYGYIWLWNWHCFHWFV
-        ABKYAYBLWAUTWC $.
-
-      qusvsval.n $e |- N = ( M /s ( M ~QG G ) ) $.
-      qusvsval.m $e |- .xb = ( .s ` N ) $.
-      ${
-        $d B x $.  $d G x $.  $d K x $.  $d M x $.  $d U x $.  $d V x $.
-        $d ph x $.  $d .x. x $.
-        qusvscpbl.f $e |- F = ( x e. B |-> [ x ] ( M ~QG G ) ) $.
-        qusvscpbl.u $e |- ( ph -> U e. B ) $.
-        qusvscpbl.v $e |- ( ph -> V e. B ) $.
-        $( The quotient map distributes over the scalar multiplication.
-           (Contributed by Thierry Arnoux, 18-May-2023.) $)
-        qusvscpbl $p |- ( ph -> ( ( F ` U ) = ( F ` V )
-            -> ( F ` ( K .x. U ) ) = ( F ` ( K .x. V ) ) ) ) $=
-          ( cqg co cec wceq cfv wbr eqid eqgvscpbl csubg wcel wer clmod lsssubg
-          clss syl2anc eqger syl erth csca lmodvscl syl3anc 3imtr3d cv cvv ovex
-          eceq1 ecexg ax-mp fvmpt eqeq12d 3imtr4d ) AHLJUGUHZUIZNVRUIZUJZKHGUHZ
-          VRUIZKNGUHZVRUIZUJZHIUKZNIUKZUJWBIUKZWDIUKZUJAHNVRULWBWDVRULWAWFACVRE
-          GJKLHNOVRUMZQRSTUAUNAHNVRCAJLUOUKUPZCVRUQALURUPZJLUTUKZUPWLSTWNJLWNUM
-          USVAVRLCJOWKVBVCZUEVDAWBWDVRCWOAWMKEUPZHCUPZWBCUPZSUAUEKGLVEUKZECLHOW
-          SUMZRQVFVGZVDVHAWGVSWHVTAWQWGVSUJUEBHBVIZVRUIZVSCIXBHVRVLUDVRVJUPZVSV
-          JUPLJUGVKZHVJVRVMVNVOVCANCUPZWHVTUJUFBNXCVTCIXBNVRVLUDXDVTVJUPXENVJVR
-          VMVNVOVCVPAWIWCWJWEAWRWIWCUJXABWBXCWCCIXBWBVRVLUDXDWCVJUPXEWBVJVRVMVN
-          VOVCAWDCUPZWJWEUJAWMWPXFXGSUAUFKGWSECLNOWTRQVFVGBWDXCWECIXBWDVRVLUDXD
-          WEVJUPXEWDVJVRVMVNVOVCVPVQ $.
-      $}
-
-      ${
-        $d ph k u v x $.  $d B k u v x $.  $d M k u v x $.  $d G k u v x $.
-        $d S k u v x $.  $d .x. k v x $.  $d .xb k u v $.  $d K k x $.
-        $d X k u v x $.
-        qusvsval.x $e |- ( ph -> X e. B ) $.
-        $( Value of the scalar multiplication operation on the quotient
-           structure.  (Contributed by Thierry Arnoux, 18-May-2023.) $)
-        qusvsval $p |- ( ph
-              -> ( K .xb [ X ] ( M ~QG G ) ) = [ ( K .x. X ) ] ( M ~QG G ) ) $=
-          ( vx vv vk vu cv cqg co cec cmpt cfv wcel wceq cqs csca clmod cvv a1i
-          cqus cbs eqid ovex qusval quslem w3a adantr clss simpr1 simpr2 simpr3
-          wa qusvscpbl imasvscaval mpd3an23 eceq1 ecexg ax-mp fvmpt syl syl3anc
-          oveq2d lmodvscl 3eqtr3d ) AHKUBBUBUFZIGUGUHZUIZUJZUKZEUHZHKFUHZWGUKZH
-          KWEUIZEUHWJWEUIZAHDULZKBULZWIWKUMRUAABWEUNIEFJWGIUOUKZDBHKUPUCUDUEAUB
-          WEIJWGBUQUPJIWEUSUHUMASURZBIUTUKUMALURZWGVAZWEUQULZAIGUGVBZURZPVCWRAU
-          BWEIJWGBUQUPWQWRWSXBPVDPWPVAZNOTAUDUFZDULZUEUFZBULZUCUFZBULZVEZVKUBBC
-          DEFXFWGGXDIJXHLMNOAIUPULZXJPVFAGIVGUKULXJQVFAXEXGXIVHSTWSAXEXGXIVIAXE
-          XGXIVJVLVMVNAWHWLHEAWOWHWLUMUAUBKWFWLBWGWDKWEVOWSWTWLUQULXAKUQWEVPVQV
-          RVSWAAWJBULZWKWMUMAXKWNWOXLPRUAHFWPDBIKLXCONWBVTUBWJWFWMBWGWDWJWEVOWS
-          WTWMUQULXAWJUQWEVPVQVRVSWC $.
-      $}
-    $}
-  $}
-
-  ${
-    $d B b k p q u v w x y z $.  $d F a b k p q u x y z $.  $d .+ b k p q $.
-    $d M b k p q u v w x z $.  $d N a b k p q u v w x y z $.  $d .0. p q $.
-    $d S a b k u v w y z $.  $d V a b k p q u x y z $.  $d .x. b k p q u $.
-    $d ph a b k p q u v w x y z $.
-    imaslmod.u $e |- ( ph -> N = ( F "s M ) ) $.
-    imaslmod.v $e |- V = ( Base ` M ) $.
-    imaslmod.k $e |- S = ( Base ` ( Scalar ` M ) ) $.
-    imaslmod.p $e |- .+ = ( +g ` M ) $.
-    imaslmod.t $e |- .x. = ( .s ` M ) $.
-    imaslmod.o $e |- .0. = ( 0g ` M ) $.
-    imaslmod.f $e |- ( ph -> F : V -onto-> B ) $.
-    imaslmod.e1 $e |- ( ( ph /\ ( a e. V /\ b e. V ) /\ ( p e. V /\ q e. V ) )
-      -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
-        -> ( F ` ( a .+ b ) ) = ( F ` ( p .+ q ) ) ) ) $.
-    imaslmod.e2 $e |- ( ( ph /\ ( k e. S /\ a e. V /\ b e. V ) )
-      -> ( ( F ` a ) = ( F ` b )
-        -> ( F ` ( k .x. a ) ) = ( F ` ( k .x. b ) ) ) ) $.
-    imaslmod.l $e |- ( ph -> M e. LMod ) $.
-    $( The image structure of a left module is a left module.  (Contributed by
-       Thierry Arnoux, 15-May-2023.) $)
-    imaslmod $p |- ( ph -> N e. LMod ) $=
-      ( vu vv vw vz vy vx cplusg cfv csca cvsca cmulr cur clmod cbs a1i imasbas
-      wceq eqidd eqid imassca wcel crg lmodring syl cgrp lmodgrp imasgrp simpld
-      c0g cv adantr simprl simprr lmodvscl syl3anc imasvscaf fovcld w3a simp-5l
-      wa co simpllr simp1d ad2antrr simplr simp-4r grpcl imasvscaval imasaddval
-      simpr oveq12d eqtr3d oveq2d lmodvsdi syl13anc fveq2d 3eqtr3d 3eqtr2d wrex
-      simplll simp2d wfn crn fofn forn eleqtrrd fvelrnb biimpa syl2an2r syl2anc
-      wfo r19.29a 3ad2antr3 ad3antrrr lmodacl lmodvsdir lmodmcl lmodvsass eqtrd
-      3eqtr4rd ringidcl lmodvs1 islmodd ) AUFUGUHDIULUMZHUNUMZULUMZIUOUMZYJUPUM
-      ZYJUQUMZYJBIABHIGJURPJHUSUMVBAQUTZUBUEVAAYIVCABHIGYJJURPYOUBUEYJVDZVEAYLV
-      CDYJUSUMVBARUTAYKVCAYMVCAYNVCAHURVFZYJVGVFZUEYJHYPVHVIZAIVJVFKGUMIVNUMVBA
-      BCHIGJKLMNOPYOCHULUMVBASUTUBUCAYQHVJVFZUEHVKVIZUAVLVMAUFVOZUGVOZBDBYLABHY
-      LEIGYJDJUROFNPYOUBUEYPRTYLVDZUDAFVOZDVFZOVOZJVFZWEZWEYQUUFUUHUUEUUGEWFJVF
-      AYQUUIUEVPAUUFUUHVQAUUFUUHVRUUEEYJDJHUUGQYPTRVSVTWAWBAUUBDVFZUUCBVFZUHVOZ
-      BVFZWCZWEZUIVOZGUMZUULVBZUUBUUCUULYIWFZYLWFZUUBUUCYLWFZUUBUULYLWFZYIWFZVB
-      ZUIJUUOUUPJVFZWEZUURWEZUJVOZGUMZUUCVBZUVDUJJUVGUVHJVFZWEZUVJWEZUUTUUBUVHE
-      WFZUUBUUPEWFZCWFZGUMZUVNGUMZUVOGUMZYIWFZUVCUVMUUBUVHUUPCWFZGUMZYLWFZUUBUW
-      AEWFZGUMZUUTUVQUVMAUUJUWAJVFZUWCUWEVBAUUNUVEUURUVKUVJWDZUVGUUJUVKUVJUVGUU
-      JUUKUUMAUUNUVEUURWGZWHWIZUVMYTUVKUVEUWFUVMAYTUWGUUAVIUVGUVKUVJWJZUUOUVEUU
-      RUVKUVJWKZJCHUVHUUPQSWLVTABHYLEIGYJDJUUBUWAUROFNPYOUBUEYPRTUUDUDWMVTUVMUW
-      BUUSUUBYLUVMUVIUUQYIWFZUWBUUSUVMAUVKUVEUWLUWBVBUWGUWJUWKABHYICIGJUVHUUPUR
-      LMNOUBUCPYOUESYIVDZWNVTUVMUVIUUCUUQUULYIUVLUVJWOZUVFUURUVKUVJWGZWPWQWRUVM
-      UWDUVPGUVMYQUUJUVKUVEUWDUVPVBUVMAYQUWGUEVIZUWIUWJUWKCUUBEYJDJHUVHUUPQSYPT
-      RWSWTXAXBUVMAUVNJVFZUVOJVFZUVTUVQVBUWGUVMYQUUJUVKUWQUWPUWIUWJUUBEYJDJHUVH
-      QYPTRVSVTUVMYQUUJUVEUWRUWPUWIUWKUUBEYJDJHUUPQYPTRVSZVTABHYICIGJUVNUVOURLM
-      NOUBUCPYOUESUWMWNVTUVMUVRUVAUVSUVBYIUVMUUBUVIYLWFZUVRUVAUVMAUUJUVKUWTUVRV
-      BUWGUWIUWJABHYLEIGYJDJUUBUVHUROFNPYOUBUEYPRTUUDUDWMVTUVMUVIUUCUUBYLUWNWRW
-      QUVMUUBUUQYLWFZUVSUVBUVMAUUJUVEUXAUVSVBZUWGUWIUWKABHYLEIGYJDJUUBUUPUROFNP
-      YOUBUEYPRTUUDUDWMZVTUVMUUQUULUUBYLUWOWRWQWPXCUVGAUUKUVJUJJXDZAUUNUVEUURXE
-      UVGUUJUUKUUMUWHXFAGJXGZUUKUUCGXHZVFZUXDAJBGXPZUXEUBJBGXIVIZAUUKWEUUCBUXFA
-      UUKWOAUXFBVBZUUKAUXHUXJUBJBGXJVIZVPXKUXEUXGUXDUJJUUCGXLXMXNXOXQAUUJUUMUUR
-      UIJXDZUUKAUXEUUMUULUXFVFZUXLUXIAUUMWEUULBUXFAUUMWOAUXJUUMUXKVPXKUXEUXMUXL
-      UIJUULGXLXMXNZXRXQAUUJUUCDVFZUUMWCZWEZUURUUBUUCYKWFZUULYLWFZUVBUUCUULYLWF
-      ZYIWFZVBUIJUXQUVEWEZUURWEZUXRUUQYLWFZUXRUUPEWFZGUMZUXSUYAUYCAUXRDVFZUVEUY
-      DUYFVBAUXPUVEUURXEZUYCYQUUJUXOUYGAYQUXPUVEUURUEXSZUYCUUJUXOUUMAUXPUVEUURW
-      GZWHZUYCUUJUXOUUMUYJXFZYKYJDHUUBUUCYPRYKVDZXTVTUXQUVEUURWJZABHYLEIGYJDJUX
-      RUUPUROFNPYOUBUEYPRTUUDUDWMVTUYCUUQUULUXRYLUYBUURWOZWRUYCUYFUVOUUCUUPEWFZ
-      CWFZGUMZUVSUYPGUMZYIWFZUYAUYCUYEUYQGUYCYQUUJUXOUVEUYEUYQVBUYIUYKUYLUYNCYK
-      UUBUUCEYJDJHUUPQSYPTRUYMYAWTXAUYCAUWRUYPJVFZUYTUYRVBUYHUYCYQUUJUVEUWRUYIU
-      YKUYNUWSVTUYCYQUXOUVEVUAUYIUYLUYNUUCEYJDJHUUPQYPTRVSVTZABHYICIGJUVOUYPURL
-      MNOUBUCPYOUESUWMWNVTUYCUVSUVBUYSUXTYIUYCUXAUVSUVBUYCAUUJUVEUXBUYHUYKUYNUX
-      CVTUYCUUQUULUUBYLUYOWRWQUYCUUCUUQYLWFZUYSUXTUYCAUXOUVEVUCUYSVBUYHUYLUYNAB
-      HYLEIGYJDJUUCUUPUROFNPYOUBUEYPRTUUDUDWMVTZUYCUUQUULUUCYLUYOWRZWQWPXCXBAUU
-      JUUMUXLUXOUXNXRZXQUXQUURUUBUUCYMWFZUULYLWFZUUBUXTYLWFZVBUIJUYCVUHUUBVUCYL
-      WFZVUIUYCVUGUUQYLWFZVUGUUPEWFZGUMZVUHVUJUYCAVUGDVFZUVEVUKVUMVBUYHUYCYQUUJ
-      UXOVUNUYIUYKUYLYMYJDHUUBUUCYPRYMVDZYBVTUYNABHYLEIGYJDJVUGUUPUROFNPYOUBUEY
-      PRTUUDUDWMVTUYCUUQUULVUGYLUYOWRUYCUUBUYSYLWFZUUBUYPEWFZGUMZVUJVUMUYCAUUJV
-      UAVUPVURVBUYHUYKVUBABHYLEIGYJDJUUBUYPUROFNPYOUBUEYPRTUUDUDWMVTUYCVUCUYSUU
-      BYLVUDWRUYCVULVUQGUYCYQUUJUXOUVEVULVUQVBUYIUYKUYLUYNUUBUUCEYMYJDJHUUPQYPT
-      RVUOYCWTXAYEXBUYCVUCUXTUUBYLVUEWRYDVUFXQAUUBBVFZWEZUKVOZGUMZUUBVBZYNUUBYL
-      WFZUUBVBUKJVUTVVAJVFZWEZVVCWEZYNVVBYLWFZYNVVAEWFZGUMZVVDUUBVVGAYNDVFZVVEV
-      VHVVJVBAVUSVVEVVCXEAVVKVUSVVEVVCAYRVVKYSDYJYNRYNVDZYFVIXSVUTVVEVVCWJZABHY
-      LEIGYJDJYNVVAUROFNPYOUBUEYPRTUUDUDWMVTVVGVVBUUBYNYLVVFVVCWOZWRVVGVVJVVBUU
-      BVVGVVIVVAGVVGYQVVEVVIVVAVBAYQVUSVVEVVCUEXSVVMEYNYJJHVVAQYPTVVLYGXOXAVVNY
-      DXBAUXEVUSUUBUXFVFZVVCUKJXDZUXIVUTUUBBUXFAVUSWOAUXJVUSUXKVPXKUXEVVOVVPUKJ
-      UUBGXLXMXNXQYH $.
-  $}
-
-  ${
-    imasmhm.b $e |- B = ( Base ` W ) $.
-    imasmhm.f $e |- ( ph -> F : B --> C ) $.
-    imasmhm.1 $e |- .+ = ( +g ` W ) $.
-    imasmhm.2 $e |- ( ( ph /\ ( a e. B /\ b e. B ) /\ ( p e. B /\ q e. B ) )
-                   -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
-                     -> ( F ` ( a .+ b ) ) = ( F ` ( p .+ q ) ) ) ) $.
-
-    ${
-      $d .+ p q $.  $d B a b p q $.  $d B x y $.  $d F a b p q $.  $d F x y $.
-      $d W a b p q $.  $d W x y $.  $d a b p ph q $.  $d p x y $.  $d ph x y $.
-      $d q y $.
-      imasmhm.w $e |- ( ph -> W e. Mnd ) $.
-      $( Given a function ` F ` with homomorphic properties, build the image of
-         a monoid.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      imasmhm $p |- ( ph -> ( ( F "s W ) e. Mnd /\ F e. ( W MndHom ( F "s W ) )
-        ) ) $=
-        ( co cmnd wcel cfv eqid vx vy cimas cmhm c0g wceq cima eqidd cbs a1i wf
-        wfo fimadmfo syl imasmnd simpld cplusg fof feq3d mpbid cv wa imasaddval
-        imasbas 3expb eqcomd simprd ismhmd jca ) AEFUCPZQRZEFVJUDPRAVKFUESZESVJ
-        UESZUFZAEBUGZDFVJEBVLGHIJAVJUHZBFUISUFAKUJZMABCEUKBVOEULZLBCEUMUNZNOVLT
-        ZUOZUPZAUAUBBVJUISZDVJUQSZFVJEVLVMKWCTMWDTZVTVMTOWBABVOEUKZBWCEUKAVRWFV
-        SBVOEURUNAVOWCEBAVOFVJEBQVPVQVSOVDUSUTAUAVAZBRZUBVAZBRZVBVBWGESWIESWDPZ
-        WGWIDPESZAWHWJWKWLUFAVOFWDDVJEBWGWIQGHIJVSNVPVQOMWEVCVEVFAVKVNWAVGVHVI
-        $.
-    $}
-
-    ${
-      $d .+ p q y $.  $d .+ p x y $.  $d B a b p q $.  $d B x y $.
-      $d F a b p q $.  $d F x y $.  $d W a b p q $.  $d W x y $.
-      $d a b p ph q $.  $d ph x y $.
-      imasghm.w $e |- ( ph -> W e. Grp ) $.
-      $( Given a function ` F ` with homomorphic properties, build the image of
-         a group.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      imasghm $p |- ( ph -> ( ( F "s W ) e. Grp /\ F e. ( W GrpHom ( F "s W ) )
-        ) ) $=
-        ( co cgrp wcel cfv wceq vx cimas cghm c0g cima eqidd cbs a1i cplusg wfo
-        vy wf fimadmfo syl imasgrp simpld fof imasbas feq3d mpbid cv imasaddval
-        eqid wa 3expb eqcomd isghmd jca ) AEFUBPZQRZEFVIUCPRAVJFUDSZESVIUDSTAEB
-        UEZDFVIEBVKGHIJAVIUFZBFUGSTAKUHZDFUISTAMUHABCEULBVLEUJZLBCEUMUNZNOVKVCU
-        OUPZAUAUKDVIUISZFVIEBVIUGSZKVSVCMVRVCZOVQABVLEULZBVSEULAVOWAVPBVLEUQUNA
-        VLVSEBAVLFVIEBQVMVNVPOURUSUTAUAVAZBRZUKVAZBRZVDVDWBESWDESVRPZWBWDDPESZA
-        WCWEWFWGTAVLFVRDVIEBWBWDQGHIJVPNVMVNOMVTVBVEVFVGVH $.
-    $}
-
-    ${
-      $d .+ p q y $.  $d .+ p x y $.  $d .x. p q $.  $d B a b p q $.
-      $d B x y $.  $d F a b p q $.  $d F x y $.  $d W a b p q $.  $d W x y $.
-      $d a b p ph q $.  $d ph x y $.
-      imasrhm.3 $e |- .x. = ( .r ` W ) $.
-      imasrhm.4 $e |- ( ( ph /\ ( a e. B /\ b e. B ) /\ ( p e. B /\ q e. B ) )
-                     -> ( ( ( F ` a ) = ( F ` p ) /\ ( F ` b ) = ( F ` q ) )
-                       -> ( F ` ( a .x. b ) ) = ( F ` ( p .x. q ) ) ) ) $.
-      imasrhm.w $e |- ( ph -> W e. Ring ) $.
-      $( Given a function ` F ` with homomorphic properties, build the image of
-         a ring.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      imasrhm $p |- ( ph -> ( ( F "s W ) e. Ring /\ F e. ( W RingHom ( F "s W )
-        ) ) ) $=
-        ( co cfv vx vy cimas crg wcel crh cur wceq cima eqidd cbs eqid fimadmfo
-        a1i wf wfo syl imasring simpld cplusg cmulr simprd cv imasmulval eqcomd
-        wa 3expb fof imasbas feq3d mpbid imasaddval isrhmd jca ) AFGUCSZUDUEZFG
-        VOUFSUEAVPGUGTZFTVOUGTZUHZAFBUIZDGEVOVQFBHIJKAVOUJZBGUKTUHALUNZNPVQULZA
-        BCFUOBVTFUPZMBCFUMUQZOQRURZUSZAUAUBBVOUKTZDVOUTTZGVOEVOVATZVQFVRLWCVRUL
-        PWJULZRWGAVPVSWFVBAUAVCZBUEZUBVCZBUEZVFVFZWLFTZWNFTZWJSZWLWNESFTZAWMWOW
-        SWTUHAVTGWJEVOFBWLWNUDHIJKWEQWAWBRPWKVDVGVEWHULNWIULZABVTFUOZBWHFUOAWDX
-        BWEBVTFVHUQAVTWHFBAVTGVOFBUDWAWBWERVIVJVKWPWQWRWISZWLWNDSFTZAWMWOXCXDUH
-        AVTGWIDVOFBWLWNUDHIJKWEOWAWBRNXAVLVGVEVMVN $.
-    $}
-
-    $d .+ b k p q $.  $d .+ p x $.  $d .X. b k p q $.  $d B a $.
-    $d B b k p q $.  $d B u $.  $d B x $.  $d D u $.  $d D x $.  $d F a $.
-    $d F b k p q $.  $d F u $.  $d F x $.  $d K a $.  $d K b k x $.
-    $d K u x $.  $d W a $.  $d W b k p q $.  $d W u $.  $d W x $.
-    $d a b k p ph q $.  $d k u $.  $d ph u $.  $d ph x $.
-    imaslmhm.1 $e |- D = ( Scalar ` W ) $.
-    imaslmhm.2 $e |- K = ( Base ` D ) $.
-    imaslmhm.3 $e |- ( ( ph /\ ( k e. K /\ a e. B /\ b e. B ) )
-                    -> ( ( F ` a ) = ( F ` b )
-                      -> ( F ` ( k .X. a ) ) = ( F ` ( k .X. b ) ) ) ) $.
-    imaslmhm.w $e |- ( ph -> W e. LMod ) $.
-    imaslmhm.4 $e |- .X. = ( .s ` W ) $.
-    $( Given a function ` F ` with homomorphic properties, build the image of a
-       left module.  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-    imaslmhm $p |- ( ph -> ( ( F "s W ) e. LMod /\ F e. ( W LMHom ( F "s W ) )
-       ) ) $=
-      ( vu vx cimas co clmod wcel clmhm cima c0g cfv eqidd cbs csca fveq2i eqid
-      eqtri wf wfo fimadmfo syl imaslmod cvsca wceq a1i imassca eqcomd lmodgrpd
-      cgrp cghm imasghm simprd cv wa imasvscaval 3expb islmhmd jca ) AHJUFUGZUH
-      UIHJWAUJUGUIAHBUKZEIFGHJWABJULUMZKLMNAWAUNZOIDUOUMJUPUMZUOUMTDWEUOSUQUSQU
-      CWCURABCHUTBWBHVAPBCHVBVCZRUAUBVDZAUDUEJWAFWAVEUMZHWAUPUMZDIBOUCWHURZSWIU
-      RTUBWGADWIAWBJWAHDBUHWDBJUOUMVFAOVGZWFUBSVHVIAWAVKUIHJWAVLUGUIABCEHJKLMNO
-      PQRAJUBVJVMVNAUDVOZIUIZUEVOZBUIZVPVPWLWNHUMWHUGZWLWNFUGHUMZAWMWOWPWQVFAWB
-      JWHFWAHDIBWLWNUHNGMWDWKWFUBSTUCWJUAVQVRVIVSVT $.
-  $}
-
-  ${
-    $d G a b k p q x $.  $d M a b k p q x $.  $d N a b k p q $.
-    $d V a b k p q x $.  $d a b k p q ph x $.
-    quslmod.n $e |- N = ( M /s ( M ~QG G ) ) $.
-    quslmod.v $e |- V = ( Base ` M ) $.
-    quslmod.1 $e |- ( ph -> M e. LMod ) $.
-    quslmod.2 $e |- ( ph -> G e. ( LSubSp ` M ) ) $.
-    $( If ` G ` is a submodule in ` M ` , then ` N = M / G ` is a left module,
-       called the quotient module of ` M ` by ` G ` .  (Contributed by Thierry
-       Arnoux, 18-May-2023.) $)
-    quslmod $p |- ( ph -> N e. LMod ) $=
-      ( vx vq vp co cfv cbs cv cvv eqid wcel wa vk va cqg cqs cplusg csca cvsca
-      vb cec cmpt c0g clmod cqus wceq a1i ovexd qusval quslem csubg wer lsssubg
-      clss syl2anc eqger syl fvexi cgrp lmodgrp adantr simprl simprr grpcl cnsg
-      syl3anc wi cabl lmodabl ablnsg 3syl eleqtrrd eqgcpbl ercpbl simpr1 simpr2
-      wbr w3a simpr3 qusvscpbl imaslmod ) AECBUCMZUDCUENZCUFNONZCUGNZUAJEJPWJUI
-      UJZCDECUKNZKLUBUHAJWJCDWNEQULDCWJUMMUNAFUOZECONUNAGUOZWNRZACBUCUPZHUQGWLR
-      ZWKRZWMRZWORAJWJCDWNEQULWPWQWRWSHURAJUBPZUHPZLPZKPZWKWJWNEQLKABCUSNZSZEWJ
-      UTACULSZBCVBNZSZXHHIXJBCXJRVAVCZWJCEBGWJRZVDVEEQSAECOGVFUOWRAXEESZXFESZTZ
-      TCVGSZXNXOXEXFWKMZESAXQXPAXIXQHCVHVEVIAXNXOVJAXNXOVKEWKCXEXFGXAVLVNABCVMN
-      ZSXCXEWJWEXDXFWJWETXCXDWKMXRWJWEVOABXGXSXLAXICVPSXSXGUNHCVQCVRVSVTXCXDXEX
-      FWKWJCEBGXMXAWAVEWBAUAPZWLSZXCESZXDESZWFZTJEWJWLDUGNZWMXCWNBXTCDXDGXMWTXB
-      AXIYDHVIAXKYDIVIAYAYBYCWCFYERWRAYAYBYCWDAYAYBYCWGWHHWI $.
-
-    ${
-      $d V k u v x y z $.  $d F k u v y z $.  $d G k u v x y z $.
-      $d M k u v x y z $.  $d N k u v x y z $.  $d ph k u v x y z $.
-      quslmhm.f $e |- F = ( x e. V |-> [ x ] ( M ~QG G ) ) $.
-      $( If ` G ` is a submodule of ` M ` , then the "natural map" from
-         elements to their cosets is a left module homomorphism from ` M ` to
-         ` M / G ` .  (Contributed by Thierry Arnoux, 18-May-2023.) $)
-      quslmhm $p |- ( ph -> F e. ( M LMHom N ) ) $=
-        ( cfv eqid co cvv clmod wceq wcel cv vy vz vv vk cvsca csca cbs quslmod
-        vu cqg cqus ovexd quss eqcomd cnsg cghm csubg clss lsssubg syl2anc cabl
-        a1i lmodabl ablnsg 3syl eleqtrrd qusghm syl wa cqs qusval quslem adantr
-        w3a simpr1 simpr2 simpr3 qusvscpbl imasvscaval 3expb islmhmd ) AUAUBEFE
-        UEMZFUEMZCFUFMZEUFMZWEUGMZGIWBNZWCNZWENZWDNWFNZJADEFGHIJKUHAWEWDAEDUJOZ
-        EFWEGPQFEWKUKORAHVBZGEUGMRAIVBZAEDUJULZJWIUMUNADEUOMZSCEFUPOSADEUQMZWOA
-        EQSZDEURMZSZDWPSJKWRDEWRNUSUTAWQEVASWOWPRJEVCEVDVEVFBCEFGDIHLVGVHAUATZW
-        FSZUBTZGSZVIVIWTXBCMWCOZWTXBWBOCMZAXAXCXDXERAGWKVJEWCWBFCWEWFGWTXBQUCUD
-        UIABWKEFCGPQWLWMLWNJVKWMABWKEFCGPQWLWMLWNJVLJWIWJWGWHAUDTZWFSZUITZGSZUC
-        TZGSZVNZVIBGWKWFWCWBXHCDXFEFXJIWKNWJWGAWQXLJVMAWSXLKVMAXGXIXKVOHWHLAXGX
-        IXKVPAXGXIXKVQVRVSVTUNWA $.
-    $}
-  $}
-
-  ${
     quslvec.n $e |- Q = ( W /s ( W ~QG S ) ) $.
     quslvec.1 $e |- ( ph -> W e. LVec ) $.
     quslvec.2 $e |- ( ph -> S e. ( LSubSp ` W ) ) $.
@@ -536821,60 +539753,6 @@ $)
       UHZJAWKFJABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFVMZVPAJFVQXBJUSAIFBWSBUTVRNDUNZV
       SZUGZJUPAIVTXFUPUQAWSFUQWAXEBWSXDIWFWBWGVJUDWCFJWDVOWHXCABCDEFGHIJKLMNOPQ
       RSTUAUBUCUDUEUFWEWIWJ $.
-  $}
-
-  ${
-    $d F q x $.  $d G q x $.  $d H k q r x $.  $d J k q r x $.  $d K q x $.
-    $d Q k q r x $.  $d k ph q r x $.  $d .0. x $.
-    lmhmqusker.1 $e |- .0. = ( 0g ` H ) $.
-    lmhmqusker.f $e |- ( ph -> F e. ( G LMHom H ) ) $.
-    lmhmqusker.k $e |- K = ( `' F " { .0. } ) $.
-    lmhmqusker.q $e |- Q = ( G /s ( G ~QG K ) ) $.
-    lmhmqusker.s $e |- ( ph -> ran F = ( Base ` H ) ) $.
-    ${
-      lmhmqusker.j $e |- J = ( q e. ( Base ` Q ) |-> U. ( F " q ) ) $.
-      $( A surjective module homomorphism ` F ` from ` G ` to ` H ` induces an
-         isomorphism ` J ` from ` Q ` to ` H ` , where ` Q ` is the factor
-         group of ` G ` by ` F ` 's kernel ` K ` .  (Contributed by Thierry
-         Arnoux, 25-Feb-2025.) $)
-      lmhmqusker $p |- ( ph -> J e. ( Q LMIso H ) ) $=
-        ( co wcel cfv eqid wceq vk vr clmhm cbs wf1o clmim cvsca csca lmhmlmod1
-        vx clmod syl clss lmhmkerlss quslmod lmhmlmod2 lmhmsca cqg cvv cqus a1i
-        ovexd quss eqtrd cgim cghm lmghm ghmqusker gimghm cv cec wer cnsg csubg
-        wa cqs ccnv csn cima ghmker eqeltrid nsgsubg eqger 3syl ad4antr simpllr
-        qusbas eleqtrrd simplr qsel syl3anc oveq2d simp-4r fveq2d qsss eqsstrrd
-        wss sselda elpwid ad5ant13 sseldd qusvsval ghmquskerlem1 lmhmlin 3eqtrd
-        cpw lmodvscl simpr eqtr4d ad2antrr ghmquskerlem2 r19.29a anasss islmhmd
-        gimf1o islmim sylanbrc ) AFBEUCPQBUDRZEUDRZFUEZFBEUFPQAUAUBBEBUGRZEUGRZ
-        FEUHRZBUHRZYDUDRZXRXRSZYASZYBSZYDSYCSZYESAGDBDUDRZMYJSZACDEUCPQZDUKQZKD
-        ECUIULZAYLGDUMRZQZKDEYOCGHLJYOSUNULZUOAYLEUKQKDECUPULAYCDUHRZYDAYLYCYRT
-        KDECYRYCYRSZYIUQULADGURPZDBYRYJUSUKBDYTUTPTAMVAZYJYJTAYKVAZADGURVBZYNYS
-        VCZVDAFBEVEPQZFBEVFPQABCDEFGHIJAYLCDEVFPQZKDECVGULZLMONVHZBEFVIULAUAVJZ
-        YEQZUBVJZXRQZUUIUUKYAPZFRZUUIUUKFRZYBPZTZAUUJVOZUULVOZUUOUJVJZCRZTZUUQU
-        JUUKUUSUUTUUKQZVOZUVBVOZUUNUUIUVAYBPZUUPUVEUUNUUIUUTDUGRZPZYTVKZFRUVHCR
-        ZUVFUVEUUMUVIFUVEUUMUUIUUTYTVKZYAPUVIUVEUUKUVKUUIYAUVEYJYTVLZUUKYJYTVPZ
-        QUVCUUKUVKTAUVLUUJUULUVCUVBAGDVMRZQGDVNRQUVLAGCVQHVRVSZUVNLAUUFUVOUVNQU
-        UGDECHJVTULWAGDWBYTDYJGYKYTSZWCWDZWEUVEUUKXRUVMUURUULUVCUVBWFAUVMXRTUUJ
-        UULUVCUVBAYTDBYJUSUKUUAUUBUUCYNWGZWEWHUUSUVCUVBWIZYJUUKUUTYTYJWJWKWLUVE
-        YJYTYRUDRZYAUVGGUUIDBUUTYKUVPUVTSZUVGSZAYMUUJUULUVCUVBYNWEZAYPUUJUULUVC
-        UVBYQWEUVEUUIYEUVTAUUJUULUVCUVBWMAUVTYETUUJUULUVCUVBAYRYDUDUUDWNWEWHZMY
-        GUVEUUKYJUUTAUULUUKYJWQUUJUVCUVBAUULVOUUKYJAXRYJXFZUUKAXRUVMUWEUVRAYJYT
-        UVQWOWPWRWSWTUVSXAZXBVDWNUVEBCDEFGUVHHIJAUUFUUJUULUVCUVBUUGWELMOUVEYMUU
-        IUVTQZUUTYJQZUVHYJQUWCUWDUWFUUIUVGYRUVTYJDUUTYKYSUWBUWAXGWKXCUVEYLUWGUW
-        HUVJUVFTAYLUUJUULUVCUVBKWEUWDUWFUVTDEUVGYBYJCYRUUIUUTYSUWAYKUWBYHXDWKXE
-        UVEUUOUVAUUIYBUVDUVBXHWLXIUUSUJBCDEFGUUKHIJAUUFUUJUULUUGXJLMOUURUULXHXK
-        XLXMXNAUUEXTUUHXRXSBEFYFXSSZXOULXRXSBEFYFUWIXPXQ $.
-    $}
-
-    $d F p q $.  $d G q $.  $d H q $.  $d K q $.  $d Q p q $.  $d ph q $.
-    $( The image ` H ` of a module homomorphism ` F ` is isomorphic with the
-       quotient module ` Q ` over ` F ` 's kernel ` K ` .  This is part of what
-       is sometimes called the first isomorphism theorem for modules.
-       (Contributed by Thierry Arnoux, 10-Mar-2025.) $)
-    lmicqusker $p |- ( ph -> Q ~=m H ) $=
-      ( vp vq cbs cfv cv cima cuni cmpt clmim wcel clmic wbr weq imaeq2 cbvmptv
-      co unieqd lmhmqusker brlmici syl ) AMBOPZCMQZRZSZTZBEUAUHUBBEUCUDABCDEUQF
-      GNHIJKLMNUMUPCNQZRZSMNUEUOUSUNURCUFUIUGUJBEUQUKUL $.
   $}
 
 
@@ -540269,31 +543147,6 @@ $)
   $}
 
   ${
-    $d .x. k x $.  $d A k x $.  $d B k x $.  $d M k $.  $d R k x $.
-    $d U k x $.  $d W k x $.  $d k ph x $.
-    evl1fpws.q $e |- O = ( eval1 ` R ) $.
-    evl1fpws.w $e |- W = ( Poly1 ` R ) $.
-    evl1fpws.b $e |- B = ( Base ` R ) $.
-    evl1fpws.u $e |- U = ( Base ` W ) $.
-    evl1fpws.s $e |- ( ph -> R e. CRing ) $.
-    evl1fpws.y $e |- ( ph -> M e. U ) $.
-    evl1fpws.1 $e |- .x. = ( .r ` R ) $.
-    evl1fpws.2 $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
-    evl1fpws.a $e |- A = ( coe1 ` M ) $.
-    $( Evaluation of a univariate polynomial as a function in a power series.
-       (Contributed by Thierry Arnoux, 23-Jan-2025.) $)
-    evl1fpws $p |- ( ph -> ( O ` M )
-            = ( x e. B |-> ( R gsum ( k e. NN0 |-> ( ( A ` k ) .x. ( k .^ x ) )
-                ) ) ) ) $=
-      ( cfv ces1 co cn0 cmpt cgsu evl1fval1 fveq1i cress cpl1 cbs eqid crg wcel
-      cv csubrg crngringd subrgid syl ccrg wceq ressid fveq2d eqtr4di evls1fpws
-      eleqtrrd eqtrid ) AJKUBJEDUCUDZUBBDEHUEHUPZCUBVJBUPIUDFUDUFUGUDUFJKVIDKEM
-      OUHUIABCEDUJUDZUKUBZULUBZVIDEFVKHIDJVLVIUMOVLUMVKUMVMUMQAEUNUODEUQUBUOAEQ
-      URDEOUSUTAJGVMRAVMLULUBGAVLLULAVLEUKUBLAVKEUKAEVAUOVKEVBQDEVAOVCUTVDNVEVD
-      PVEVGSTUAVFVH $.
-  $}
-
-  ${
     $d B k $.  $d E k x $.  $d E x y $.  $d F k $.  $d F x $.  $d G k $.
     $d G x $.  $d G y $.  $d K k $.  $d K x $.  $d O k $.  $d O x $.  $d P k $.
     $d P x $.  $d Q k $.  $d Q x $.  $d R k $.  $d R y $.  $d S k $.  $d S x $.
@@ -540345,159 +543198,6 @@ $)
       UXNUXOYFYGYHUWGUVNUUFIUNUWGUCUGUVMUUEUWMYSUVKUUDULUVMUUEUWMUUDUVLYSUVKAUU
       DUVLUTZUWFUWLAUUNUXPSEGIUUDUUMLUVGYIVJWJYJUWMUVKUUCYSUUDUXGYKYLYMYKYNYMYN
       YO $.
-  $}
-
-  ${
-    ressdeg1.h $e |- H = ( R |`s T ) $.
-    ressdeg1.d $e |- D = ( deg1 ` R ) $.
-    ressdeg1.u $e |- U = ( Poly1 ` H ) $.
-    ressdeg1.b $e |- B = ( Base ` U ) $.
-    ressdeg1.p $e |- ( ph -> P e. B ) $.
-    ressdeg1.t $e |- ( ph -> T e. ( SubRing ` R ) ) $.
-    $( The degree of a univariate polynomial in a structure restriction.
-       (Contributed by Thierry Arnoux, 20-Jan-2025.) $)
-    ressdeg1 $p |- ( ph -> ( D ` P ) = ( ( deg1 ` H ) ` P ) ) $=
-      ( cfv csupp cxr clt wcel eqid cco1 co csup cdg1 csubrg wceq subrg0 oveq2d
-      c0g syl supeq1d cpl1 cbs cps1 ressply1bas2 eleqtrd elin2d deg1val 3eqtr4d
-      cin ) ADUAOZEUIOZPUBZQRUCZVAHUIOZPUBZQRUCZDCOZDHUDOZOZAQVCVFRAVBVEVAPAFEU
-      EOSVBVEUFNFEHVBIVBTZUGUJUHUKADEULOZUMOZSVHVDUFAHUNOZUMOZVMDADBVOVMUTMABVO
-      EVLFGHVMVNVLTZIKLNVNTVOTVMTZUOUPUQVAVMCVLEDVBJVPVQVKVATZURUJADBSVJVGUFMVA
-      BVIGHDVEVITKLVETVRURUJUS $.
-  $}
-
-  ${
-    ressply.1 $e |- S = ( Poly1 ` R ) $.
-    ressply.2 $e |- H = ( R |`s T ) $.
-    ressply.3 $e |- U = ( Poly1 ` H ) $.
-    ressply.4 $e |- B = ( Base ` U ) $.
-    ressply.5 $e |- ( ph -> T e. ( SubRing ` R ) ) $.
-    ${
-      ressply10g.6 $e |- Z = ( 0g ` S ) $.
-      $( A restricted polynomial algebra has the same group identity (zero
-         polynomial).  (Contributed by Thierry Arnoux, 20-Jan-2025.) $)
-      ressply10g $p |- ( ph -> Z = ( 0g ` U ) ) $=
-        ( c0g cfv cascl eqid wcel syl subrg1ascl fveq1d crg subrgring ply1ascl0
-        cres csubrg wceq subrg0 csubg subrgsubg subg0cl eqeltrrd fvresd 3eqtr3d
-        3syl fveq2d subrgrcl 3eqtr2rd ) AFOPZGOPZDQPZPZCOPZVBPHAVAFQPZPVAVBEUFZ
-        PUTVCAVAVEVFAVBVEDCEFGIVBRZJKMVERZUAUBAVEGVAFUTKVHVARUTRAECUGPSZGUCSMEC
-        GJUDTUEAVAEVBAVDVAEAVIVDVAUHMECGVDJVDRZUITZAVIECUJPSVDESMECUKECVDVJULUP
-        UMUNUOAVDVAVBVKUQAVBCVDDHIVGVJNAVICUCSMECURTUEUS $.
-    $}
-
-    ${
-      $d B p $.  $d M p $.  $d N p $.  $d p ph $.
-      ressply1mon1p.m $e |- M = ( Monic1p ` R ) $.
-      ressply1mon1p.n $e |- N = ( Monic1p ` H ) $.
-      $( The monic polynomials of a restricted polynomial algebra.
-         (Contributed by Thierry Arnoux, 21-Jan-2025.) $)
-      ressply1mon1p $p |- ( ph -> N = ( B i^i M ) ) $=
-        ( wcel cfv wa eqid vp cin cv c0g wne cdg1 cco1 cur wceq w3a cbs ismon1p
-        anbi2i cress co ressply1bas ressbasss eqsstrdi sseld anbi1d 13an22anass
-        pm4.71d wb ressply10g neeq2d adantr simpr csubrg ressdeg1 fveq2d subrg1
-        bitr4di syl eqeq12d anbi12d pm5.32da 3anass bitr3d bitr2id elin 3bitr4g
-        eqrdv ) AUAIBHUBZAUAUCZBQZWDFUDRZUEZWDGUFRZRZWDUGRZRZGUHRZUIZUJZWEWDHQZ
-        SZWDIQWDWCQWPWEWDDUKRZQZWDDUDRZUEZWDCUFRZRZWJRZCUHRZUIZUJZSZAWNWOXFWEWQ
-        XADCXDWDHWSJWQTZWSTZXATZOXDTZULUMAWEWTXESZSZXGWNAXMWEWRSZXLSXGAWEXNXLAW
-        EWRABWQWDABDBUNUOZUKRWQABXOCDEFGJKLMNXOTZUPBWQXODXPXHUQURUSVBUTWEWRWTXE
-        VAVLAXMWEWGWMSZSWNAWEXLXQAWESZWTWGXEWMAWTWGVCWEAWSWFWDABCDEFGWSJKLMNXIV
-        DVEVFXRXCWKXDWLXRXBWIWJXRBXAWDCEFGKXJLMAWEVGAECVHRQZWENVFVIVJAXDWLUIZWE
-        AXSXTNECGXDKXKVKVMVFVNVOVPWEWGWMVQVLVRVSBWHFGWLWDIWFLMWFTWHTPWLTULWDBHV
-        TWAWB $.
-    $}
-
-    ressply1.1 $e |- P = ( S |`s B ) $.
-    ${
-      $d B y $.  $d P y $.  $d U y $.  $d X y $.  $d ph y $.
-      ressply1invg.1 $e |- ( ph -> X e. B ) $.
-      $( An element of a restricted polynomial algebra has the same group
-         inverse.  (Contributed by Thierry Arnoux, 30-Jan-2025.) $)
-      ressply1invg $p |- ( ph -> ( ( invg ` U ) ` X ) = ( ( invg ` P ) ` X ) )
-        $=
-        ( cfv wceq wcel eqid vy cplusg c0g crio cminusg ressply1bas ressply1add
-        cv cbs anassrs mpidan ressply10g cmnd wss csubrg crg subrgply1 subrgrcl
-        co ringmnd 4syl csubg subrgsubg subg0cl cin ressply1bas2 inss2 eqsstrdi
-        wa cps1 ress0g syl3anc eqtr3d adantr eqeq12d riotaeqbidva grpinvval syl
-        eleqtrd 3eqtr4d ) AUAUHZIGUBQZUSZGUCQZRZUABUDZWAICUBQZUSZCUCQZRZUACUIQZ
-        UDZIGUEQZQZICUEQZQZAWEWJUABWKABCDEFGHJKLMNOUFZAWABSZVIWCWHWDWIAWRIBSZWC
-        WHRZPAWRWSWTABCDEFGHWAIJKLMNOUGUJUKAWDWIRWRAEUCQZWDWIABDEFGHXAJKLMNXATZ
-        ULAEUMSZXABSZBEUIQZUNXAWIRAFDUOQSZBEUOQSZEUPSXCNBDEFGHJKLMUQZBEUREUTVAA
-        XFXGBEVBQSXDNXHBEVCBEXAXBVDVAABHVJQZUIQZXEVEXEABXJDEFGHXEXIJKLMNXITXJTX
-        ETZVFXJXEVGVHBXEECXAOXKXBVKVLVMVNVOVPAWSWNWFRPUABWBGWMIWDMWBTWDTWMTVQVR
-        AIWKSWPWLRAIBWKPWQVSUAWKWGCWOIWIWKTWGTWITWOTVQVRVT $.
-    $}
-
-    ${
-      ressply1sub.1 $e |- ( ph -> X e. B ) $.
-      ressply1sub.2 $e |- ( ph -> Y e. B ) $.
-      $( A restricted polynomial algebra has the same subtraction operation.
-         (Contributed by Thierry Arnoux, 30-Jan-2025.) $)
-      ressply1sub $p |- ( ph -> ( X ( -g ` U ) Y ) = ( X ( -g ` P ) Y ) ) $=
-        ( cfv wcel cminusg cplusg co csg ressply1invg oveq2d wa wceq cbs csubrg
-        cgrp subrgply1 subrgsubg subggrp 4syl ressply1bas eleqtrd eqid grpinvcl
-        csubg syl2anc eleqtrrd jca ressply1add mpdan eqtrd grpsubval 3eqtr4d )
-        AIJGUASZSZGUBSZUCZIJCUASZSZCUBSZUCZIJGUDSZUCZIJCUDSZUCZAVLIVNVKUCZVPAVJ
-        VNIVKABCDEFGHJKLMNOPRUEUFAIBTZVNBTZUGWAVPUHAWBWCQAVNCUISZBACUKTZJWDTZVN
-        WDTAFDUJSTBEUJSTBEUTSTWEOBDEFGHKLMNULBEUMBECPUNUOAJBWDRABCDEFGHKLMNOPUP
-        ZUQZWDCVMJWDURZVMURZUSVAWGVBVCABCDEFGHIVNKLMNOPVDVEVFAWBJBTVRVLUHQRBVKG
-        VIVQIJNVKURVIURVQURVGVAAIWDTWFVTVPUHAIBWDQWGUQWHWDVOCVMVSIJWIVOURWJVSUR
-        VGVAVH $.
-    $}
-  $}
-
-  ${
-    ressasclcl.w $e |- W = ( Poly1 ` U ) $.
-    ressasclcl.u $e |- U = ( S |`s R ) $.
-    ressasclcl.a $e |- A = ( algSc ` W ) $.
-    ressasclcl.1 $e |- B = ( Base ` W ) $.
-    ressasclcl.s $e |- ( ph -> S e. CRing ) $.
-    ressasclcl.r $e |- ( ph -> R e. ( SubRing ` S ) ) $.
-    ressasclcl.x $e |- ( ph -> X e. R ) $.
-    $( Closure of the univariate polynomial evaluation for scalars.
-       (Contributed by Thierry Arnoux, 22-Jun-2025.) $)
-    ressasclcl $p |- ( ph -> ( A ` X ) e. B ) $=
-      ( cfv cbs wcel wceq eqid cur cvsca csca csubrg subrgss ressbas2 3syl ccrg
-      co wss subrgcrng syl2anc ply1sca syl fveq2d eleqtrd asclval crg crngringd
-      eqtrd clmod ply1lmod ply1ring ringidcl lmodvscld eqeltrd ) AHBPZHGUAPZGUB
-      PZUIZCAHGUCPZQPZRVGVJSAHDVLOADFQPZVLADEUDPRZDEQPZUJDVMSNDVOEVOTZUEDVOFEJV
-      PUFUGAFVKQAFUHRZFVKSAEUHRVNVQMNDEFJUKULZGFUHIUMUNUOUTUPZBVIVHVKVLGHKVKTZV
-      LTZVITZVHTZUQUNAHVIVKVLCGVHLVTWBWAAFURRZGVARAFVRUSZGFIVBUNVSAWDGURRVHCRWE
-      GFIVCCGVHLWCVDUGVEVF $.
-  $}
-
-  ${
-    ressply1evl.q $e |- Q = ( S evalSub1 R ) $.
-    ressply1evl.k $e |- K = ( Base ` S ) $.
-    ressply1evl.w $e |- W = ( Poly1 ` U ) $.
-    ressply1evl.u $e |- U = ( S |`s R ) $.
-    ressply1evl.b $e |- B = ( Base ` W ) $.
-
-    ${
-      evls1subd.1 $e |- D = ( -g ` W ) $.
-      evls1subd.2 $e |- .- = ( -g ` S ) $.
-      evls1subd.s $e |- ( ph -> S e. CRing ) $.
-      evls1subd.r $e |- ( ph -> R e. ( SubRing ` S ) ) $.
-      evls1subd.m $e |- ( ph -> M e. B ) $.
-      evls1subd.n $e |- ( ph -> N e. B ) $.
-      evls1subd.y $e |- ( ph -> C e. K ) $.
-      $( Univariate polynomial evaluation of a difference of polynomials.
-         (Contributed by Thierry Arnoux, 25-Apr-2025.) $)
-      evls1subd $p |- ( ph -> ( ( Q ` ( M D N ) ) ` C )
-                              = ( ( ( Q ` M ) ` C ) .- ( ( Q ` N ) ` C ) ) ) $=
-        ( co ce1 cfv cpl1 cress oveqi eqid ressply1sub eqtrid csubg wcel csubrg
-        wceq subrgply1 subrgsubg 3syl subgsub syl3anc eqtr4d fveq2d fveq1d cres
-        csg ressply1evl cgrp subrgring ply1ring ringgrpd grpsubcl fvresd eqtr2d
-        crg cbs cps1 cin ressply1bas2 inss2 eqsstrdi sseldd jca evl1subd simprd
-        3eqtr3d ) ACJLDUFZGUGUHZUHZUHCJLGUIUHZVHUHZUFZWJUHZUHZCWIEUHZUHCJEUHZUH
-        ZCLEUHZUHZKUFZACWKWOAWIWNWJAWIJLWLBUJUFZVHUHZUFZWNAWIJLMVHUHZUFXEDXFJLS
-        UKABXCGWLFMHJLWLULZQPRUBXCULZUCUDUMUNABWLUOUHUPZJBUPZLBUPZWNXEURAFGUQUH
-        UPZBWLUQUHUPXIUBBGWLFMHXGQPRUSBWLUTVAUCUDBWLXCWMXDJLWMULZXHXDULVBVCVDVE
-        VFACWKWQAWQWIWJBVGZUHWKAWIEXNABEFGHWJIMNOPQRWJULZUAUBVIZVFAWIBWJAMVJUPX
-        JXKWIBUPAMAXLHVQUPMVQUPUBFGHQVKMHPVLVAVMUCUDBMDJLRSVNVCVOVPVFAWNWLVRUHZ
-        UPWPXBURAIKWLGXQJWMLWJWSXACXOXGOXQULZUAUEAJXQUPCJWJUHZUHWSURABXQJABHVSU
-        HZVRUHZXQVTXQABYAGWLFMHXQXTXGQPRUBXTULYAULXRWAYAXQWBWCZUCWDACXSWRAWRJXN
-        UHXSAJEXNXPVFAJBWJUCVOVPVFWEALXQUPCLWJUHZUHXAURABXQLYBUDWDACYCWTAWTLXNU
-        HYCALEXNXPVFALBWJUDVOVPVFWEXMTWFWGWH $.
-    $}
   $}
 
   ${
@@ -540575,227 +543275,6 @@ $)
         URUWIUUSUWFUWGAYAUWDUWIUWKWOUWMUWIUUSUWMUWHDYPYNEFGDYPNIUUIUUGXJXKXFXGA
         UWDUBZUUSUWNUWODYPUWBHUWOYNEFGDYPHNILUUGUUIAYMUWDYSSAUURUWDOSAUWDVLXLXN
         XFXGXOXPXQ $.
-    $}
-  $}
-
-  ${
-    evl1deg1.1 $e |- P = ( Poly1 ` R ) $.
-    evl1deg1.2 $e |- O = ( eval1 ` R ) $.
-    evl1deg1.3 $e |- K = ( Base ` R ) $.
-    evl1deg1.4 $e |- U = ( Base ` P ) $.
-    evl1deg1.5 $e |- .x. = ( .r ` R ) $.
-    evl1deg1.6 $e |- .+ = ( +g ` R ) $.
-    ${
-      $d .x. i j k $.  $d .x. k x $.  $d C i j $.  $d C k x $.  $d D i j $.
-      $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.  $d R i j $.
-      $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.  $d i j ph $.
-      $d k ph x $.
-      evl1deg1.7 $e |- C = ( coe1 ` M ) $.
-      evl1deg1.8 $e |- D = ( deg1 ` R ) $.
-      evl1deg1.9 $e |- A = ( C ` 1 ) $.
-      evl1deg1.10 $e |- B = ( C ` 0 ) $.
-      evl1deg1.11 $e |- ( ph -> R e. CRing ) $.
-      evl1deg1.12 $e |- ( ph -> M e. U ) $.
-      evl1deg1.13 $e |- ( ph -> ( D ` M ) = 1 ) $.
-      evl1deg1.14 $e |- ( ph -> X e. K ) $.
-      $( Evaluation of a univariate polynomial of degree 1.  (Contributed by
-         Thierry Arnoux, 8-Jun-2025.) $)
-      evl1deg1 $p |- ( ph -> ( ( O ` M ) ` X ) = ( ( A .x. X ) .+ B ) ) $=
-        ( vk vx vj vi cfv cn0 cv cmgp cmg co cmpt cgsu cc0 c1 cpr cuz cvv oveq2
-        wceq oveq2d mpteq2dv eqid evl1fpws ovexd fvmptd4 c0g crngringd ringcmnd
-        c2 wcel nn0ex a1i crg adantr coe1fvalcl sylan mgpbas cmnd ringmgp simpr
-        wa syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wral imbi1d
-        wi breq1 ralbidv eqeltrdi ad2antrr simplr deg1lt syl3anc oveq1d ringlzd
-        1nn0 eqtrd ex ralrimiva rspcedvdw mptnn0fsuppd cin nn0disj01 nn0split01
-        cun gsumsplit2 ccmn wne 0nn0 0ne1 sylancl gsumpr syl132anc wss 2eluzge0
-        c0 uzss ax-mp nn0uz sseqtrri sselda eluz2gt1 eqeltrid eqcomd 3eqtrd cur
-        adantl eqbrtrd mpteq2dva ringridmd mulg0 mulg1 ringcom 3eqtr3d crnggrpd
-        ringidval grpmndd gsumz syl2anc grpcld grpridd ) ANLMUMZUMHUIUNUIUOZDUM
-        ZUURNHUPUMZUQUMZURZIURZUSZUTURZHUIVAVBVCZUVCUSUTURZHUIVQVDUMZUVCUSZUTUR
-        ZGURZBNIURZCGURZAUJNHUIUNUUSUURUJUOZUVAURZIURZUSZUTURUVEKUUQVEUVNNVGZUV
-        QUVDHUTUVRUIUNUVPUVCUVRUVOUVBUUSIUVNNUURUVAVFVHVIVHAUJDKHIJUIUVALMFPOQR
-        UEUFSUVAVJZUAVKUHAHUVDUTVLVMAUNKUVFUVHGUIHVEUVCHVNUMZQUVTVJZTAHAHUEVOZV
-        PZUNVEVRAVSVTAUURUNVRZWIZKHIUUSUVBQSAHWAVRZUWDUWBWBALJVRZUWDUUSKVRUFDJF
-        HLKUURUAROQWCWDUWEKUVAUUTUURNKHUUTUUTVJZQWEZUVSAUUTWFVRZUWDAUWFUWJUWBHU
-        UTUWHWGZWJZWBAUWDWHANKVRZUWDUHWBWKWLZAUKKUVCUKUOZDUMZUWONUVAURZIURZUIVE
-        UVTULAHVNWMUWNUURUWOVGUUSUWPUVBUWQIUURUWODWNUURUWONUVAWOWPAULUOZUWOWQWR
-        ZUWRUVTVGZXAZUKUNWSLEUMZUWOWQWRZUXAXAZUKUNWSULUXCUNUWSUXCVGZUXBUXEUKUNU
-        XFUWTUXDUXAUWSUXCUWOWQXBWTXCAUXCVBUNUGXKXDAUXEUKUNAUWOUNVRZWIZUXDUXAUXH
-        UXDWIZUWRUVTUWQIURUVTUXIUWPUVTUWQIUXIUWGUXGUXDUWPUVTVGAUWGUXGUXDUFXEAUX
-        GUXDXFZUXHUXDWHDJEFHLUWOUVTUBORUWAUAXGXHXIUXIKHIUWQUVTQSUWAAUWFUXGUXDUW
-        BXEZUXIKUVAUUTUWONUWIUVSUXIUWFUWJUXKUWKWJUXJAUWMUXGUXDUHXEWKXJXLXMXNXOX
-        PUVFUVHXQYKVGAXRVTUNUVFUVHXTVGAXSVTYAAUVKVADUMZVANUVAURZIURZVBDUMZVBNUV
-        AURZIURZGURZHUIUVHUVTUSZUTURZGURUVMUVTGURUVMAUVGUXRUVJUXTGAHYBVRVAUNVRZ
-        VBUNVRZVAVBYCZUXNKVRUXQKVRUVGUXRVGUWCUYAAYDVTZUYBAXKVTZUYCAYEVTAKHIUXLU
-        XMQSUWBAUWGUYAUXLKVRUFYDDJFHLKVAUAROQWCYFZAKUVAUUTVANUWIUVSUWLUYDUHWKWL
-        AKHIUXOUXPQSUWBAUWGUYBUXOKVRUFXKDJFHLKVBUAROQWCYFZAKUVAUUTVBNUWIUVSUWLU
-        YEUHWKWLUVCKUXNUXQGUIHVAVBUNUNQTUURVAVGUUSUXLUVBUXMIUURVADWNUURVANUVAWO
-        WPUURVBVGUUSUXOUVBUXPIUURVBDWNUURVBNUVAWOWPYGYHAUVIUXSHUTAUIUVHUVCUVTAU
-        URUVHVRZWIZUVCUVTUVBIURUVTUYIUUSUVTUVBIUYIUWGUWDUXCUURWQWRUUSUVTVGAUWGU
-        YHUFWBAUVHUNUURUVHUNYIAUVHVAVDUMZUNVQUYJVRUVHUYJYIYJVAVQYLYMYNYOVTYPZUY
-        IUXCVBUURWQAUXCVBVGUYHUGWBUYHVBUURWQWRAUURYQUUBUUCDJEFHLUURUVTUBORUWAUA
-        XGXHXIUYIKHIUVBUVTQSUWAAUWFUYHUWBWBZUYIKUVAUUTUURNUWIUVSUYIUWFUWJUYLUWK
-        WJUYKAUWMUYHUHWBWKXJXLUUDVHWPAUXRUVMUXTUVTGACHUUAUMZIURZUVLGURCUVLGURZU
-        XRUVMAUYNCUVLGAKHIUYMCQSUYMVJZUWBACUXLKUDUYFYRZUUEXIAUYNUXNUVLUXQGACUXL
-        UYMUXMICUXLVGAUDVTAUXMUYMAUWMUXMUYMVGUHKUVAUUTNUYMUWIHUYMUUTUWHUYPUUKUV
-        SUUFWJYSWPABUXONUXPIBUXOVGAUCVTAUXPNAUWMUXPNVGUHKUVAUUTNUWIUVSUUGWJYSWP
-        WPAUWFCKVRUVLKVRUYOUVMVGUWBUYQAKHIBNQSUWBABUXOKUCUYGYRUHWLZKGHCUVLQTUUH
-        XHUUIAHWFVRUVHVEVRUXTUVTVGAHAHUEUUJZUULAVQVDWMUVHUIHVEUVTUWAUUMUUNWPAKG
-        HUVMUVTQTUWAUYSAKGHUVLCQTUYSUYRUYQUUOUUPYTYT $.
-    $}
-
-    evl1deg2.p $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
-    ${
-      $d .^ i j k $.  $d .^ k x $.  $d .x. i j $.  $d .x. k x $.  $d A k $.
-      $d B i j $.  $d B k x $.  $d C k $.  $d E i j $.  $d F i j $.
-      $d F k x $.  $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.
-      $d R i j $.  $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.
-      $d i j ph $.  $d k ph x $.
-      evl1deg2.f $e |- F = ( coe1 ` M ) $.
-      evl1deg2.e $e |- E = ( deg1 ` R ) $.
-      evl1deg2.a $e |- A = ( F ` 2 ) $.
-      evl1deg2.b $e |- B = ( F ` 1 ) $.
-      evl1deg2.c $e |- C = ( F ` 0 ) $.
-      evl1deg2.r $e |- ( ph -> R e. CRing ) $.
-      evl1deg2.m $e |- ( ph -> M e. U ) $.
-      evl1deg2.1 $e |- ( ph -> ( E ` M ) = 2 ) $.
-      evl1deg2.x $e |- ( ph -> X e. K ) $.
-      $( Evaluation of a univariate polynomial of degree 2.  (Contributed by
-         Thierry Arnoux, 22-Jun-2025.) $)
-      evl1deg2 $p |- ( ph -> ( ( O ` M ) ` X )
-                        = ( ( A .x. ( 2 .^ X ) ) .+ ( ( B .x. X ) .+ C ) ) ) $=
-        ( vk vx vj vi cfv cn0 cv co cmpt cgsu cc0 c3 cfzo cuz c2 cvv wceq oveq2
-        oveq2d mpteq2dv evl1fpws ovexd fvmptd4 c0g eqid crngringd ringcmnd wcel
-        nn0ex a1i wa crg adantr coe1fvalcl sylan cmgp mgpbas cmnd ringmgp simpr
-        syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wi wral imbi1d
-        breq1 ralbidv 2nn0 eqeltrd ad2antrr simplr deg1lt syl3anc ringlzd eqtrd
-        oveq1d ex ralrimiva rspcedvdw mptnn0fsuppd cin fzouzdisj cun nn0uz 3nn0
-        eleqtri fzouzsplit ax-mp eqtri wss sselda eqtr4di 0nn0 1nn0 wne sylancl
-        c0 c1 eqeltrid cmncom 3eqtrd gsumsplit2 fzo0to3tp mpteq1d uzss sseqtrri
-        caddc 2p1e3 fveq2i eleq2i cz 2z eluzp1l sylbir adantl eqbrtrd mpteq2dva
-        ctp mpan crnggrpd grpmndd syl2anc tpex wf fzo0ssnn0 eqsstrrdi ffvelcdmd
-        gsumz coe1f syldan fmpttd cfn fzofi eqeltrrdi fdmfifsupp gsumcl grpridd
-        0ne1 1ne2 0ne2 gsumtp ccmn grpcld mulg1 cur ringidval mulg0 ringridmd )
-        APNOUQZUQGUMURUMUSZLUQZUWIPKUTZHUTZVAZVBUTZGUMVCVDVEUTZUWLVAZVBUTZGUMVD
-        VFUQZUWLVAZVBUTZFUTZBVGPKUTZHUTZCPHUTZDFUTZFUTZAUNPGUMURUWJUWIUNUSZKUTZ
-        HUTZVAZVBUTUWNMUWHVHUXGPVIZUXJUWMGVBUXKUMURUXIUWLUXKUXHUWKUWJHUXGPUWIKV
-        JVKVLVKAUNLMGHIUMKNOERQSTUIUJUAUCUDVMULAGUWMVBVNVOAURMUWOUWRFUMGVHUWLGV
-        PUQZSUXLVQZUBAGAGUIVRZVSZURVHVTAWAWBAUWIURVTZWCZMGHUWJUWKSUAAGWDVTZUXPU
-        XNWEANIVTZUXPUWJMVTUJLIEGNMUWIUDTQSWFWGUXQMKGWHUQZUWIPMGUXTUXTVQZSWIZUC
-        AUXTWJVTZUXPAUXRUYCUXNGUXTUYAWKZWMZWEAUXPWLAPMVTZUXPULWEWNZWOZAUOMUWLUO
-        USZLUQZUYIPKUTZHUTZUMVHUXLUPAGVPWPZUYHUWIUYIVIUWJUYJUWKUYKHUWIUYILWQUWI
-        UYIPKWRWSAUPUSZUYIWTXAZUYLUXLVIZXBZUOURXCNJUQZUYIWTXAZUYPXBZUOURXCUPUYR
-        URUYNUYRVIZUYQUYTUOURVUAUYOUYSUYPUYNUYRUYIWTXEXDXFAUYRVGURUKVGURVTZAXGW
-        BZXHAUYTUOURAUYIURVTZWCZUYSUYPVUEUYSWCZUYLUXLUYKHUTUXLVUFUYJUXLUYKHVUFU
-        XSVUDUYSUYJUXLVIAUXSVUDUYSUJXIAVUDUYSXJZVUEUYSWLLIJEGNUYIUXLUEQTUXMUDXK
-        XLXOVUFMGHUYKUXLSUAUXMAUXRVUDUYSUXNXIZVUFMKUXTUYIPUYBUCVUFUXRUYCVUHUYDW
-        MVUGAUYFVUDUYSULXIWNXMXNXPXQXRXSUWOUWRXTYPVIAVCVDYAWBURUWOUWRYBZVIAURVC
-        VFUQZVUIYCVDVUJVTZVUJVUIVIVDURVUJYDYCYEZVCVDYFYGYHWBUUAAUXAGUMVCYQVGUUQ
-        ZUWLVAZVBUTZUXLFUTVUOUXFAUWQVUOUWTUXLFAUWPVUNGVBAUMUWOVUMUWLUWOVUMVIAUU
-        BWBZUUCVKAUWTGUMUWRUXLVAZVBUTZUXLAUWSVUQGVBAUMUWRUWLUXLAUWIUWRVTZWCZUWL
-        UXLUWKHUTUXLVUTUWJUXLUWKHVUTUXSUXPUYRUWIWTXAUWJUXLVIAUXSVUSUJWEAUWRURUW
-        IUWRURYIAUWRVUJURVUKUWRVUJYIVULVCVDUUDYGYCUUEWBYJZVUTUYRVGUWIWTAUYRVGVI
-        VUSUKWEVUSVGUWIWTXAZAVUSUWIVGYQUUFUTZVFUQZVTZVVBVVDUWRUWIVVCVDVFUUGUUHU
-        UIVGUUJVTVVEVVBUUKVGUWIUULUURUUMUUNUUOLIJEGNUWIUXLUEQTUXMUDXKXLXOVUTMGH
-        UWKUXLSUAUXMAUXRVUSUXNWEZVUTMKUXTUWIPUYBUCVUTUXRUYCVVFUYDWMVVAAUYFVUSUL
-        WEWNXMXNUUPVKAGWJVTUWRVHVTVURUXLVIAGAGUIUUSZUUTAVDVFWPUWRUMGVHUXLUXMUVG
-        UVAXNWSAMFGVUOUXLSUBUXMVVGAVUMMVUNGVHUXLSUXMUXOVUMVHVTAVCYQVGUVBWBAUMVU
-        MUWLMAUWIVUMVTZWCZMGHUWJUWKSUAAUXRVVHUXNWEVVIURMUWILAURMLUVCZVVHAUXSVVJ
-        UJLIEGNMUDTQSUVHWMWEAVUMURUWIAVUMUWOURVUPVDUVDUVEYJZUVFAVVHUXPUWKMVTVVK
-        UYGUVIWOUVJZAVUMMVUNVHUXLVVLAVUMUWOUVKVUPVCVDUVLUVMUYMUVNUVOUVPAVUODVCP
-        KUTZHUTZCYQPKUTZHUTZFUTZUXCFUTZUXCVVQFUTZUXFAUWLMVVNVVPFUMUXCGVCYQVGURU
-        RURSUBUWIVCVIZUWJDUWKVVMHVVTUWJVCLUQZDUWIVCLWQUHYKUWIVCPKWRWSUWIYQVIZUW
-        JCUWKVVOHVWBUWJYQLUQZCUWIYQLWQUGYKUWIYQPKWRWSUWIVGVIZUWJBUWKUXBHVWDUWJV
-        GLUQZBUWIVGLWQUFYKUWIVGPKWRWSUXOVCURVTZAYLWBZYQURVTZAYMWBZVUCVCYQYNAUVQ
-        WBYQVGYNAUVRWBVCVGYNAUVSWBAMGHDVVMSUAUXNADVWAMUHAUXSVWFVWAMVTUJYLLIEGNM
-        VCUDTQSWFYOYRZAMKUXTVCPUYBUCUYEVWGULWNWOZAMGHCVVOSUAUXNACVWCMUGAUXSVWHV
-        WCMVTUJYMLIEGNMYQUDTQSWFYOYRAMKUXTYQPUYBUCUYEVWIULWNWOZAMGHBUXBSUAUXNAB
-        VWEMUFAUXSVUBVWEMVTUJXGLIEGNMVGUDTQSWFYOYRAMKUXTVGPUYBUCUYEVUCULWNWOZUV
-        TAGUWAVTZVVQMVTUXCMVTVVRVVSVIUXOAMFGVVNVVPSUBVVGVWKVWLUWBVWMMFGVVQUXCSU
-        BYSXLAVVQUXEUXCFAVVQVVPVVNFUTZUXEAVWNVVNMVTVVPMVTVVQVWOVIUXOVWKVWLMFGVV
-        NVVPSUBYSXLAVVPUXDVVNDFAVVOPCHAUYFVVOPVIULMKUXTPUYBUCUWCWMVKAVVNDGUWDUQ
-        ZHUTDAVVMVWPDHAUYFVVMVWPVIULMKUXTPVWPUYBGVWPUXTUYAVWPVQZUWEUCUWFWMVKAMG
-        HVWPDSUAVWQUXNVWJUWGXNWSXNVKYTYTYT $.
-    $}
-
-    ${
-      $d .^ i j k $.  $d .^ k x $.  $d .x. i j $.  $d .x. k x $.  $d A k $.
-      $d B k $.  $d C i j $.  $d C k x $.  $d E i j $.  $d F i j $.
-      $d F k x $.  $d K k x $.  $d M i j $.  $d M k $.  $d P k x $.
-      $d R i j $.  $d R k x $.  $d U k x $.  $d X i j $.  $d X k x $.
-      $d i j ph $.  $d k ph x $.
-      evl1deg3.f $e |- F = ( coe1 ` M ) $.
-      evl1deg3.e $e |- E = ( deg1 ` R ) $.
-      evl1deg3.a $e |- A = ( F ` 3 ) $.
-      evl1deg3.b $e |- B = ( F ` 2 ) $.
-      evl1deg3.c $e |- C = ( F ` 1 ) $.
-      evl1deg3.d $e |- D = ( F ` 0 ) $.
-      evl1deg3.r $e |- ( ph -> R e. CRing ) $.
-      evl1deg3.m $e |- ( ph -> M e. U ) $.
-      evl1deg3.1 $e |- ( ph -> ( E ` M ) = 3 ) $.
-      evl1deg3.x $e |- ( ph -> X e. K ) $.
-      $( Evaluation of a univariate polynomial of degree 3.  (Contributed by
-         Thierry Arnoux, 14-Jun-2025.) $)
-      evl1deg3 $p |- ( ph -> ( ( O ` M ) ` X ) = ( ( ( A .x. ( 3 .^ X ) )
-                       .+ ( B .x. ( 2 .^ X ) ) ) .+ ( ( C .x. X ) .+ D ) ) ) $=
-        ( vk vx vj vi cfv cn0 cv co cmpt cgsu cc0 c4 cfzo cuz c3 cvv wceq oveq2
-        oveq2d mpteq2dv evl1fpws ovexd fvmptd4 c0g eqid crngringd ringcmnd wcel
-        c2 nn0ex a1i crg adantr coe1fvalcl sylan cmgp mgpbas cmnd ringmgp simpr
-        wa syl mulgnn0cld ringcld fvexd fveq2 oveq1 oveq12d clt wbr wral imbi1d
-        breq1 ralbidv 3nn0 eqeltrd ad2antrr deg1lt syl3anc oveq1d ringlzd eqtrd
-        wi cin c0 cun nn0uz ax-mp c1 cpr wss sselda wne ltneii 0nn0 1nn0 gsumpr
-        sylancl syl132anc eqeltrid eqcomd 2nn0 eqtr4di cmncom grpcld 3eqtrd cfn
-        simplr ex ralrimiva rspcedvdw mptnn0fsuppd fzouzdisj eleqtri fzouzsplit
-        4nn0 eqtri gsumsplit2 fzofi fzo0ssnn0 syldan 0ne2 1ne2 0re 3pos disjpr2
-        1lt3 mp4an fzo0to42pr gsummptfidmsplit uzss sseqtrri caddc 3p1e4 fveq2i
-        1re eleq2i cz 3z eluzp1l mpan sylbir adantl eqbrtrd mpteq2dva ccmn 0ne1
-        cur ringridmd ringidval mulg0 ringcom 3eqtr3d 2re 2lt3 crnggrpd grpmndd
-        mulg1 gsumz syl2anc grpridd ) AQOPUSZUSHUOUTUOVAZMUSZUWQQLVBZIVBZVCZVDV
-        BZHUOVEVFVGVBZUWTVCVDVBZHUOVFVHUSZUWTVCZVDVBZGVBZBVIQLVBZIVBZCWCQLVBZIV
-        BZGVBZDQIVBZEGVBZGVBZAUPQHUOUTUWRUWQUPVAZLVBZIVBZVCZVDVBUXBNUWPVJUXQQVK
-        ZUXTUXAHVDUYAUOUTUXSUWTUYAUXRUWSUWRIUXQQUWQLVLVMVNVMAUPMNHIJUOLOPFSRTUA
-        UKULUBUDUEVOUNAHUXAVDVPVQAUTNUXCUXEGUOHVJUWTHVRUSZTUYBVSZUCAHAHUKVTZWAZ
-        UTVJWBAWDWEAUWQUTWBZWOZNHIUWRUWSTUBAHWFWBZUYFUYDWGAOJWBZUYFUWRNWBULMJFH
-        ONUWQUEUARTWHWIUYGNLHWJUSZUWQQNHUYJUYJVSZTWKZUDAUYJWLWBZUYFAUYHUYMUYDHU
-        YJUYKWMZWPZWGAUYFWNAQNWBZUYFUNWGWQWRZAUQNUWTUQVAZMUSZUYRQLVBZIVBZUOVJUY
-        BURAHVRWSUYQUWQUYRVKUWRUYSUWSUYTIUWQUYRMWTUWQUYRQLXAXBAURVAZUYRXCXDZVUA
-        UYBVKZXQZUQUTXEOKUSZUYRXCXDZVUDXQZUQUTXEURVUFUTVUBVUFVKZVUEVUHUQUTVUIVU
-        CVUGVUDVUBVUFUYRXCXGXFXHAVUFVIUTUMVIUTWBZAXIWEZXJAVUHUQUTAUYRUTWBZWOZVU
-        GVUDVUMVUGWOZVUAUYBUYTIVBUYBVUNUYSUYBUYTIVUNUYIVULVUGUYSUYBVKAUYIVULVUG
-        ULXKAVULVUGUUBZVUMVUGWNMJKFHOUYRUYBUFRUAUYCUEXLXMXNVUNNHIUYTUYBTUBUYCAU
-        YHVULVUGUYDXKZVUNNLUYJUYRQUYLUDVUNUYHUYMVUPUYNWPVUOAUYPVULVUGUNXKWQXOXP
-        UUCUUDUUEUUFUXCUXEXRXSVKAVEVFUUGWEUTUXCUXEXTZVKAUTVEVHUSZVUQYAVFVURWBZV
-        URVUQVKVFUTVURUUJYAUUHZVEVFUUIYBUUKWEUULAUXHHUOVEYCYDZUWTVCVDVBZHUOWCVI
-        YDZUWTVCVDVBZGVBZHUOUXEUYBVCZVDVBZGVBUXPUYBGVBUXPAUXDVVEUXGVVGGAUXCNVVA
-        VVCGUOHUWTTUCUYEUXCUUAWBAVEVFUUMWEAUWQUXCWBUYFUWTNWBAUXCUTUWQUXCUTYEAVF
-        UUNWEYFUYQUUOVVAVVCXRXSVKZAVEWCYGYCWCYGVEVIYGYCVIYGVVHUUPUUQVEVIUURUUSY
-        HYCVIUVJUVAYHVEYCWCVIUUTUVBWEUXCVVAVVCXTVKAUVCWEUVDAUXFVVFHVDAUOUXEUWTU
-        YBAUWQUXEWBZWOZUWTUYBUWSIVBUYBVVJUWRUYBUWSIVVJUYIUYFVUFUWQXCXDUWRUYBVKA
-        UYIVVIULWGAUXEUTUWQUXEUTYEAUXEVURUTVUSUXEVURYEVUTVEVFUVEYBYAUVFWEYFZVVJ
-        VUFVIUWQXCAVUFVIVKVVIUMWGVVIVIUWQXCXDZAVVIUWQVIYCUVGVBZVHUSZWBZVVLVVNUX
-        EUWQVVMVFVHUVHUVIUVKVIUVLWBVVOVVLUVMVIUWQUVNUVOUVPUVQUVRMJKFHOUWQUYBUFR
-        UAUYCUEXLXMXNVVJNHIUWSUYBTUBUYCAUYHVVIUYDWGZVVJNLUYJUWQQUYLUDVVJUYHUYMV
-        VPUYNWPVVKAUYPVVIUNWGWQXOXPUVSVMXBAVVEUXPVVGUYBGAVVEUXOUXMGVBZUXPAVVBUX
-        OVVDUXMGAVVBVEMUSZVEQLVBZIVBZYCMUSZYCQLVBZIVBZGVBZUXOAHUVTWBZVEUTWBZYCU
-        TWBZVEYCYGZVVTNWBVWCNWBVVBVWDVKUYEVWFAYIWEZVWGAYJWEZVWHAUWAWEANHIVVRVVS
-        TUBUYDAUYIVWFVVRNWBULYIMJFHONVEUEUARTWHYLZANLUYJVEQUYLUDUYOVWIUNWQWRANH
-        IVWAVWBTUBUYDAUYIVWGVWANWBULYJMJFHONYCUEUARTWHYLANLUYJYCQUYLUDUYOVWJUNW
-        QWRZUWTNVVTVWCGUOHVEYCUTUTTUCUWQVEVKUWRVVRUWSVVSIUWQVEMWTUWQVEQLXAXBUWQ
-        YCVKUWRVWAUWSVWBIUWQYCMWTUWQYCQLXAXBYKYMAEHUWBUSZIVBZUXNGVBEUXNGVBZVWDU
-        XOAVWNEUXNGANHIVWMETUBVWMVSZUYDAEVVRNUJVWKYNZUWCXNAVWNVVTUXNVWCGAEVVRVW
-        MVVSIEVVRVKAUJWEAVVSVWMAUYPVVSVWMVKUNNLUYJQVWMUYLHVWMUYJUYKVWPUWDUDUWEW
-        PYOXBADVWAQVWBIDVWAVKAUIWEAVWBQAUYPVWBQVKUNNLUYJQUYLUDUWLWPYOXBZXBAUYHE
-        NWBUXNNWBVWOUXOVKUYDVWQAUXNVWCNVWRVWLXJZNGHEUXNTUCUWFXMUWGXPAVVDUXLUXJG
-        VBZUXMAVWEWCUTWBZVUJWCVIYGZUXLNWBZUXJNWBZVVDVWTVKUYEVXAAYPWEZVUKVXBAWCV
-        IUWHUWIYHWEANHICUXKTUBUYDACWCMUSZNUHAUYIVXAVXFNWBULYPMJFHONWCUEUARTWHYL
-        YNANLUYJWCQUYLUDUYOVXEUNWQWRZANHIBUXITUBUYDABVIMUSZNUGAUYIVUJVXHNWBULXI
-        MJFHONVIUEUARTWHYLYNANLUYJVIQUYLUDUYOVUKUNWQWRZUWTNUXLUXJGUOHWCVIUTUTTU
-        CUWQWCVKZUWRCUWSUXKIVXJUWRVXFCUWQWCMWTUHYQUWQWCQLXAXBUWQVIVKZUWRBUWSUXI
-        IVXKUWRVXHBUWQVIMWTUGYQUWQVIQLXAXBYKYMAVWEVXCVXDVWTUXMVKUYEVXGVXINGHUXL
-        UXJTUCYRXMXPXBAVWEUXONWBUXMNWBVVQUXPVKUYEANGHUXNETUCAHUKUWJZVWSVWQYSZAN
-        GHUXJUXLTUCVXLVXIVXGYSZNGHUXOUXMTUCYRXMXPAHWLWBUXEVJWBVVGUYBVKAHVXLUWKA
-        VFVHWSUXEUOHVJUYBUYCUWMUWNXBANGHUXPUYBTUCUYCVXLANGHUXMUXOTUCVXLVXNVXMYS
-        UWOYTYT $.
     $}
   $}
 
@@ -541441,29 +543920,6 @@ $)
   $}
 
   ${
-    deg1addlt.y $e |- Y = ( Poly1 ` R ) $.
-    deg1addlt.d $e |- D = ( deg1 ` R ) $.
-    deg1addlt.r $e |- ( ph -> R e. Ring ) $.
-    deg1addlt.b $e |- B = ( Base ` Y ) $.
-    deg1addlt.p $e |- .+ = ( +g ` Y ) $.
-    deg1addlt.f $e |- ( ph -> F e. B ) $.
-    deg1addlt.g $e |- ( ph -> G e. B ) $.
-    deg1addlt.l $e |- ( ph -> L e. RR* ) $.
-    deg1addlt.1 $e |- ( ph -> ( D ` F ) < L ) $.
-    deg1addlt.2 $e |- ( ph -> ( D ` G ) < L ) $.
-    $( If both factors have degree bounded by ` L ` , then the sum of the
-       polynomials also has degree bounded by ` L ` .  See also ~ deg1addle .
-       (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-    deg1addlt $p |- ( ph -> ( D ` ( F .+ G ) ) < L ) $=
-      ( wcel co cfv cle wbr cif cxr crg ply1ring ringacl syl3anc deg1xrcl ifcld
-      syl deg1addle clt wa wb xrmaxlt mpbir2and xrlelttrd ) AFGDUAZCUBZFCUBZGCU
-      BZUCUDZVDVCUEZHAVABTZVBUFTAIUGTZFBTZGBTZVGAEUGTVHLIEJUHUMOPBDIFGMNUIUJBCI
-      EVAKJMUKUMAVEVDVCUFAVJVDUFTZPBCIEGKJMUKUMZAVIVCUFTZOBCIEFKJMUKUMZULQABCDE
-      FGIJKLMNOPUNAVFHUOUDZVCHUOUDZVDHUOUDZRSAVMVKHUFTVOVPVQUPUQVNVLQVCVDHURUJU
-      SUT $.
-  $}
-
-  ${
     ig1pirred.p $e |- P = ( Poly1 ` R ) $.
     ig1pirred.g $e |- G = ( idlGen1p ` R ) $.
     ig1pirred.u $e |- U = ( Base ` P ) $.
@@ -541505,581 +543961,6 @@ $)
     $}
   $}
 
-  ${
-    deg1le1.d $e |- D = ( deg1 ` R ) $.
-    deg1le1.p $e |- P = ( Poly1 ` R ) $.
-    deg1le1.b $e |- B = ( Base ` P ) $.
-    deg1le1.f $e |- ( ph -> F e. B ) $.
-    deg1le1.1 $e |- ( ph -> ( D ` F ) <_ 1 ) $.
-    $( Dichotomy for a univariate polynomial of degree at most one.
-       (Contributed by Thierry Arnoux, 8-Nov-2026.) $)
-    deg1le1 $p |- ( ph -> ( ( D ` F ) <_ 0 \/ ( D ` F ) = 1 ) ) $=
-      ( cn0 wcel cc0 cle wbr c1 cmnf wa simpr cfv wceq wo eqbrtrdi c2 clt caddc
-      0le0 co 1nn0 a1i adantr nn0leltp1 biimpa syl21anc breqtrdi nn0lt2 syl2anc
-      1p1e2 orim12da cxr 0xr mnfled eqbrtrd orcd csn cun deg1cl elunsn ibi 3syl
-      mpjaodan ) AFCUAZLMZVMNOPZVMQUBZUCVMRUBZAVNSZVMNUBZVPVOVPVRVSSVMNNOVRVSTU
-      HUDVRVPTVRVNVMUEUFPVSVPUCAVNTZVRVMQQUGUIZUEUFVRVNQLMZVMQOPZVMWAUFPZVTWBVR
-      UJUKAWCVNKULVNWBSWCWDVMQUMUNUOUSUPVMUQURUTAVQSZVOVPWEVMRNOAVQTWENNVAMWEVB
-      UKVCVDVEAFBMVMLRVFVGZMZVNVQUCZJBCDEFGHIVHWGWHVMLRWFVIVJVKVL $.
-  $}
-
-  ${
-    $d .x. i j k $.  $d .x. k x $.  $d C i j k $.  $d C x $.  $d D i j $.
-    $d K k $.  $d K x $.  $d M i j k $.  $d P k $.  $d P x $.  $d R i j k $.
-    $d R x $.  $d U k $.  $d U x $.  $d X i j k $.  $d X x $.  $d i j k ph $.
-    $d ph x $.
-    evls1degle1.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
-    evls1degle1.q $e |- Q = ( R evalSub1 S ) $.
-    evls1degle1.v $e |- V = ( Base ` R ) $.
-    evls1degle1.u $e |- U = ( Base ` P ) $.
-    evls1degle1.m $e |- .x. = ( .r ` R ) $.
-    evls1degle1.t $e |- .+ = ( +g ` R ) $.
-    evls1degle1.c $e |- C = ( coe1 ` F ) $.
-    evls1degle1.d $e |- D = ( deg1 ` R ) $.
-    evls1degle1.a $e |- A = ( C ` 1 ) $.
-    evls1degle1.b $e |- B = ( C ` 0 ) $.
-    evls1degle1.r $e |- ( ph -> R e. CRing ) $.
-    evls1degle1.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
-    evls1degle1.f $e |- ( ph -> F e. U ) $.
-    evls1degle1.1 $e |- ( ph -> ( D ` F ) <_ 1 ) $.
-    evls1degle1.x $e |- ( ph -> X e. V ) $.
-    $( Evaluation of a univariate polynomial of degree at most 1.  (Contributed
-       by Thierry Arnoux, 8-Nov-2026.) $)
-    evls1degle1 $p |- ( ph -> ( ( Q ` F ) ` X ) = ( ( A .x. X ) .+ B ) ) $=
-      ( cfv cc0 cle wbr co wceq c1 wa c0g eqid crg wcel crngringd adantr csubrg
-      ringgrpd wss subrgss syl cress 0nn0 coe1fvalcl subrgbas eleqtrrd eqeltrid
-      cbs cn0 sylancl grplidd cpl1 clt subrgply1 3syl 1nn0 a1i cxr deg1xrcl 0xr
-      sseldd 1xr simpr 0lt1 xrlelttrd deg1lt syl3anc eqtrid ringlzd eqtrd cascl
-      oveq1d cco1 deg1le0 biimpa fveq1i eqtri fveq2i eqtr4di fveq2d fveq1d cres
-      syl21anc subrg1ascl fvresd eqtr2d evls1scafv 3eqtrd 3eqtr4rd ce1 evl1deg1
-      ccrg ressply1evl deg1le1 mpjaodan ) AMEUKZULUMUNZOMHUKZUKZBOKUOZCGUOZUPYD
-      UQUPZAYEURZIUSUKZCGUOCYIYGYKNGICYLRUAYLUTZYKIAIVAVBZYEAIUFVCVDZVFACNVBYEA
-      JNCAJIVEUKVBZJNVGUGJNIRVHVIACULDUKZJUEAYQIJVJUOZVPUKZJAMLVBULVQVBYQYSVBUH
-      VKDLFYRMYSULUBSPYSUTVLVRAYPJYSUPUGJIYRYRUTZVMVIVNVOZWIVDVSYKYHYLCGYKYHYLO
-      KUOYLYKBYLOKYKBUQDUKZYLUDYKMIVTUKZVPUKZVBZUQVQVBZYDUQWAUNUUBYLUPAUUEYEALU
-      UDMAYPLUUCVEUKVBLUUDVGUGLIUUCJFYRUUCUTZYTPSWBLUUDUUCUUDUTZVHWCUHWIZVDZUUF
-      YKWDWEYKYDULUQAYDWFVBZYEAUUEUUKUUIUUDEUUCIMUCUUGUUHWGVIVDULWFVBYKWHWEUQWF
-      VBYKWJWEAYEWKZULUQWAUNYKWLWEWMDUUDEUUCIMUQYLUCUUGUUHYMUBWNWOWPWTYKNIKOYLR
-      TYMYOAONVBZYEUJVDZWQWRWTYKYGOCUUCWSUKZUKZHUKZUKOCFWSUKZUKZHUKZUKCYKOYFUUQ
-      YKMUUPHYKMULMXAUKZUKZUUOUKZUUPYKYNUUEYEMUVCUPZYOUUJUULYNUUEURYEUVDUUOUUDE
-      UUCIMUCUUGUUHUUOUTZXBXCXKCUVBUUOCYQUVBUEULDUVAUBXDXEXFXGXHXIYKOUUQUUTYKUU
-      PUUSHYKUUSCUUOJXJZUKUUPYKCUURUVFYKUUOUURUUCIJFYRUUGUVEYTPAYPYEUGVDZUURUTZ
-      XLXIYKCJUUOACJVBYEUUAVDZXMXNXHXIYKUURNOHJIYRFCQPYTRUVHAIXTVBZYEUFVDUVGUVI
-      UUNXOXPXQAYJURZYGOMIXRUKZUKZUKZYIAYGUVNUPYJAOYFUVMAYFMUVLLXJZUKUVMAMHUVOA
-      LHJIYRUVLNFQRPYTSUVLUTZUFUGYAXIAMLUVLUHXMWRXIVDUVKBCDEUUCGIKUUDNMUVLOUUGU
-      VPRUUHTUAUBUCUDUEAUVJYJUFVDAUUEYJUUIVDAYJWKAUUMYJUJVDXSWRAUUDEUUCIMUCUUGU
-      UHUUIUIYBYC $.
-  $}
-
-
-$(
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-  Polynomial quotient and polynomial remainder
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-$)
-
-  ${
-    r1padd1.p $e |- P = ( Poly1 ` R ) $.
-    r1padd1.u $e |- U = ( Base ` P ) $.
-    r1padd1.n $e |- N = ( Unic1p ` R ) $.
-    ${
-      q1pdir.d $e |- ./ = ( quot1p ` R ) $.
-      q1pdir.r $e |- ( ph -> R e. Ring ) $.
-      q1pdir.a $e |- ( ph -> A e. U ) $.
-      q1pdir.c $e |- ( ph -> C e. N ) $.
-      ${
-        q1pdir.b $e |- ( ph -> B e. U ) $.
-        q1pdir.1 $e |- .+ = ( +g ` P ) $.
-        $( Distribution of univariate polynomial quotient over addition.
-           (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-        q1pdir $p |- ( ph -> ( ( A .+ B ) ./ C ) = ( ( A ./ C ) .+ ( B ./ C ) )
-          ) $=
-          ( wcel crg co cmulr cfv csg cdg1 clt wbr ply1ring syl ringgrpd grpcld
-          wceq q1pcl syl3anc uc1pcl eqid ringdir syl13anc cabl ringabld ringcld
-          oveq2d ablsub4 syl122anc eqtrd fveq2d cr1p syl2anc r1pcl eqeltrrd cxr
-          r1pval deg1xrcl r1pdeglt eqbrtrrd deg1addlt eqbrtrd w3a q1peqb biimpa
-          wa syl32anc ) AHUATZBCGUBZITZDJTZBDEUBZCDEUBZGUBZITZWEWJDFUCUDZUBZFUE
-          UDZUBZHUFUDZUDZDWPUDZUGUHZWEDEUBWJUMZOAIGFBCLSAFAWDFUATZOFHKUIUJZUKZP
-          RULQAIGFWHWILSXCAWDBITZWGWHITZOPQIJFEHBDNKLMUNUOZAWDCITZWGWIITZORQIJF
-          EHCDNKLMUNUOZULAWQBWHDWLUBZWNUBZCWIDWLUBZWNUBZGUBZWPUDWRUGAWOXNWPAWOW
-          EXJXLGUBZWNUBZXNAWMXOWEWNAXAXEXHDITZWMXOUMXBXFXIAWGXQQIJFHDKLMUPUJZIG
-          FWLWHWIDLSWLUQZURUSVCAFUTTXDXGXJITXLITXPXNUMAFXBVAPRAIFWLWHDLXSXBXFXR
-          VBAIFWLWIDLXSXBXIXRVBIGFWNXLBCXJLSWNUQZVDVEVFVGAIWPGHXKXMWRFKWPUQZOLS
-          ABDHVHUDZUBZXKIAXDXQYCXKUMPXRIFEHWLYBBDWNYBUQZKLNXSXTVMVIZAWDXDWGYCIT
-          OPQIJFHYBBDYDKLMVJUOVKACDYBUBZXMIAXGXQYFXMUMRXRIFEHWLYBCDWNYDKLNXSXTV
-          MVIZAWDXGWGYFITORQIJFHYBCDYDKLMVJUOVKAXQWRVLTXRIWPFHDYAKLVNUJAYCWPUDZ
-          XKWPUDWRUGAYCXKWPYEVGAWDXDWGYHWRUGUHOPQIJWPFHYBBDYDKLMYAVOUOVPAYFWPUD
-          ZXMWPUDWRUGAYFXMWPYGVGAWDXGWGYIWRUGUHORQIJWPFHYBCDYDKLMYAVOUOVPVQVRWD
-          WFWGVSWKWSWBWTIJWPFEHWLWEDWNWJNKLYAXTXSMVTWAWC $.
-      $}
-
-      ${
-        q1pvsca.1 $e |- .X. = ( .s ` P ) $.
-        q1pvsca.k $e |- K = ( Base ` R ) $.
-        q1pvsca.8 $e |- ( ph -> B e. K ) $.
-        $( Scalar multiplication property of the polynomial division.
-           (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-        q1pvsca $p |- ( ph -> ( ( B .X. A ) ./ C ) = ( B .X. ( A ./ C ) ) ) $=
-          ( crg wcel co cmulr cfv csg cdg1 clt wbr wceq csca cbs clmod ply1lmod
-          eqid syl ply1sca fveq2d eleqtrd lmodvscld q1pcl syl3anc cr1p cxr cgrp
-          eqtrid lmodgrpd ply1ring uc1pcl ringcld grpsubcl deg1xrcl syl2anc cle
-          r1pval eqeltrd deg1vscale ply1ass23l syl13anc oveq2d lmodsubdi eqtr4d
-          3brtr4d r1pdeglt xrlelttrd w3a wa q1peqb biimpa syl32anc ) AGUBUCZCBH
-          UDZIUCZDKUCZCBDEUDZHUDZIUCZWMWQDFUEUFZUDZFUGUFZUDZGUHUFZUFZDXCUFZUIUJ
-          ZWMDEUDWQUKZPACHFULUFZXHUMUFZIFBMXHUPZSXIUPZAWLFUNUCPFGLUOUQZACJXIUAA
-          JGUMUFXITAGXHUMAWLGXHUKPFGUBLURUQUSVGUTZQVAZRACHXHXIIFWPMXJSXKXLXMAWL
-          BIUCZWOWPIUCZPQRIKFEGBDOLMNVBVCZVAZAXDBDGVDUFZUDZXCUFZXEAXBIUCZXDVEUC
-          AFVFUCZWNWTIUCYBAFXLVHZXNAIFWSWQDMWSUPZAWLFUBUCPFGLVIUQZXRAWODIUCZRIK
-          FGDLMNVJUQZVKIFXAWMWTMXAUPZVLVCIXCFGXBXCUPZLMVMUQAXTIUCYAVEUCAXTBWPDW
-          SUDZXAUDZIAXOYGXTYLUKQYHIFEGWSXSBDXAXSUPZLMOYEYIVPVNZAYCXOYKIUCYLIUCY
-          DQAIFWSWPDMYEYFXQYHVKZIFXABYKMYIVLVCZVQIXCFGXTYJLMVMUQAYGXEVEUCYHIXCF
-          GDYJLMVMUQACYLHUDZXCUFYLXCUFXDYAVOAIXCGHCYLJFLYJPMTSUAYPVRAXBYQXCAXBW
-          MCYKHUDZXAUDYQAWTYRWMXAAWLCJUCXPYGWTYRUKPUAXQYHCIFGHWSJWPDLYEMTSVSVTW
-          AACHXHXIXAIFBYKMSXJXKYIXLXMQYOWBWCUSAXTYLXCYNUSWDAWLXOWOYAXEUIUJPQRIK
-          XCFGXSBDYMLMNYJWEVCWFWLWNWOWGWRXFWHXGIKXCFEGWSWMDXAWQOLMYJYIYENWIWJWK
-          $.
-      $}
-    $}
-
-    r1padd1.e $e |- E = ( rem1p ` R ) $.
-    ${
-      r1pvsca.6 $e |- ( ph -> R e. Ring ) $.
-      r1pvsca.7 $e |- ( ph -> A e. U ) $.
-      r1pvsca.10 $e |- ( ph -> D e. N ) $.
-      r1pvsca.1 $e |- .X. = ( .s ` P ) $.
-      r1pvsca.k $e |- K = ( Base ` R ) $.
-      r1pvsca.2 $e |- ( ph -> B e. K ) $.
-      $( Scalar multiplication property of the polynomial remainder operation.
-         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      r1pvsca $p |- ( ph -> ( ( B .X. A ) E D ) = ( B .X. ( A E D ) ) ) $=
-        ( cq1p cfv cmulr csg crg wcel wceq eqid q1pcl syl3anc uc1pcl ply1ass23l
-        co syl syl13anc oveq2d q1pvsca oveq1d cbs clmod ply1lmod ply1sca fveq2d
-        csca eqtrid eleqtrd ply1ring ringcld lmodsubdi 3eqtr4d lmodvscld r1pval
-        syl2anc ) ACBGUNZVODFUBUCZUNZDEUDUCZUNZEUEUCZUNZCBBDVPUNZDVRUNZVTUNZGUN
-        ZVODIUNZCBDIUNZGUNAVOCWBGUNZDVRUNZVTUNVOCWCGUNZVTUNWAWEAWIWJVOVTAFUFUGZ
-        CJUGWBHUGZDHUGZWIWJUHPUAAWKBHUGZDKUGZWLPQRHKEVPFBDVPUIZLMNUJUKZAWOWMRHK
-        EFDLMNULUOZCHEFGVRJWBDLVRUIZMTSUMUPUQAVSWIVOVTAVQWHDVRABCDVPEFGHJKLMNWP
-        PQRSTUAURUSUQACGEVEUCZWTUTUCZVTHEBWCMSWTUIZXAUIZVTUIZAWKEVAUGPEFLVBUOZA
-        CJXAUAAJFUTUCXATAFWTUTAWKFWTUHPEFUFLVCUOVDVFVGZQAHEVRWBDMWSAWKEUFUGPEFL
-        VHUOWQWRVIVJVKAVOHUGWMWFWAUHACGWTXAHEBMXBSXCXEXFQVLWRHEVPFVRIVODVTOLMWP
-        WSXDVMVNAWGWDCGAWNWMWGWDUHQWRHEVPFVRIBDVTOLMWPWSXDVMVNUQVK $.
-    $}
-
-    ${
-      r1p0.r $e |- ( ph -> R e. Ring ) $.
-      r1p0.d $e |- ( ph -> D e. N ) $.
-      r1p0.0 $e |- .0. = ( 0g ` P ) $.
-      $( Polynomial remainder operation of a division of the zero polynomial.
-         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      r1p0 $p |- ( ph -> ( .0. E D ) = .0. ) $=
-        ( c0g cfv co wcel eqid csca crg wceq ply1sca syl fveq2d oveq1d ply1lmod
-        cvsca clmod ply1ring ring0cl 3syl lmod0vs syl2anc eqtrd r1pvsca syl3anc
-        cbs r1pcl 3eqtrd eqtr3d ) ADPQZHCUIQZRZBFRZHBFRZHAVEHBFAVECUAQZPQZHVDRZ
-        HAVCVIHVDADVHPADUBSZDVHUCMCDUBIUDUEUFZUGACUJSZHESZVJHUCAVKVMMCDIUHUEZAV
-        KCUBSVNMCDIUKECHJOULUMZVDVHVIECHHJVHTZVDTZVITZOUNUOUPUGAVFVCVGVDRVIVGVD
-        RZHAHVCBCDVDEFDUSQZGIJKLMVPNVRWATZAVKVCWASMWADVCWBVCTULUEUQAVCVIVGVDVLU
-        GAVMVGESZVTHUCVOAVKVNBGSWCMVPNEGCDFHBLIJKUTURVDVHVIECVGHJVQVRVSOUNUOVAV
-        B $.
-    $}
-
-    ${
-      r1pcyc.p $e |- .+ = ( +g ` P ) $.
-      r1pcyc.m $e |- .x. = ( .r ` P ) $.
-      r1pcyc.r $e |- ( ph -> R e. Ring ) $.
-      r1pcyc.a $e |- ( ph -> A e. U ) $.
-      r1pcyc.b $e |- ( ph -> B e. N ) $.
-      r1pcyc.c $e |- ( ph -> C e. U ) $.
-      $( The polynomial remainder operation is periodic.  See ~ modcyc .
-         (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      r1pcyc $p |- ( ph -> ( ( A .+ ( C .x. B ) ) E B ) = ( A E B ) ) $=
-        ( co cq1p cfv csg cgrp wcel wceq crg ply1ring syl ringgrpd eqid syl3anc
-        uc1pcl ringcld grppnpcan2 syl13anc grpcld r1pval syl2anc ringdir q1pdir
-        q1pcl oveq1d cdsr wbr dvdsrmul wb dvdsq1p mpbid oveq2d 3eqtr4d eqtrd )
-        ABDCHUBZFUBZBCGUCUDZUBZCHUBZVOFUBZEUEUDZUBZBVSWAUBZVPCJUBZBCJUBZAEUFUGB
-        IUGZVSIUGVOIUGZWBWCUHAEAGUIUGZEUIUGZREGLUJUKZULZSAIEHVRCMQWJAWHWFCKUGZV
-        RIUGZRSTIKEVQGBCVQUMZLMNVDUNZAWLCIUGZTIKEGCLMNUOUKZUPAIEHDCMQWJUAWQUPZI
-        FEWABVSVOMPWAUMZUQURAWDVPVPCVQUBZCHUBZWAUBZWBAVPIUGWPWDXBUHAIFEBVOMPWKS
-        WRUSWQIEVQGHJVPCWAOLMWNQWSUTVAAXAVTVPWAAVRVOCVQUBZFUBZCHUBZVSXCCHUBZFUB
-        ZXAVTAWIWMXCIUGZWPXEXGUHWJWOAWHWGWLXHRWRTIKEVQGVOCWNLMNVDUNWQIFEHVRXCCM
-        PQVBURAWTXDCHABVOCVQEFGIKLMNWNRSTWRPVCVEAVOXFVSFACVOEVFUDZVGZVOXFUHZAWP
-        DIUGXJWQUAIXIEHCDMXIUMZQVHVAAWHWGWLXJXKVIRWRTIKXIEVQGHVOCLXLMNQWNVJUNVK
-        VLVMVLVNAWFWPWEWCUHSWQIEVQGHJBCWAOLMWNQWSUTVAVM $.
-    $}
-
-    ${
-      r1padd1.r $e |- ( ph -> R e. Ring ) $.
-      r1padd1.a $e |- ( ph -> A e. U ) $.
-      r1padd1.d $e |- ( ph -> D e. N ) $.
-      r1padd1.1 $e |- ( ph -> ( A E D ) = ( B E D ) ) $.
-      r1padd1.2 $e |- .+ = ( +g ` P ) $.
-      r1padd1.b $e |- ( ph -> B e. U ) $.
-      r1padd1.c $e |- ( ph -> C e. U ) $.
-      $( Addition property of the polynomial remainder operation, similar to
-         ~ modadd1 .  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-      r1padd1 $p |- ( ph -> ( ( A .+ C ) E D ) = ( ( B .+ C ) E D ) ) $=
-        ( co cq1p cfv cminusg cmulr csg wcel wceq uc1pcl r1pval syl2anc 3eqtr3d
-        syl eqid oveq1d ply1ring q1pcl syl3anc ringmneg1 oveq2d ringgrpd grpcld
-        crg ringcld grpsubval cabl ringabld abladdsub 3eqtr2d 3eqtr4d grpinvcld
-        syl13anc r1pcyc ) ABDGUCZBEHUDUEZUCZFUFUEZUEZEFUGUEZUCZGUCZEJUCCDGUCZCE
-        VQUCZVSUEZEWAUCZGUCZEJUCVPEJUCWDEJUCAWCWHEJABVREWAUCZFUHUEZUCZDGUCZCWEE
-        WAUCZWJUCZDGUCZWCWHAWKWNDGABEJUCZCEJUCZWKWNSABIUIZEIUIZWPWKUJQAEKUIZWSR
-        IKFHELMNUKUOZIFVQHWAJBEWJOLMVQUPZWAUPZWJUPZULUMACIUIZWSWQWNUJUAXAIFVQHW
-        AJCEWJOLMXBXCXDULUMUNUQAWCVPWIVSUEZGUCZVPWIWJUCZWLAWBXFVPGAIFWAVSVREMXC
-        VSUPZAHVEUIZFVEUIPFHLURUOZAXJWRWTVRIUIPQRIKFVQHBEXBLMNUSUTZXAVAVBAVPIUI
-        WIIUIZXHXGUJAIGFBDMTAFXKVCZQUBVDZAIFWAVREMXCXKXLXAVFZIGFVSWJVPWIMTXIXDV
-        GUMAFVHUIZWRDIUIZXMXHWLUJAFXKVIZQUBXPIGFWJBDWIMTXDVJVNVKAWHWDWMVSUEZGUC
-        ZWDWMWJUCZWOAWGXTWDGAIFWAVSWEEMXCXIXKAXJXEWTWEIUIPUARIKFVQHCEXBLMNUSUTZ
-        XAVAVBAWDIUIWMIUIZYBYAUJAIGFCDMTXNUAUBVDZAIFWAWEEMXCXKYCXAVFZIGFVSWJWDW
-        MMTXIXDVGUMAXQXEXRYDYBWOUJXSUAUBYFIGFWJCDWMMTXDVJVNVKVLUQAVPEVTFGHWAIJK
-        LMNOTXCPXORAIFVSVRMXIXNXLVMVOAWDEWFFGHWAIJKLMNOTXCPYERAIFVSWEMXIXNYCVMV
-        OUN $.
-    $}
-  $}
-
-  ${
-    $d E f p $.  $d F a b k p q $.  $d K q $.  $d M f p $.  $d P a b f k p q $.
-    $d Q q $.  $d U a b f k p q $.  $d a b f k p ph q $.
-    r1plmhm.1 $e |- P = ( Poly1 ` R ) $.
-    r1plmhm.2 $e |- U = ( Base ` P ) $.
-    r1plmhm.4 $e |- E = ( rem1p ` R ) $.
-    r1plmhm.5 $e |- N = ( Unic1p ` R ) $.
-    r1plmhm.6 $e |- F = ( f e. U |-> ( f E M ) ) $.
-    r1plmhm.9 $e |- ( ph -> R e. Ring ) $.
-    r1plmhm.10 $e |- ( ph -> M e. N ) $.
-    $( The univariate polynomial remainder function ` F ` is a module
-       homomorphism.  Its image ` ( F "s P ) ` is sometimes called the "ring of
-       remainders".  (Contributed by Thierry Arnoux, 2-Apr-2025.) $)
-    r1plmhm $p |- ( ph -> F e. ( P LMHom ( F "s P ) ) ) $=
-      ( co wcel cfv wa vk vq vp va vb cimas clmod clmhm cplusg cvsca cbs cv crg
-      csca adantr simpr r1pcl syl3anc fmptd eqid wceq wi ad6antr simp-6r simplr
-      anass cvv oveq1 fvmptd3 simp-4r 3eqtr3d simp-5r r1padd1 cgrp ply1ring syl
-      ovexd ringgrpd grpcld 3eqtr4d ringabld ablcom fveq2d eqtrd simpllr 3eqtrd
-      cabl expl anasss sylanbr w3a simpr2 simpr3 oveq2d ad2antrr simpr1 ply1sca
-      3impa eleqtrrd r1pvsca ply1lmod lmodvscld an32s ex imaslmhm simprd ) AGBU
-      FQZUGRGBXGUHQRADDBUNSZBUISZBUJSZUAGXHUKSZBUBUCUDUEKAEDEULZHFQZDGAXLDRZTCU
-      MRZXNHIRZXMDRAXOXNOUOAXNUPAXPXNPUODIBCFXLHLJKMUQURNUSXIUTZAUDULZDRZUEULZD
-      RZTZUCULZDRZUBULZDRZTZXRGSZYCGSZVAZXTGSZYEGSZVAZTXRXTXIQZGSZYCYEXIQZGSZVA
-      ZVBZAYBTAXSTZYATZYGYSAXSYAVFUUAYDYFYSUUAYDTZYFTZYJYMYRUUCYJTZYMTZYOXTYCXI
-      QZGSZYEYCXIQZGSZYQUUEYOYCXTXIQZGSZUUGUUEYNHFQZUUJHFQZYOUUKUUEXRYCXTHBXICD
-      FIJKMLAXOXSYAYDYFYJYMOVCZAXSYAYDYFYJYMVDZAXPXSYAYDYFYJYMPVCZUUEYHYIXRHFQZ
-      YCHFQZUUCYJYMVEUUEEXRXMUUQDGVGNXLXRHFVHZUUOUUEXRHFVQVIUUEEYCXMUURDGVGNXLY
-      CHFVHUUAYDYFYJYMVJZUUEYCHFVQVIVKXQUUTYTYAYDYFYJYMVLZVMUUEEYNXMUULDGVGNXLY
-      NHFVHUUEDXIBXRXTKXQABVNRXSYAYDYFYJYMABAXOBUMROBCJVOVPZVRVCZUUOUVAVSUUEYNH
-      FVQVIUUEEUUJXMUUMDGVGNXLUUJHFVHUUEDXIBYCXTKXQUVCUUTUVAVSUUEUUJHFVQVIVTUUE
-      UUJUUFGUUEBWGRZYDYAUUJUUFVAAUVDXSYAYDYFYJYMABUVBWAVCZUUTUVADXIBYCXTKXQWBU
-      RWCWDUUEUUFHFQZUUHHFQZUUGUUIUUEXTYEYCHBXICDFIJKMLUUNUVAUUPUUEYKYLXTHFQZYE
-      HFQZUUDYMUPUUEEXTXMUVHDGVGNXLXTHFVHZUVAUUEXTHFVQVIUUEEYEXMUVIDGVGNXLYEHFV
-      HUUBYFYJYMWEZUUEYEHFVQVIVKXQUVKUUTVMUUEEUUFXMUVFDGVGNXLUUFHFVHUUEDXIBXTYC
-      KXQUVCUVAUUTVSUUEUUFHFVQVIUUEEUUHXMUVGDGVGNXLUUHHFVHUUEDXIBYEYCKXQUVCUVKU
-      UTVSUUEUUHHFVQVIVTUUEUUHYPGUUEUVDYFYDUUHYPVAUVEUVKUUTDXIBYEYCKXQWBURWCWFW
-      HWIWJWRXHUTZXKUTZAUAULZXKRZXSYAWKZTYHYKVAZUVNXRXJQZGSZUVNXTXJQZGSZVAZAUVQ
-      UVPUWBAUVQTZUVPTZUVRHFQZUVTHFQZUVSUWAUWDUVNUUQXJQUVNUVHXJQUWEUWFUWDUUQUVH
-      UVNXJUWDYHYKUUQUVHAUVQUVPVEUWDEXRXMUUQDGVGNUUSUWCUVOXSYAWLZUWDXRHFVQVIUWD
-      EXTXMUVHDGVGNUVJUWCUVOXSYAWMZUWDXTHFVQVIVKWNUWDXRUVNHBCXJDFCUKSZIJKMLAXOU
-      VQUVPOWOZUWGAXPUVQUVPPWOZXJUTZUWIUTZUWDUVNXKUWIUWCUVOXSYAWPZAUWIXKVAUVQUV
-      PACXHUKAXOCXHVAOBCUMJWQVPWCWOWSZWTUWDXTUVNHBCXJDFUWIIJKMLUWJUWHUWKUWLUWMU
-      WOWTVTUWDEUVRXMUWEDGVGNXLUVRHFVHUWDUVNXJXHXKDBXRKUVLUWLUVMUWDXOBUGRZUWJBC
-      JXAZVPZUWNUWGXBUWDUVRHFVQVIUWDEUVTXMUWFDGVGNXLUVTHFVHUWDUVNXJXHXKDBXTKUVL
-      UWLUVMUWRUWNUWHXBUWDUVTHFVQVIVTXCXDAXOUWPOUWQVPUWLXEXF $.
-
-    $d .0. f q $.  $d E f $.  $d F a b f q $.  $d K q $.  $d M f $.
-    $d P a b f q $.  $d Q f q $.  $d U a b f q $.  $d a b f ph q $.
-    r1pquslmic.0 $e |- .0. = ( 0g ` P ) $.
-    r1pquslmic.k $e |- K = ( `' F " { .0. } ) $.
-    r1pquslmic.q $e |- Q = ( P /s ( P ~QG K ) ) $.
-    $( The univariate polynomial remainder ring ` ( F "s P ) ` is module
-       isomorphic with the quotient ring.  (Contributed by Thierry Arnoux,
-       2-Apr-2025.) $)
-    r1pquslmic $p |- ( ph -> Q ~=m ( F "s P ) ) $=
-      ( vq va vb ccnv cimas co c0g cfv csn cima cqg cqus clmic cmnd wcel cplusg
-      wceq eqidd cbs a1i eqid wf wfo cv wa crg adantr simpr r1pcl syl3anc fmptd
-      fimadmfo syl wi anass simplr oveq12d cghm r1plmhm ad6antr simp-6r simp-5r
-      lmhmghmd ghmlin simp-4r simpllr 3eqtr4d expl anasss sylanbr 3impa grpmndd
-      ply1ring imasmnd simprd oveq1 r1p0 sylan9eqr ring0cl fvmptd2 eqtr3d sneqd
-      ringgrpd imaeq2d eqtr4di oveq2d crn wfn ffnd fnima cvv cpl1 fvexi imasbas
-      lmicqusker eqbrtrrd ) ABBHUFZHBUGUHZUIUJZUKZULZUMUHZUNUHZCXTUOAYEBBIUMUHZ
-      UNUHCAYDYFBUNAYCIBUMAYCXSLUKZULIAYBYGXSAYALALHUJZYALAXTUPUQYHYAUSAHEULZBU
-      RUJZBXTHELUCFUDUEAXTUTZEBVAUJUSANVBZYJVCZAEEHVDEYIHVEAFEFVFZJGUHZEHAYNEUQ
-      ZVGDVHUQZYPJKUQZYOEUQAYQYPRVIAYPVJAYRYPSVIEKBDGYNJOMNPVKVLQVMZEEHVNVOZAUD
-      VFZEUQZUEVFZEUQZVGZYPUCVFZEUQZVGZUUAHUJZYNHUJZUSZUUCHUJZUUFHUJZUSZVGUUAUU
-      CYJUHHUJZYNUUFYJUHHUJZUSZVPZAUUEVGAUUBVGZUUDVGZUUHUURAUUBUUDVQUUTYPUUGUUR
-      UUTYPVGZUUGVGZUUKUUNUUQUVBUUKVGZUUNVGZUUIUULXTURUJZUHZUUJUUMUVEUHZUUOUUPU
-      VDUUIUUJUULUUMUVEUVBUUKUUNVRUVCUUNVJVSUVDHBXTVTUHUQZUUBUUDUUOUVFUSAUVHUUB
-      UUDYPUUGUUKUUNABXTHABDEFGHJKMNOPQRSWAZWEWBZAUUBUUDYPUUGUUKUUNWCUUSUUDYPUU
-      GUUKUUNWDYJUVEBXTUUAHUUCENYMUVEVCZWFVLUVDUVHYPUUGUUPUVGUSUVJUUTYPUUGUUKUU
-      NWGUVAUUGUUKUUNWHYJUVEBXTYNHUUFENYMUVKWFVLWIWJWKWLWMABABAYQBVHUQZRBDMWOVO
-      ZXEWNTWPWQAFLYOLEHEQYNLUSAYOLJGUHLYNLJGWRAJBDEGKLMNPORSTWSWTAUVLLEUQUVMEB
-      LNTXAVOZUVNXBXCXDXFUAXGXHXHUBXGAYEHBXTYCYAYAVCUVIYCVCYEVCAYIHXIZXTVAUJAHE
-      XJYIUVOUSAEEHYSXKEHXLVOAYIBXTHEXMYKYLYTBXMUQABDXNMXOVBXPXCXQXR $.
-  $}
-
-  ${
-    rngunsnply1.b $e |- B = ( Base ` R ) $.
-    rngunsnply1.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
-    rngunsnply1.u $e |- U = ( Base ` P ) $.
-    rngunsnply1.q $e |- Q = ( R evalSub1 S ) $.
-    rngunsnply1.r $e |- ( ph -> R e. CRing ) $.
-    rngunsnply1.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
-    rngunsnply1.x $e |- ( ph -> X e. B ) $.
-    rngunsnply1.n $e |- N = ( RingSpan ` R ) $.
-    ${
-      $d B a f g w $.  $d B i x $.  $d F i x $.  $d N i $.  $d P i x $.
-      $d Q i x $.  $d R a f g w $.  $d R i x $.  $d S a f g w $.  $d S i x $.
-      $d U i $.  $d X a f g w $.  $d X i x $.  $d a f g ph w $.  $d i ph x $.
-      evls1rgspncl.f $e |- ( ph -> F e. U ) $.
-      $( Closure of the subring polynomial evaluation in a generated ring.
-         Generic version of ~ cnsrplycl .  See also ~ evls1fldgencl .
-         (Contributed by Thierry Arnoux, 8-Nov-2026.) $)
-      evls1rgspncl $p |- ( ph -> ( ( Q ` F ) ` X ) e. ( N ` ( S u. { X } ) ) )
-        $=
-        ( wcel vi vx cfv cn0 cv cco1 cmgp cmg cmulr cmpt cgsu csn cun cvv oveq2
-        co wceq oveq2d mpteq2dv cress eqid evls1fpws ovexd fvmptd4 c0g ringabld
-        crngringd nn0ex a1i csubrg csubg cbs wss subrgss syl snssd unssd crgspn
-        eqidd subrgsubg wa adantr rgspnssid unssad coe1fvalcl ressbas2 eleqtrrd
-        rgspncl sylan sseldd csubmnd subrgsubm simpr ssun2 snidg sselid syl3anc
-        submmulgcl subrgmcld fmpttd crg wbr subrgring mptcoe1fsupp syl2anc cmnd
-        cfsupp ringmnd subgsubm subm0cl 3syl ress0g breqtrrd ringlzd fsuppssov1
-        gsumsubgcl eqeltrd ) AJHDUCZUCEUAUDUAUEZHUFUCZUCZXSJEUGUCZUHUCZUPZEUIUC
-        ZUPZUJZUKUPZFJULZUMZIUCZAUBJEUAUDYAXSUBUEZYCUPZYEUPZUJZUKUPYHBXRUNYLJUQ
-        ZYOYGEUKYPUAUDYNYFYPYMYDYAYEYLJXSYCUOURUSURAUBXTGDFEYEEFUTUPZUAYCBHCNKL
-        YQVAZMOPSYEVAZYCVAZXTVAZVBQAEYGUKVCVDAUDYKYGEUNEVEUCZUUBVAZAEAEOVGZVFUD
-        UNTAVHVIAYKEVJUCZTZYKEVKUCZTAYJBEYKIUUDBEVLUCUQAKVIZAFYIBAFUUETZFBVMZPF
-        BEKVNVOZAJBQVPVQZIEVRUCUQARVIZAYKVSZWHZYKEVTVOAUAUDYFYKAXSUDTZWAZYKEYEY
-        AYDYSAUUFUUPUUOWBUUQFYKYAUUQFYIYKAYJYKVMUUPAYJBEYKIUUDUUHUULUUMUUNWCZWB
-        WDUUQYAYQVLUCZFAHGTZUUPYAUUSTSXTGCYQHUUSXSUUAMLUUSVAWEWIZAFUUSUQZUUPAUU
-        JUVBUUKFBYQEYRKWFVOWBWGWJUUQYKYBWKUCTZUUPJYKTZYDYKTAUVCUUPAUUFUVCUUOYKE
-        YBYBVAWLVOWBAUUPWMAUVDUUPAYJYKJUURAYIYJJYIFWNAJBTJYITQJBWOVOWPWJWBYKYCY
-        BXSJYTWRWQZWSWTAUAUBYAYDUDBYEUUSFUUBUUBAUAUDYAUJZYQVEUCZUUBXGAYQXATZUUT
-        UVFUVGXGXBAUUIUVHPFEYQYRXCVOSGCYQUAHUVGLMUVGVAXDXEAEXFTZUUBFTZUUJUUBUVG
-        UQAEXATZUVIUUDEXHVOAFUUGTZFEWKUCTUVJAUUIUVLPFEVTVOFEXIFEUUBUUCXJXKZUUKF
-        BEYQUUBYRKUUCXLWQXMAYLBTZWABEYEYLUUBKYSUUCAUVKUVNUUDWBAUVNWMXNUVAUUQYKB
-        YDAYKBVMZUUPAUUFUVOUUOYKBEKVNVOWBUVEWJUVMXOXPXQ $.
-    $}
-
-    $d B a b p $.  $d N p $.  $d P a b c d e p $.  $d Q a b c d e p $.
-    $d R a b c d e p $.  $d S a b c d e p $.  $d U a b c d e p $.
-    $d V a b c d e p $.  $d X a b c d e p $.  $d a b c d e p ph $.
-    $( Adjoining one element to a ring results in a set of polynomial
-       evaluations.  Generalization of ~ rngunsnply .  (Contributed by Thierry
-       Arnoux, 8-Nov-2026.) $)
-    rngunsnply1 $p |- ( ph -> ( V e. ( N ` ( S u. { X } ) )
-                                     <-> E. p e. U V = ( ( Q ` p ) ` X ) ) ) $=
-      ( cfv csn cun wcel cv wceq wrex cmpt crn crngringd cbs a1i csubrg subrgss
-      wss syl snssd unssd crgspn eqidd eqid evls1maprhm rnrhmsubrg evls1maprnss
-      crh co cv1 cress subrgvr1cl wa cid subrgvr1 fveq2d fveq1d evls1var fvresi
-      cres 3eqtrrd adantr fveq2 adantl eqtr4d elrnmptdv rgspnmin sseld elrnmpti
-      fvex imbitrdi ccrg simpr evls1rgspncl eleq1 syl5ibrcom rexlimdva impbid )
-      AIFJUAZUBZHTZUCZIJKUDZDTZTZUEZKGUFZAWRIKGXAUGZUHZUCXCAWQXEIAWPBEXEWQHAEPU
-      IBEUJTUEALUKAFWOBAFEULTZUCZFBUNQFBELUMUOAJBRUPUQHEURTUEASUKAWQUSAXDCEVDVE
-      UCXEXFUCABCEFGXDDJKOMLNPQRXDUTZVAXDCEVBUOAFWOXEABCEFGXDDJKOMLNPQRXHVCAJXE
-      AKGXAEVFTZJXDBXHAGEFCEFVGVEZXIXIUTZQXJUTZMNVHRAWSXIUEZVIJJXIDTZTZXAAJXOUE
-      XMAXOJXJVFTZDTZTJVJBVPZTZJAJXNXQAXIXPDAEFXJXIXKQXLVKVLVMAJXQXRABDFEXJXPOX
-      PUTXLLPQVNVMAJBUCZXSJUERBJVOUOVQVRXMXAXOUEAXMJWTXNWSXIDVSVMVTWAWBUPUQWCWD
-      KGXAIXDXHJWTWFWEWGAXBWRKGAWSGUCZVIZWRXBXAWQUCYBBCDEFGWSHJLMNOAEWHUCYAPVRA
-      XGYAQVRAXTYARVRSAYAWIWJIXAWQWKWLWMWN $.
-  $}
-
-  ${
-    rngunsnply1chr2.v $e |- V = ( Base ` R ) $.
-    rngunsnply1chr2.p $e |- P = ( Poly1 ` ( R |`s S ) ) $.
-    rngunsnply1chr2.u $e |- U = ( Base ` P ) $.
-    rngunsnply1chr2.q $e |- Q = ( R evalSub1 S ) $.
-    rngunsnply1chr2.r $e |- ( ph -> R e. CRing ) $.
-    rngunsnply1chr2.1 $e |- ( ph -> R e. NzRing ) $.
-    rngunsnply1chr2.s $e |- ( ph -> S e. ( SubRing ` R ) ) $.
-    rngunsnply1chr2.x $e |- ( ph -> X e. V ) $.
-    rngunsnply1chr2.y $e |- ( ph -> Y e. ( N ` ( S u. { X } ) ) ) $.
-    rngunsnply1chr2.n $e |- N = ( RingSpan ` R ) $.
-    rngunsnply1chr2.2 $e |- .+ = ( +g ` R ) $.
-    rngunsnply1chr2.3 $e |- .x. = ( .r ` R ) $.
-    rngunsnply1chr2.4 $e |- .^ = ( .g ` ( mulGrp ` R ) ) $.
-    rngunsnply1chr2.a $e |- ( ph -> A e. S ) $.
-    rngunsnply1chr2.b $e |- ( ph -> B e. S ) $.
-    rngunsnply1chr2.5 $e |- ( ph -> ( 2 .^ X ) = ( ( A .x. X ) .+ B ) ) $.
-    ${
-      rngunsnply1chr2lem.d $e |- D = ( deg1 ` R ) $.
-      rngunsnply1chr2lem.e $e |- E = ( rem1p ` ( R |`s S ) ) $.
-      rngunsnply1chr2lem.g $e |- G = ( ( 2 ( .g ` ( mulGrp ` P ) ) ( var1 ` R )
-        ) ( -g ` P ) ( ( A ( .s ` P ) ( var1 ` R ) ) ( +g ` P ) ( ( algSc ` P )
-        ` B ) ) ) $.
-      rngunsnply1chr2lem.h $e |- H = ( F E G ) $.
-      rngunsnply1chr2lem.f $e |- ( ph -> F e. U ) $.
-      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
-         8-Nov-2026.) $)
-      rngunsnply1chr2lem1 $p |- ( ph -> ( D ` G ) = 2 ) $=
-        ( cfv cress co cdg1 cv1 cmgp cmg cvsca cascl cplusg csg eqid crg csubrg
-        wcel subrgring syl ply1ring ringgrpd mgpbas cmnd ringmgp cn0 subrgvr1cl
-        c2 2nn0 a1i mulgnn0cld csca cbs ply1lmod wceq subrgbas cvv ovex ply1sca
-        clmod ax-mp fveq2i eqtrdi eleqtrd lmodvscld ressasclcl grpcld grpsubcld
-        eqeltrid ressdeg1 c1 cxr deg1xrcl subrgvr1 eqeltrrd mulg1 eqtr4d oveq2d
-        1xr cle fveq2d wbr 1nn0 deg1tmle syl3anc eqbrtrrd cc0 deg1sclle syl2anc
-        0xr clt 0lt1 xrlelttrd xrltled deg1addle2 1lt2 subrgnzr eqtrd breqtrrid
-        cnzr deg1pw deg1sub 3eqtrd ) AODVBOHIVCVDZVEVBZVBZWFHVFVBZEVGVBZVHVBZVD
-        ZBUUEEVIVBZVDZCEVJVBZVBZEVKVBZVDZEVLVBZVDZUUCVBZWFAKDOHIEUUBUUBVMZUQUBU
-        CAOUUPKUSAKEUUOUUHUUNUCUUOVMZAEAUUBVNVPZEVNVPZAIHVOVBVPZUUTUGIHUUBUURVQ
-        VRZEUUBUBVSVRZVTZAKUUGUUFWFUUEKEUUFUUFVMZUCWAZUUGVMZAUVAUUFWBVPUVDEUUFU
-        VFWCVRWFWDVPZAWGWHZAKHIEUUBUUEUUEVMZUGUURUBUCWEZWIZAKUUMEUUJUULUCUUMVMZ
-        UVEABUUIEWJVBZUVOWKVBZKEUUEUCUVOVMUUIVMZUVPVMAUUTEWRVPUVCEUUBUBWLVRABIU
-        VPUNAIUUBWKVBZUVPAUVBIUVRWMUGIHUUBUURWNVRZUUBUVOWKUUBWOVPUUBUVOWMHIVCWP
-        EUUBWOUBWQWSWTXAXBUVLXCZAUUKKIHUUBECUBUURUUKVMZUCUEUGUOXDZXEZXFXGUGXHUU
-        DUUQWMAOUUPUUCUSWTWHAUUQUUHUUCVBZWFAKUUCUUBUUHUUNUUOEUBUUCVMZUVCUCUUSUV
-        MUWCAUUNUUCVBZXIUWDAUUNKVPUWFXJVPUWCKUUCEUUBUUNUWEUBUCXKVRXIXJVPAXQWHZA
-        UUHKVPUWDXJVPUVMKUUCEUUBUUHUWEUBUCXKVRAKUUCUUMUUBUUJUULXIEUBUWEUVCUCUVN
-        UVTUWBUWGABXIUUBVFVBZUUGVDZUUIVDZUUCVBZUUJUUCVBXIXRAUWJUUJUUCAUWIUUEBUU
-        IAUWIUWHUUEAUWHKVPUWIUWHWMAUUEUWHKAHIUUBUUEUVKUGUURXLZUVLXMKUUGUUFUWHUV
-        GUVHXNVRUWLXOXPXSAUUTBUVRVPXIWDVPZUWKXIXRXTUVCABIUVRUNUVSXBUWMAYAWHBUUC
-        EUUBUUIUUGXIUVRUUFUWHUWEUVRVMZUBUWHVMZUVQUVFUVHYBYCYDAUULUUCVBZXIAUULKV
-        PUWPXJVPUWBKUUCEUUBUULUWEUBUCXKVRZUWGAUWPYEXIUWQYEXJVPAYHWHUWGAUUTCUVRV
-        PUWPYEXRXTUVCACIUVRUOUVSXBUUKUUCEUUBCUVRUWEUBUWNUWAYFYGYEXIYIXTAYJWHYKY
-        LYMAXIWFUWDYIYNAUWDWFUWHUUGVDZUUCVBZWFAUUHUWRUUCAUUEUWHWFUUGUWLXPXSAUUB
-        YRVPZUVIUWSWFWMAHYRVPUVBUWTUFUGIHUUBUURYOYGUVJUUCEUUBUUGWFUUFUWHUWEUBUW
-        OUVFUVHYSYGYPZYQYKYTUXAYPUUA $.
-
-      $d B i $.  $d P i $.  $d R i $.  $d S i $.  $d i ph $.
-      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
-         8-Nov-2026.) $)
-      rngunsnply1chr2lem2 $p |- ( ph -> G e. ( Unic1p ` ( R |`s S ) ) ) $=
-        ( vi cress co crg wcel cmn1 cfv cuc1p csubrg eqid subrgring syl cin cv1
-        c2 cmgp cmg cvsca cascl cplusg csg ply1ring ringgrpd mgpbas ringmgp cn0
-        cmnd 2nn0 a1i subrgvr1cl mulgnn0cld csca cbs ply1lmod wceq subrgbas cvv
-        clmod ovex ply1sca fveq2i eqtrdi eleqtrd lmodvscld ressasclcl grpsubcld
-        ax-mp grpcld eqeltrid cpl1 c0g wne cco1 cur cps1 ressply1bas2 crngringd
-        elin2d rngunsnply1chr2lem1 eqeltrdi deg1nn0clb biimpar syl21anc fveq12d
-        coe1subfv syl31anc subrgvr1 syl2anc oveq2d fveq2d fveq1d syl3anc eqtr3d
-        wa c1 eqtr4d cc0 oveq12d 3eqtrd eqeltrrd lmodvs1 subrg1 oveq1d subrg1cl
-        3eqtr4d coe1tmfv1 coe1addfv wss grpmndd csubg subrgsubg subg0cl subrgss
-        ress0g 1nn0 1ne2 coe1tmfv2 mulg1 3eqtr2rd cv cmpt coe1scl simpr eqnetrd
-        cif 2ne0 neneqd iffalsed adantr fvexd fvmptd ressplusg grpidcld grplidd
-        oveqd subgsub ringidcld grpsubid1 3eqtr2d syl3anbrc elind ressply1mon1p
-        cgrp ismon1p eleqtrrd mon1puc1p ) AHIVCVDZVEVFZOUWHVGVHZVFOUWHVIVHZVFAI
-        HVJVHZVFZUWIUGIHUWHUWHVKZVLVMZAOKHVGVHZVNUWJAKUWPOAOVPHVOVHZEVQVHZVRVHZ
-        VDZBUWQEVSVHZVDZCEVTVHZVHZEWAVHZVDZEWBVHZVDZKUSAKEUXGUWTUXFUCUXGVKZAEAU
-        WIEVEVFZUWOEUWHUBWCVMZWDZAKUWSUWRVPUWQKEUWRUWRVKZUCWEZUWSVKZAUXJUWRWHVF
-        UXKEUWRUXMWFVMZVPWGVFZAWIWJZAKHIEUWHUWQUWQVKZUGUWNUBUCWKZWLZAKUXEEUXBUX
-        DUCUXEVKZUXLABUXAEWMVHZUYCWNVHZKEUWQUCUYCVKZUXAVKZUYDVKAUWIEWSVFZUWOEUW
-        HUBWOVMZABIUYDUNAIUWHWNVHZUYDAUWMIUYIWPUGIHUWHUWNWQVMZUWHUYCWNUWHWRVFUW
-        HUYCWPHIVCWTEUWHWRUBXAXHZXBXCXDUXTXEZAUXCKIHUWHECUBUWNUXCVKZUCUEUGUOXFZ
-        XIZXGXJZAOHXKVHZWNVHZVFZOUYQXLVHZXMZODVHZOXNVHZVHZHXOVHZWPOUWPVFAUWHXPV
-        HZWNVHZUYROAOKVUGUYRVNUYPAKVUGHUYQIEUWHUYRVUFUYQVKZUWNUBUCUGVUFVKVUGVKU
-        YRVKZXQXDXSZAHVEVFZUYSVUBWGVFZVUAAHUEXRZVUJAVUBVPWGABCDEFGHIJKLMNOPQRST
-        UAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAXTZWIYAVUKUYSYOVUAVULUYRDUYQH
-        OUYTUQVUHUYTVKZVUIYBYCYDAVUDVPUXHXNVHZVHZVPUWTXNVHZVHZVPUXFXNVHVHZUWHWB
-        VHZVDZVUEAVUBVPVUCVUPVUCVUPWPAOUXHXNUSXBWJVUNYEAUWIUWTKVFUXFKVFUXQVUQVV
-        BWPUWOUYAUYOUXRKUWHUWTUXFUXGVVAVPEUBUCUXIVVAVKZYFYGAVVBVUEHXLVHZVVAVDZV
-        UEVVDHWBVHZVDZVUEAVUSVUEVUTVVDVVAAVPVUEVPUWHVOVHZUWSVDZUXAVDZXNVHZVHZVU
-        SVUEAVPVVKVURAVVJUWTXNAUYCXOVHZVVIUXAVDZVVIVVJUWTAUYGVVIKVFVVNVVIWPUYHA
-        KUWSUWRVPVVHUXNUXOUXPUXRAUWQVVHKAHIUWHUWQUXSUGUWNYHZUXTUUAZWLUXAVVMUYCK
-        EVVIUCUYEUYFVVMVKUUBYIAVUEVVMVVIUXAAVUEUWHXOVHZVVMAUWMVUEVVQWPUGIHUWHVU
-        EUWNVUEVKZUUCVMUWHUYCXOUYKXBXCUUDAUWQVVHVPUWSVVOYJUUFYKYLAUWIVUEUYIVFUX
-        QVVLVUEWPUWOAVUEIUYIAUWMVUEIVFZUGIHVUEVVRUUEVMZUYJXDUXRVUEVPEUWHUXAUWSU
-        YIUWRVVHUWHXLVHZVWAVKZUYIVKZUBVVHVKZUYFUXMUXOUUGYMYNAVUTVPUXBXNVHZVHZVP
-        UXDXNVHZVHZUWHWAVHZVDZVVDVVDVWIVDZVVDAUWIUXBKVFUXDKVFUXQVUTVWJWPUWOUYLU
-        YNUXRKVWIUXEUWHUXBUXDVPEUBUCUYBVWIVKUUHYGAVWFVVDVWHVVDVWIAVVDVWAVPBYPVV
-        HUWSVDZUXAVDZXNVHZVHVWFAHWHVFVVDIVFZIRUUIZVVDVWAWPZAHAHVUMWDZUUJAIHUUKV
-        HVFZVWOAUWMVWSUGIHUULVMZIHVVDVVDVKZUUMVMZAUWMVWPUGIRHUAUUNVMIRHUWHVVDUW
-        NUAVXAUUOYMZABYPEUWHUXAUWSVPUYIUWRVVHVWAVWBVWCUBVWDUYFUXMUXOUWOABIUYIUN
-        UYJXDYPWGVFAUUPWJUXRYPVPXMAUUQWJUURAVPVWNVWEAVWMUXBXNAVWLUWQBUXAAVWLVVH
-        UWQAVVHKVFVWLVVHWPVVPKUWSUWRVVHUXNUXOUUSVMVVOYQYJYKYLUUTAVBVPVBUVAZYRWP
-        ZCVWAUVFZVVDWGVWGWRAUWICUYIVFVWGVBWGVXFUVBWPUWOACIUYIUOUYJXDVBUXCEUWHUY
-        ICVWAUBUYMVWCVWBUVCYIAVXDVPWPZYOZVXFVWAVVDVXHVXECVWAVXHVXDYRVXHVXDVPYRA
-        VXGUVDVPYRXMVXHUVGWJUVEUVHUVIAVWQVXGVXCUVJYQUXRAHXLUVKUVLYSAVVDVVDFVDVW
-        KVVDAFVWIVVDVVDAUWMFVWIWPUGIFHUWHUWLUWNUKUVMVMUVPARFHVVDVVDUAUKVXAVWRAR
-        HVVDUAVXAVWRUVNUVOYNYTYSAVWSVVSVWOVVGVVEWPVWTVVTVXBIHUWHVVFVVAVUEVVDVVF
-        VKZUWNVVCUVQYMAHUWDVFVUERVFVVGVUEWPVWRARHVUEUAVVRVUMUVRRHVVFVUEVVDUAVXA
-        VXIUVSYIUVTYTUYRDUYQHVUEOUWPUYTVUHVUIVUOUQUWPVKZVVRUWEUWAUWBAKHUYQIEUWH
-        UWPUWJVUHUWNUBUCUGVXJUWJVKZUWCUWFUWKUWHUWJOUWKVKVXKUWGYI $.
-
-      $d .^ x $.  $d B i p $.  $d B i x $.  $d F x $.  $d N p $.  $d P i $.
-      $d P p $.  $d P x $.  $d Q i $.  $d Q p $.  $d Q x $.  $d R i $.
-      $d R p $.  $d R x $.  $d S a b $.  $d S i $.  $d S p $.  $d S x $.
-      $d U i $.  $d U p $.  $d U x $.  $d V p $.  $d X i $.  $d X p $.
-      $d X x $.  $d i ph $.  $d ph x $.
-      $( Lemma for rngunsnply1chr2 .  (Contributed by Thierry Arnoux,
-         8-Nov-2026.) $)
-      rngunsnply1chr2lem3 $p |- ( ph -> ( ( D ` H ) <_ 1
-                                /\ ( ( Q ` H ) ` X ) = ( ( Q ` F ) ` X ) ) ) $=
-        ( cfv c1 cle wbr wceq cress cdg1 fveq2i eqid crg cuc1p csubrg subrgring
-        co wcel syl rngunsnply1chr2lem2 r1pcl syl3anc ressdeg1 eqtrid cn0 caddc
-        cmnf wa clt simpr 1nn0 a1i r1pdeglt adantr c2 1p1e2 rngunsnply1chr2lem1
-        uc1pcl eqtr3d eqtr4id breqtrrd nn0leltp1 biimpar syl21anc cxr 1xr mnfle
-        ax-mp eqbrtrdi csn cun wo deg1cl cvv fvex elunsn sylib mpjaodan eqbrtrd
-        wb cq1p cmulr cplusg c0g ply1ring evls1addd cv1 cmgp fveq1i mgpbas cmnd
-        csg ringmgp mulgnn0cld cbs fveq2d fveq1d 3eqtrd eqtrd oveq12d evls1fvcl
-        oveq2d q1pcl ringcld evls1muld cmg cvsca cascl 2nn0 subrgvr1cl ringgrpd
-        csca ply1lmod subrgbas ovex ply1sca eqtrdi eleqtrd lmodvscld ressasclcl
-        clmod grpcld evls1subd evls1expd cid subrgvr1 evls1var fvresi evls1vsca
-        cres evls1scafv cgrp crnggrpd crngringd eqeltrrd w3a grpsubeq0 syl31anc
-        ringrzd oveq1d grplidd r1pid 3eqtr4rd jca ) APDVBZVCVDVESPGVBZVBZSNGVBZ
-        VBZVFAUWCNOLVOZHIVGVOZVHVBZVBZVCVDAUWCUWHDVBUWKPUWHDUTVIAKDUWHHIEUWIUWI
-        VJZUQUBUCAUWIVKVPZNKVPZOUWIVLVBZVPZUWHKVPZAIHVMVBVPZUWMUGIHUWIUWLVNVQZV
-        AABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAVRZKUWOE
-        UWILNOURUBUCUWOVJZVSVTZUGWAWBAUWKWCVPZUWKVCVDVEZUWKWEVFZAUXCWFZUXCVCWCV
-        PZUWKVCVCWDVOZWGVEZUXDAUXCWHUXGUXFWIWJUXFUWKOUWJVBZUXHWGAUWKUXJWGVEZUXC
-        AUWMUWNUWPUXKUWSVAUWTKUWOUWJEUWILNOURUBUCUXAUWJVJZWKVTWLAUXHUXJVFUXCAUX
-        HWMUXJWNAODVBUXJWMAKDOHIEUWIUWLUQUBUCAUWPOKVPUWTKUWOEUWIOUBUCUXAWPVQZUG
-        WAABCDEFGHIJKLMNOPQRSTUAUBUCUDUEUFUGUHUIUJUKULUMUNUOUPUQURUSUTVAWOWQWRW
-        LWSUXCUXGWFUXDUXIUWKVCWTXAXBAUXEWFUWKWEVCVDAUXEWHVCXCVPWEVCVDVEXDVCXEXF
-        XGAUWKWCWEXHXIVPZUXCUXEXJZAUWQUXNUXBKUWJEUWIUWHUXLUBUCXKVQUWKXLVPUXNUXO
-        XRUWHUWJXMUWKWCWEXLXNXFXOXPXQASNOUWIXSVBZVOZOEXTVBZVOZUWHEYAVBZVOZGVBZV
-        BZSUWHGVBZVBZUWGUWEAUYCSUXSGVBVBZUYEFVOHYBVBZUYEFVOUYEAKSFUXTGIHUWIRUXS
-        UWHEUDUAUBUWLUCUXTVJZUKUEUGAKEUXRUXQOUCUXRVJZAUWMEVKVPZUWSEUWIUBYCVQZAU
-        WMUWNUWPUXQKVPUWSVAUWTKUWOEUXPUWINOUXPVJZUBUCUXAUUAVTZUXMUUBUXBUHYDAUYF
-        UYGUYEFAUYFSUXQGVBVBZSOGVBZVBZJVOUYNUYGJVOUYGAKSGIHJUXRUWIRUXQOEUDUAUBU
-        WLUCUYIULUEUGUYMUXMUHUUCAUYPUYGUYNJAUYPSWMHYEVBZEYFVBZUUDVBZVOZBUYQEUUE
-        VBZVOZCEUUFVBZVBZUXTVOZEYJVBZVOZGVBZVBZSUYTGVBVBZSVUEGVBVBZHYJVBZVOZUYG
-        UYPVUIVFASUYOVUHOVUGGUSVIYGWJAKSVUFGIHUWIRUYTVULVUEEUDUAUBUWLUCVUFVJVUL
-        VJZUEUGAKUYSUYRWMUYQKEUYRUYRVJZUCYHUYSVJZAUYJUYRYIVPUYKEUYRVUOYKVQWMWCV
-        PAUUGWJZAKHIEUWIUYQUYQVJZUGUWLUBUCUUHZYLAKUXTEVUBVUDUCUYHAEUYKUUIABVUAE
-        UUJVBZVUTYMVBZKEUYQUCVUTVJVUAVJZVVAVJAUWMEUUSVPUWSEUWIUBUUKVQABIVVAUNAI
-        UWIYMVBZVVAAUWRIVVCVFUGIHUWIUWLUULVQUWIVUTYMUWIXLVPUWIVUTVFHIVGUUMEUWIX
-        LUBUUNXFVIUUOUUPVUSUUQZAVUCKIHUWIECUBUWLVUCVJZUCUEUGUOUURZUUTUHUVAAVUMW
-        MSMVOZBSJVOZCFVOZVULVOZUYGAVUJVVGVUKVVIVULAVUJWMSUYQGVBZVBZMVOVVGAKSGIH
-        UWIMRUYQUYSWMEUDUAUBUWLUCUEUGVUPUMVUQVUSUHUVBAVVLSWMMAVVLSUWIYEVBZGVBZV
-        BSUVCRUVHZVBZSASVVKVVNAUYQVVMGAHIUWIUYQVURUGUWLUVDYNYOASVVNVVOARGIHUWIV
-        VMUDVVMVJUWLUAUEUGUVEYOASRVPVVPSVFUHRSUVFVQYPZYTYQAVUKSVUBGVBVBZSVUDGVB
-        VBZFVOVVIAKSFUXTGIHUWIRVUBVUDEUDUAUBUWLUCUYHUKUEUGVVDVVFUHYDAVVRVVHVVSC
-        FAVVRBVVLJVOVVHABKSGIHJVUAUWIRUYQEUDUAUBUWLUCVVBULUEUGUNVUSUHUVGAVVLSBJ
-        VVQYTYQAVUCRSGIHUWIECUDUBUWLUAVVEUEUGUOUHUVIYRYQYRAHUVJVPZVVGRVPZVVIRVP
-        ZVVGVVIVFZVVJUYGVFZAHUEUVKZARMHYFVBZWMSRHVWFVWFVJZUAYHUMAHVKVPVWFYIVPAH
-        UEUVLZHVWFVWGYKVQVUQUHYLZAVVGVVIRUPVWIUVMUPVVTVWAVWBUVNVWDVWCRHVULVVGVV
-        IUYGUAUYGVJZVUNUVOXAUVPYQYPYTARHJUYNUYGUAULVWJVWHAREHIKUXQGSUDUBUAUCUEU
-        GUHUYMYSUVQYPUVRARFHUYEUYGUAUKVWJVWEAREHIKUWHGSUDUBUAUCUEUGUHUXBYSUVSYP
-        ASUWFUYBANUYAGAUWMUWNUWPNUYAVFUWSVAUWTKUWOEUXTUXPUWIUXRLNOUBUCUXAUYLURU
-        YIUYHUVTVTYNYOUWEUYEVFASUWDUYDPUWHGUTVIYGWJUWAUWB $.
-    $}
-
-    $d .+ a b p $.  $d .^ x $.  $d .x. a b p $.  $d A a b $.  $d B a b p $.
-    $d B i p x $.  $d N p $.  $d P a b p $.  $d P i p x $.  $d Q i $.
-    $d Q p $.  $d Q x $.  $d R a b p $.  $d R i p x $.  $d S a b p $.
-    $d S i p x $.  $d U i $.  $d U p $.  $d U x $.  $d V i $.  $d V p $.
-    $d V x $.  $d X a b p $.  $d X i p x $.  $d Y a b p $.  $d i ph $.
-    $d p ph $.  $d ph x $.
-    $( When adjoining an element ` X ` with characteristic polynomial of degree
-       2 to a subring ` S ` , the elements ` Y ` of the generated subring can
-       be written as a linear form.  (Contributed by Thierry Arnoux,
-       8-Nov-2026.) $)
-    rngunsnply1chr2 $p |- ( ph -> E. a e. S E. b e. S Y = ( ( a .x. X ) .+ b )
-       ) $=
-      ( vp cv cfv wceq co wrex wcel wa c1 cv1 cmgp cmg cvsca cascl cplusg cress
-      csg cr1p cco1 cc0 oveq1 oveq1d eqeq2d oveq2 cbs cn0 crg cuc1p csubrg eqid
-      c2 subrgring syl adantr simpr cdg1 ccrg csn cun rngunsnply1chr2lem2 r1pcl
-      cnzr syl3anc coe1fvalcl sylancl subrgbas eleqtrrd cle rngunsnply1chr2lem3
-      1nn0 wbr simprd simpld evls1degle1 3eqtr2d 2rspcedvdw rngunsnply1 r19.29a
-      0nn0 mpbid ) AONUNUOZFUPUPZUQZOPUOZNIURZQUOZEURZUQZQHUSPHUSUNJAXNJUTZVAZX
-      PVAZYAOVBXNWDGVCUPZDVDUPVEUPURBYEDVFUPURCDVGUPUPDVHUPURDVJUPURZGHVIURZVKU
-      PZURZVLUPZUPZNIURZXSEURZUQOYLVMYJUPZEURZUQPQYKYNHHXQYKUQZXTYMOYPXRYLXSEXQ
-      YKNIVNVOVPXSYNUQYMYOOXSYNYLEVQVPYCYKHUTXPYCYKYGVRUPZHYCYIJUTZVBVSUTYKYQUT
-      YCYGVTUTZYBYFYGWAUPZUTYRAYSYBAHGWBUPUTZYSUDHGYGYGWCZWEWFWGAYBWHZYCBCGWIUP
-      ZDEFGHIJYHKXNYFYILMNORSTUAAGWJUTYBUBWGZAGWOUTYBUCWGZAUUAYBUDWGZANMUTYBUEW
-      GZAOHNWKWLLUPUTZYBUFWGZUGUHUIUJABHUTYBUKWGZACHUTYBULWGZAWDNKURBNIURCEURUQ
-      YBUMWGZUUDWCZYHWCZYFWCZYIWCZUUCWMJYTDYGYHXNYFUUOSTYTWCWNWPZXCYJJDYGYIYQVB
-      YJWCZTSYQWCZWQWRYCUUAHYQUQUUGHGYGUUBWSWFZWTWGYCYNHUTXPYCYNYQHYCYRVMVSUTYN
-      YQUTUURXLYJJDYGYIYQVMUUSTSUUTWQWRUVAWTWGYDOXONYIFUPUPZYOYCXPWHYCUVBXOUQZX
-      PYCYIUUDUPVBXAXDZUVCYCBCUUDDEFGHIJYHKXNYFYILMNORSTUAUUEUUFUUGUUHUUJUGUHUI
-      UJUUKUULUUMUUNUUOUUPUUQUUCXBZXEWGYCUVBYOUQXPYCYKYNYJUUDDEFGHIJYIMNSUARTUI
-      UHUUSUUNYKWCYNWCUUEUUGUURYCUVDUVCUVEXFUUHXGWGXHXIAUUIXPUNJUSUFAMDFGHJLONU
-      NRSTUAUBUDUEUGXJXMXK $.
-  $}
 
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
@@ -596769,6 +598650,91 @@ $)
                    g ` i ) ` x ) ) ) ) ) ) ) $.
   $}
 
+$(
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+  Descriptive set theory
+=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
+$)
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Polish spaces and the Borel hierarchy
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+$)
+
+  $c PolTop $.  $( Constant for the class of Polish topologies $)
+
+  $( Extend class notation to include the class of Polish topologies. $)
+  cpolt $a class PolTop $.
+
+  ${
+    $d j x m $.
+    $( Define the class of "Polish topologies," which are the topologies of
+       Polish spaces.  By a _Polish space_, we mean a topological space that is
+       separable (has a countable dense subset) and completely metrizable
+       (whose topology is induced by a complete metric on the base set).
+       (Contributed by Adrian Ducourtial, 17-Nov-2026.) $)
+    df-polt $a |- PolTop = { j e. Top | ( E. x ( x C_ U. j /\ x ~<_ _om /\ ( (
+               cls ` j ) ` x ) = U. j ) /\ E. m e. ( CMet ` U. j ) j = (
+               MetOpen ` m ) ) } $.
+  $}
+
+  $c Sgm0 $.  $( Constant for the hierarchy of sigma-zero pointclasses $)
+
+  $( Extend class notation to include the hierarchy of sigma-zero
+     pointclasses. $)
+  csgm0 $a class Sgm0 $.
+
+  ${
+    $d j s x y z $.
+    $( Define the sigma-zero pointclasses of a topology ` j ` .  For
+       ` u = 1o ` , the pointclass ` ( ( Sgm0 `` j ) `` u ) ` is the class of
+       open sets of ` j ` , while for ` u ` greater than ` 1o ` , it is defined
+       recursively as the class of countable unions of complements of sets in
+       any prior pointclasses.  See Subsection 11.B of [Kechris] p. 68.
+
+       The sigma-zero pointclasses constitute one half of the Borel hierarchy
+       over ` j ` , the other half being given by ` ( Pi0 `` j ) ` ; see
+       ~ df-pi0 .  This construction is most useful when ` j ` is metrizable.
+
+       Note that the Borel pointclasses are traditionally defined over the
+       positive ordinal numbers, beginning with ` 1o e. On ` .  For simplicity,
+       we here define them over all the ordinals, setting
+       ` ( ( Sgm0 `` j ) `` (/) ) = j ` (which does not alter the outcome of
+       the rest of the construction).  (Contributed by Adrian Ducourtial,
+       17-Nov-2026.) $)
+    df-sgm0 $a |- Sgm0 = ( j e. Top |-> recs ( ( s e. _V |-> if ( dom s C_ 1o ,
+               j , { x | E. y e. ~P U. ran s ( z ~<_ _om /\ x = U_ z e. y ( U.
+               j \ z ) ) } ) ) ) ) $.
+  $}
+
+  $c Pi0 $.  $( Constant for the hierarchy of pi-zero pointclasses $)
+
+  $( Extend class notation to include the hierarchy of pi-zero pointclasses. $)
+  cpi0 $a class Pi0 $.
+
+  ${
+    $d j x y $.
+    $( Define the pi-zero pointclasses of a topology ` j ` .  For ordinal
+       ` u ` , the pointsets in ` ( ( Pi0 `` j ) `` u ) ` are precisely the
+       complements (relative to ` j ` ) of the pointsets in
+       ` ( ( Sgm0 `` j ) `` u ) ` .  See Subsection 11.B of [Kechris] p. 68.
+
+       The pi-zero pointclasses constitute one half of the Borel hierarchy over
+       ` j ` , the other half being given by ` ( Sgm0 `` j ) ` ; see
+       ~ df-sgm0 .  This construction is most useful when ` j ` is metrizable.
+
+       Note that the Borel pointclasses are traditionally defined over the
+       positive ordinal numbers, beginning with ` 1o e. On ` .  For simplicity,
+       we here define them over all the ordinals, setting
+       ` ( ( Pi0 `` j ) `` (/) ) = j ` (which does not alter the outcome of the
+       rest of the construction).  (Contributed by Adrian Ducourtial,
+       17-Nov-2026.) $)
+    df-pi0 $a |- Pi0 = ( j e. Top |-> ( x e. On |-> { y e. ~P U. j | ( U. j \ y
+              ) e. ( ( Sgm0 ` j ) ` x ) } ) ) $.
+  $}
+
+
 $( (End of Adrian Ducourtial's mathbox.) $)
 $( End $[ set-mbox-ad.mm $] $)
 
@@ -613291,7 +615257,7 @@ $( *** ax-gen required *** $)
     $( A quantified form of ~ mpi .  See also ~ barbara , ~ bj-ala1i ,
        ~ bj-almp .  (Contributed by BJ, 19-Mar-2026.) $)
     bj-almpi $p |- A. x ( ph -> ps ) $=
-      ( wi wal pm2.04 alimi ax-mp bj-almp ) ABGZCDACBGGZDHCMGZDHENODACBIJKFL $.
+      ( wi pm2.04 bj-alimii bj-almp ) ABGZCDCKGACBGGDACBHEIFJ $.
   $}
 
   ${
@@ -613300,12 +615266,11 @@ $( *** ax-gen required *** $)
     $( A partially quantified form of ~ mpi similar to ~ bj-almpi .
        (Contributed by BJ, 19-Mar-2026.) $)
     bj-almpig $p |- A. x ( ph -> ps ) $=
-      ( wi ax-gen bj-almpi ) ABCDACBGGDEHFI $.
+      ( wi com12 bj-alimii ) ABGCDACBEHFI $.
   $}
 
-  $( Syllogism under the universal quantifier, in the curried form appearing as
-     Theorem *10.3 of [WhiteheadRussell] p. 145.  See ~ alsyl for the uncurried
-     form.  (Contributed by BJ, 28-Mar-2026.) $)
+  $( Syllogism under the universal quantifier, in curried form.  See ~ alsyl
+     for the uncurried form.  (Contributed by BJ, 28-Mar-2026.) $)
   bj-alsyl $p |- ( A. x ( ph -> ps ) ->
                                 ( A. x ( ps -> ch ) -> A. x ( ph -> ch ) ) ) $=
     ( wi imim1 al2imi ) ABEBCEACEDABCFG $.
@@ -613344,7 +615309,7 @@ $( *** ax-gen required *** $)
        substituted for ` ps ` and ` ch ` substituted for ` th ` , giving a form
        closer to ~ alrimd .  (Contributed by BJ, 25-Dec-2023.) $)
     bj-alrimd $p |- ( ph -> ( ch -> A. x ta ) ) $=
-      ( wal wi sylg bj-alrimg sylc ) ACDFJKDEKZFJCEFJKHABOFGILCDEFMN $.
+      ( wal bj-alimdh syld ) ACDFJEFJHABDEFGIKL $.
   $}
 
   ${
@@ -613352,14 +615317,15 @@ $( *** ax-gen required *** $)
     $( Add an antecedent in an existentially quantified formula.  Inference
        associated with ~ exa1 .  (Contributed by BJ, 6-Oct-2018.) $)
     bj-exa1i $p |- E. x ( ps -> ph ) $=
-      ( wex wi exa1 ax-mp ) ACEBAFCEDABCGH $.
+      ( wi ax-1 eximii ) ABAECDABFG $.
   $}
 
-  $( Closed form of ~ alanimi .  (Contributed by BJ, 6-May-2019.) $)
+  $( Closed form of ~ alanimi .  Its proof uses ~ 19.26 , which is itself
+     proved from ~ alimi and ~ alanimi : proving ~ alanimi from the present
+     theorem instead would be longer.  (Contributed by BJ, 6-May-2019.) $)
   bj-alanim $p |- ( A. x ( ( ph /\ ps ) -> ch ) ->
                                      ( ( A. x ph /\ A. x ps ) -> A. x ch ) ) $=
-    ( wa wi wal pm3.3 alimi al2im syl impd ) ABECFZDGZADGZBDGZCDGZNABCFFZDGOPQF
-    FMRDABCHIABCDJKL $.
+    ( wal wa wi 19.26 alim biimtrrid ) ADEBDEFABFZDEKCGDECDEABDHKCDIJ $.
 
   $( Closed form of ~ 2albii .  (Contributed by BJ, 6-May-2019.) $)
   bj-2albi $p |- ( A. x A. y ( ph <-> ps ) ->
@@ -613368,9 +615334,10 @@ $( *** ax-gen required *** $)
 
   ${
     bj-notalbii.1 $e |- ( ph <-> ps ) $.
-    $( Equivalence of universal quantification of negation of equivalent
-       formulas.  Shortens ~ ab0 (103>94), ~ ballotlem2 (2655>2648), ~ bnj1143
-       (522>519), ~ hausdiag (2119>2104).  (Contributed by BJ, 17-Jul-2021.) $)
+    $( Equivalence of the universal quantifications of the negations of
+       equivalent formulas.  Shortens ~ ballotlem2 (2586>2582), ~ hausdiag
+       (2036>2023), ~ bnj1143 (180>177 steps, same size).  (Contributed by BJ,
+       17-Jul-2021.) $)
     bj-notalbii $p |- ( A. x -. ph <-> A. x -. ps ) $=
       ( wn notbii albii ) AEBECABDFG $.
   $}
@@ -613388,8 +615355,7 @@ $( *** ax-gen required *** $)
   $( Closed form of ~ 3exbii .  (Contributed by BJ, 6-May-2019.) $)
   bj-3exbi $p |- ( A. x A. y A. z ( ph <-> ps ) ->
                                ( E. x E. y E. z ph <-> E. x E. y E. z ps ) ) $=
-    ( wb wal wex exbi 2alimi bj-2exbi syl ) ABFEGZDGCGAEHZBEHZFZDGCGNDHCHODHCHF
-    MPCDABEIJNOCDKL $.
+    ( wb wal wex bj-2exbi alexbii ) ABFEGDGAEHDHBEHDHCABDEIJ $.
 
   $( Dual statement of ~ sylgt .  Closed form of ~ bj-sylge .  (Contributed by
      BJ, 2-May-2019.) $)
@@ -613408,8 +615374,8 @@ $( *** ax-gen required *** $)
      nonfreeness of ` x ` in ` ph ` , so the theorem means that under a
      nonfreeness condition in a consequent, one can deduce from the universally
      quantified implication an implication where the antecedent is
-     existentially quantified.  Dual of ~ bj-alrimg .  (Contributed by BJ,
-     9-Dec-2023.) $)
+     existentially quantified.  It is ~ bj-sylget with antecedents swapped.
+     Dual of ~ bj-alrimg .  (Contributed by BJ, 9-Dec-2023.) $)
   bj-exlimg $p |-
          ( ( E. x ph -> ps ) -> ( A. x ( ch -> ph ) -> ( E. x ch -> ps ) ) ) $=
     ( wi wal wex bj-sylget com12 ) CAEDFADGBECDGBEABCDHI $.
@@ -613418,8 +615384,8 @@ $( *** ax-gen required *** $)
     bj-sylge.nf $e |- ( E. x ph -> ps ) $.
     bj-sylge.maj $e |- ( ch -> ph ) $.
     $( Dual statement of ~ sylg (the final "e" in the label stands for
-       "existential (version of ~ sylg )".  Variant of ~ exlimih .
-       (Contributed by BJ, 25-Dec-2023.) $)
+       "existential").  Variant of ~ exlimih .  (Contributed by BJ,
+       25-Dec-2023.) $)
     bj-sylge $p |- ( E. x ch -> ps ) $=
       ( wex eximi syl ) CDGADGBCADFHEI $.
   $}
@@ -613432,10 +615398,10 @@ $( *** ax-gen required *** $)
        substituted for ` ps ` and ` th ` substituted for ` ta ` , giving a form
        closer to ~ exlimd .  (Contributed by BJ, 25-Dec-2023.) $)
     bj-exlimd $p |- ( ph -> ( E. x ch -> ta ) ) $=
-      ( wex wi wal sylg bj-exlimg sylc ) ADFJEKCDKZFLCFJEKHABPFGIMDECFNO $.
+      ( wex wal wi aleximi syl syld ) ACFJZDFJZEABFKPQLGBCDFIMNHO $.
   $}
 
-  $( A weak from of nonfreeness in either an antecedent or a consequent implies
+  $( A weak form of nonfreeness in either an antecedent or a consequent implies
      that a universally quantified implication is equivalent to the associated
      implication where the antecedent is existentially quantified and the
      consequent is universally quantified.  The forward implication always
@@ -613450,15 +615416,17 @@ $( *** ax-gen required *** $)
 
   $( Theorem 19.22 of [Margaris] p. 90.  (Contributed by NM, 10-Jan-1993.)
      (Proof shortened by Wolf Lammen, 4-Jul-2014.)  Prove it directly from
-     ~ alim to allow use in ~ bj-alexim .  (Revised by BJ, 9-Dec-2023.)
+     ~ alim to allow use in ~ bj-alexim (although the overall proof would be
+     longer).  (Revised by BJ, 9-Dec-2023.)
      (Proof modification is discouraged.)  (New usage is discouraged.) $)
   bj-exim $p |- ( A. x ( ph -> ps ) -> ( E. x ph -> E. x ps ) ) $=
-    ( wi wal wn wex con3 alimi alim 3syl df-ex 3imtr4g ) ABDZCEZAFZCEZFZBFZCEZF
-    ZACGBCGOSPDZCETQDRUADNUBCABHISPCJTQHKACLBCLM $.
+    ( wi wal wn wex con3 alimi alim syl con3d df-ex 3imtr4g ) ABDZCEZAFZCEZFBFZ
+    CEZFACGBCGPTRPSQDZCETRDOUACABHISQCJKLACMBCMN $.
 
-  $( Closed form of ~ aleximi .  Note: this proof is shorter, so ~ aleximi
-     could be deduced from it ( ~ exim would have to be proved first, see
-     ~ bj-exim ).  (Contributed by BJ, 8-Nov-2021.) $)
+  $( Closed form of ~ aleximi .  Its proof is shorter than that of ~ aleximi ,
+     but deducing ~ aleximi from it would require a direct proof of ~ exim (see
+     ~ bj-exim ) and would be longer overall.  (Contributed by BJ,
+     8-Nov-2021.) $)
   bj-alexim $p |-
     ( A. x ( ph -> ( ps -> ch ) ) -> ( A. x ph -> ( E. x ps -> E. x ch ) ) ) $=
     ( wi wal wex alim exim syl6 ) ABCEZEDFADFKDFBDGCDGEAKDHBCDIJ $.
@@ -613466,7 +615434,8 @@ $( *** ax-gen required *** $)
   ${
     bj-aleximiALT.1 $e |- ( ph -> ( ps -> ch ) ) $.
     $( Alternate proof of ~ aleximi from ~ exim , which is sometimes used as an
-       axiom in instuitionistic modal logic.  (Contributed by BJ, 9-Dec-2023.)
+       axiom in intuitionistic modal logic.  Also provable as ~ mpg
+       ( ~ bj-alexim ).  (Contributed by BJ, 9-Dec-2023.)
        (Proof modification is discouraged.)  (New usage is discouraged.) $)
     bj-aleximiALT $p |- ( A. x ph -> ( E. x ps -> E. x ch ) ) $=
       ( wal wi wex alimi exim syl ) ADFBCGZDFBDHCDHGALDEIBCDJK $.
@@ -613494,7 +615463,7 @@ $( *** ax-gen required *** $)
      This and the following theorems are the general instances of already
      proved theorems.  They could be moved to the main part, before ~ ax-5 .  I
      propose to move to the main part: ~ bj-exalim , ~ bj-exalimi ,
-     ~ bj-eximcom ~ bj-exalims , ~ bj-exalimsi , ~ bj-ax12i , ~ bj-ax12wlem ,
+     ~ bj-eximcom , ~ bj-exalims , ~ bj-exalimsi , ~ bj-ax12i , ~ bj-ax12wlem ,
      ~ bj-ax12w .  A new label is needed for ~ bj-ax12i and label suggestions
      are welcome for the others.  I also propose to change ` -. A. x -. ` to
      ` E. x ` in ~ speimfw and ~ spimfw (other spim* theorems use ` E. x ` and
@@ -613502,8 +615471,8 @@ $( *** ax-gen required *** $)
      8-Nov-2021.) $)
   bj-exalim $p |- ( A. x ( ph -> ( ps -> ch ) ) ->
                                    ( E. x ph -> ( A. x ps -> E. x ch ) ) ) $=
-    ( wi wal wex pm2.04 alimi bj-alexim 3syl ) ABCEEZDFBACEEZDFBDFZADGZCDGZEEON
-    PEELMDABCHIBACDJNOPHK $.
+    ( wi wal wex pm2.04 alimi bj-alexim syl com23 ) ABCEEZDFZBDFZADGZCDGZNBACEE
+    ZDFOPQEEMRDABCHIBACDJKL $.
 
   ${
     bj-exalimi.1 $e |- ( ph -> ( ps -> ch ) ) $.
@@ -613517,10 +615486,10 @@ $( *** ax-gen required *** $)
   $}
 
   $( A commuted form of ~ exim which is sometimes posited as an axiom in
-     instuitionistic modal logic.  Forward implication of ~ 19.35 .  Its
+     intuitionistic modal logic.  Forward implication of ~ 19.35 .  Its
      converse is not intuitionistic.  (Contributed by BJ, 9-Dec-2023.) $)
   bj-eximcom $p |- ( E. x ( ph -> ps ) -> ( A. x ph -> E. x ps ) ) $=
-    ( wal wi wex pm2.27 aleximi com12 ) ACDABEZCFBCFAJBCABGHI $.
+    ( wi id bj-exalimi ) ABDZABCGEF $.
 
   ${
     bj-exalims.1 $e |- ( E. x ph -> ( -. ch -> A. x -. ch ) ) $.
@@ -613556,8 +615525,8 @@ $( *** ax-gen required *** $)
     $( A lemma used to prove a weak form of the axiom of substitution.  A
        generalization of ~ bj-ax12i .  (Contributed by BJ, 19-Dec-2020.) $)
     bj-ax12ig $p |- ( ph -> ( ps -> A. x ( ph -> ps ) ) ) $=
-      ( wi wal wa pm5.32i imp biimprcd sylg sylbi ex ) ABABGZDHZABIACIZQABCEJRC
-      PDACCDHFKABCELMNO $.
+      ( wal wi biimpd syld biimprcd alimi syl6 ) ABCDGZABHZDGABCNABCEIFJCODABCE
+      KLM $.
   $}
 
   ${
@@ -613581,7 +615550,7 @@ $( *** ax-gen required *** $)
   $( A universal specification result: if ` ph ` is true for all values of
      ` x ` and implies ` ps ` for at least one value, and if furthermore ` x `
      is ` E. ` -weakly nonfree in ` ps ` , then ` ps ` follows.  An
-     intermediate result on the way to prove ~ 19.36i , ~ bj-19.36im ,
+     intermediate result on the way to proving ~ 19.36i , ~ bj-19.36im ,
      ~ 19.36imv , ~ spimfw ...  (Contributed by BJ, 3-Apr-2026.)  Proof should
      not use ~ 19.35 .  (Proof modification is discouraged.) $)
   bj-spimnfe $p |- ( ( E. x ps -> ps ) ->
@@ -613635,9 +615604,37 @@ $( *** ax-gen required *** $)
        will prove Hypothesis bj-cbvalimd0.denote.  When ~ ax6ev is not
        available but only its universal closure is, then ~ bj-cbvalimd or
        ~ bj-cbvalimdv should be used (see ~ bj-cbvalimdlem , ~ bj-cbval ).
+       This theorem is a special case of ~ bj-cbvalimd (Hypotheses
+       bj-cbvalimd0.nf1 and bj-cbvalimd0.denote imply Hypothesis
+       bj-cbvalimd.denote by ~ sylg ), but its proof is more direct:
+       specialization by ~ bj-spim followed by generalization by ~ bj-alrimd .
        (Contributed by BJ, 4-Apr-2026.) $)
     bj-cbvalimd0 $p |- ( ph -> ( A. x ch -> A. y th ) ) $=
       ( wal hbald bj-spim bj-alrimd ) AACEMZQDFHACFEGINABCDEGJKLOP $.
+    $( $j usage 'bj-cbvalimd0' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-12'; $)
+  $}
+
+  ${
+    bj-cbveximd0.nf0 $e |- ( ph -> A. x ph ) $.
+    bj-cbveximd0.nf1 $e |- ( ph -> A. y ph ) $.
+    bj-cbveximd0.nfch $e |- ( ph -> ( ch -> A. y ch ) ) $.
+    bj-cbveximd0.nfth $e |- ( ph -> ( E. x th -> th ) ) $.
+    bj-cbveximd0.denote $e |- ( ph -> E. y ps ) $.
+    bj-cbveximd0.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
+    $( A lemma for alpha-renaming of variables bound by an existential
+       quantifier.  In applications, ` x = y ` will be substituted for ` ps `
+       and ~ ax6evr will prove Hypothesis bj-cbveximd0.denote.  When ~ ax6evr
+       is not available but only its universal closure is, then ~ bj-cbveximd
+       or ~ bj-cbveximdv should be used (see ~ bj-cbveximdlem , ~ bj-cbvex ).
+       This theorem is a special case of ~ bj-cbveximd (Hypotheses
+       bj-cbveximd0.nf0 and bj-cbveximd0.denote imply Hypothesis
+       bj-cbveximd.denote by ~ sylg ), but its proof is more direct:
+       existential generalization by ~ bj-spime followed by existential
+       elimination by ~ bj-exlimd .  (Contributed by BJ, 18-Nov-2026.) $)
+    bj-cbveximd0 $p |- ( ph -> ( E. x ch -> E. y th ) ) $=
+      ( wex excomim eximdh syl5 bj-spime bj-exlimd ) AACDFMZSEGSEMDEMZFMASDEFNA
+      TDFHJOPABCDFHIKLQR $.
+    $( $j usage 'bj-cbveximd0' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-12'; $)
   $}
 
   ${
@@ -613649,15 +615646,18 @@ $( *** ax-gen required *** $)
     bj-cbvalimdlem.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by a universal quantifier.
        Hypothesis bj-cbvalimdlem.nfch can be proved either from DV conditions
-       as in ~ bj-cbvalimdv or from a nonfreeness condition and ~ alcom as in
-       ~ bj-cbvalimd .  Hypothesis bj-cbvalimdlem.denote is weaker than the
-       corresponding hypothesis of ~ bj-cbvalimd0 , and this proof is therefore
-       a bit longer, not using ~ bj-spim but ~ bj-eximcom .  (Contributed by
-       BJ, 12-Mar-2023.)  Proof should not use ~ 19.35 .
-       (Proof modification is discouraged.) $)
+       and ~ ax-5 as in ~ bj-cbvalimdv or from a nonfreeness condition and
+       ~ ax-11 (through ~ hbald ) as in ~ bj-cbvalimd .  Hypothesis
+       bj-cbvalimdlem.denote is weaker than the corresponding hypothesis of
+       ~ bj-cbvalimd0 (in applications, it only requires the universal closure
+       of ~ ax6ev ), and this proof is therefore a bit longer, not using
+       ~ bj-spim but ~ bj-eximcom .  (Contributed by BJ, 12-Mar-2023.)  Proof
+       should not use ~ 19.35 .  (Proof modification is discouraged.) $)
     bj-cbvalimdlem $p |- ( ph -> ( A. x ch -> A. y th ) ) $=
       ( wal wex wi ex eximdh alimdh mpd bj-alrimd bj-eximcom ) AACEMZDENZDFHACD
       OZENZUBUBUCFABENZFMUEFMKAUFUEFHABUDEGABUDLPQRSICDEUATJT $.
+    $( $j usage 'bj-cbvalimdlem' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-11'
+       'ax-12'; $)
   $}
 
   ${
@@ -613669,15 +615669,19 @@ $( *** ax-gen required *** $)
     bj-cbveximdlem.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by an existential
        quantifier.  Hypothesis bj-cbveximdlem.nfth can be proved either from DV
-       conditions as in ~ bj-cbveximdv or from a nonfreeness condition and
-       ~ excom as in ~ bj-cbveximd .  Hypothesis bj-cbveximdlem.denote is
-       weaker than the corresponding hypothesis of ~~ bj-cbveximd0 , and this
-       proof is therefore a bit longer, not using ~ bj-spime but ~ bj-eximcom .
-       (Contributed by BJ, 12-Mar-2023.)  Proof should not use ~ 19.35 .
+       conditions and ~ ax-5 as in ~ bj-cbveximdv or from a nonfreeness
+       condition and ~ ax-11 (through ~ excomim ) as in ~ bj-cbveximd .
+       Hypothesis bj-cbveximdlem.denote is weaker than the corresponding
+       hypothesis of ~ bj-cbveximd0 (in applications, it only requires the
+       universal closure of ~ ax6evr ), and this proof is therefore a bit
+       longer, not using ~ bj-spime but ~ bj-eximcom .  (Contributed by BJ,
+       12-Mar-2023.)  Proof should not use ~ 19.35 .
        (Proof modification is discouraged.) $)
     bj-cbveximdlem $p |- ( ph -> ( E. x ch -> E. y th ) ) $=
       ( wal wex wi ex eximdh alimdh mpd bj-exlimd bj-eximcom ) AACCFMZDFNZEGACD
       OZFNZUBUCUCEABFNZEMUEEMKAUFUEEGABUDFHABUDLPQRSJCDFUATIT $.
+    $( $j usage 'bj-cbveximdlem' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-11'
+       'ax-12'; $)
   $}
 
   ${
@@ -613688,10 +615692,13 @@ $( *** ax-gen required *** $)
     bj-cbvalimd.denote $e |- ( ph -> A. y E. x ps ) $.
     bj-cbvalimd.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by a universal quantifier.
+       Version of ~ bj-cbvalimdlem with a nonfreeness hypothesis on ` ch ` ,
+       from which Hypothesis bj-cbvalimdlem.nfch follows by ~ hbald .
        (Contributed by BJ, 4-Apr-2026.)
        (Proof modification is discouraged.) $)
     bj-cbvalimd $p |- ( ph -> ( A. x ch -> A. y th ) ) $=
       ( hbald bj-cbvalimdlem ) ABCDEFGHACFEGIMJKLN $.
+    $( $j usage 'bj-cbvalimd' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-12'; $)
   $}
 
   ${
@@ -613702,11 +615709,14 @@ $( *** ax-gen required *** $)
     bj-cbveximd.denote $e |- ( ph -> A. x E. y ps ) $.
     bj-cbveximd.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by an existential
-       quantifier.  (Contributed by BJ, 4-Apr-2026.)
+       quantifier.  Version of ~ bj-cbveximdlem with a nonfreeness hypothesis
+       on ` th ` , from which Hypothesis bj-cbveximdlem.nfth follows by
+       ~ excomim and ~ eximdh .  (Contributed by BJ, 4-Apr-2026.)
        (Proof modification is discouraged.) $)
     bj-cbveximd $p |- ( ph -> ( E. x ch -> E. y th ) ) $=
       ( wex excomim eximdh syl5 bj-cbveximdlem ) ABCDEFGHIDFMZEMDEMZFMARDEFNASD
       FHJOPKLQ $.
+    $( $j usage 'bj-cbveximd' avoids 'ax-5' 'ax-6' 'ax-7' 'ax-10' 'ax-12'; $)
   $}
 
   ${
@@ -613717,24 +615727,28 @@ $( *** ax-gen required *** $)
     bj-cbvalimdv.denote $e |- ( ph -> A. y E. x ps ) $.
     bj-cbvalimdv.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by a universal quantifier.
-       (Contributed by BJ, 4-Apr-2026.)
-       (Proof modification is discouraged.) $)
+       Version of ~ bj-cbvalimdlem with DV conditions, from which Hypothesis
+       bj-cbvalimdlem.nfch follows by ~ ax5d .  (Contributed by BJ,
+       4-Apr-2026.)  (Proof modification is discouraged.) $)
     bj-cbvalimdv $p |- ( ph -> ( A. x ch -> A. y th ) ) $=
       ( wal ax5d bj-cbvalimdlem ) ABCDEFGHACELFMIJKN $.
+    $( $j usage 'bj-cbvalimdv' avoids 'ax-6' 'ax-7' 'ax-10' 'ax-11' 'ax-12'; $)
   $}
 
   ${
     $d y x $.  $d x th $.
     bj-cbveximdv.nf0 $e |- ( ph -> A. x ph ) $.
     bj-cbveximdv.nf1 $e |- ( ph -> A. y ph ) $.
-    bj-cbveximdv.nfth $e |- ( ph -> ( ch -> A. y ch ) ) $.
+    bj-cbveximdv.nfch $e |- ( ph -> ( ch -> A. y ch ) ) $.
     bj-cbveximdv.denote $e |- ( ph -> A. x E. y ps ) $.
     bj-cbveximdv.maj $e |- ( ( ph /\ ps ) -> ( ch -> th ) ) $.
     $( A lemma for alpha-renaming of variables bound by an existential
-       quantifier.  (Contributed by BJ, 4-Apr-2026.)
-       (Proof modification is discouraged.) $)
+       quantifier.  Version of ~ bj-cbveximdlem with DV conditions, from which
+       Hypothesis bj-cbveximdlem.nfth follows by ~ ax5ed .  (Contributed by BJ,
+       4-Apr-2026.)  (Proof modification is discouraged.) $)
     bj-cbveximdv $p |- ( ph -> ( E. x ch -> E. y th ) ) $=
-      ( wex wi ax5e a1i bj-cbveximdlem ) ABCDEFGHIDFLZELQMAQENOJKP $.
+      ( wex ax5ed bj-cbveximdlem ) ABCDEFGHIADFLEMJKN $.
+    $( $j usage 'bj-cbveximdv' avoids 'ax-6' 'ax-7' 'ax-10' 'ax-11' 'ax-12'; $)
   $}
 
 
@@ -613767,9 +615781,9 @@ $)
   ${
     $d x ph $.
     $( An equivalent expression for universal quantification over a
-       non-occurring variable proved over ~ ax-1 -- ~ ax-5 .  The forward
+       non-occurring variable proved from ~ ax-1 -- ~ ax-5 .  The forward
        implication can be strengthened when ~ ax-6 is posited (which implies
-       that models are non-empty), see ~ spvw .  The reverse implication can be
+       that models are nonempty), see ~ spvw .  The reverse implication can be
        seen as a strengthening of ~ ax-5 (since the antecedent of the
        implication is weakened).  See ~ bj-exextruan for a dual statement.
 
@@ -613778,23 +615792,22 @@ $)
        in nonempty universes.  (Contributed by BJ, 14-Mar-2026.)
        (Proof modification is discouraged.) $)
     bj-alextruim $p |- ( A. x ph <-> ( E. x T. -> ph ) ) $=
-      ( wal wtru wi bj-spvw biimprcd ax-5 imim2i 19.38 pm2.27 mptru sylg impbii
-      wex syl ) ABCZDBOZAEZRAQDABFGSRQEZQAQRABHITDAEZABDABJUAAEDAKLMPN $.
+      ( wal wtru wi wex trut albii 19.23v bitri ) ABCDAEZBCDBFAEAKBAGHDABIJ $.
+    $( $j usage 'bj-alextruim' avoids 'ax-6' 'ax-7' 'ax-10' 'ax-11' 'ax-12'; $)
 
     $( An equivalent expression for existential quantification over a
-       non-occurring variable proved over ~ ax-1 -- ~ ax-5 .  The forward
+       non-occurring variable proved from ~ ax-1 -- ~ ax-5 .  The forward
        implication can be seen as a strengthening of ~ ax-5 (a conjunct is
        added to the consequent of the implication).  The reverse implication
        can be strengthened when ~ ax-6 is posited (which implies that models
-       are non-empty), see ~ 19.8v .  See ~ bj-alextruim for a dual statement.
+       are nonempty), see ~ 19.8v .  See ~ bj-alextruim for a dual statement.
 
        An approximate meaning is: the existential quantification of a
        proposition over a non-occurring variable holds if and only if the
        proposition holds and the universe is nonempty.  (Contributed by BJ,
        14-Mar-2026.)  (Proof modification is discouraged.) $)
     bj-exextruan $p |- ( E. x ph <-> ( E. x T. /\ ph ) ) $=
-      ( wex wtru wa trud eximi ax5e jca bj-spvew biimpa impbii ) ABCZDBCZAEMNAA
-      DBAFGABHINAMDABJKL $.
+      ( wex wtru wa truan exbii 19.41v bitr3i ) ABCDAEZBCDBCAEJABAFGDABHI $.
   $}
 
   ${
@@ -613804,14 +615817,14 @@ $)
        See ~ bj-cbvaw for a strengthening.  (Contributed by BJ, 8-Mar-2026.)
        (Proof modification is discouraged.) $)
     bj-cbvalvv $p |- ( E. x ph -> ( A. x ps -> A. y ps ) ) $=
-      ( wex wal bj-spvw biimprd ax-5 syl6 ) ACEZBCFZBBDFKBLABCGHBDIJ $.
+      ( wex wal bj-spvw ax-5 biimtrrdi ) ACEBCFBBDFABCGBDHI $.
 
     $( Existentially quantifying over a non-occurring variable is independent
        of that variable, over ~ ax-1 -- ~ ax-5 and the existence axiom
        ~ extru .  See ~ bj-cbvew for a strengthening.  (Contributed by BJ,
        8-Mar-2026.)  (Proof modification is discouraged.) $)
     bj-cbvexvv $p |- ( E. x ph -> ( E. y ps -> E. x ps ) ) $=
-      ( wex ax5e bj-spvew biimpd syl5 ) BDEBACEZBCEZBDFJBKABCGHI $.
+      ( wex ax5e bj-spvew imbitrid ) BDEBACEBCEBDFABCGH $.
   $}
 
   ${
@@ -613836,29 +615849,29 @@ $)
        ` T. ` is substituted for ` ph ` , then the statement reads:
        "existentially quantifying over a non-occurring variable is independent
        from the variable as soon as that result is true for the True truth
-       constant.  The label "cbvew" means "'change bound variable' theorem,
+       constant".  The label "cbvew" means "'change bound variable' theorem,
        'exists' quantifier, weak version".  (Contributed by BJ, 14-Mar-2026.)
        This proof is intuitionistic.  (Proof modification is discouraged.) $)
     bj-cbvew $p |- ( ( E. x T. -> E. y ph ) -> ( E. x ps -> E. y ps ) ) $=
-      ( wex wtru wi trud eximi pm3.35 sylan bj-cbvexvv impcom syldan expcom ) B
-      CEZFCEZADEZGZBDEZPSRTPQSRBFCBHIQRJKRPTABDCLMNO $.
+      ( wex wtru wi trud eximi imim1i bj-cbvexvv syli ) BCEZFCEZADEZGOBDEMNOBFC
+      BHIJABDCKL $.
 
     $( Universally quantifying over a non-occurring variable is independent
        from the variable, under a weaker condition than in ~ bj-cbvalvv .
        (Contributed by BJ, 14-Mar-2026.)
        (Proof modification is discouraged.) $)
     bj-cbveaw $p |- ( ( E. x T. -> E. y ph ) -> ( A. y ps -> A. x ps ) ) $=
-      ( wtru wex wal wi wn wfal empty falim alimi a1d sylbi bj-cbvalvv ja ) ECF
-      ZADFBDGZBCGZHZRIJCGZUACKUBTSJBCBLMNOABDCPQ $.
+      ( wtru wex wal wi wn pm2.21 bj-alextruim sylibr a1d bj-cbvalvv ja ) ECFZA
+      DFBDGZBCGZHPIZRQSPBHRPBJBCKLMABDCNO $.
 
-    $( Exixtentially quantifying over a non-occurring variable is independent
+    $( Existentially quantifying over a non-occurring variable is independent
        from the variable, under a weaker condition than in ~ bj-cbvexvv .
        (Contributed by BJ, 14-Mar-2026.)
        (Proof modification is discouraged.) $)
     bj-cbvaew $p |- ( ( A. x ph -> A. y F. ) -> ( E. y ps -> E. x ps ) ) $=
-      ( wal wfal wi wtru wex wn notnotb albii df-fal imbi12i bj-exexalal bitr4i
-      bj-cbvew sylbi ) ACEZFDEZGZHDIAJZCIGZBDIBCIGUAUBJZCEZHJZDEZGUCSUETUGAUDCA
-      KLFUFDMLNHUBDCOPUBBDCQR $.
+      ( wal wfal wex wi exnal bj-cbvexvv sylbir falim alimi alnex sylib pm2.21d
+      wn ja ) ACEZFDEZBDGZBCGZHZSQAQZCGUCACIUDBCDJKTUAUBTBQZDEUAQFUEDUELMBDNOPR
+      $.
   $}
 
   ${
@@ -613885,9 +615898,9 @@ $)
        BJ, 12-Mar-2023.)  Proved from ~ ax-1 -- ~ ax-5 .
        (Proof modification is discouraged.) $)
     bj-cbval $p |- ( ph -> ( A. x ps <-> A. y ch ) ) $=
-      ( wal weq wex wi ax5e a1i wa biimpd bj-cbvalimdv biimprd sylan2 impbid )
-      ABDLCELADEMZBCDEIJCDNCOACDPQUDDNELAFQAUDRZBCKSTAEDMZCBEDJIBENBOABEPQUFEND
-      LAGQUFAUDCBOHUEBCKUAUBTUC $.
+      ( wal weq ax5ed wex a1i wa biimpd bj-cbvalimdv wi biimprd sylan2 impbid )
+      ABDLCELADEMZBCDEIJACDNUDDOELAFPAUDQZBCKRSAEDMZCBEDJIABENUFEODLAGPUFAUDCBT
+      HUEBCKUAUBSUC $.
 
     $( Changing a bound variable (existential quantification case) in a weak
        axiomatization that assumes that all variables denote (which is valid in
@@ -613895,9 +615908,8 @@ $)
        BJ, 12-Mar-2023.)  Proved from ~ ax-1 -- ~ ax-5 .
        (Proof modification is discouraged.) $)
     bj-cbvex $p |- ( ph -> ( E. x ps <-> E. y ch ) ) $=
-      ( wex weq ax5d wal a1i wa wb sylan2 bj-cbveximdv biimpd biimprd impbid )
-      ABDLCELAEDMZBCDEIJABENUDELDOAGPAUDQBCUDADEMZBCRHKSUATAUECBEDJIACDNUEDLEOA
-      FPAUEQBCKUBTUC $.
+      ( wn wal wex weq wa notbid bj-cbval df-ex 3bitr4g ) ABLZDMZLCLZEMZLBDNCEN
+      AUBUDAUAUCDEFGHIJADEOPBCKQRQBDSCEST $.
   $}
 
   $( Symbol for BJ's version of the uniqueness quantifier. $)
@@ -613936,18 +615948,22 @@ $)
        statement could therefore replace ~ df-clab .
 
        This definition is equivalent to ~ df-sb when a setvar is substituted
-       for the class, since, as soon as, ~ ax6ev is posited, all variables
+       for the class, since, as soon as ~ ax6ev is posited, all variables
        "exist".  (Contributed by BJ, 19-Feb-2026.) $)
     bj-df-sb $p
             |- ( [. A / x ]. ph <-> E. y ( y = A /\ A. x ( x = y -> ph ) ) ) $=
-  ( wsbc cv wceq wa wex weq wi wal sbc7 wsb sbsbc sb6 bitr3i anbi2i exbii bitri
-  ) ABDECFZDGZABUAEZHZCIUBBCJAKBLZHZCIABCDMUDUFCUCUEUBUCABCNUEABCOABCPQRST $.
+  ( wsbc cab wcel cv wceq wa wex weq wi wal df-sbc dfclel wsb df-clab sb6 bitri
+  anbi2i exbii 3bitri ) ABDEDABFZGCHZDIZUEUDGZJZCKUFBCLAMBNZJZCKABDOCDUDPUHUJCU
+  GUIUFUGABCQUIACBRABCSTUAUBUC $.
+    $( $j usage 'bj-df-sb' avoids 'ax-9' 'ax-10' 'ax-11' 'ax-12' 'ax-ext'
+       'df-cleq'; $)
   $}
 
   ${
     $d y x $.  $d y A $.  $d y ph $.
     $( Proof of ~ sbcex when taking ~ bj-df-sb as definition.  (Contributed by
-       BJ, 19-Feb-2026.)  (Proof modification is discouraged.)
+       BJ, 19-Feb-2026.)  Do not depend on ~ sbcex ; do not use ~ df-sbc
+       directly.  (Proof modification is discouraged.)
        (New usage is discouraged.) $)
     bj-sbcex $p |- ( [. A / x ]. ph -> A e. _V ) $=
       ( vy cv wceq weq wi wal wex wsbc cvv wcel exsimpl bj-df-sb isset 3imtr4i
@@ -613957,26 +615973,36 @@ $)
   ${
     $d y x $.  $d y A $.  $d y ph $.
     $( Proof of ~ df-sbc when taking ~ bj-df-sb as definition.  (Contributed by
-       BJ, 19-Feb-2026.)  (Proof modification is discouraged.)
-       (New usage is discouraged.) $)
+       BJ, 19-Feb-2026.)  Do not use ~ df-sbc directly.
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
     bj-dfsbc $p |- ( A e. { x | ph } <-> [. A / x ]. ph ) $=
       ( vy cv wceq cab wcel wa wex weq wi wal wsbc wsb df-clab sb6 bitri anbi2i
       exbii dfclel bj-df-sb 3bitr4i ) DEZCFZUDABGZHZIZDJUEBDKALBMZIZDJCUFHABCNU
       HUJDUGUIUEUGABDOUIADBPABDQRSTDCUFUAABDCUBUC $.
+    $( $j usage 'bj-dfsbc' avoids 'ax-9' 'ax-10' 'ax-11' 'ax-12' 'ax-ext'
+       'df-cleq'; $)
   $}
 
   ${
     $d y x u $.  $d z x u $.  $d u t $.
     $( Substitution in an equality, disjoint variables case.  Uses only ~ ax-1
-       through ~ ax-6 .  It might be shorter to prove the result about
-       composition of two substitutions and prove ~ bj-ssbeq first with a DV
-       condition on ` x , t ` , and then in the general case.  (Contributed by
-       BJ, 22-Dec-2020.)  (Proof modification is discouraged.) $)
+       through ~ ax-7 .  (Contributed by BJ, 22-Dec-2020.)  Use ~ df-sb only
+       through ~ dfsb .  (Proof modification is discouraged.) $)
     bj-ssbeq $p |- ( [ t / x ] y = z <-> y = z ) $=
-      ( vu weq wsb wi wal dfsb wex 19.23v ax6ev pm2.27 ax-mp ax-1 impbii imbi2i
-      bitri albii ) BCFZADGEDFZAEFZUAHAIZHZEIZUAUAAEDJUFUBUAHZEIZUAUEUGEUDUAUBU
-      DUCAKZUAHZUAUCUAALUJUAUIUJUAHAEMUIUANOUAUIPQSRTUHUBEKZUAHZUAUBUAELULUAUKU
-      LUAHEDMUKUANOUAUKPQSSS $.
+      ( vu weq wsb wi wal dfsb equsv imbi2i albii bitri ) BCFZADGEDFZAEFOHAIZHZ
+      EIZOOAEDJSPOHZEIORTEQOPOAEKLMOEDKNN $.
+  $}
+
+  ${
+    $d y x u v $.  $d z x u v $.  $d u v t $.
+    $( Alternate proof of ~ bj-ssbeq that uses ~ df-sb directly and avoids
+       ~ ax-7 .  (Contributed by BJ, 22-Dec-2020.)
+       (Proof modification is discouraged.)  (New usage is discouraged.) $)
+    bj-ssbeqALT $p |- ( [ t / x ] y = z <-> y = z ) $=
+      ( vu vv weq wsb wi wal equsv imbi2i albii bitri bitr4i df-sb ) BCGZADHEDG
+      ZAEGQIAJZIZEJZQQAEFDUAQFDGZAFGQIAJZIZFJZUARQIZEJQTUFESQRQAEKLMQEDKNZUEUBQ
+      IZFJQUDUHFUCQUBQAFKLMQFDKNOPUGN $.
+    $( $j usage 'bj-ssbeqALT' avoids 'ax-7'; $)
   $}
 
   ${
@@ -613994,9 +616020,9 @@ $)
   ${
     $d x y z t $.  $d y z ph $.
     $( An instance of ~ ax-11 proved without it.  The converse may not be
-       provable without ~ ax-11 (since using ~ alcomimw would require a DV on
-       ` ph , x ` , which defeats the purpose).  (Contributed by BJ,
-       22-Dec-2020.)  (Proof modification is discouraged.) $)
+       provable without ~ ax-11 (since using ~ alcomimw would require a DV
+       condition on ` ph , x ` , which defeats the purpose).  (Contributed by
+       BJ, 22-Dec-2020.)  (Proof modification is discouraged.) $)
     bj-ssblem2 $p |- ( A. x A. y ( y = t -> ( x = y -> ph ) ) ->
                                    A. y A. x ( y = t -> ( x = y -> ph ) ) ) $=
       ( vz weq wi equequ1 equequ2 imbi1d imbi12d alcomimw ) CDFZBCFZAGZGEDFZBEF
@@ -614016,29 +616042,32 @@ $)
   ${
     $d y x t $.  $d y ph $.
     $( Remove a DV condition from ~ bj-ax12v (using core axioms only).
-       (Contributed by BJ, 26-Dec-2020.)
+       (Contributed by BJ, 26-Dec-2020.)  Use ~ ax-12 only through ~ bj-ax12v .
        (Proof modification is discouraged.) $)
     bj-ax12 $p |- A. x ( x = t -> ( ph -> A. x ( x = t -> ph ) ) ) $=
-      ( vy weq wi wal bj-ax12v equequ2 imbi1d albidv imbi2d imbi12d mpbii ax6ev
-      exlimiiv ) DCEZBCEZARAFZBGZFZFZBGZDQBDEZAUDAFZBGZFZFZBGUCABDHQUHUBBQUDRUG
-      UADCBIZQUFTAQUESBQUDRAUIJKLMKNDCOP $.
+      ( vy weq wi wal equequ2 imbi1d albidv imbi2d imbi12d bj-ax12v chvarvv ) B
+      DEZAOAFZBGZFZFZBGBCEZATAFZBGZFZFZBGDCDCEZSUDBUEOTRUCDCBHZUEQUBAUEPUABUEOT
+      AUFIJKLJABDMN $.
   $}
 
   ${
     $d x t $.
-    $( Axiom ~ bj-ax12 expressed using substitution.  (Contributed by BJ,
-       26-Dec-2020.)  (Proof modification is discouraged.) $)
+    $( Axiom ~ bj-ax12 expressed using substitution.  Also provable as ~ mpgbir
+       ( ~ sb6 , ~ sbequ1 ) but the latter depends on ~ ax-12 .  (Contributed
+       by BJ, 26-Dec-2020.)  Use ~ ax-12 only through ~ bj-ax12v .
+       (Proof modification is discouraged.) $)
     bj-ax12ssb $p |- [ t / x ] ( ph -> [ t / x ] ph ) $=
-      ( wsb wi weq wal bj-ax12 sb6 imbi2i albii mpbir ) AABCDZEZBCDBCFZNEZBGZQO
-      AOAEBGZEZEZBGABCHPTBNSOMRAABCIJJKLNBCIL $.
+      ( wsb wi weq wal bj-ax12 sb6 mpbir imbi2i sbbii ) AABCDZEZBCDABCFZAEBGZEZ
+      BCDZROQEBGABCHQBCIJNQBCMPAABCIKLJ $.
   $}
 
-  $( Special case of ~ 19.41 proved from core axioms, ~ ax-10 (modal5), and
-     ~ hba1 (modal4).  (Contributed by BJ, 29-Dec-2020.)
+  $( Special case of ~ 19.41 proved from core axioms, ~ ax-10 (modal5) in the
+     form of ~ hbe1a , and ~ hba1 (modal4).  (Contributed by BJ, 29-Dec-2020.)
+     Depend only on core axioms, except direct uses of ~ hbe1a and ~ hba1 .
      (Proof modification is discouraged.) $)
   bj-19.41al $p |- ( E. x ( ph /\ A. x ps ) <-> ( E. x ph /\ A. x ps ) ) $=
-    ( wal wa wex 19.40 hbe1a anim2i syl hba1 19.29r impbii ) ABCDZECFZACFZNEZOP
-    NCFZEQANCGRNPBCHIJQPNCDZEONSPBCKIANCLJM $.
+    ( wal wa wex 19.40 hbe1a anim2i syl hba1 19.29r sylan2 impbii ) ABCDZECFZAC
+    FZOEZPQOCFZERAOCGSOQBCHIJOQOCDPBCKAOCLMN $.
 
   ${
     $d x y $.
@@ -614063,7 +616092,9 @@ $)
 
   ${
     $d y x $.  $d y ph $.
-    $( A special case of ~ sbequ2 .  (Contributed by BJ, 22-Dec-2020.) $)
+    $( A special case of ~ sbequ2 .  The forward implication of ~ sbid .
+       (Contributed by BJ, 22-Dec-2020.)
+       (Proof modification is discouraged.) $)
     bj-ssbid2 $p |- ( [ x / x ] ph -> ph ) $=
       ( weq wsb wi equid sbequ2 ax-mp ) BBCABBDAEBFABBGH $.
 
@@ -614071,15 +616102,15 @@ $)
        BJ, 22-Dec-2020.)  (Proof modification is discouraged.)
        (New usage is discouraged.) $)
     bj-ssbid2ALT $p |- ( [ x / x ] ph -> ph ) $=
-      ( vy wsb weq wi wal dfsb sp imim2i alimi wex pm2.21 equcomi imim1i 19.23v
-      ja ax6ev biimpi mpisyl syl sylbi ) ABBDCBEZBCEZAFZBGZFZCGZAABCBHUHUCUEFZC
-      GZAUGUICUFUEUCUEBIJKUJUCAFZCGZUCCLZAUIUKCUCUEUKUCAMUCUDACBNOQKCBRULUMAFUC
-      ACPSTUAUB $.
+      ( vy wsb weq wi wal dfsb equcomi sp syl5com a2i alimi equsv sylib sylbi )
+      ABBDCBEZBCEZAFZBGZFZCGZAABCBHUBQAFZCGAUAUCCQTAQRTACBISBJKLMACBNOP $.
   $}
 
   ${
     $d y x $.  $d y ph $.
-    $( A special case of ~ sbequ1 .  (Contributed by BJ, 22-Dec-2020.) $)
+    $( A special case of ~ sbequ1 .  The reverse implication of ~ sbid .
+       (Contributed by BJ, 22-Dec-2020.)
+       (Proof modification is discouraged.) $)
     bj-ssbid1 $p |- ( ph -> [ x / x ] ph ) $=
       ( weq wsb wi equid sbequ1 ax-mp ) BBCAABBDEBFABBGH $.
 
@@ -614093,7 +616124,7 @@ $)
 
   ${
     $d x z $.
-    $( Lemma for ~ bj-ax6e .  (Contributed by BJ, 22-Dec-2020.)
+    $( Lemma for ~ bj-ax6eALT .  (Contributed by BJ, 22-Dec-2020.)
        (Proof modification is discouraged.) $)
     bj-ax6elem1 $p |- ( -. A. x x = y -> ( y = z -> A. x y = z ) ) $=
       ( weq wal wn wi axc9 axc16 pm2.61d2 ) ABDAEFACDAEBCDZKAEGBCAHKACIJ $.
@@ -614101,7 +616132,7 @@ $)
 
   ${
     $d x z $.
-    $( Lemma for ~ bj-ax6e .  (Contributed by BJ, 22-Dec-2020.)
+    $( Lemma for ~ bj-ax6eALT .  (Contributed by BJ, 22-Dec-2020.)
        (Proof modification is discouraged.) $)
     bj-ax6elem2 $p |- ( A. x y = z -> E. x x = y ) $=
       ( weq wi ax6ev equeucl eximii 19.35i ) BCDZABDZAACDJKEAACFABCGHI $.
@@ -614109,11 +616140,12 @@ $)
 
   ${
     $d x z $.  $d y z $.
-    $( Proof of ~ ax6e (hence ~ ax6 ) from Tarski's system, ~ ax-c9 ,
-       ~ ax-c16 .  Remark: ~ ax-6 is used only via its principal (unbundled)
-       instance ~ ax6v .  (Contributed by BJ, 22-Dec-2020.)
-       (Proof modification is discouraged.)  (New usage is discouraged.) $)
-    bj-ax6e $p |- E. x x = y $=
+    $( Proof of ~ ax6e (hence ~ ax6 ) from Tarski's system, ~ ax-c9 , ~ ax-c16
+       (through ~ axc9 and ~ axc16 respectively).  Remark: ~ ax-6 is used only
+       via its principal (unbundled) instance ~ ax6v .  (Contributed by BJ,
+       22-Dec-2020.)  (Proof modification is discouraged.)
+       (New usage is discouraged.) $)
+    bj-ax6eALT $p |- E. x x = y $=
       ( vz weq wex wal wi 19.2 wn bj-ax6elem1 bj-ax6elem2 syl6 pm2.61i exlimiiv
       a1d ax6evr ) BCDZABDZAEZCRAFZQSGTSQRAHOTIQQAFSABCJABCKLMCBPN $.
   $}
@@ -614189,10 +616221,9 @@ $)
   ${
     $d x y $.  $d x ph $.
     $( A lemma for substitutions, proved from Tarski's FOL. The version without
-       DV ` ( x , y ) ` is true but requires ~ ax-13 .  The disjoint variable
-       condition DV ` ( x , ph ) ` is necessary for both directions: consider
-       substituting ` x = z ` for ` ph ` .  (Contributed by BJ,
-       25-May-2021.) $)
+       DV ` ( x , y ) ` is true but requires ~ ax-13 .  The DV condition on
+       ` x , ph ` is necessary for both directions: consider substituting
+       ` x = z ` for ` ph ` .  (Contributed by BJ, 25-May-2021.) $)
     bj-eqs $p |- ( ph <-> A. x ( x = y -> ph ) ) $=
       ( weq wi wal ax-1 alrimiv wex exim ax6ev pm2.27 ax-mp ax5e 3syl impbii )
       ABCDZAEZBFZARBAQGHSQBIZABIZEZUAAQABJTUBUAEBCKTUALMABNOP $.
@@ -614605,7 +616636,7 @@ $(
 $)
 
   $( Equivalent form of the axiom of substitution ~ bj-ax12 .  Although both
-     sides need a DV condition on ` x , t ` (or as in ~ bj-ax12v3 on
+     sides need a DV condition on ` x , t ` (or, as in ~ bj-ax12v3 , on
      ` t , ph ` ) to hold, their equivalence holds without DV conditions.  The
      forward implication is proved in modal (K4) while the reverse implication
      is proved in modal (T5).  The LHS has the advantage of not involving
@@ -700913,7 +702944,7 @@ $)
       $d h K $.  $d h T $.  $d h W $.
       dihglbb.o $e |- O = ( h e. T |-> ( _I |` B ) ) $.
       $( Isomorphism H of a lattice glb when the glb is under the
-         fiduial hyperplane ` W ` . $)
+         fiducial hyperplane ` W ` . $)
 $(
       dihglbb $p |- ( ( ( K e. HL /\ W e. H ) /\ ( S C_ B /\ S =/= (/) )
           /\ ( G ` S ) .<_ W )
@@ -834132,20 +836163,6 @@ $)
   $( Let variable ` jla ` be a wff. $)
   wjla $f wff jla $.
 
-  $( The third axiom of a system called "L" but proven to be a theorem since
-     set.mm uses a different third axiom.  This is named hirst after Holly P.
-     Hirst and Jeffry L. Hirst.  Axiom A3 of [Mendelson] p. 35.  (Contributed
-     by Jarvin Udandy, 7-Feb-2015.)  (Proof modification is discouraged.) $)
-  hirstL-ax3 $p |- ( ( -. ph -> -. ps ) -> ( ( -. ph -> ps ) -> ph ) ) $=
-    ( wn wi wo pm4.64 pm4.66 pm2.64 com12 sylbi biimtrid ) ACZBDABEZLBCZDZAABFO
-    ANEZMADABGMPAABHIJK $.
-
-  $( Recover ~ ax-3 from ~ hirstL-ax3 .  (Contributed by Jarvin Udandy,
-     3-Jul-2015.)  (Proof modification is discouraged.)
-     (New usage is discouraged.) $)
-  ax3h $p |- ( ( -. ph -> -. ps ) -> ( ps -> ph ) ) $=
-    ( wn wi hirstL-ax3 jarr syl ) ACZBCDHBDADBADABEHBAFG $.
-
   $( A closed form showing (a implies b and b implies a) same-as (a same-as b).
      (Contributed by Jarvin Udandy, 3-Sep-2016.) $)
   aibandbiaiffaiffb $p |- ( ( ( ph -> ps ) /\ ( ps -> ph ) ) <->
@@ -859102,6 +861119,129 @@ $)
     ( cc wcel cz csn cun caz cfv azssid wo snidg olcd elun sylibr sseldd ) ABCZ
     DAEZFZAGHAAIPADCZAQCZJARCPTSABKLADQMNO $.
 
+  $( The adjunction of the complex number to the ring of integers is a subring
+     of the complex numbers.  (Contributed by AV, 18-Nov-2026.) $)
+  azsubrg $p |- ( S e. CC -> ( Z[] ` S ) e. ( SubRing ` CCfld ) ) $=
+    ( cc wcel cz csn cun ccnfld caz cfv crgspn crg cnring a1i cbs wceq cnfldbas
+    wss zsscn snssi unssd eqidd azval rgspncl ) ABCZDAEZFBGAHIGJIZGKCUDLMBGNIOU
+    DPMUDDUEBDBQUDRMABSTUDUFUAAUBUC $.
+
+  ${
+    $d X a b c i p x y $.
+    $( A linear adjunction of a complex number to the ring of integers is a
+       subset of the adjunction of the complex number to the ring of integers.
+       (Contributed by AV, 31-Oct-2026.) $)
+    lazssaz $p |- ( X e. CC -> { x e. CC | E. a e. ZZ E. b e. ZZ
+                                 x = ( a + ( b x. X ) ) } C_ ( Z[] ` X ) ) $=
+      ( vy vp vc vi cc wcel cv co wceq cz wrex cfv wa cn0 cvv a1i cmul crab caz
+      caddc weq eqeq1 rexbidv elrab csn cun ccnfld crgspn cply cc0 cfz cif cmpt
+      c1 cexp csu wss cmap zsscn zex nn0ex ifcl adantl adantr eqid fmptd linply
+      elmapdd sylancr wb fveq1 eqeq2d simpll linply2cfv mp3an2i eqcomd rspcedvd
+      simpr csubrg zsubrg eqidd rngunsnply mpbird elaz eleq1 syl5ibrcom expimpd
+      rexlimdvva biimtrid ssrdv ) BIJZEAKZCKZDKZBUALUDLZMZDNOZCNOZAIUBZBUCPZEKZ
+      XCJXEIJZXEWSMZDNOZCNOZQWOXEXDJZXBXIAXEIAEUEZXAXHCNXKWTXGDNWPXEWSUFUGUGUHW
+      OXFXIXJWOXFQZXGXJCDNNXLWQNJWRNJQZQZXJXGWSXDJZXNXOWSNBUIUJUKULPPZJZXNXQWSB
+      FKZPZMZFNUMPZOXNXTWSBGIUNURUOLHKZARWPUNMZWQWRUPZUQZPGKYBUSLUALHUTUQZPZMZF
+      YFYAXNNIVAZYENRVBLJYFYAJVCXNNRYESSNSJXNVDTRSJXNVETXNARYDNYEXNYDNJZWPRJXMY
+      JXLYCWQWRNVFVGVHYEVIZVJVLGYEYFNHYFVIZVKVMXRYFMZXTYHVNXNYMXSYGWSBXRYFVOVPV
+      GXNYGWSYIXNXMWOYGWSMVCXLXMWBWOXFXMVQZAGWQWRYEYFNHBYLYKVRVSVTWAXNNXPWSBFNU
+      KWCPJXNWDTYNXNXPWEWFWGXLXOXQVNZXMWOYOXFWSBWHVHVHWGXEWSXDWIWJWLWKWMWN $.
+  $}
+
+  ${
+    $d X a b i j x y $.  $d ph a b i j y $.
+    lazssazeq.s $e |- ( ph -> X e. CC ) $.
+    lazssazeq.l $e |- ( ph -> E. i e. ZZ E. j e. ZZ
+                              ( X ^ 2 ) = ( ( i x. X ) + j ) ) $.
+    $( An adjunction of a complex number with characteristic polynomial of
+       degree 2 to the ring of integers is a linear adjunction of the complex
+       number to the ring of integers.  (Contributed by AV, 16-Nov-2026.) $)
+    lazssazeq $p |- ( ph -> { x e. CC | E. a e. ZZ E. b e. ZZ
+                              x = ( a + ( b x. X ) ) } = ( Z[] ` X ) ) $=
+      ( cv co wceq cz wrex cc cfv wcel wa ccnfld eqid vy cmul caddc caz lazssaz
+      crab wss syl wi azcn imp c2 cexp adantr cress cpl1 ces1 cbs cmgp cnfldbas
+      cmg crgspn ccrg cncrng a1i cdr cnzr cndrng drngnzr csubrg zsubrg ad2antrr
+      mp1i csn cun elaz cnfldadd cnfldmul simplrl simplrr 2nn0 cnfldexp sylancl
+      biimpd cn0 eqcomd eqeq1d biimpa rngunsnply1chr2 rexlimdvva mpd rexcom zcn
+      sylibr adantl mulcld addcomd eqeq2d 2rexbidva mpbird eqeq1 2rexbidv elrab
+      ex weq sylanbrc ssrdv eqssd ) ABJZFJZGJZEUBKZUCKZLZGMNFMNZBOUFZEUDPZAEOQZ
+      XPXQUGHBEFGUEUHAUAXQXPAUAJZXQQZXSXPQZAXTRZXSOQZXSXMLZGMNFMNZYAAXTYCAXRXTY
+      CUIHXSEUJUHUKYBYEXSXLXJUCKZLZGMNFMNZYBYGFMNGMNZYHYBEULUMKZCJZEUBKDJZUCKZL
+      ZDMNCMNZYIAYOXTIUNYBYNYICDMMYBYKMQZYLMQZRZRZYNYIYSYNRZYKYLSMUOKUPPZUCSMUQ
+      KZSMUBUUAURPZSUSPVAPZSVBPZOEXSGFUTUUATUUCTUUBTSVCQYTVDVESVFQSVGQYTVHSVIVM
+      MSVJPQYTVKVEYBXRYRYNAXRXTHUNVLYBXSMEVNVOUUEPQZYRYNAXTUUFAXRXTUUFUIHXRXTUU
+      FXSEVPWDUHUKVLUUETVQVRUUDTYBYPYQYNVSYBYPYQYNVTYSYNULEUUDKZYMLYSYJUUGYMAYJ
+      UUGLXTYRAUUGYJAXRULWEQUUGYJLHWAEULWBWCWFVLWGWHWIXDWJWKYGFGMMWLWNYBYDYGFGM
+      MYBXJMQZXKMQZRZRZXMYFXSUUKXJXLUUJXJOQZYBUUHUULUUIXJWMUNWOUUKXKEUUJXKOQZYB
+      UUIUUMUUHXKWMWOWOAXRXTUUJHVLWPWQWRWSWTXOYEBXSOBUAXEXNYDFGMMXIXSXMXAXBXCXF
+      XDXGXH $.
+  $}
+
+  ${
+    $d a b s x $.  $d ph y $.
+    $( The Gaussian integers are the linear adjunction of ` _i ` to the ring of
+       integers.  (Contributed by AV, 25-Oct-2026.)  (Revised by AV,
+       18-Nov-2026.) $)
+    gzilaz $p |- Z[i] = { x e. CC | E. a e. ZZ E. b e. ZZ
+                                    x = ( a + ( b x. _i ) ) } $=
+      ( vs cv ci cmul co caddc wceq cz wrex cc wcel cre cfv cim oveq2d ad2antll
+      wa cgz w3a 3anass oveq1 eqeq2d simprl simprr simpl replimd ax-icn a1i zcn
+      crab mulcomd eqtrd 2rspcedvdw ex fveq2d cr zre ad2antrl crred eqeltrd jca
+      crimd fveq2 eleq1d anbi12d syl5ibrcom rexlimdvva impbid pm5.32i bitri weq
+      elgz eqeq1 2rexbidv elrab 3bitr4i eqriv ) DUAAEZBEZCEZFGHZIHZJZCKLBKLZAMU
+      MZDEZMNZWIOPZKNZWIQPZKNZUBZWJWIWEJZCKLBKLZTZWIUANWIWHNWOWJWLWNTZTZWRWJWLW
+      NUCWJWSWQWJWSWQWJWSWQWTWPWIWKWDIHZJWIWKWMFGHZIHZJBCWKWMKKWBWKJWEXAWIWBWKW
+      DIUDUEWCWMJZXAXCWIXDWDXBWKIWCWMFGUDRUEWJWLWNUFWJWLWNUGWTWIWKFWMGHZIHXCWTW
+      IWJWSUHUIWTXEXBWKIWTFWMFMNZWTUJUKWNWMMNWJWLWMULSUNRUOUPUQWJWPWSBCKKWJWBKN
+      ZWCKNZTTZWSWPWEOPZKNZWEQPZKNZTXIXKXMXIXJWBKXIXJWBFWCGHZIHZOPWBXIWEXOOXIWD
+      XNWBIXIWCFXHWCMNWJXGWCULSXFXIUJUKUNRZURXIWBWCXGWBUSNWJXHWBUTVAZXHWCUSNWJX
+      GWCUTSZVBUOWJXGXHUFVCXIXLWCKXIXLXOQPWCXIWEXOQXPURXIWBWCXQXRVEUOWJXGXHUGVC
+      VDWPWLXKWNXMWPWKXJKWIWEOVFVGWPWMXLKWIWEQVFVGVHVIVJVKVLVMWIVOWGWQAWIMADVNW
+      FWPBCKKWAWIWEVPVQVRVSVT $.
+
+    $d a b i j x $.
+    $( The Gaussian integers are the adjunction of ` _i ` to the ring of
+       integers.  (Contributed by AV, 18-Nov-2026.) $)
+    gziaz $p |- Z[i] = ( Z[] ` _i ) $=
+      ( vx va vb vi vj cgz cv ci cmul co caddc wceq cz wrex cc crab wcel oveq1d
+      cc0 eqeq2d caz cfv gzilaz ax-icn id c2 cexp c1 cneg oveq1 oveq2 0zd neg1z
+      a1i mul02 neg1cn addlidi eqtrdi eqtr4id 2rspcedvdw lazssazeq ax-mp eqtri
+      i2 ) FAGBGCGHIJKJLCMNBMNAOPZHUAUBZABCUCHOQZVEVFLUDVGADEHBCVGUEVGHUFUGJZDG
+      ZHIJZEGZKJZLVHSHIJZVKKJZLVHVMUHUIZKJZLDESVOMMVISLZVLVNVHVQVJVMVKKVISHIUJR
+      TVKVOLVNVPVHVKVOVMKUKTVGULVOMQVGUMUNVGVHVOVPVDVGVPSVOKJVOVGVMSVOKHUORVOUP
+      UQURUSUTVAVBVC $.
+  $}
+
+  $( The gaussian integers form a subring of the complex numbers.  (Contributed
+     by Mario Carneiro, 4-Dec-2014.)  Alternate (shorter) proof.  (Revised by
+     AV, 18-Nov-2026.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  gzsubrgALT $p |- Z[i] e. ( SubRing ` CCfld ) $=
+    ( cgz ci caz cfv ccnfld csubrg gziaz cc wcel ax-icn azsubrg ax-mp eqeltri )
+    ABCDZEFDZGBHINOIJBKLM $.
+
+  $( The gaussian integers are closed under multiplication.  (Contributed by
+     Mario Carneiro, 14-Jul-2014.)  Alternate (shorter) proof.  (Revised by AV,
+     18-Nov-2026.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  gzmulclALT $p |- ( ( A e. Z[i] /\ B e. Z[i] ) -> ( A x. B ) e. Z[i] ) $=
+    ( cgz ccnfld csubrg cfv wcel cmul co gzsubrgALT cnfldmul subrgmcl mp3an1 )
+    CDEFGACGBCGABHICGJCDHABKLM $.
+
+
+$(
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+  Linear adjunction of a complex number to the ring of integers
+-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
+
+  This section is experimental resp. obsolete.  It was intended to be a
+  generalization of the Gaussian integers ` Z[i] ` defined in section
+  "Lagrange's four-square theorem" (see ~ df-gz ) to be used also for
+  Eisenstein integers ` ( Z[] `` ( bRoU `` 3 ) ) `.  But such a definition is
+  not necessary anymore.
+
+$)
+
   $c Z[]l $.
 
   $( Extend class notation with the linear adjunctions of a complex number to
@@ -859112,7 +861252,7 @@ $)
     $d a b s x $.
     $( Define the mapping yielding the adjunctions of a complex number to the
        ring of integers.  Analogous to ~ df-gz .  (Contributed by AV,
-       24-Oct-2026.) $)
+       24-Oct-2026.)  (New usage is discouraged.) $)
     df-laz $a |- Z[]l = ( s e. CC |-> { x e. CC | E. a e. ZZ E. b e. ZZ
                                       x = ( a + ( b x. s ) ) } ) $.
   $}
@@ -859120,7 +861260,7 @@ $)
   ${
     $d S a b s x $.
     $( An adjunction of a complex number to the ring of integers.  (Contributed
-       by AV, 24-Oct-2026.) $)
+       by AV, 24-Oct-2026.)  (New usage is discouraged.) $)
     lazval $p |- ( S e. CC -> ( Z[]l ` S ) = { x e. CC | E. a e. ZZ E. b e. ZZ
                                              x = ( a + ( b x. S ) ) } ) $=
       ( vs cv cmul co caddc wceq cz wrex crab claz oveq2 oveq2d eqeq2d 2rexbidv
@@ -859133,7 +861273,8 @@ $)
     $d A a b x $.  $d S a b x $.
     $( Elementhood in an adjunction of a complex number to the ring of
        integers.  Such an element is also called "extended integer" in the
-       following.  (Contributed by AV, 24-Oct-2026.) $)
+       following.  (Contributed by AV, 24-Oct-2026.)
+       (New usage is discouraged.) $)
     ellaz $p |- ( S e. CC -> ( A e. ( Z[]l ` S ) <-> ( A e. CC
                        /\ E. a e. ZZ E. b e. ZZ A = ( a + ( b x. S ) ) ) ) ) $=
       ( vx cc wcel claz cfv cv cmul co caddc wceq cz wrex crab wa lazval eleq2d
@@ -859144,19 +861285,20 @@ $)
   ${
     $d A a b $.  $d S a b $.
     $( Representation of an "extended integer".  (Contributed by AV,
-       25-Oct-2026.) $)
+       25-Oct-2026.)  (New usage is discouraged.) $)
     ellazim $p |- ( ( S e. CC /\ A e. ( Z[]l ` S ) )
                    -> E. a e. ZZ E. b e. ZZ A = ( a + ( b x. S ) ) ) $=
       ( cc wcel claz cfv cv cmul co caddc wceq cz wrex ellaz simplbda ) BEFABGH
       FAEFACIDIBJKLKMDNOCNOABCDPQ $.
 
     $( An extended integer is a complex number.  (Contributed by AV,
-       24-Oct-2026.) $)
+       24-Oct-2026.)  (New usage is discouraged.) $)
     lazcn $p |- ( S e. CC -> ( A e. ( Z[]l ` S ) -> A e. CC ) ) $=
       ( va vb cc wcel claz cfv cv cmul co caddc wceq cz wa ellaz simpl biimtrdi
       wrex ) BEFABGHFAEFZACIDIBJKLKMDNSCNSZOTABCDPTUAQR $.
 
-    $( An integer is an extended integer.  (Contributed by AV, 24-Oct-2026.) $)
+    $( An integer is an extended integer.  (Contributed by AV, 24-Oct-2026.)
+       (New usage is discouraged.) $)
     zellaz $p |- ( ( S e. CC /\ A e. ZZ ) -> A e. ( Z[]l ` S ) ) $=
       ( va vb cc wcel cz wa claz cv cmul co caddc wceq wrex oveq1 eqeq2d oveq2d
       cfv cc0 zcn adantl simpr 0zd simpl mul02d addridd eqtr2d 2rspcedvdw ellaz
@@ -859170,8 +861312,9 @@ $)
     $d S a b c i p x $.
     $( A linear adjunction of a complex number to the ring of integers is a
        subset of the adjunction of the complex number to the ring of integers.
-       (Contributed by AV, 31-Oct-2026.) $)
-    lazssaz $p |- ( S e. CC -> ( Z[]l ` S ) C_ ( Z[] ` S ) ) $=
+       (Contributed by AV, 31-Oct-2026.)  (New usage is discouraged.)
+       (Proof modification is discouraged.) $)
+    lazssazALT $p |- ( S e. CC -> ( Z[]l ` S ) C_ ( Z[] ` S ) ) $=
       ( vx va vb vp vc vi cc wcel cfv cv cmul co wceq cz wrex wa cn0 cvv a1i ex
       claz caz caddc ellazim csn cun ccnfld crgspn cply cc0 c1 cfz cif cmpt csu
       cexp wss cmap zsscn nn0ex ifcl adantl adantr fmptd elmapdd linply sylancr
@@ -859189,7 +861332,8 @@ $)
   ${
     $d C a b $.  $d S a b $.
     $( The extended complex number multiplied with an integer is an extended
-       integer.  (Contributed by AV, 25-Oct-2026.) $)
+       integer.  (Contributed by AV, 25-Oct-2026.)
+       (New usage is discouraged.) $)
     adcnmulzlaz $p |- ( ( S e. CC /\ C e. ZZ )
                         -> ( C x. S ) e. ( Z[]l ` S ) ) $=
       ( va vb cc wcel cz wa cmul co claz cfv cv caddc wceq zcn cc0 oveq1 eqeq2d
@@ -859201,14 +861345,15 @@ $)
   $}
 
   $( The adjoined complex number is an extended integer.  (Contributed by AV,
-     25-Oct-2026.) $)
+     25-Oct-2026.)  (New usage is discouraged.) $)
   adcnellaz $p |- ( S e. CC -> S e. ( Z[]l ` S ) ) $=
     ( cc wcel c1 cmul co claz cfv mullid cz 1z adcnmulzlaz mpan2 eqeltrrd ) ABC
     ZDAEFZAAGHZAIODJCPQCKDALMN $.
 
   ${
     $d A a b $.  $d B a b $.  $d S a b $.
-    $( Construct an extended integer.  (Contributed by AV, 25-Oct-2026.) $)
+    $( Construct an extended integer.  (Contributed by AV, 25-Oct-2026.)
+       (New usage is discouraged.) $)
     lazlinz $p |- ( S e. CC -> ( ( A e. ZZ /\ B e. ZZ )
                                 -> ( A + ( B x. S ) ) e. ( Z[]l ` S ) ) ) $=
       ( va vb cc wcel cz wa cmul co caddc cv wceq zcn adantr adantl simpl oveq1
@@ -859222,7 +861367,8 @@ $)
   ${
     $d S a b s $.
     $( The adjunction of an integer to the ring of integers yields the
-       integers.  (Contributed by AV, 25-Oct-2026.) $)
+       integers.  (Contributed by AV, 25-Oct-2026.)
+       (New usage is discouraged.) $)
     adcnlaz $p |- ( S e. ZZ -> ( Z[]l ` S ) = ZZ ) $=
       ( vs va vb cz wcel claz cfv cv cc cmul co caddc wceq wrex wa wb zcn ellaz
       syl simprl simpr simpl zmulcl syl2anr zaddcld eleq1 syl5ibrcom rexlimdvva
@@ -859235,8 +861381,9 @@ $)
   ${
     $d a b s $.
     $( The Gaussian integers are the adjunction of ` _i ` to the ring of
-       integers.  (Contributed by AV, 25-Oct-2026.) $)
-    gzilaz $p |- Z[i] = ( Z[]l ` _i ) $=
+       integers.  (Contributed by AV, 25-Oct-2026.)
+       (New usage is discouraged.)  (Proof modification is discouraged.) $)
+    gzilazALT $p |- Z[i] = ( Z[]l ` _i ) $=
       ( vs va vb ci cfv cv cc wcel cre cz cmul co caddc wceq wa oveq2d ad2antll
       cim ax-icn eqtrd cgz claz 3anass oveq1 eqeq2d simprl simprr simpl replimd
       w3a wrex a1i zcn mulcomd 2rspcedvdw ex fveq2d cr zre ad2antrl crred crimd
@@ -859256,7 +861403,7 @@ $)
     $d A a b $.  $d R a b $.  $d S a b $.
     laznegcl.r $e |- R = ( Z[]l ` S ) $.
     $( The extended integers are closed under negation.  (Contributed by AV,
-       25-Oct-2026.) $)
+       25-Oct-2026.)  (New usage is discouraged.) $)
     laznegcl $p |- ( S e. CC -> ( A e. R -> -u A e. R ) ) $=
       ( va vb wcel cc cneg wa cv cmul co caddc cz wrex zcn adantr adantl znegcl
       claz eleq2i wceq ellazim negeq simpl mulcl syl2anr negdid mulneg1d eqcomd
@@ -859270,7 +861417,7 @@ $)
 
     $d B a b $.
     $( The extended integers are closed under multiplication with an integer.
-       (Contributed by AV, 25-Oct-2026.) $)
+       (Contributed by AV, 25-Oct-2026.)  (New usage is discouraged.) $)
     lazmulzcl $p |- ( S e. CC -> ( ( B e. ZZ /\ A e. R )
                                   -> ( B x. A ) e. R ) ) $=
       ( va vb cc wcel cz cmul co wa cv caddc wceq wrex adantr zcn adantl eleq2i
@@ -859286,7 +861433,7 @@ $)
 
     $d A a b c d $.  $d B c d $.  $d R c d $.  $d S c d $.
     $( The extended integers are closed under addition.  (Contributed by AV,
-       25-Oct-2026.) $)
+       25-Oct-2026.)  (New usage is discouraged.) $)
     lazaddcl $p |- ( S e. CC -> ( ( A e. R /\ B e. R ) -> ( A + B ) e. R ) ) $=
       ( va vb vc vd wcel wa cc caddc co cv cmul wceq cz wrex zcn eleq2i anbi12i
       claz cfv ellazim ex wi simpl adantr adantl zaddcl syl2an jca lazlinz sylc
@@ -859303,7 +861450,7 @@ $)
       PWEXGVFWJWPKWDXFCAWIBWOMVHVIVJVKVLVMVNVMVOVQVP $.
 
     $( The extended integers are closed under subtraction.  (Contributed by AV,
-       25-Oct-2026.) $)
+       25-Oct-2026.)  (New usage is discouraged.) $)
     lazsubcl $p |- ( S e. CC -> ( ( A e. R /\ B e. R ) -> ( A - B ) e. R ) ) $=
       ( cc wcel wa cmin co cneg caddc claz cfv eleq2i lazcn a1dd biimtrid imp
       wi imp32 adantld negsubd laznegcl anim2d lazaddcl syldan eqeltrrd ex ) DF
@@ -859313,7 +861460,7 @@ $)
 
     $( The extended integers are closed under multiplication if the square of
        the adjoined complex number is an extended integer.  (Contributed by AV,
-       25-Oct-2026.) $)
+       25-Oct-2026.)  (New usage is discouraged.) $)
     lazmulcl $p |- ( ( S e. CC /\ ( S ^ 2 ) e. R )
                     -> ( ( A e. R /\ B e. R ) -> ( A x. B ) e. R ) ) $=
       ( va vb vc vd cc wcel co wa cv cmul caddc cz wrex adantr zcn c2 cexp wceq
@@ -859334,8 +861481,8 @@ $)
       TVAWAWCXFXJVLVIWBYACDEVMVKVIXTYBCDEVJVKVOSVOVPVQVRVQVSVT $.
 
     $( The extended integers form a subring of the complex numbers.
-       Generalization of ~ ezsubrg .  TODO: Would be provable if a variant of
-       ~ cnsubrglem is available in deduction form.  (Proposed by SN,
+       Generalization of ~ ezsubrgOLD .  TODO: Would be provable if a variant
+       of ~ cnsubrglem is available in deduction form.  (Proposed by SN,
        28-Oct-2026.)  (Contributed by AV, 30-Oct-2026.) $)
     $( lazsubrg $p |- ( ( S e. CC /\ ( S ^ 2 ) e. R )
                     -> ( Z[]l ` S ) e. ( SubRing ` CCfld ) ) $=
@@ -859344,7 +861491,7 @@ $)
 
     $( The extended integers are closed under conjugation if the conjugation of
        the adjoined complex number is an extended integer.  (Contributed by AV,
-       26-Oct-2026.) $)
+       26-Oct-2026.)  (New usage is discouraged.) $)
     lazcjcl $p |- ( ( S e. CC /\ ( * ` S ) e. R )
                    -> ( A e. R -> ( * ` A ) e. R ) ) $=
       ( va vb cc wcel ccj cfv wa cv cmul co caddc cz wrex ex adantr adantl wceq
@@ -859363,163 +861510,10 @@ $)
   $( The gaussian integers are closed under multiplication.  Alternate
      (shorter) proof.  (Contributed by AV, 25-Oct-2026.)
      (Proof modification is discouraged.)  (New usage is discouraged.) $)
-  gzmulclALT $p |- ( ( A e. Z[i] /\ B e. Z[i] ) -> ( A x. B ) e. Z[i] ) $=
+  gzmulclALTALT $p |- ( ( A e. Z[i] /\ B e. Z[i] ) -> ( A x. B ) e. Z[i] ) $=
     ( ci cc wcel c2 cexp co cgz wa cmul wi ax-icn c1 cneg i2 cz neg1z zgz ax-mp
-    eqeltri gzilaz lazmulcl mp2an ) CDECFGHZIEAIEBIEJABKHIELMUENOZIPUFQEUFIERUF
-    STUAABICUBUCUD $.
-
-$(
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-  Basic ` N ` -th root of unity
--.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
-$)
-
-  $c bRoU $.
-
-  $( Extend class notation with the mapping yielding the basic ` N ` -th root
-     of unity. $)
-  cbru $a class bRoU $.
-
-  $( Define the mapping yielding the basic ` N ` -th root of unity.  In
-     ~ cxpeq , this is called "the primitive ` N ` -th root of unity with the
-     smallest positive argument".  (Contributed by AV, 24-Oct-2026.) $)
-  df-bru $a |- bRoU = ( n e. NN
-                        |-> ( exp ` ( ( 2 x. ( _pi x. _i ) ) / n ) ) ) $.
-
-  ${
-    $d N n $.
-    $( The basic ` N ` -th root of unity.  (Contributed by AV, 24-Oct-2026.) $)
-    bruval $p |- ( N e. NN
-                -> ( bRoU ` N ) = ( exp ` ( ( 2 x. ( _pi x. _i ) ) / N ) ) ) $=
-      ( vn c2 cpi ci cmul co cv cdiv ce cfv cbru wceq oveq2 fveq2d df-bru fvmpt
-      cn fvex ) BACDEFGFGZBHZIGZJKTAIGZJKRLUAAMUBUCJUAATINOBPUCJSQ $.
-  $}
-
-  $( The basic ` N ` -th root of unity is a complex number.  (Contributed by
-     AV, 24-Oct-2026.) $)
-  brucn $p |- ( N e. NN -> ( bRoU ` N ) e. CC ) $=
-    ( cn wcel cbru cfv c2 cpi ci cmul co cdiv bruval 2cn picn ax-icn mulcli a1i
-    ce cc nncn nnne0 divcld efcld eqeltrd ) ABCZADEFGHIJZIJZAKJZRESALUEUHUEUGAU
-    GSCUEFUFMGHNOPPQATAUAUBUCUD $.
-
-  $( An alternate way to express the basic ` N ` -th root of unity, see
-     ~ cxpeq .  (Contributed by AV, 24-Oct-2026.) $)
-  bruval2 $p |- ( N e. NN -> ( bRoU ` N ) = ( -u 1 ^c ( 2 / N ) ) ) $=
-    ( cn wcel c2 cpi ci cmul co cdiv ce cfv cneg clog cbru ccxp a1i picn ax-icn
-    c1 cc 2cn mulcli nncn nnne0 div23d logm1 mulcomi eqtr2i oveq2d eqtrd fveq2d
-    wceq bruval neg1cn cc0 wne neg1ne0 divcld cxpefd 3eqtr4d ) ABCZDEFGHZGHAIHZ
-    JKDAIHZSLZMKZGHZJKANKVEVDOHVAVCVGJVAVCVDVBGHVGVADVBADTCVAUAPZVBTCVAEFQRUBPA
-    UCZAUDZUEVAVBVFVDGVBVFULVAVFFEGHVBUFFERQUGUHPUIUJUKAUMVAVEVDVETCVAUNPVEUOUP
-    VAUQPVADAVHVIVJURUSUT $.
-
-  $( An alternate way to express the basic ` N ` -th root of unity.
-     (Contributed by AV, 24-Oct-2026.) $)
-  bruval3 $p |- ( N e. NN -> ( bRoU ` N ) = ( ( cos ` ( ( 2 x. _pi ) / N ) )
-                              + ( _i x. ( sin ` ( ( 2 x. _pi ) / N ) ) ) ) ) $=
-    ( cn wcel cbru cfv c2 cpi ci cmul co cdiv ce ccos csin wceq picn ax-icn a1i
-    cc 3eqtrd caddc bruval mulcomi oveq2d 2cnd mul12d eqtrd oveq1d 2picn div23d
-    nncn nnne0 div32d fveq2d divcld efival syl ) ABCZADEFGHIJZIJZAKJZLEHFGIJZAK
-    JZIJZLEZVCMEHVCNEIJUAJZAUBURVAVDLURVAHVBIJZAKJHAKJVBIJVDURUTVGAKURUTFHGIJZI
-    JVGURUSVHFIUSVHOURGHPQUCRUDURFHGURUEHSCURQRZGSCURPRUFUGUHURHVBAVIVBSCURUIRZ
-    AUKZAULZUJURHAVBVIVKVJVLUMTUNURVCSCVEVFOURVBAVJVKVLUOVCUPUQT $.
-
-  $( The ` N ` -th power of the basic ` N ` -th root of unity is 1.
-     (Contributed by AV, 24-Oct-2026.) $)
-  bruvalexp $p |- ( N e. NN -> ( ( bRoU ` N ) ^ N ) = 1 ) $=
-    ( cn wcel cbru cfv cexp co c1 cneg cdiv ccxp bruval2 oveq1d root1id eqtrd
-    c2 ) ABCZADEZAFGHIPAJGKGZAFGHQRSAFALMANO $.
-
-  $( The basic (and only) 1st root of unity is 1.  (Contributed by AV,
-     24-Oct-2026.) $)
-  bru1 $p |- ( bRoU ` 1 ) = 1 $=
-    ( c1 cbru cfv cneg c2 cdiv co ccxp cn wcel wceq 1nn bruval2 ax-mp 2cn div1i
-    oveq2i cexp cc eqtri cc0 wne cz neg1cn neg1ne0 2z cxpexpz mp3an neg1sqe1 )
-    ABCZADZEAFGZHGZAAIJUJUMKLAMNUMUKEHGZAULEUKHEOPQUNUKERGZAUKSJUKUAUBEUCJUNUOK
-    UDUEUFUKEUGUHUITTT $.
-
-  $( The basic 2nd root of unity is ` -u 1 ` .  (Contributed by AV,
-     24-Oct-2026.) $)
-  bru2 $p |- ( bRoU ` 2 ) = -u 1 $=
-    ( c2 cbru cfv c1 cneg cdiv co ccxp cn wcel 2nn bruval2 ax-mp 2div2e1 oveq2i
-    wceq cc neg1cn cxp1 3eqtri ) ABCZDEZAAFGZHGZUBDHGZUBAIJUAUDPKALMUCDUBHNOUBQ
-    JUEUBPRUBSMT $.
-
-  $( The basic 4th root of unity is ` _i ` .  (Contributed by AV,
-     27-Oct-2026.) $)
-  bru4 $p |- ( bRoU ` 4 ) = _i $=
-    ( c1 cneg c2 c4 cdiv co ccxp csqrt cbru ci cmul 2t1e2 2t2e4 oveq12i cc wcel
-    cfv wceq 2cnne0 ax-mp cc0 wne wa ax-1cn divcan5 mp3an eqtr3i oveq2i cxpsqrt
-    neg1cn eqtri cn 4nn bruval2 sqrtm1 3eqtr4i ) ABZCDEFZGFZUQHQZDIQZJUSUQACEFZ
-    GFZUTURVBUQGCAKFZCCKFZEFZURVBVDCVEDELMNAOPCOPCUAUBUCZVGVFVBRUDSSACCUEUFUGUH
-    UQOPVCUTRUJUQUITUKDULPVAUSRUMDUNTUOUP $.
-
-  ${
-    bru3eq.w $e |- W = ( bRoU ` 3 ) $.
-    $( An alternate way to express the basic 3rd root of unity.  (Contributed
-       by AV, 24-Oct-2026.) $)
-    bru3val $p |- W = ( ( -u 1 + ( _i x. ( sqrt ` 3 ) ) ) / 2 ) $=
-      ( c3 cfv c2 cpi cmul co cdiv ccos ci csin caddc wceq 2cn 2ne0 oveq2i cmin
-      c1 3eqtri cbru cneg csqrt cn wcel 3nn bruval3 ax-mp ax-icn 3pos sqrtpclii
-      3re recni divassi neg1cn mulcli divdiri cexp picn 3cn fveq2i divcli cos2t
-      3ne0 cc sincos3rdpi simpri oveq1i sqrecii eqtri sqvali ax-1cn c4 cc0 4ne0
-      2t2e4 eqnetri wne wa 2cnne0 divcan5 mp3an eqtr3i 2div2e1 eqcomi divsubdir
-      eqtr4i negsubdi2i 2m1e1 negeqi oveq12 divreci divcan2i oveq12i 3eqtr4ri
-      sin2t ) ACUADZEFGHCIHZJDZKWRLDZGHZMHZSUBZKCUCDZGHZMHEIHZBCUDUEWQXBNUFCUGU
-      HXCEIHZXEEIHZMHXGKXDEIHZGHZMHXFXBXHXJXGMKXDEUIXDCULUJUKUMZOPUNQXCXEEUOKXD
-      UIXKUPOPUQWSXGXAXJMWSEFCIHZGHZJDZESEEURHZIHZGHZSRHZXGWRXMJEFCOUSUTVDUNZVA
-      XNEXLJDZEURHZGHZSRHZXRXLVEUEZXNYCNFCUSUTVDVBZXLVCUHYBXQSRYAXPEGYASEIHZEUR
-      HXPXTYFEURXLLDZXINZXTYFNZVFVGVHEOPVIVJQVHVJXRYFSRHZSERHZEIHZXGXQYFSRXQESE
-      EGHZIHZGHZYFXPYNEGXOYMSIEOVKQQESGHYMIHZYOYFESYMOVLEEOOUPYMVMVNVPVOVQUNSVE
-      UEZEVEUEZEVNVRVSZYSYPYFNVLVTVTSEEWAWBWCVJVHYJYFEEIHZRHZYLSYTYFRYTSWDWEQYQ
-      YRYSYLUUANVLOVTSEEWFWBWGYKXCEIESRHZUBYKXCESOVLWHUUBSWIWJWCVHTTWTXIKGWTXML
-      DZEYGXTGHZGHZXIWRXMLXSVAYDUUCUUENYEXLWPUHUUEEXIYFGHZGHEXIEIHZGHXIUUDUUFEG
-      YHYIVSUUDUUFNVFYGXIXTYFGWKUHQUUFUUGEGUUGUUFXIEXDEXKOPVBZOPWLWEQXIEUUHOPWM
-      TTQWNWOT $.
-
-    $( The complex conjugate of the basic 3rd root of unity.  (Contributed by
-       AV, 24-Oct-2026.) $)
-    bru3cj $p |- ( * ` W ) = ( W ^ 2 ) $=
-      ( ccj cfv c1 cneg c2 c3 co cexp wcel wceq ax-mp eqtri fveq2i cc wa pm3.2i
-      3nn eqcomi cdiv ccxp cmin cbru cn bruval2 neg1cn 2cn 3cn 3ne0 divcli exp1
-      cxpcl cz 1z root1cj 3m1e2 oveq12i 3eqtri ) ACDEFZGHUAIZUBIZCDZVBHEUCIZJIZ
-      AGJIAVBCAHUDDZVBBHUEKZVFVBLSHUFMNZOVCVBEJIZCDZVEVBVICVIVBVBPKZVIVBLUTPKZV
-      APKZQVKVLVMUGGHUHUIUJUKRUTVAUMMVBULMTOVGEUNKZQVJVELVGVNSUOREHUPMNVBAVDGJA
-      VBVHTUQURUS $.
-
-    $( The square of the basic 3rd root of unity.  (Contributed by AV,
-       24-Oct-2026.) $)
-    bru3sq $p |- ( W ^ 2 ) = ( ( -u 1 / 2 )
-                               - ( _i x. ( ( sqrt ` 3 ) / 2 ) ) ) $=
-      ( ccj cfv c2 cexp co c1 cdiv ci c3 cmul caddc fveq2i ax-icn 2cn 2ne0 wcel
-      cr rehalfcli cneg csqrt cmin bru3cj bru3val neg1cn sqrtpclii recni mulcli
-      3pos divdiri divassi oveq2i eqtri wceq neg1rr cjreim mp2an 3eqtri eqtr3i
-      3re ) ACDZAEFGHUAZEIGZJKUBDZEIGZLGZUCGZABUDVBVCJVELGZMGEIGZCDVDVGMGZCDZVH
-      AVJCABUENVJVKCVJVDVIEIGZMGVKVCVIEUFJVEOVEKVAUJUGZUHZUIPQUKVMVGVDMJVEEOVOP
-      QULUMUNNVDSRVFSRVLVHUOVCUPTVEVNTVDVFUQURUSUT $.
-
-    $( The basic 3rd root of unity ` _om ` satisfies the equation
-       ` _om ^ 2 + _om + 1 = 0 ` .  (Contributed by AV, 24-Oct-2026.) $)
-    bru3eq $p |- ( ( ( W ^ 2 ) + W ) + 1 ) = 0 $=
-      ( c2 co caddc c1 cneg cdiv ci cmul cc0 oveq1i wcel ax-1cn 2cn 2ne0 oveq2i
-      cc eqtri ax-icn cexp c3 csqrt cfv cmin bru3sq bru3val oveq12i wceq divneg
-      mp3an halfcn mulneg2i 2thalfe1 negeqi neg1cn divcli 2timesi 3eqtr3ri 3pos
-      wne sqrtpclii recni mulcli divdiri divassi nppcan3 negsubdii 3eqtr4i neg0
-      3re 1m1e0 3eqtri ) ACUADZAEDZFEDFGZCHDZIUBUCUDZCHDZJDZUEDZVPIVRJDZEDCHDZE
-      DZFEDZFFUEDZGZKVOWDFEVNWAAWCEABUFABUGUHLVQVQEDZFEDVPFEDWEWGWHVPFECFCHDZGZ
-      JDZCVQJDVPWHWJVQCJFRMCRMCKVAWJVQUINOPFCUJUKQWKCWIJDZGVPCWIOULUMWLFUNUOSVQ
-      VPCUPOPUQZURUSLWDWHFEWDWAVQVTEDZEDZWHWCWNWAEWCVQWBCHDZEDWNVPWBCUPIVRTVRUB
-      VKUTVBVCZVDOPVEWPVTVQEIVRCTWQOPVFQSQVQRMZVTRMWRWOWHUIWMIVSTVRCWQOPUQVDWMV
-      QVTVQVGUKSLFFNNVHVIWGKGKWFKVLUOVJSVM $.
-
-    $( The square of the basic 3rd root of unity expressed by the basic 3rd
-       root of unity.  (Contributed by AV, 24-Oct-2026.) $)
-    bru3sqbru $p |- ( W ^ 2 ) = ( -u 1 - W ) $=
-      ( c2 cexp co c1 caddc cneg cmin cc0 wceq ax-1cn c3 cbru cfv cc wcel mp2an
-      cn 3nn brucn ax-mp eqeltri addcomi oveq2i sqcli addassi bru3eq 3eqtr2i wb
-      addcli addeq0 mpbi negdi2 eqtri ) ACDEZFAGEZHZFHAIEZUPUQGEZJKZUPURKZUTUPA
-      FGEZGEUPAGEFGEJUQVCUPGFALAMNOZPBMSQVDPQTMUAUBUCZUDUEUPAFAVEUFZVELUGABUHUI
-      UPPQUQPQVAVBUJVFFALVEUKUPUQULRUMFPQAPQURUSKLVEFAUNRUO $.
-  $}
+    eqeltri gzilazALT lazmulcl mp2an ) CDECFGHZIEAIEBIEJABKHIELMUENOZIPUFQEUFIE
+    RUFSTUAABICUBUCUD $.
 
 
 $(
@@ -859527,29 +861521,54 @@ $(
   Eisenstein integers
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 
-  According to Wikipedia ("Eisenstein integer", 27-Oct-2026,
-  ~ https://en.wikipedia.org/wiki/Eisenstein_integer ) "the Eisenstein integers
-  (named after Gotthold Eisenstein) ... are the complex numbers of the form
-  ` z = a + b _om ` where ` a ` and ` b ` are integers and ` _om ` is a
-  primitive (hence non-real) cube root of unity."  With the definitions of
-  "Basic ` N ` -th root of unity" and "Adjunction of a complex number to the
-  ring of integers", the set of Eisenstein integers can be denoted by
-  ` ( Z[]l `` ( bRoU `` 3 ) ) `.  Compare with the set of Gaussian integers
-  ` Z[i] = ( Z[]l `` _i ) = ( Z[]l `` ( bRoU `` 4 ) ) ` , see ~ df-gz ,
+  The _Eisenstein integers_ are complex numbers which are constructed by
+  adjoining the basic cubic root of unity to the integers:
+  ` ( Z[] `` ( bRoU `` 3 ) ) `.  This is analog to the construction of Gaussian
+  integers where the basic 4th root of unity ` _i ` is adjoined to the
+  integers: ` Z[i] = ( Z[] `` _i ) = ( Z[] `` ( bRoU `` 4 ) ) ` , see ~ df-gz ,
   ~ gzilaz and ~ bru4 .
 
-  Hint (given by TA): It can be shown that ` ( Z[]l `` _om ) = ( Z[] `` _om ) `
-  with ` _om = ( bRoU `` 3 ) ` , as well as ` Z[i] = ( Z[] `` _i ) ` for the
-  Gaussian integers, since ` _om ^ 2 = _om - 1 ` (see ~ bru3sqbru ) and any
-  ` _om ` term to a degree 2 or higher can be rewritten back into a linear
-  polynomial, same for ` _i ` and the Gaussian integers since ` _i ^ 2 = -u 1 `
-  (see ~ i2 ).
+  With a possible definition of "linear adjunctions of a complex number to the
+  ring of integers" ` Z[]l ` , see ~ df-laz , the set of Eisenstein integers
+  can be denoted by ` ( Z[]l `` ( bRoU `` 3 ) ) `, see ~ ezsubrgOLD resp.
+  ~ ezlbru3b without an explicit definition for linear adjunctions.  This
+  corresponds to Wikipedia ("Eisenstein integer", 27-Oct-2026,
+  ~ https://en.wikipedia.org/wiki/Eisenstein_integer ): "the Eisenstein
+  integers (named after Gotthold Eisenstein) ... are the complex numbers of the
+  form ` z = a + b _om ` where ` a ` and ` b ` are integers and ` _om ` is a
+  primitive (hence non-real) cube root of unity."
 
 $)
 
-  $( The square of the basic 3rd root of unity is an Eisenstein integer.
-     (Contributed by AV, 26-Oct-2026.) $)
-  bru3sqez $p |- ( ( bRoU ` 3 ) ^ 2 ) e. ( Z[]l ` ( bRoU ` 3 ) ) $=
+  ${
+    $d A a b x $.  $d a b i j x $.
+    $( A complex number is an Eisenstein integer iff it is a linear combination
+       of the basic cube root of unity over the integers.  This corresponds to
+       the definition in Wikipedia.  (Contributed by AV, 20-Nov-2026.) $)
+    ezlbru3b $p |- ( A e. ( Z[] ` ( bRoU ` 3 ) )
+               <-> E. a e. ZZ E. b e. ZZ A = ( a + ( b x. ( bRoU ` 3 ) ) ) ) $=
+      ( vx vi vj cv c3 cfv cmul co caddc wceq cz wrex cc wcel wa 3nn a1i caz cn
+      cbru crab eqeq1 2rexbidv elrab brucn c2 cexp c1 oveq1 oveq1d eqeq2d oveq2
+      cneg neg1z bru3sqbru2 2rspcedvdw lazssazeq eqcomd ax-mp eleq2i zcn adantr
+      eqid adantl mulcld addcld eleq1 syl5ibrcom rexlimivv pm4.71ri 3bitr4i ) A
+      DGZBGZCGZHUCIZJKZLKZMZCNOBNOZDPUDZQAPQZAVTMZCNOBNOZRAVRUAIZQWFWBWFDAPVOAM
+      WAWEBCNNVOAVTUEUFUGWGWCAHUBQZWGWCMSWHWCWGWHDEFVRBCHUHZWHVRUIUJKZEGZVRJKZF
+      GZLKZMWJUKUPZVRJKZWMLKZMWJWPWOLKZMZEFWOWONNWKWOMZWNWQWJWTWLWPWMLWKWOVRJUL
+      UMUNWMWOMWQWRWJWMWOWPLUOUNWONQWHUQTZXAWSWHVRVRVFURTUSUTVAVBVCWFWDWEWDBCNN
+      VPNQZVQNQZRZWDWEVTPQXDVPVSXBVPPQXCVPVDVEXDVQVRXCVQPQXBVQVDVGVRPQZXDWHXESW
+      IVBTVHVIAVTPVJVKVLVMVN $.
+  $}
+
+  $( The Eisenstein integers form a subring of the complex numbers.
+     (Contributed by AV, 26-Oct-2026.)  (Revised by AV, 20-Nov-2026.) $)
+  ezsubrg $p |- ( Z[] ` ( bRoU ` 3 ) ) e. ( SubRing ` CCfld ) $=
+    ( c3 cn wcel cbru cfv cc caz ccnfld csubrg 3nn brucn azsubrg mp2b ) ABCADEZ
+    FCNGEHIECJAKNLM $.
+
+  $( Obsolete theorem as of 20-Nov-2026.  The square of the basic 3rd root of
+     unity is an Eisenstein integer.  (Contributed by AV, 26-Oct-2026.)
+     (Proof modification is discouraged.)  (New usage is discouraged.) $)
+  bru3sqezOLD $p |- ( ( bRoU ` 3 ) ^ 2 ) e. ( Z[]l ` ( bRoU ` 3 ) ) $=
     ( c3 cbru cfv c2 cexp co c1 cneg cmin claz eqid bru3sqbru cc wcel wa cn 3nn
     brucn ax-mp cz neg1z zellaz mp2an adcnellaz pm3.2i lazsubcl mp2 eqeltri ) A
     BCZDEFGHZUIIFZUIJCZUIUIKLUIMNZUJULNZUIULNZOUKULNAPNUMQARSZUNUOUMUJTNUNUPUAU
@@ -859557,27 +861576,1585 @@ $)
 
   ${
     $d a b $.
-    $( The Eisenstein integers form a subring of the complex numbers.
-       (Contributed by AV, 26-Oct-2026.) $)
-    ezsubrg $p |- ( Z[]l ` ( bRoU ` 3 ) ) e. ( SubRing ` CCfld ) $=
+    $( Obsolete version of ~ ezsubrg as of 20-Nov-2026.  (Contributed by AV,
+       26-Oct-2026.)  (Proof modification is discouraged.)
+       (New usage is discouraged.) $)
+    ezsubrgOLD $p |- ( Z[]l ` ( bRoU ` 3 ) ) e. ( SubRing ` CCfld ) $=
       ( va vb c3 cbru cfv claz cc cv wi cn 3nn brucn ax-mp lazcn wa caddc co c1
-      wcel mp2an eqid lazaddcl cneg laznegcl cz 1z zellaz c2 cexp cmul bru3sqez
-      lazmulcl cnsubrglem ) ABCDEZFEZUNGSZAHZUOSZUQGSICJSUPKCLMZUQUNNMUPURBHZUO
-      SOZUQUTPQUOSIUSUQUTUOUNUOUAZUBMUPURUQUCUOSIUSUQUOUNVBUDMUPRUESRUOSUSUFRUN
-      UGTUPUNUHUIQUOSVAUQUTUJQUOSIUSUKUQUTUOUNVBULTUM $.
+      wcel mp2an eqid lazaddcl cneg laznegcl cz 1z zellaz cexp cmul bru3sqezOLD
+      c2 lazmulcl cnsubrglem ) ABCDEZFEZUNGSZAHZUOSZUQGSICJSUPKCLMZUQUNNMUPURBH
+      ZUOSOZUQUTPQUOSIUSUQUTUOUNUOUAZUBMUPURUQUCUOSIUSUQUOUNVBUDMUPRUESRUOSUSUF
+      RUNUGTUPUNUKUHQUOSVAUQUTUIQUOSIUSUJUQUTUOUNVBULTUM $.
   $}
 
   $( The Eisenstein integers are a subset of the complex numbers.  (Contributed
-     by AV, 26-Oct-2026.) $)
-  ezsscn $p |- ( Z[]l ` ( bRoU ` 3 ) ) C_ CC $=
-    ( c3 cbru cfv claz ccnfld csubrg wcel cc wss ezsubrg subrgccsscc ax-mp ) AB
-    CDCZEFCGMHIJMKL $.
+     by AV, 26-Oct-2026.)  (Revised by AV, 20-Nov-2026.) $)
+  ezsscn $p |- ( Z[] ` ( bRoU ` 3 ) ) C_ CC $=
+    ( c3 cbru cfv caz ccnfld csubrg wcel cc wss ezsubrg subrgccsscc ax-mp ) ABC
+    DCZEFCGMHIJMKL $.
+
+  $( Obsolete version of ~ ezsscn as of 20-Nov-2026.  (Contributed by AV,
+     26-Oct-2026.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  ezsscnOLD $p |- ( Z[]l ` ( bRoU ` 3 ) ) C_ CC $=
+    ( c3 cbru cfv claz ccnfld csubrg wcel cc wss ezsubrgOLD subrgccsscc ax-mp )
+    ABCDCZEFCGMHIJMKL $.
 
   $( The Eisenstein integers form an integral domain.  (Contributed by AV,
-     26-Oct-2026.) $)
-  ezidom $p |- ( CCfld |`s ( Z[]l ` ( bRoU ` 3 ) ) ) e. IDomn $=
-    ( ccnfld c3 cbru cfv claz cress co eqid ezsubrg subrgccidom ) ABCDEDZFGZKLH
-    IJ $.
+     26-Oct-2026.)  (Revised by AV, 20-Nov-2026.) $)
+  ezidom $p |- ( CCfld |`s ( Z[] ` ( bRoU ` 3 ) ) ) e. IDomn $=
+    ( ccnfld c3 cbru cfv caz cress co eqid ezsubrg subrgccidom ) ABCDEDZFGZKLHI
+    J $.
+
+  $( Obsolete version of ~ ezidom as of 20-Nov-2026.  (Contributed by AV,
+     26-Oct-2026.)  (Proof modification is discouraged.)
+     (New usage is discouraged.) $)
+  ezidomOLD $p |- ( CCfld |`s ( Z[]l ` ( bRoU ` 3 ) ) ) e. IDomn $=
+    ( ccnfld c3 cbru cfv claz cress co eqid ezsubrgOLD subrgccidom ) ABCDEDZFGZ
+    KLHIJ $.
+
+  $( Splitting a linear combination of the basic cube root of unity in its real
+     and imaginary parts.  (Contributed by AV, 21-Nov-2026.) $)
+  lbru3reim $p |- ( ( A e. CC /\ B e. CC ) -> ( A + ( B x. ( bRoU ` 3 ) ) )
+                           = ( ( A - ( B / 2 ) )
+                               + ( _i x. ( ( sqrt ` 3 ) x. ( B / 2 ) ) ) ) ) $=
+    ( cc wcel wa c3 cfv cmul co caddc c2 cdiv ci wceq a1i oveq2d neg1cn 3eqtr2d
+    ax-icn mulcld cbru cneg csqrt cmin eqid bru3val simpr 2cnd 3cn sqrtcl ax-mp
+    c1 mulcli addcli cc0 wne div32d halfcld mulcomd adddird eqtrd simpl addassd
+    2ne0 halfcl addneg1mul sylan2 mulassd oveq12d ) ACDZBCDZEZABFUAGZHIZJIAULUB
+    ZBKLIZHIZMFUCGZHIZVPHIZJIZJIAVQJIZVTJIAVPUDIZMVRVPHIHIZJIVLVNWAAJVLVNBVOVSJ
+    IZKLIZHIVPWEHIZWAVLVMWFBHVMWFNVLVMVMUEUFOPVLBKWEVJVKUGZVLUHWECDVLVOVSQMVRSF
+    CDVRCDZUIFUJUKZUMZUNOZKUOUPVLVDOUQVLWGWEVPHIWAVLVPWEVLBWHURZWLUSVLVOVSVPVOC
+    DVLQOZVSCDVLWKOZWMUTVARPVLAVQVTVJVKVBVLVOVPWNWMTVLVSVPWOWMTVCVLWBWCVTWDJVKV
+    JVPCDWBWCNBVEAVPVFVGVLMVRVPMCDVLSOWIVLWJOWMVHVIR $.
+
+  ${
+    $d Z a b $.
+    $( An Eisenstein integer expressed by its real and imaginary parts.
+       (Contributed by AV, 21-Nov-2026.) $)
+    ezreim $p |- ( Z e. ( Z[] ` ( bRoU ` 3 ) )
+                   -> Z = ( ( ( Re ` Z ) + ( ( Im ` Z ) / ( sqrt ` 3 ) ) )
+                            + ( ( ( 2 x. ( Im ` Z ) ) / ( sqrt ` 3 ) )
+                                x. ( bRoU ` 3 ) ) ) ) $=
+      ( va vb c3 cfv wcel cmul co caddc wceq cz cre cdiv c2 cc cr adantr oveq1d
+      a1i cc0 cbru caz cv wrex cim csqrt ezlbru3b wa ci lbru3reim syl2an eqeq2d
+      cmin zcn biimpa zre adantl rehalfcld resubcld 3re 3pos sqrtpclii remulcld
+      fveq2 crimd sylan9eqr crred w3a halfcld 3cn sqrtcl ax-mp wne 3ne0 cle wbr
+      wb 0re ltleii sqrt00 nemtbir neir divcan3d oveq2d npcand eqtr2d 2cnd 2ne0
+      mp2an divassd eqcomd mulcld divcan2d eqtrd oveq12d 3ad2ant1 simp1lr simp3
+      oveq1 3ad2ant2 oveq2 3eqtr4d mpd3an23 mpdan ex rexlimivv sylbi ) ADUAEZUB
+      EFABUCZCUCZXHGHZIHZJZCKUDBKUDAALEZAUEEZDUFEZMHZIHZNXOGHZXPMHZXHGHZIHZJZAB
+      CUGXMYCBCKKXIKFZXJKFZUHZXMYCYFXMUHZAXIXJNMHZUMHZUIXPYHGHZGHIHZJZYCYFXMYLY
+      FXLYKAYDXIOFZXJOFXLYKJYEXIUNZXJUNZXIXJUJUKULUOYGYLUHZXOYJJZXNYIJZYCYLYGXO
+      YKUEEZYJAYKUEVDYFYSYJJXMYFYIYJYFXIYHYDXIPFYEXIUPQYFXJYEXJPFYDXJUPUQURZUSZ
+      YFXPYHXPPFYFDUTVAVBSYTVCZVEQVFYLYGXNYKLEZYIAYKLVDYFUUCYIJXMYFYIYJUUAUUBVG
+      QVFYPYQYRVHZXLYIYJXPMHZIHZNYJGHZXPMHZXHGHZIHZAYBYPYQXLUUJJZYRYGUUKYLYFUUK
+      XMYFXIUUFXKUUIIYFUUFYIYHIHXIYFUUEYHYIIYFYHXPYEYHOFYDYEXJYOVIUQZXPOFZYFDOF
+      UUMVJDVKVLZSXPTVMZYFXPTXPTJZDTVNDPFTDVOVPUUPDTJVQUTTDVRUTVAVSDVTWIWAWBZSW
+      CWDYFXIYHYDYMYEYNQUULWEWFYFXJUUHXHGYFUUHXJYEUUHXJJYDYEUUHXPXJGHZXPMHXJYEU
+      UGUURXPMYEUUGNUURNMHZGHUURYEYJUUSNGYEUUSYJYEXPXJNUUMYEUUNSZYOYEWGZNTVMYEW
+      HSZWJWKWDYEUURNYEXPXJUUTYOWLUVAUVBWMWNRYEXJXPYOUUTUUOYEUUQSWCWNUQWKRWOQQW
+      PYFXMYLYQYRWQUUDXRUUFYAUUIIUUDXNYIXQUUEIYPYQYRWRYQYPXQUUEJYRXOYJXPMWSWTWO
+      YQYPYAUUIJYRYQXTUUHXHGYQXSUUGXPMXOYJNGXARRWTWOXBXCXDXEXFXG $.
+  $}
+
+  $( The norm of the ring of Eisenstein integers.  (Contributed by AV,
+     22-Nov-2026.) $)
+  eznorm $p |- ( ( A e. ZZ /\ B e. ZZ )
+                      -> ( ( abs ` ( A + ( B x. ( bRoU ` 3 ) ) ) ) ^ 2 )
+                         = ( ( ( A ^ 2 ) - ( A x. B ) ) + ( B ^ 2 ) ) ) $=
+    ( wcel c3 cfv cmul co caddc c2 cexp cdiv cmin cc wceq cr adantl a1i oveq12d
+    c4 oveq2d cz wa cbru ci csqrt zcn lbru3reim syl2an fveq2d oveq1d zre adantr
+    cabs rehalfcld resubcld 3pos sqrtpclii remulcld absreimsq syl2anc binom2sub
+    3re halfcld recni sqmuld 2cnd mul12d cc0 wne 2ne0 sqdivd sq2 cle wbr ltleii
+    eqtrd 0re pm3.2i resqrtth mp1i sqcld mulcld subcld 4cn 4ne0 divcld divcan2d
+    3cn addassd mullidd eqcomd 1cnd adddird ax-1cn 3p1e4 addcomli eqtr3d 3eqtrd
+    c1 ) AUACZBUACZUBZABDUCEFGHGZUMEZIJGABIKGZLGZUDDUEEZXEFGZFGHGZUMEZIJGZXFIJG
+    ZXHIJGZHGZAIJGZABFGZLGZBIJGZHGZXBXDXJIJXBXCXIUMWTAMCZBMCZXCXINXAAUFZBUFZABU
+    GUHUIUJXBXFOCXHOCXKXNNXBAXEWTAOCXAAUKULXAXEOCWTXABBUKUNPZUOXBXGXEXGOCXBDVBU
+    PUQZQYDURXFXHUSUTXBXNXOIAXEFGFGZLGZXEIJGZHGZXGIJGZYHFGZHGXOAIXEFGZFGZLGZXRS
+    KGZHGZDYOFGZHGZXSXBXLYIXMYKHWTXTXEMCZXLYINXAYBXABYCVCZAXEVAUHXBXGXEXGMCXBXG
+    YEVDQXAYSWTYTPZVERXBYIYPYKYQHXBYGYNYHYOHXBYFYMXOLXBIAXEXBVFZWTXTXAYBULZUUAV
+    GTXAYHYONWTXAYHXRIIJGZKGYOXABIYCXAVFIVHVIZXAVJQVKXAUUDSXRKUUDSNXAVLQTVPPZRX
+    BYJDYHYOFDOCZVHDVMVNZUBYJDNXBUUGUUHVBVHDVQVBUPVOVRDVSVTUUFRRXBYRYNYOYQHGZHG
+    XSXBYNYOYQXBXOYMWTXOMCXAWTAYBWAULXBAYLUUCXBIXEUUBUUAWBWBWCXAYOMCWTXAXRSXABY
+    CWAZSMCXAWDQZSVHVIXAWEQZWFZPXAYQMCWTXADYODMCXAWHQZUUMWBPWIXBYNXQUUIXRHXBYMX
+    PXOLXBYLBAFXBBIXAYAWTYCPUUBUUEXBVJQWGTTXAUUIXRNWTXAUUIWSYOFGZYQHGZSYOFGZXRX
+    AYOUUOYQHXAUUOYOXAYOUUMWJWKUJXAWSDHGZYOFGUUPUUQXAWSDYOXAWLUUNUUMWMXAUURSYOF
+    UURSNXADWSSWHWNWOWPQUJWQXAXRSUUJUUKUULWGWRPRVPWRWR $.
+
+  $( The square of the basic cube root of unity is an Eisenstein integer.
+     Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+     Beckett Kaplinski, 28-Nov-2026.) $)
+  ezbrusqcl $p |- ( ( bRoU ` 3 ) ^ 2 ) e. ( Z[] ` ( bRoU ` 3 ) ) $=
+    ( c3 cbru cfv c2 cexp co cneg cmul caddc neg1cn wcel ax-mp neg1z ccnfld syl
+    c1 wa zelaz syl2anc syl3anc caz eqid bru3sqbru2 cn 3nn brucn mulcli addcomi
+    cc eqtri cz csubrg simpl azsubrg simprl adcnelaz cnfldmul subrgmcl cnfldadd
+    wi simprr subrgacl ex mp2an eqeltri ) ABCZDEFZPGZVHVFHFZIFZVFUACZVGVIVHIFVJ
+    VFVFUBUCVIVHVHVFJAUDKVFUIKZUEAUFLZUGJUHUJVHUKKZVNVJVKKZMMVLVNVNQZVOUTVMVLVP
+    VOVLVPQZVKNULCKZVHVKKZVIVKKZVOVQVLVRVLVPUMZVFUNOZVQVLVNVSWAVLVNVNUOVHVFRSVQ
+    VRVSVFVKKZVTWBVQVLVNVSWAVLVNVNVAVHVFRSVQVLWCWAVFUPOVKNHVHVFUQURTVKINVHVIUSV
+    BTVCLVDVE $.
+
+  ${
+    $d a b A $.  $d a b R $.  $d a b $.
+    ezcjcl.r $e |- R = ( Z[] ` ( bRoU ` 3 ) ) $.
+    $( The Eisenstein integers are closed under complex conjugation.  Proof
+       prepared with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 28-Nov-2026.) $)
+    ezcjcl $p |- ( A e. R -> ( * ` A ) e. R ) $=
+      ( va vb c3 cfv cc wcel ccj co wa cv cmul caddc wceq cz wrex adantl ex 3nn
+      cbru wi cn brucn ax-mp caz c2 cexp eqid bru3cj ezbrusqcl eqeltri eleqtrri
+      eleq2i ezlbru3b biimpi adantr biimtrid fveq2 ad2antrl simpl mulcl syl2anr
+      zcn cjaddd zre cjred cjmuld oveq1d eqtrd oveq12d sylan9eqr zelaz ad2ant2r
+      cr eleqtrrdi simpr anim12ci ccnfld csubrg eqcomi a1i azsubrg syl eqeltrrd
+      simprl syl2anc eleqtrdi simprr cnfldmul subrgmcl syl3anc sylc jca eqeltrd
+      cnfldadd subrgacl rexlimdvva syld mp2an ) FUBGZHIZXBJGZBIZABIAJGBIUCFUDIF
+      UBGHIUAFUEUFXDXBUGGZBXDXBUHUIKXFXBXBUJUKULUMCUNXBHIZXBJGZBIZLZABIZADMZEMZ
+      XBNKZOKZPZEQRDQRZAJGZBIZXKAXBUGGZIZXJXQBXTACUOXGYAXQUCXIXGYAXQAXFIZADMZEM
+      ZXBNKOKPEQRDQRZXCYBYEADEUPUQSTURUSXJXPXSDEQQXJXLQIZXMQIZLZLZXPXSYIXPLXRXL
+      XMXHNKZOKZBXPYIXRXOJGZYKAXOJUTYIYLXLJGZXNJGZOKYKYIXLXNYFXLHIXJYGXLVEVAYHX
+      MHIZXGXNHIXJYGYOYFXMVESZXGXIVBZXMXBVCVDVFYIYMXLYNYJOYIXLYFXLVPIXJYGXLVGVA
+      VHYIYNXMJGZXHNKYJYIXMXBYHYOXJYPSXJXGYHYQURZVIYIYRXMXHNYIXMYHXMVPIZXJYGYTY
+      FXMVGSSVHVJVKVLVKVMYIYKBIZXPYIXGXLBIZYJBIZLUUAYSYIUUBUUCYIXLXTBXGYFXLXTIX
+      IYGXLXBVNVOCVQYIXGYGXILUUCYSXJXIYHYGXGXIVRYFYGVRVSXCYDQIZXELZYDXDNKZBIZXC
+      UUELZBVTWAGZIZYDBIXEUUGUUHXFBUUIXFBPZUUHBXFCWBWCUUHXCXFUUIIZXCUUEVBZXBWDW
+      EWFUUHYDXFBUUHXCUUDYDXFIUUMXCUUDXEWGYDXBVNWHBXFCWBWIXCUUDXEWJBVTNYDXDWKWL
+      WMTWNWOXCYCBIZUUGLZYCUUFOKBIZXCUUOLZUUJUUNUUGUUPUUQXFBUUIUUKUUQBXFCWBWCUU
+      QXCUULXCUUOVBXBWDWEWFXCUUNUUGWGXCUUNUUGWJBOVTYCUUFWQWRWMTWNURWPTWSWTXA $.
+  $}
+
+  ${
+    eznormre.a $e |- ( ph -> A e. RR ) $.
+    eznormre.b $e |- ( ph -> B e. RR ) $.
+    $( The squared absolute value of a linear combination of the basic cube
+       root of unity with real coefficients.  Proof prepared with AI assistance
+       from OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormre $p |- ( ph -> ( ( abs ` ( A + ( B x. ( bRoU ` 3 ) ) ) ) ^ 2 ) = (
+      ( ( A ^ 2 ) - ( A x. B ) ) + ( B ^ 2 ) ) ) $=
+      ( c3 cfv cmul co caddc c2 cexp ccj wcel a1i wceq oveq12d eqtrd eqcomd c1
+      cbru cabs cneg recnd cc cn 3nn brucn ax-mp mulcld addcld absvalsqd cjaddd
+      cmin cjred cjmuld eqid bru3cj oveq2d sqcld muladdd sqvald mul4d exp1d cn0
+      1nn0 2nn0 expaddd 2p1e3 bruvalexp mulridd mulassd w3a 3jca syl cc0 ax-1cn
+      adddi bru3eq mvrraddd df-neg eqcomi mulneg2d negeqd negcld add32d negsubd
+      oveq1d ) ABCFUAGZHIZJIZUBGKLIZBKLIZCKLIZJIZBCHIZUCZJIZWMWPUNIZWNJIZAWLWKB
+      CWIKLIZHIZJIZHIZWRAWLWKWKMGZHIXDAWKABWJABDUDZACWIACEUDZWIUENZAFUFNZXHUGFU
+      HUIOZUJZUKULAXEXCWKHAXEBMGZWJMGZJIXCABWJXFXKUMAXLBXMXBJABDUOAXMCMGZWIMGZH
+      IXBACWIXGXJUPAXNCXOXAHACEUOXOXAPAWIWIUQZUROQRQRUSRAXDBBHIZXBWJHIZJIZBXBHI
+      ZBWJHIZJIZJIWRABWJBXBXFXKXFACXAXGAWIXJUTZUJVAAXSWOYBWQJAXQWMXRWNJAWMXQABX
+      FVBSAXRCCHIZTHIZWNAXRYDXAWIHIZHIYEACXACWIXGYCXGXJVCAYFTYDHAYFXAWITLIZHIZT
+      AYHYFAYGWIXAHAWIXJVDUSSAYHWIKTJIZLIZTAYJYHAWIKTXJTVENAVFOKVENAVGOVHSAYJWI
+      FLIZTAYIFWILYIFPAVIOUSYKTPZAXIYLUGFVJUIORRRUSRAYEYDWNAYDACCXGXGUJVKAWNYDA
+      CXGVBSRRQAYBWPTUCZHIZWQAYBWPXAWIJIZHIZYNAYBWPXAHIZWPWIHIZJIZYPAXTYQYAYRJA
+      YQXTABCXAXFXGYCVLSAYRYAABCWIXFXGXJVLSQAYPYSAWPUENZXAUENZXHVMYPYSPAYTUUAXH
+      ABCXFXGUJZYCXJVNWPXAWIVRVOSRAYOYMWPHAYOVPTUNIZYMAUUCYOAVPYOTAXAWIYCXJUKTU
+      ENAVQOZAYOTJIZVPUUEVPPAWIXPVSOSVTSUUCYMPAYMUUCTWAWBORUSRAYNWPTHIZUCWQAWPT
+      UUBUUDWCAUUFWPAWPUUBVKWDRRQRRAWRWMWQJIZWNJIWTAWMWNWQABXFUTZACXGUTAWPUUBWE
+      WFAUUGWSWNJAWMWPUUHUUBWGWHRR $.
+  $}
+
+  ${
+    $d A a b x $.
+    $( The squared absolute value of an Eisenstein integer is a nonnegative
+       integer.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormcl $p |- ( A e. ( Z[] ` ( bRoU ` 3 ) ) -> ( ( abs ` A ) ^ 2 ) e. NN0
+      ) $=
+      ( va vb c3 cfv wcel cabs c2 cexp co cz wa cmul caddc wceq wrex a1i adantr
+      cv cc cbru caz cn0 cc0 cle wbr 3nn brucn ax-mp jca ezlbru3b biimpi adantl
+      cn id cmin simpr fveq2d oveq1d simprl simprr eznorm syl2anc eqtrd zexpcld
+      syl 2nn0 zmulcld zsubcld zaddcld eqeltrd ex rexlimdvva mpd wi azcn abscld
+      sqge0d wb elnn0z mpbird ) ADUAEZUBEFZAGEZHIJZUCFZWEKFZUDWEUEUFZLZWCWGWHWC
+      ABSZCSZWBMJNJZOZCKPBKPZWGWCWBTFZWCLWNWCWOWCWOWCDUNFWOUGDUHUIQZWCUOZUJADUA
+      EZUBEFZABSZCSZWRMJNJZOZCKPBKPZWRTFWSXDABCUKULUMVFWCWMWGBCKKWCWJKFZWKKFZLL
+      ZWMWGXGWMLZWEWJHIJZWJWKMJZUPJZWKHIJZNJZKXHWEWLGEZHIJXMXHWDXNHIXHAWLGXGWMU
+      QURUSWSWTKFZXAKFZLLXCLXOXPXBGEHIJWTHIJWTXAMJUPJXAHIJNJOXGXEWMWCXEXFUTZRXG
+      XFWMWCXEXFVAZRWTXAVBVCVDXHXKXLXHXIXJXHWJHXGXEWMXQRHUCFZXHVGQVEXHWJWKXGXEW
+      MXQRXGXFWMXRRVHVIXHWKHXGXFWMXRRXSXHVGQVEVJVKVLVMVNWCWDWCAWCWCATFZWQWCWOWC
+      XTVOWPAWBVPVFVNVQVRUJWFWIVSWCWEVTQWA $.
+  $}
+
+  ${
+    eznormlt1.a $e |- ( ph -> A e. RR ) $.
+    eznormlt1.b $e |- ( ph -> B e. RR ) $.
+    eznormlt1.1 $e |- ( ph -> ( abs ` A ) <_ ( 1 / 2 ) ) $.
+    eznormlt1.2 $e |- ( ph -> ( abs ` B ) <_ ( 1 / 2 ) ) $.
+    $( The Eisenstein norm is less than one when both real coordinates have
+       absolute value at most one half.  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormlt1 $p |- ( ph -> ( ( abs ` ( A + ( B x. ( bRoU ` 3 ) ) ) ) ^ 2 ) < 1
+      ) $=
+      ( c3 co caddc c2 c4 cdiv c1 recnd wcel a1i cle remulcld wceq cbru cmul cc
+      cfv cabs cexp cn 3nn brucn ax-mp mulcld addcld abscld resqcld cc0 wne w3a
+      cr 3re 4re 4ne0 3jca redivcl syl 1re cmin eznormre cneg renegcld readdcld
+      negsubd oveq1d absresq eqcomd sqvald eqtrd halfre absge0d clt wbr halfgt0
+      lemul1ad wa wi 0re jca ltle mpd lemul2ad letrd ax-1cn 2cn 2ne0 sqdivi sq1
+      sq2 oveq12d breqtrd eqbrtrd leabsd absmuld le2addd eqbrtrrd divdiri 1p1e2
+      absneg 4cn 2p1e3 3lt4 4nn nnrpd ltdiv1d mpbid dividi lelttrd ) ABCHUAUDZU
+      BIZJIZUEUDZKUFIZHLMIZNAXSAXRABXQABDOZACXPACEOZXPUCPZAHUGPYDUHHUIUJQUKULUM
+      UNAHURPZLURPZLUOUPZUQYAURPAYEYFYGYEAUSQYFAUTQYGAVAQVBHLVCVDNURPZAVEQAXTNL
+      MIZYIJIZYIJIZYARAXTBKUFIZBCUBIZVFIZCKUFIZJIZYKRABCDEVGAYLYMVHZJIZYOJIYPYK
+      RAYRYNYOJAYLYMAYLABDUNZOAYMABCDESZOVKVLAYRYOYJYIAYLYQYSAYMYTVIZVJACEUNAYI
+      YIAYHYFYGUQZYIURPZAYHYFYGYHAVEQYFAUTQYGAVAQVBNLVCVDZUUDVJUUDAYLYQYIYIYSUU
+      AUUDUUDAYLBUEUDZUUEUBIZYIRAYLUUEKUFIZUUFAUUGYLABURPUUGYLTDBVMVDVNAUUEAUUE
+      ABYBUMZOVOVPAUUFNKMIZUUIUBIZYIRAUUFUUIUUEUBIUUJAUUEUUEUUHUUHSAUUIUUEUUIUR
+      PZAVQQZUUHSAUUIUUIUULUULSAUUEUUIUUEUUHUULUUHABYBVRFWBAUUEUUIUUIUUHUULUULA
+      UOUUIVSVTZUOUUIRVTZUUMAWAQAUOURPZUUKWCUUMUUNWDAUUOUUKUUOAWEQUULWFUOUUIWGV
+      DWHZFWIWJAUUJNKUFIZKKUFIZMIZYIAUUJUUIKUFIZUUSAUUTUUJAUUIAUUIUULOVOVNUUTUU
+      STANKWKWLWMWNQVPAUUQNUURLMUUQNTAWOQUURLTAWPQWQVPZWRWSAYQYQUEUDZYIUUAAYQAY
+      QUUAOUMAUUBUUCAYHYFYGYHAVEQYFAUTQYGAVAQVBNLVCVDAYQUUAWTAUVBUUECUEUDZUBIZY
+      IRAUVBYMUEUDZUVDAYMUCPUVBUVETAYMYTOYMXFVDABCYBYCXAVPAUVDUUJYIRAUVDUUIUVCU
+      BIZUUJAUUEUVCUUHACYCUMZSAUUIUVCUULUVGSAUUIUUIUULUULSAUUEUUIUVCUUHUULUVGAC
+      YCVRZFWBAUVCUUIUUIUVGUULUULUUPGWIWJUVAWRWSWJXBAYOUVCUVCUBIZYIRAYOUVCKUFIZ
+      UVIAUVJYOACURPUVJYOTECVMVDVNAUVCAUVCUVGOVOVPAUVIUUJYIRAUVIUVFUUJAUVCUVCUV
+      GUVGSAUUIUVCUULUVGSAUUIUUIUULUULSAUVCUUIUVCUVGUULUVGUVHGWBAUVCUUIUUIUVGUU
+      LUULUUPGWIWJUVAWRWSXBXCWSAYKKLMIZYIJIZYAAYJUVKYIJAYJNNJIZLMIZUVKAUVNYJUVN
+      YJTANNLWKWKXGVAXDQVNAUVMKLMUVMKTAXEQVLVPVLAUVLKNJIZLMIZYAAUVPUVLUVPUVLTAK
+      NLWLWKXGVAXDQVNAUVOHLMUVOHTAXHQVLVPVPWRAYALLMIZNVSAHLVSVTZYAUVQVSVTUVRAXI
+      QAHLLYEAUSQYFAUTQALLUGPAXJQXKXLXMUVQNTALXGVAXNQWRXO $.
+  $}
+
+  ${
+    $d A q $.
+    $( Every complex number is within squared distance less than one of an
+       Eisenstein integer.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormapprox $p |- ( A e. CC -> E. q e. ( Z[] ` ( bRoU ` 3 ) ) ( ( abs ` (
+      q - A ) ) ^ 2 ) < 1 ) $=
+      ( cc wcel cmin co cabs cfv c2 c1 c3 caddc cmul cr a1i syl ci recnd oveq2d
+      eqtrd cv cexp clt wbr cre cim cdiv cfl cbru caz wceq oveq1d fveq2d breq1d
+      csqrt id cz wa recld cc0 wne w3a imcld 3re 3pos sqrtpclii crp 3rp gt0ne0d
+      sqrtgt0d 3jca redivcl readdcld halfre flcl 2re remulcld wi cn brucn ax-mp
+      jca 3nn ccnfld csubrg simpl azsubrg simprl zelaz simprr adcnelaz cnfldmul
+      syl2anc subrgmcl syl3anc cnfldadd subrgacl ex mpd replimd cneg 2cn mul32d
+      mulcld mulcomd eqid bru3val neg1cn ax-icn addcld divcan2d ax-1cn mulneg2d
+      mulridd negeqd mul12d oveq12d negcld addassd addcomd add32d negidd addlid
+      2ne0 adddi eqcomd zcnd addsub4d zred resubcld subdi cle eznormlt1 eqbrtrd
+      rddif rspcedvdw ) ACDZBUAZAEFZGHZIUBFZJUCUDAUEHZAUFHZKUOHZUGFZLFZJIUGFZLF
+      ZUHHZIUUEMFZUUGLFZUHHZKUIHZMFZLFZAEFZGHZIUBFZJUCUDBUUOUUMUJHZYRUUOUKZUUAU
+      URJUCUUTYTUUQIUBUUTYSUUPGUUTYRUUOAEUUTUPULUMULUNYQUUIUQDZUULUQDZURZUUOUUS
+      DZYQUVAUVBYQUUHNDUVAYQUUFUUGYQUUBUUEYQAYQUPZUSZYQUUCNDZUUDNDZUUDUTVAZVBUU
+      ENDYQUVGUVHUVIYQAUVEVCZUVHYQKVDVEVFOZYQUUDYQKKVGDYQVHOVJVIZVKUUCUUDVLPZVM
+      ZUUGNDYQVNOZVMUUHVOPZYQUUKNDUVBYQUUJUUGYQIUUEINDYQVPOUVMVQZUVOVMUUKVOPZWB
+      YQUUMCDZUVCUVDVRUVSYQKVSDUVSWCKVTWAOZKUIHZCDZAUEHAUFHKUOHUGFZLFJIUGFZLFUH
+      HZUQDZIUWCMFUWDLFUHHZUQDZURZUWEUWGUWAMFZLFUWAUJHZDZUWBUWIURZUWKWDWEHDZUWE
+      UWKDZUWJUWKDZUWLUWMUWBUWNUWBUWIWFZUWAWGPZUWMUWBUWFUWOUWQUWBUWFUWHWHUWEUWA
+      WIWMUWMUWNUWGUWKDZUWAUWKDZUWPUWRUWMUWBUWHUWSUWQUWBUWFUWHWJUWGUWAWIWMUWMUW
+      BUWTUWQUWAWKPUWKWDMUWGUWAWLWNWOUWKLWDUWEUWJWPWQWOWRPWSYQUURUUIUUFEFZUULUU
+      JEFZUUMMFZLFZGHZIUBFJUCYQUUQUXEIUBYQUUPUXDGYQUUPUUOUUFUUJUUMMFZLFZEFZUXDY
+      QAUXGUUOEYQAUUBQUUCMFZLFZUXGYQAUVEWTYQUXGUXJYQUXGUUFUUEXAZUXILFZLFZUXJYQU
+      XFUXLUUFLYQUXFUUEJXAZQUUDMFZLFZMFZUXLYQUXFUUEIUUMMFZMFZUXQYQUXFUXRUUEMFUX
+      SYQIUUEUUMICDYQXBOZYQUUEUVMRZUVTXCYQUXRUUEYQIUUMUXTUVTXDUYAXETYQUXRUXPUUE
+      MYQUXRIUXPIUGFZMFUXPYQUUMUYBIMUUMUYBUKYQUUMUUMXFXGOSYQUXPIYQUXNUXOUXNCDZY
+      QXHOZYQQUUDQCDYQXIOZYQUUDUVKRZXDZXJUXTIUTVAYQYDOXKTSTYQUXQUUEUXNMFZUUEUXO
+      MFZLFZUXLYQUUECDZUYCUXOCDZVBUXQUYJUKYQUYKUYCUYLUYAUYDUYGVKUUEUXNUXOYEPYQU
+      YHUXKUYIUXILYQUYHUUEJMFZXAUXKYQUUEJUYAJCDYQXLOXMYQUYMUUEYQUUEUYAXNXOTYQUY
+      IQUUEUUDMFZMFUXIYQUUEQUUDUYAUYEUYFXPYQUYNUUCQMYQUYNUUDUUEMFUUCYQUUEUUDUYA
+      UYFXEYQUUCUUDYQUUCUVJRZUYFUVLXKTSTXQTTSYQUXMUUBUUEUXLLFZLFUXJYQUUBUUEUXLY
+      QUUBUVFRUYAYQUXKUXIYQUUEUYAXRYQQUUCUYEUYOXDZXJXSYQUYPUXIUUBLYQUYPUXLUUELF
+      ZUXIYQUUEUXLUYAYQUXKUXIYQUUEUYAXRUYQXJXTYQUYRUTUXILFZUXIYQUYRUUEUXKLFZUXI
+      LFZUYSYQUYRUXKUUELFZUXILFVUAYQUXKUXIUUEYQUUEUYAXRUYQUYAYAYQVUBUYTUXILYQUX
+      KUUEYQUUEUYAXRUYAXTULTYQUYTUTUXILYQUUEUYAYBULTYQUXICDUYSUXIUKUYQUXIYCPTTS
+      TTYFTSYQUXHUXAUUNUXFEFZLFUXDYQUUIUUNUUFUXFYQUUIUVPYGYQUULUUMYQUULUVRYGZUV
+      TXDYQUUFUVNRYQUUJUUMYQUUJUVQRZUVTXDYHYQVUCUXCUXALYQUXCVUCYQUXCUUMUXBMFZVU
+      CYQUXBUUMYQUXBYQUULUUJYQUULUVRYIUVQYJZRUVTXEYQVUFUUMUULMFZUUMUUJMFZEFZVUC
+      YQUVSUULCDZUUJCDZVBVUFVUJUKYQUVSVUKVULUVTVUDVUEVKUUMUULUUJYKPYQVUHUUNVUIU
+      XFEYQUUMUULUVTVUDXEYQUUMUUJUVTVUEXEXQTTYFSTTUMULYQUXAUXBYQUUIUUFYQUUIUVPY
+      IUVNYJVUGYQUUFNDUXAGHUUGYLUDUVNUUFYOPYQUUJNDUXBGHUUGYLUDUVQUUJYOPYMYNYP
+      $.
+  $}
+
+  ${
+    $d k q $.  $d ph k q $.  $d A k q $.  $d B k q $.  $d Z k q $.
+    ezdivalg.z $e |- Z = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezdivalg.a $e |- ( ph -> A e. Z ) $.
+    ezdivalg.b $e |- ( ph -> B e. Z ) $.
+    ezdivalg.n $e |- ( ph -> B =/= 0 ) $.
+    $( Division with a strictly smaller remainder norm in the Eisenstein
+       integers.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezdivalg $p |- ( ph -> E. q e. Z
+      ( ( A - ( B x. q ) ) e. Z
+        /\ ( ( abs ` ( A - ( B x. q ) ) ) ^ 2 ) < ( ( abs ` B ) ^ 2 ) ) ) $=
+      ( cmul co cmin cfv wcel cabs c2 cexp wa cc adantr vk cv cbru caz clt wrex
+      c3 wbr cdiv c1 wss ezsscn a1i eleqtrdi sseldd divcld eznormapprox wceq id
+      syl oveq2d eleq1d fveq2d oveq1d breq1d anbi12d simpr jca wi 3nn ezbrusqcl
+      brucn ax-mp ccnfld csubrg eqid eqcomi simpl simpld eqeltrrd simprl simprr
+      cn azsubrg cnfldmul subrgmcl syl3anc ex mpd csubg subrgsubg subgsubcl w3a
+      cnfldsub 3jca subdi cc0 wne divcan2d eqtrd eqcomd absmuld cneg negsubdi2d
+      subcld absneg abscld recnd cn0 2nn0 mulexpd resqcld cr 1re absne0d sqgt0d
+      crp elrp mpbird ltmul2d mpbid eqbrtrd mulridd breqtrd rspcedvdw rexlimdva
+      wb eleq2i anbi1i rexeqbii biimpi ) ABCEUBJKLKZUGUCMUDMZNZYLOMPQKCOMPQKUEU
+      HZRZEYMUFZYLDNZYORZEDUFZAUAUBZBCUIKZLKZOMZPQKZUJUEUHZUAUGUCMZUDMZUFZBCEUB
+      ZJKZLKZUUHNZUULOMZPQKZCOMZPQKZUEUHZRZEUUHUFZAUUBSNZUUIABCAUUHSBUUHSUKZAUL
+      UMZABDYMGFUNZUOZAUUHSCUVCACDYMHFUNZUOZIUPZUUBUAUQUTAUUFUUTUAUUHAUUAUUHNZR
+      ZUUFUUTUVJUUFRZUUSBCUUAJKZLKZUUHNZUVMOMZPQKZUUQUEUHZREUUAUUHUUJUUAURZUUMU
+      VNUURUVQUVRUULUVMUUHUVRUUKUVLBLUVRUUJUUACJUVRUSVAVAZVBUVRUUOUVPUUQUEUVRUU
+      NUVOPQUVRUULUVMOUVSVCVDVEVFUVJUVIUUFAUVIVGTZUVKUVNUVQUVKBUUHNZUVLUUHNZRZU
+      VNUVKUWAUWBUVJUWAUUFAUWAUVIUVDTTUVKCUUHNZUVIRZUWBUVKUWDUVIUVJUWDUUFAUWDUV
+      IUVFTTUVTVHUVKUUGSNZUUGPQKUUHNZRZUWEUWBVIZUVKUWFUWGUWFUVKUGWCNUWFVJUGVLVM
+      UMZUWGUVKVKUMVHUWHUWIVIUVKUGUCMZSNZUWKPQKUWKUDMZNZRZCUWMNZUAUBZUWMNZRZCUW
+      QJKZUWMNZUWOUWSRZUWMVNVOMZNZUWPUWRUXAUXBUWMUWMUXCUWMUWMURZUXBUWMUWMUUHVPV
+      QUMUXBUWLUXDUXBUWLUWNUWOUWSVRVSUWKWDUTVTUWOUWPUWRWAUWOUWPUWRWBUWMVNJCUWQW
+      EWFWGWHUMWIWIVHUVKUWFUWCUVNVIZUWJUWFUXFVIUVKUWLBUWMNZUXARZBUWTLKUWMNZUWLU
+      XHRZUWMVNWJMNZUXGUXAUXIUXJUXDUXKUXJUWMUWMUXCUXEUXJUWMUWMUUHVPVQUMUXJUWLUX
+      DUWLUXHVRUWKWDUTVTUWMVNWKUTUWLUXGUXAWAUWLUXGUXAWBUWMVNLBUWTWNWLWGWHUMWIWI
+      UVKUVPUUQUJJKZUUQUEUVKUVPUUQUUEJKZUXLUEUVKUVPUUPUUDJKZPQKUXMUVKUVOUXNPQUV
+      KUVOUUPUUBUUALKZOMZJKZUXNUVKUVOCUXOJKZOMZUXQUVKUXSUVOUVKUXRUVMOUVKUXRCUUB
+      JKZUVLLKZUVMUVKCSNZUVAUUASNZWMUXRUYAURUVKUYBUVAUYCUVJUYBUUFAUYBUVIUVGTTZU
+      VJUVAUUFAUVAUVIUVHTTZUVKUUHSUUAUVJUVBUUFAUVBUVIUVCTTUVTUOZWOCUUBUUAWPUTUV
+      KUXTBUVLLUVKBCUVJBSNZUUFAUYGUVIUVETTUYDUVJCWQWRZUUFAUYHUVIITTZWSVDWTVCXAU
+      VKCUXOUYDUVKUUBUUAUYEUYFXEXBWTUVKUXPUUDUUPJUVKUXPUUCXCZOMZUUDUVKUYKUXPUVK
+      UYJUXOOUVKUUAUUBUYFUYEXDVCXAUVKUUCSNUYKUUDURUVKUUAUUBUYFUYEXEZUUCXFUTWTVA
+      WTVDUVKUUPUUDPUVKUUPUVKCUYDXGZXHUVKUUDUVKUUCUYLXGZXHPXINUVKXJUMXKWTUVKUUF
+      UXMUXLUEUHUVJUUFVGUVKUUEUJUUQUVKUUDUYNXLUJXMNUVKXNUMUVKUUQXQNZUUQXMNZWQUU
+      QUEUHZRZUVKUYPUYQUVKUUPUYMXLZUVKUUPUYMUVKCUYDUYIXOXPVHUYOUYRYGUVKUUQXRUMX
+      SXTYAYBUVKUUQUVKUUQUYSXHYCYDVHYEWHYFWIYQYTYPYSEYMDDYMFVQZYNYRYOYMDYLUYTYH
+      YIYJYKUT $.
+  $}
+
+  ${
+    eztrnorm.u $e |- ( ph -> U e. ZZ ) $.
+    eztrnorm.v $e |- ( ph -> V e. ZZ ) $.
+    $( The two Eisenstein factors of the quadratic form, with their sum and
+       product.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eztrnorm $p |- ( ph -> ( ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) )
+      e. ( Z[] ` ( bRoU ` 3 ) ) /\ ( U - ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) )
+      ) ) e. ( Z[] ` ( bRoU ` 3 ) ) ) /\ ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU `
+      3 ) ) ) ) ) + ( U - ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) = ( 2 x. U
+      ) /\ ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) x. ( U - ( V x. ( 1
+      + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) = ( ( U ^ 2 ) + ( 3 x. ( V ^ 2 ) ) ) ) )
+      $=
+      ( c1 c2 c3 cmul co caddc wcel cmin wa cexp cc a1i jca syl eqtrd cbru wceq
+      cfv caz cz cn 3nn brucn ax-mp zelaz 1z 2z wi ccnfld csubrg azsubrg simprl
+      simpl syl2anc simprr adcnelaz cnfldmul subrgmcl syl3anc cnfldadd subrgacl
+      ex mpd ezbrusqcl eqid eqcomi simpld eqeltrrd subrgsubg cnfldsub subgsubcl
+      csubg zcnd azcn mulcld addcld addsubassd eqcomd add32d oveq1d pncand cneg
+      2timesd subsq cn0 2nn0 mulexpd ci csqrt cdiv bru3val oveq2d neg1cn ax-icn
+      cc0 3cn sqrtcld 2cn 2ne0 divcan2d ax-1cn addassd negidd addlid i2 sqsqrtd
+      wne oveq12d mulm1d sqcld mulneg2d mulcomd negeqd subnegd 3jca ) ABCFGHUAU
+      CZIJZKJZIJZKJZYAUDUCZLZBYDMJZYFLZNYEYHKJZGBIJZUBYEYHIJZBGOJZHCGOJZIJZKJZU
+      BAYGYIABYFLZYDYFLZNZYGAYQYRAYAPLZBUELZNZYQAYTUUAYTAHUFLYTUGHUHUIQZDRBYAUJ
+      SACYFLZYCYFLZNZYRAUUDUUEAYTCUELZNZUUDAYTUUGUUCERCYAUJSAFUELZGUELZNZUUEAUU
+      IUUJUUIAUKQUUJAULQRAYTUUKUUEUMUUCHUAUCZPLZFUELZGUELZNZFGUULIJZKJZUULUDUCZ
+      LZUUMUUPNZUUSUNUOUCZLZFUUSLZUUQUUSLZUUTUVAUUMUVCUUMUUPURZUULUPSZUVAUUMUUN
+      UVDUVFUUMUUNUUOUQFUULUJUSUVAUVCGUUSLZUULUUSLZUVEUVGUVAUUMUUOUVHUVFUUMUUNU
+      UOUTGUULUJUSUVAUUMUVIUVFUULVASUUSUNIGUULVBVCVDUUSKUNFUUQVEVFVDVGSVHZRAYTY
+      AGOJYFLZNZUUFYRUMZAYTUVKUUCUVKAVIQRUUMUULGOJUUSLZNZCUUSLZUUTNZCUURIJZUUSL
+      ZUVOUVQNZUVCUVPUUTUVSUVTUUSUUSUVBUUSUUSUBZUVTUUSUUSYFVJVKQUVTUUMUVCUVTUUM
+      UVNUVOUVQURVLUULUPSVMUVOUVPUUTUQUVOUVPUUTUTUUSUNICUURVBVCVDVGSVHRAYTYSYGU
+      MUUCUUMBUUSLZUVSNZBUVRKJUUSLZUUMUWCNZUVCUWBUVSUWDUWEUUSUUSUVBUWAUWEUUSUUS
+      YFVJVKQUWEUUMUVCUUMUWCURUULUPSVMUUMUWBUVSUQUUMUWBUVSUTUUSKUNBUVRVEVFVDVGS
+      VHAYSYIAYQYRAUUBYQAYTUUAUUCDRBYAUJSAUUFYRAUUDUUEAUUHUUDAYTUUGUUCERCYAUJSU
+      VJRAUVLUVMAYTUVKUUCUVKAVIQRUVOUVQUVSUVTUVCUVPUUTUVSUVTUUSUUSUVBUWAUVTUUSU
+      USYFVJVKQUVTUUMUVCUVTUUMUVNUVOUVQURVLUULUPSVMUVOUVPUUTUQUVOUVPUUTUTUUSUNI
+      CUURVBVCVDVGSVHRAYTYSYIUMUUCUUMUWCBUVRMJUUSLZUWEUUSUNVQUCLZUWBUVSUWFUWEUV
+      CUWGUWEUUSUUSUVBUWAUWEUUSUUSYFVJVKQUWEUUMUVCUUMUWCURUULUPSVMUUSUNVNSUUMUW
+      BUVSUQUUMUWBUVSUTUUSUNMBUVRVOVPVDVGSVHRAYJYEBKJZYDMJZYKAUWIYJAYEBYDABYDAB
+      DVRZACYCACEVRZAUUEYCPLZUVJAYTUUEUWLUMUUCYCYAVSSVHZVTZWAUWJUWNWBWCAUWIBBKJ
+      ZYDKJZYDMJZYKAUWHUWPYDMABYDBUWJUWNUWJWDWEAUWQUWOYKAUWOYDABBUWJUWJWAUWNWFA
+      YKUWOABUWJWHWCTTTAYLYMYDGOJZMJZYPAUWSYLABPLZYDPLZNUWSYLUBAUWTUXAUWJUWNRBY
+      DWISWCAUWSYMYOWGZMJYPAUWRUXBYMMAUWRYNYCGOJZIJZUXBACYCGUWKUWMGWJLAWKQZWLAU
+      XDYNHWGZIJZUXBAUXCUXFYNIAUXCWMHWNUCZIJZGOJZUXFAYCUXIGOAYCWTUXIKJZUXIAYCFF
+      WGZKJZUXIKJZUXKAYCFUXLUXIKJZKJZUXNAYBUXOFKAYBGUXOGWOJZIJUXOAYAUXQGIYAUXQU
+      BAYAYAVJWPQWQAUXOGAUXLUXIUXLPLAWRQZAWMUXHWMPLAWSQZAHHPLAXAQZXBZVTZWAGPLAX
+      CQGWTXLAXDQXETWQAUXNUXPAFUXLUXIFPLAXFQZUXRUYBXGWCTAUXMWTUXIKAFUYCXHWETAUX
+      IPLUXKUXIUBUYBUXIXISTWEAUXJUXLHIJZUXFAUXJWMGOJZUXHGOJZIJUYDAWMUXHGUXSUYAU
+      XEWLAUYEUXLUYFHIUYEUXLUBAXJQAHUXTXKXMTAHUXTXNTTWQAUXGYNHIJZWGUXBAYNHACUWK
+      XOUXTXPAUYGYOAYNHACUWKXOUXTXQXRTTTWQAYMYOABUWJXOAHYNUXTACUWKXOVTXSTTXT $.
+  $}
+
+  ${
+    ezring.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezring.d $e |- D = ( CCfld |`s S ) $.
+
+
+    ${
+      $d A z $.  $d D z $.  $d S z $.
+      $( An Eisenstein integer is a unit exactly when its squared absolute
+         value is one.  Proof prepared with AI assistance from OpenAI Codex.
+         (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+      eznormunit $p |- ( A e. ( Unit ` D ) <-> ( A e. S /\ ( ( abs ` A ) ^ 2 )
+        = 1 ) ) $=
+        ( vz cfv wcel cabs c2 cexp co c1 wceq cc eqid syl cmul a1i eqtrd cui wa
+        wss cbs ccnfld csubrg cbru caz ezsubrg eqeltri subrgccsscc cnfldsrngbas
+        id c3 ax-mp unitcl cdvds wbr cinvr cz cn0 eleqtrdi eznormcl nn0zd cidom
+        crg subrgccidom idomringd unitinvcl syl2anc jca dvdsmul1 sseldd absmuld
+        oveq1d abscld recnd 2nn0 mulexpd eqcomd mulcomd cmulr fvex cnfldsrngmul
+        cvv subrgcccrng1 unitlinv fveq2d abs1 sq1 breqtrd dvds1 mpbid cdsr wrex
+        wb cv ccj eqeq1d simpl wi 3nn brucn bru3cj ezbrusqcl eqeltrd ezcjcl mpd
+        cn eqcomi cjcld absvalsqd simpr rspcedvdw dvdsr2 mpbird ccrg idomcringd
+        crngunit impbii ) ABUAGZHZACHZAIGZJKLZMNZUBZYBYCYFYBYBYCYBUMZCBYAACOUCZ
+        CBUDGNCUEUFGZHYICUNUGGZUHGZYJDUIUJZCUKUOZBCEULUOZYAPZUPQZYBYEMUQURZYFYB
+        YEYEABUSGZGZIGZJKLZRLZMUQYBYEUTHZUUBUTHZUBYEUUCUQURYBUUDUUEYBYEYBAYLHZY
+        EVAHZYBACYLYQDVBAVCQZVDYBUUBYBYTYLHUUBVAHYBYTCYLYBYTYAHZYTCHYBBVFHZYBUU
+        IYBBBVEHZYBBCEYMVGZSVHZYHBYAYSAYPYSPZVIVJCBYAYTYOYPUPQZDVBYTVCQVDVKYEUU
+        BVLQYBUUCAYTRLZIGZJKLZMYBUURUUCYBUURYDUUARLZJKLUUCYBUUQUUSJKYBAYTYBCOAY
+        IYBYNSYQVMZYBCOYTYIYBYNSUUOVMZVNVOYBYDUUAJYBYDYBAUUTVPVQYBUUAYBYTUVAVPV
+        QJVAHYBVRSVSTVTYBUURMJKLZMYBUUQMJKYBUUQMIGZMYBUUPMIYBUUPYTARLZMYBAYTUUT
+        UVAWAYBUUJYBUVDMNUUMYHBRYAMYSAYPUUNCWEHRBWBGNCYLWEDYKUHWCUJBCWEEWDUOZBC
+        EYMWFZWGVJTWHUVCMNYBWISTVOUVBMNYBWJSTTWKYBUUGYRYFWPUUHYEWLQWMVKYGYBAMBW
+        NGZURZYGUVHFWQZARLZMNZFCWOZYGUVKAWRGZARLZMNFUVMCUVIUVMNZUVJUVNMUVOUVIUV
+        MARUVOUMVOWSYGUVMYLCYGUUFUVMYLHZYGACYLYCYFWTZDVBYGYKOHZYKWRGZYLHUUFUVPX
+        AUVRYGUNXIHUVRXBUNXCUOSYGUVSYKJKLZYLUVSUVTNYGYKYKPXDSUVTYLHYGXESXFAUNUG
+        GZUHGZHAWRGUWBHXAUWAOHUWAWRGUWBHUBAUWBYLPXGSVJXHCYLDXJVBYGUVNAUVMRLZMYG
+        UVMAYGAYGCOAYIYGYNSUVQVMZXKUWDWAYGUWCYEMYGYEUWCYGAUWDXLVTYCYFXMTTXNYGYC
+        UVHUVLWPUVQFCUVGBRAMYOUVGPZUVEXOQXPYGBXQHYBUVHWPYGBUUKYGUULSXRUVGBYAMAY
+        PUVFUWEXSQXPXT $.
+    $}
+
+    ${
+      $d ph a b $.  $d I a b $.  $d U a b $.  $d V a b $.
+      eztrnormideal.i $e |- ( ph -> I e. ( LIdeal ` D ) ) $.
+      eztrnormideal.u $e |- ( ph -> U e. ZZ ) $.
+      eztrnormideal.v $e |- ( ph -> V e. ZZ ) $.
+      eztrnormideal.g $e |- ( ph -> ( ( 2 x. U ) gcd ( ( U ^ 2 ) + ( 3 x. ( V ^
+      2 ) ) ) ) = 1 ) $.
+      eztrnormideal.p $e |- ( ph -> ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) )
+      ) ) e. I ) $.
+      eztrnormideal.m $e |- ( ph -> ( U - ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) )
+      ) ) e. I ) $.
+      $( An ideal containing the two Eisenstein factors is the whole ring when
+         their trace and product are coprime integers.  Proof prepared with AI
+         assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+         22-Nov-2026.) $)
+      eztrnormideal $p |- ( ph -> I = S ) $=
+        ( wcel cmul co caddc cz adantr va vb c1 wceq c2 cexp c3 cgcd cv wrex 2z
+        a1i zmulcld cn0 zexpcld 3z zaddcld bezout syl2anc wa eqcomd simpr eqtrd
+        2nn0 simprl zcnd mulcomd simprr oveq12d crg clidl cfv cidom cbru ccnfld
+        caz csubrg ezsubrg eqeltri subrgccidom idomringd jca cc wss subrgccsscc
+        eqid cbs ax-mp cnfldsrngbas cvv cmulr fvex cnfldsrngmul 3nn brucn zelaz
+        cn syl eqcomi eleqtrdi cmin eztrnorm simp2d cplusg cnfldsrngadd lidlacl
+        eqeltrrd simp3d simp1d simpld eqeltrd ex rexlimdvva mpd wb subrgcccrng1
+        lidlmcld lidl1el mpbid ) AUCEOZECUDZAUEDPQZDUEUFQZUGFUEUFQZPQZRQZUHQZYB
+        UAUIZPQZYFUBUIZPQZRQZUDZUBSUJUASUJZXTAYBSOZYFSOZYNAUEDUESOAUKULJUMZAYCY
+        EADUEJUEUNOAVDULZUOAUGYDUGSOAUPULAFUEKYRUOUMUQZUAUBYBYFURUSAYMXTUAUBSSA
+        YHSOZYJSOZUTZUTZYMXTUUCYMUTZUCYLEUUDUCYGYLUUDYGUCUUCYGUCUDZYMAUUEUUBLTT
+        VAUUCYMVBVCUUCYLEOYMUUCYHYBPQZYJYFPQZRQZYLEUUCUUFYIUUGYKRUUCYHYBUUCYHAY
+        TUUAVEZVFUUCYBAYOUUBYQTVFVGUUCYJYFUUCYJAYTUUAVHZVFUUCYFAYPUUBYSTVFVGVIU
+        UCBVJOZEBVKVLZOZUTZUUFEOZUUGEOZUTUUHEOUUCUUKUUMAUUKUUBABBVMOABCHCUGVNVL
+        ZVPVLZVOVQVLZGVRVSZVTULWAZTAUUMUUBITWBUUCUUOUUPUUCCBPUULEYHYBUULWFZCWCW
+        DZCBWGVLUDCUUSOUVCUUTCWEWHBCHWIWHZCWJOZPBWKVLUDCUURWJGUUQVPWLVSZBCWJHWM
+        WHZAUUKUUBUVATAUUMUUBITUUCYHUURCUUCUUQWCOZYTUTYHUUROUUCUVHYTUVHUUCUGWQO
+        UVHWNUGWOWHULZUUIWBYHUUQWPWRCUURGWSWTAYBEOUUBADFUCUEUUQPQRQPQZRQZDUVJXA
+        QZRQZYBEAUVKUUROZUVLUUROZUTZUVMYBUDZUVKUVLPQZYFUDZADFJKXBZXCAUUNUVKEOZU
+        VLEOZUTUVMEOAUUKUUMUVAIWBAUWAUWBMNWBRBUULEUVKUVLUVBUVERBXDVLUDUVFBCWJHX
+        EWHZXFUSXGTXQUUCCBPUULEYJYFUVBUVDUVGAUUKUUBUVATAUUMUUBITUUCYJUURCUUCUVH
+        UUAUTYJUUROUUCUVHUUAUVIUUJWBYJUUQWPWRCUURGWSWTAYFEOUUBAUVRYFEAUVPUVQUVS
+        UVTXHACBPUULEUVKUVLUVBUVDUVGUVAIAUVKUURCAUVNUVOAUVPUVQUVSUVTXIXJCUURGWS
+        WTNXQXGTXQWBRBUULEUUFUUGUVBUWCXFUSXGTXKXLXMXNAUUKUUMXTYAXOUVAICBUULUCEU
+        VBUVDBCHUUTXPXRUSXS $.
+    $}
+  $}
+
+  $( The integral Eisenstein basis element for the quadratic form and its
+     square.  Proof prepared with AI assistance from OpenAI Codex.
+     (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+  ezquadbasis $p |- ( ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) = ( _i x. ( sqrt ` 3 ) ) /\
+    ( ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ^ 2 ) = -u 3 ) $=
+    ( c1 c2 c3 cbru cfv cmul co caddc ci wceq cexp cneg wtru cc0 oveq2d cc wcel
+    a1i eqtrd oveq1d csqrt wa cdiv eqid bru3val neg1cn ax-icn 3cn mulcld addcld
+    sqrtcld 2cn wne 2ne0 divcan2d ax-1cn addassd eqcomd negidd addlid sqmuld i2
+    syl sqsqrtd oveq12d mulm1d jca mptru ) ABCDEZFGZHGZICUAEZFGZJZVKBKGZCLZJZUB
+    MVNVQMVKNVMHGZVMMVKAALZHGZVMHGZVRMVKAVSVMHGZHGZWAMVJWBAHMVJBWBBUCGZFGWBMVIW
+    DBFVIWDJMVIVIUDUEROMWBBMVSVMVSPQMUFRZMIVLIPQMUGRZMCCPQMUHRZUKZUIZUJBPQMULRB
+    NUMMUNRUOSOMWAWCMAVSVMAPQMUPRZWEWIUQURSMVTNVMHMAWJUSTSMVMPQVRVMJWIVMUTVCSZM
+    VOVMBKGZVPMVKVMBKWKTMWLVSCFGZVPMWLIBKGZVLBKGZFGWMMIVLWFWHVAMWNVSWOCFWNVSJMV
+    BRMCWGVDVESMCWGVFSSVGVH $.
+
+  ${
+    ezcubeform.a $e |- ( ph -> A e. CC ) $.
+    ezcubeform.b $e |- ( ph -> B e. CC ) $.
+    $( Expand the cube of a complex linear combination of 1 and the square root
+       of -3, expressed using the basic cube root of unity.  Proof prepared
+       with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    ezcubeform $p |- ( ph -> ( ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ^
+      3 ) = ( ( ( A ^ 3 ) - ( 9 x. ( A x. ( B ^ 2 ) ) ) ) + ( ( ( 3 x. ( ( A ^
+      2 ) x. B ) ) - ( 3 x. ( B ^ 3 ) ) ) x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) )
+      ) $=
+      ( c1 c2 c3 cmul co caddc cexp cneg cc wcel a1i mulcld eqcomd oveq2d eqtrd
+      cbru cfv c9 cmin wa wceq ci ezquadbasis simpld ax-icn 3cn sqrtcld eqeltrd
+      csqrt jca binom3 syl mulassd sqmuld simprd mulneg2d mul12d mulcomd oveq1d
+      sqcld 3t3e9 negeqd cn0 3nn0 mulexpd 2p1e3 1nn0 2nn0 exp1d mulneg1d expcld
+      expaddd oveq12d 9cn negcld add4d negsubd subdird ) ABCFGHUAUBIJKJZIJZKJHL
+      JZBHLJZHBGLJZCIJZIJZWDIJZKJZUCBCGLJZIJZIJZMZHCHLJZIJZWDIJZMZKJZKJZWGWOUDJ
+      ZWJWRUDJWDIJZKJZAWFWGHWHWEIJZIJZKJZHBWEGLJZIJZIJZWEHLJZKJZKJZXBABNOZWENOZ
+      UEWFXNUFAXOXPDACWDEAWDUGHUNUBZIJZNAWDXRUFZWDGLJZHMZUFZXSYBUEZAUHPUIAUGXQU
+      GNOAUJPAHHNOAUKPZULQUMZQUOBWEUPUQAXHWLXMXAKAXGWKWGKAXGHWIWDIJZIJZWKAXFYFH
+      IAYFXFAWHCWDABDVEZEYEURRSAWKYGAHWIWDYDAWHCYHEQZYEURRTSAXKWPXLWTKAXKHBWMHI
+      JZIJZIJZMZWPAXKHYKMZIJZYMAXKHBYJMZIJZIJYOAXJYQHIAXIYPBIAXIWMYAIJZYPAXIWMX
+      TIJYRACWDEYEUSAXTYAWMIAXSYBYCAUHPUTZSTAWMHACEVEZYDVATSSAYQYNHIABYJDAWMHYT
+      YDQVASTAHYKYDABYJDAWMHYTYDQQVATAYLWOAYLHHIJZWNIJZWOAYLHWNHIJZIJZUUBAYKUUC
+      HIAUUCYKABWMHDYTYDURRSAUUDWNUUAIJUUBAHWNHYDABWMDYTQZYDVBAWNUUAUUEAHHYDYDQ
+      VCTTAUUAUCWNIUUAUCUFAVFPVDTVGTAXLWQHWDIJZIJZMZWTAXLWQUUFMZIJZUUHAXLWQWDHL
+      JZIJUUJACWDHEYEHVHOAVIPZVJAUUKUUIWQIAUUKYAWDIJZUUIAUUKXTWDIJZUUMAUUKXTWDF
+      LJZIJZUUNAUUKWDGFKJZLJZUUPAUURUUKAUUQHWDLUUQHUFAVKPSRAWDGFYEFVHOAVLPGVHOA
+      VMPVQTAUUOWDXTIAWDYEVNSTAXTYAWDIYSVDTAHWDYDYEVOTSTAWQUUFACHEUULVPZAHWDYDY
+      EQVATAUUGWSAUUGHWQWDIJIJZWSAWQHWDUUSYDYEVBAWSUUTAHWQWDYDUUSYEURRTVGTVRVRT
+      AXBWGWPKJZWKWTKJZKJXEAWGWKWPWTABHDUULVPZAWJWDAHWIYDYIQZYEQAWOAUCWNUCNOAVS
+      PUUEQZVTAWSAWRWDAHWQYDUUSQZYEQVTWAAUVAXCUVBXDKAWGWOUVCUVEWBAUVBWKWSUDJZXD
+      AWKWSAWJWDUVDYEQAWRWDUVFYEQWBAXDUVGAWJWRWDUVDUVFYEWCRTVRTT $.
+  $}
+
+  ${
+    ezcubecoords.a $e |- ( ph -> A e. ZZ ) $.
+    ezcubecoords.b $e |- ( ph -> B e. ZZ ) $.
+    ezcubecoords.u $e |- ( ph -> U e. ZZ ) $.
+    ezcubecoords.v $e |- ( ph -> V e. ZZ ) $.
+    ezcubecoords.e $e |- ( ph -> ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) )
+    = ( ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ^ 3 ) ) $.
+    $( The integer coordinate equations obtained from a cube in the quadratic
+       basis.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezcubecoords $p |- ( ph -> ( U = ( ( A ^ 3 ) - ( 9 x. ( A x. ( B ^ 2 ) ) )
+      ) /\ V = ( ( 3 x. ( ( A ^ 2 ) x. B ) ) - ( 3 x. ( B ^ 3 ) ) ) ) ) $=
+      ( c3 cexp co cmul ci cfv caddc a1i remulcld eqtrd c9 cmin wceq csqrt zred
+      c2 cre cr wcel 3re 3pos sqrtpclii crred eqcomd c1 cbru ezquadbasis simpld
+      cneg oveq2d recnd ax-icn mul12d zcnd ezcubeform resqcld cn0 3nn0 reexpcld
+      wa resubcld fveq2d 9re crp 3rp sqrtgt0d gt0ne0d cim crimd mulcan2ad jca
+      cc ) ADBKLMZUABCUFLMZNMZNMZUBMZUCEKBUFLMZCNMZNMZKCKLMZNMZUBMZUCADDOEKUDPZ
+      NMZNMZQMZUGPZWGAWRDADWOADHUEZAEWNAEIUEZWNUHUIAKUJUKULRZSZUMUNAWRWGOWMWNNM
+      ZNMZQMZUGPWGAWQXEUGAWQDEUOUFKUPPNMQMZNMZQMZXEAXHWQAXGWPDQAXGEOWNNMZNMWPAX
+      FXIENAXFXIUCZXFUFLMKUSUCZXJXKVJAUQRURZUTAEOWNAEWTVAOWBUIAVBRZAWNXAVAZVCTU
+      TUNAXHWGWMXFNMZQMZXEAXHBCXFNMQMKLMXPJABCABFVDACGVDVETAXOXDWGQAXOWMXINMXDA
+      XFXIWMNXLUTAWMOWNAWMAWJWLAKWIKUHUIZAUJRAWHCABABFUEZVFACGUEZSSAKWKXQAUJRAC
+      KXSKVGUIZAVHRVISVKZVAXMXNVCTUTTTZVLAWGXCAWCWFABKXRXTAVHRVIAUAWEUAUHUIAVMR
+      ABWDXRACXSVFSSVKZAWMWNYAXASZUMTTAEWMWNAEIVDAWMYAVAXNAWNAKKVNUIAVORVPVQAWO
+      WQVRPZXCAYEWOADWOWSXBVSUNAYEXEVRPXCAWQXEVRYBVLAWGXCYCYDVSTTVTWA $.
+  $}
+
+  ${
+    flt3cubelin.a $e |- ( ph -> A e. CC ) $.
+    flt3cubelin.b $e |- ( ph -> B e. CC ) $.
+    $( The linear factors of the two coordinates of the cube in the quadratic
+       basis.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3cubelin $p |- ( ph -> ( ( ( A ^ 3 ) - ( 9 x. ( A x. ( B ^ 2 ) ) ) ) = (
+      A x. ( ( A + ( 3 x. B ) ) x. ( A - ( 3 x. B ) ) ) ) /\ ( ( 3 x. ( ( A ^ 2
+      ) x. B ) ) - ( 3 x. ( B ^ 3 ) ) ) = ( ( 3 x. B ) x. ( ( A + B ) x. ( A -
+      B ) ) ) ) ) $=
+      ( c3 cexp co c9 c2 cmul cmin wceq cc wcel a1i c1 oveq2d eqcomd eqtrd 3jca
+      caddc w3a sqcld 3cn mulcld subdi syl 2p1e3 cn0 1nn0 expaddd exp1d mulcomd
+      2nn0 sqmuld sq3 oveq1d 9cn mul12d oveq12d wa jca subsq mulassd ) ABFGHZIB
+      CJGHZKHKHZLHZBBFCKHZUBHBVJLHKHZKHZMFBJGHZCKHZKHZFCFGHZKHZLHZVJBCUBHBCLHKH
+      ZKHZMAVIBVMVJJGHZLHZKHZVLAWCVIAWCBVMKHZBWAKHZLHZVIABNOZVMNOZWANOZUCWCWFMA
+      WGWHWIDABDUDZAVJAFCFNOAUEPZEUFZUDUABVMWAUGUHAWDVFWEVHLAVFWDAVFVMBKHZWDAVF
+      VMBQGHZKHZWMAVFBJQUBHZGHZWOAWQVFAWPFBGWPFMZAUIPRSABJQDQUJOZAUKPJUJOZAUOPU
+      LTAWNBVMKABDUMRTAVMBWJDUNTSAWEBIVGKHZKHVHAWAXABKAWAFJGHZVGKHXAAFCWKEUPAXB
+      IVGKXBIMAUQPURTRABIVGDINOAUSPACEUDZUTTVATSAWBVKBKAWGVJNOZVBWBVKMAWGXDDWLV
+      CBVJVDUHRTAVRVJVMVGLHZKHZVTAXFVRAXFVJVMKHZVJVGKHZLHZVRAXDWHVGNOZUCXFXIMAX
+      DWHXJWLWJXCUAVJVMVGUGUHAXGVOXHVQLAXGFCVMKHZKHVOAFCVMWKEWJVEAXKVNFKACVMEWJ
+      UNRTAXHFCVGKHZKHVQAFCVGWKEXCVEAXLVPFKAVPXLAVPVGCKHZXLAVPVGCQGHZKHZXMAVPCW
+      PGHZXOAXPVPAWPFCGWRAUIPRSACJQEWSAUKPWTAUOPULTAXNCVGKACEUMRTAVGCXCEUNTSRTV
+      ATSAXEVSVJKAWGCNOZVBXEVSMAWGXQDEVCBCVDUHRTVC $.
+  $}
+
+  ${
+    ezmullin.a $e |- ( ph -> A e. CC ) $.
+    ezmullin.b $e |- ( ph -> B e. CC ) $.
+    $( The linear coordinates after multiplication by the basic cube root of
+       unity.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezmullin $p |- ( ph -> ( ( A + ( B x. ( bRoU ` 3 ) ) ) x. ( bRoU ` 3 ) ) =
+      ( -u B + ( ( A - B ) x. ( bRoU ` 3 ) ) ) ) $=
+      ( c3 cmul co caddc cneg cmin cc wcel a1i mulcld eqcomd oveq2d eqtrd wceq
+      c1 cbru cfv cn 3nn brucn ax-mp adddird cexp mulassd sqvald eqid bru3sqbru
+      c2 w3a neg1cn 3jca subdi syl ax-1cn mulneg2d mulridd negeqd oveq1d negcld
+      addsubassd addcomd subdird ) ABCFUAUBZGHZIHVHGHZBVHGHZCJZVIKHZIHZVLBCKHVH
+      GHZIHZAVJVKVIVHGHZIHVNABVIVHDACVHEVHLMZAFUCMVRUDFUEUFNZOZVSUGAVQVMVKIAVQC
+      TJZVHKHZGHZVMAVQCVHUMUHHZGHZWCAVQCVHVHGHZGHWEACVHVHEVSVSUIAWFWDCGAWDWFAVH
+      VSUJPQRAWDWBCGWDWBSAVHVHUKULNQRAWCCWAGHZVIKHZVMACLMZWALMZVRUNWCWHSAWIWJVR
+      EWJAUONVSUPCWAVHUQURAWGVLVIKAWGCTGHZJVLACTETLMAUSNUTAWKCACEVAVBRVCRRQRAVN
+      VLVKVIKHZIHZVPAVNVLVKIHZVIKHZWMAVNVKVLIHZVIKHZWOAWQVNAVKVLVIABVHDVSOZACEV
+      DZVTVEPAWPWNVIKAVKVLWRWSVFVCRAVLVKVIWSWRVTVERAWLVOVLIAVOWLABCVHDEVSVGPQRR
+      $.
+  $}
+
+  ${
+    ezrotcube.a $e |- ( ph -> A e. CC ) $.
+    ezrotcube.b $e |- ( ph -> B e. CC ) $.
+    $( Rotation by the basic cube root of unity leaves the cube of a linear
+       Eisenstein expression unchanged.  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezrotcube $p |- ( ph -> ( ( -u B + ( ( A - B ) x. ( bRoU ` 3 ) ) ) ^ 3 ) =
+      ( ( A + ( B x. ( bRoU ` 3 ) ) ) ^ 3 ) ) $=
+      ( cneg cmin co c3 cbru cmul caddc cexp wcel 3nn ax-mp a1i 3nn0 c1 eqtrd
+      cfv ezmullin oveq1d eqcomd cc cn mulcld addcld cn0 mulexpd wceq bruvalexp
+      brucn oveq2d expcld mulridd ) ACFBCGHIJUAZKHLHZIMHZBCUQKHZLHZUQKHZIMHZVAI
+      MHZAVCUSAVBURIMABCDEUBUCUDAVCVDUQIMHZKHZVDAVAUQIABUTDACUQEUQUENZAIUFNZVGO
+      IUMPQZUGUHZVIIUINZARQUJAVFVDSKHVDAVESVDKVESUKZAVHVLOIULPQUNAVDAVAIVJVKARQ
+      UOUPTTT $.
+  $}
+
+  ${
+    $d A a b $.  $d B a b $.  $d ph a b $.  $d a b $.
+    ezcuberoteven.a $e |- ( ph -> A e. ZZ ) $.
+    ezcuberoteven.b $e |- ( ph -> B e. ZZ ) $.
+    ezcuberoteven.e $e |- ( ph -> 2 || B ) $.
+    $( A linear Eisenstein expression with even second coefficient is a cube in
+       the quadratic basis after cubing.  Proof prepared with AI assistance
+       from OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezcuberoteven $p |- ( ph -> E. a e. ZZ E. b e. ZZ ( ( a + ( b x. ( 1 + ( 2
+      x. ( bRoU ` 3 ) ) ) ) ) ^ 3 ) = ( ( A + ( B x. ( bRoU ` 3 ) ) ) ^ 3 ) )
+      $=
+      ( c2 c3 cmul co caddc cexp wceq cz oveq1d wcel a1i cc cv c1 cbru cfv cdiv
+      cmin id eqeq1d oveq2d cdvds wbr cc0 wne w3a wb 2z 2ne0 dvdsval2 syl mpbid
+      3jca zsubcld zcnd ax-1cn 2cn 3nn brucn ax-mp mulcld adddi mulridd mulassd
+      cn eqcomd divcan1d eqtrd oveq12d addassd eqidd subadd2d 2rspcedvdw ) ADUA
+      ZEUAZUBIJUCUDZKLZMLZKLZMLZJNLZBCWDKLZMLZJNLZOBCIUELZUFLZWGMLZJNLZWLOWNWMW
+      FKLZMLZJNLZWLODEWNWMPPWBWNOZWIWPWLWTWHWOJNWTWBWNWGMWTUGQQUHWCWMOZWPWSWLXA
+      WOWRJNXAWGWQWNMXAWCWMWFKXAUGQUIQUHABWMFAICUJUKZWMPRZHAIPRZIULUMZCPRZUNXBX
+      CUOAXDXEXFXDAUPSXEAUQSZGVAICURUSUTZVBZXHAWRWKJNAWRWNWMMLZWJMLZWKAWRWNWMWJ
+      MLZMLZXKAWQXLWNMAWQWMUBKLZWMWEKLZMLZXLAWMTRZUBTRZWETRZUNWQXPOAXQXRXSAWMXH
+      VCZXRAVDSAIWDITRAVESZWDTRZAJVMRYBVFJVGVHSZVIVAWMUBWEVJUSAXNWMXOWJMAWMXTVK
+      AXOWMIKLZWDKLZWJAYEXOAWMIWDXTYAYCVLVNAYDCWDKACIACGVCZYAXGVOQVPVQVPUIAXKXM
+      AWNWMWJAWNXIVCXTACWDYFYCVIVRVNVPAXJBWJMAWNWNOXJBOAWNVSABWMWNABFVCXTAWNXIV
+      CVTUTQVPQWA $.
+  $}
+
+  ${
+    $d A a b $.  $d B a b $.  $d ph a b $.  $d a b $.
+    ezcubelinear.a $e |- ( ph -> A e. ZZ ) $.
+    ezcubelinear.b $e |- ( ph -> B e. ZZ ) $.
+    $( Every cube in linear Eisenstein coordinates is the cube of an expression
+       in the quadratic basis with integral coordinates.  Proof prepared with
+       AI assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    ezcubelinear $p |- ( ph -> E. a e. ZZ E. b e. ZZ ( ( a + ( b x. ( 1 + ( 2
+      x. ( bRoU ` 3 ) ) ) ) ) ^ 3 ) = ( ( A + ( B x. ( bRoU ` 3 ) ) ) ^ 3 ) )
+      $=
+      ( c2 cdvds c3 cmul co caddc cexp wceq cz wrex wa adantr zcnd wbr cbru cfv
+      cv c1 wcel simpr ezcuberoteven wn cmin cneg zsubcld znegcld wb 2z a1i jca
+      dvdsnegb syl mpbid ezrotcube eqcomd negnegd subnegd eqidd subadd2d oveq1d
+      eqtrd oveq12d eqeq2d 2rexbidv simplr omoe pm2.61dan ) AHCIUAZDUDEUDUEHJUB
+      UCZKLMLKLMLJNLZBCVPKLZMLZJNLZOZEPQDPQZAVORBCDEABPUFZVOFSACPUFZVOGSAVOUGUH
+      AVOUIZRZHBIUAZWBWFWGRZVQCBUJLZBUKZVPKLMLJNLZOZEPQDPQWBWHWIWJDEWHCBWFWDWGA
+      WDWEGSSZWFWCWGAWCWEFSSZULZWHBWNUMZWHWGHWJIUAZWFWGUGWHHPUFZWCRWGWQUNWHWRWC
+      WRWHUOUPWNUQHBURUSUTUHWHWLWADEPPWHWKVTVQWHWKWJUKZWIWJUJLZVPKLZMLZJNLZVTWH
+      XCWKWHWIWJWHWIWOTWHWJWPTVAVBWHXBVSJNWHWSBXAVRMWHBWHBWNTZVCWHWTCVPKWHWTWIB
+      MLZCWHWIBWHWIWOTXDVDWHWIWIOXECOWHWIVEWHCBWIWHCWMTXDWHWIWOTVFUTVHVGVIVGVHV
+      JVKUTWFWGUIZRZVQCUKZBCUJLZVPKLMLJNLZOZEPQDPQWBXGXHXIDEXGCWFWDXFAWDWEGSSZU
+      MXGBCWFWCXFAWCWEFSSZXLULXGWCXFRZWDWERZRHXIIUAXGXNXOXGWCXFXMWFXFUGUQXGWDWE
+      XLAWEXFVLUQUQBCVMUSUHXGXKWADEPPXGXJVTVQXGBCXGBXMTXGCXLTVAVJVKUTVNVN $.
+  $}
+
+  ${
+    $d X u v a b $.  $d a b u v $.
+    $( Every Eisenstein cube is a cube in the integral quadratic basis.  Proof
+       prepared with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    ezcubebasis $p |- ( X e. ( Z[] ` ( bRoU ` 3 ) ) -> E. a e. ZZ E. b e. ZZ (
+      ( a + ( b x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ^ 3 ) = ( X ^ 3 ) ) $=
+      ( vu vv c3 cbru cfv caz wcel cv cmul co caddc wceq cz wrex cexp cc wa 3nn
+      c1 c2 brucn ax-mp a1i jca ezlbru3b biimpi adantl syl simprl adantr simprr
+      cn ezcubelinear simpr oveq1d eqcomd eqeq2d 2rexbidv mpbid rexlimdvva mpd
+      id ex ) AFGHZIHJZADKZEKZVGLMNMZOZEPQDPQZBKCKUBUCVGLMNMLMNMFRMZAFRMZOZCPQB
+      PQZVHVGSJZVHTVMVHVRVHVRVHFUOJVRUAFUDUEUFVHVEUGAFGHZIHJZADKEKVSLMNMOEPQDPQ
+      ZVSSJVTWAADEUHUIUJUKVHVLVQDEPPVHVIPJZVJPJZTTZVLVQWDVLTZVNVKFRMZOZCPQBPQVQ
+      WEVIVJBCWDWBVLVHWBWCULUMWDWCVLVHWBWCUNUMUPWEWGVPBCPPWEWFVOVNWEVOWFWEAVKFR
+      WDVLUQURUSUTVAVBVFVCVD $.
+  $}
+
+  ${
+    ezunitcoef.a $e |- ( ph -> A e. ZZ ) $.
+    ezunitcoef.b $e |- ( ph -> B e. ZZ ) $.
+    ezunitcoef.n $e |- ( ph -> ( ( ( A ^ 2 ) - ( A x. B ) ) + ( B ^ 2 ) ) = 1 )
+    $.
+    $( The second coordinate of a norm-one Eisenstein integer is zero, one, or
+       minus one.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezunitcoef $p |- ( ph -> ( B = 0 \/ ( B = 1 \/ B = -u 1 ) ) ) $=
+      ( wcel cc0 wceq c1 wa eqcomd adantr eqtrd wbr caddc co c2 a1i cmin cfv cn
+      cabs cneg wo simpr orcd negeqd cc zcnd negnegd orcomd zred absord cle clt
+      cr cexp resqcld 2re 4re readdcld resubcld sqcld addlidd 0red sqge0d leidd
+      c4 le2addd eqbrtrrd addcld addridd letrd jca binom2sub syl mulcld addsubd
+      cmul 2cn 2timesd oveq2d addsubassd addsub4d oveq12d 1p1e2 breqtrd lelttrd
+      2lt4 absresq sq2 3brtr4d abscld cn0 nn0abscl nn0ge0d nn0ge0 lt2sqd mpbird
+      cz 2nn0 breqtrrd wb nn0zd zleltp1 nnge1d 1re letri3d eqeq1d orbi12d mpbid
+      1z mpjaodan abs00ad elnn0 ) ACUCUAZUBGZCHIZCJIZCJUDZIZUEZUEXQHIZAXRKZYCXS
+      YEYCXSYEJCIZYCJCUDZIZYEYFKZXTYBYIJCYEYFUFLUGYEYHKZYBXTYJYBXTYJYACYJYAYGUD
+      CYJJYGYEYHUFUHYJCYECUIGZYHAYKXRACEUJZMMUKNLUGULYEXQCIZXQYGIZUEYFYHUEYECAC
+      UQGZXRACEUMZMUNYEYMYFYNYHYEXQJCYEXQJIXQJUOOZJXQUOOZKYEYQYRAYQXRAYQXQJJPQZ
+      UPOZAXQRYSUPAXQRUPOXQRURQZRRURQZUPOACRURQZVIUUAUUBUPAUUCRVIACYPUSZRUQGZAU
+      TSVIUQGAVASAUUCBRURQZUUCPQZBCTQZRURQZPQZRUOAUUCUUGUUJUUDAUUFUUCABABDUMZUS
+      ZUUDVBZAUUGUUIUUMAUUHABCUUKYPVCZUSZVBAHUUCPQUUCUUGUOAUUCACYLVDZVEAHUUCUUF
+      UUCAVFZUUDUULUUDABUUKVGAUUCUUDVHVJVKAUUGHPQUUGUUJUOAUUGAUUFUUCABABDUJZVDZ
+      UUPVLZVMAUUGHUUGUUIUUMUUQUUMUUOAUUGUUMVHAUUHUUNVGVJVKVNAUUJUUGUUGBCVTQZUV
+      APQZTQZPQZRAUUIUVCUUGPAUUIUUGRUVAVTQZTQZUVCAUUIUUFUVETQUUCPQZUVFABUIGZYKK
+      UUIUVGIAUVHYKUURYLVOBCVPVQAUVFUVGAUUFUUCUVEUUSUUPARUVARUIGAWASABCUURYLVRZ
+      VRVSLNAUVEUVBUUGTAUVAUVIWBWCNWCAUVDUUGUUGPQUVBTQZRAUVJUVDAUUGUUGUVBUUTUUT
+      AUVAUVAUVIUVIVLWDLAUVJUUGUVATQZUVKPQZRAUUGUUGUVAUVAUUTUUTUVIUVIWEAUVLUUFU
+      VATQUUCPQZUVMPQZRAUVNUVLAUVMUVKUVMUVKPAUVKUVMAUUFUUCUVAUUSUUPUVIVSLZUVOWF
+      LAUVNYSRAUVMJUVMJPFFWFYSRIZAWGSNNNNNWHRVIUPOAWJSWIAYOUUAUUCIYPCWKVQUUBVII
+      AWLSWMAXQRACYLWNZUUEAUTSAXQACXAGXQWOGZECWPVQZWQARWOGZHRUOOUVTAXBSRWRVQWSW
+      TUVPAWGSXCAXQXAGZJXAGZKYQYTXDAUWAUWBAXQUVSXEUWBAXMSVOXQJXFVQWTMYEXQAXRUFX
+      GVOYEXQJAXQUQGXRUVQMJUQGYEXHSXIWTZXJYEXQJYGUWCXJXKXLXNUGULAYDKZXSYCUWDYDX
+      SAYDUFUWDCAYKYDYLMXOXLUGAUVRXRYDUEZUVSUVRUWEXDAXQXPSXLXN $.
+  $}
+
+  ${
+    eznormonelinear.a $e |- ( ph -> A e. ZZ ) $.
+    eznormonelinear.b $e |- ( ph -> B e. ZZ ) $.
+    eznormonelinear.n $e |- ( ph -> ( ( ( A ^ 2 ) - ( A x. B ) ) + ( B ^ 2 ) )
+    = 1 ) $.
+    $( The six possible norm-one elements, from their linear Eisenstein
+       coordinates.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormonelinear $p |- ( ph -> ( ( ( A + ( B x. ( bRoU ` 3 ) ) ) = 1 \/ ( A
+      + ( B x. ( bRoU ` 3 ) ) ) = -u 1 ) \/ ( ( ( A + ( B x. ( bRoU ` 3 ) ) ) =
+      ( bRoU ` 3 ) \/ ( A + ( B x. ( bRoU ` 3 ) ) ) = -u ( bRoU ` 3 ) ) \/ ( (
+      A + ( B x. ( bRoU ` 3 ) ) ) = ( ( bRoU ` 3 ) ^ 2 ) \/ ( A + ( B x. ( bRoU
+      ` 3 ) ) ) = -u ( ( bRoU ` 3 ) ^ 2 ) ) ) ) ) $=
+      ( cc0 wceq cmul co caddc c1 wa oveq1d a1i eqtrd adantr orcd cmin eqcomd
+      c3 cbru cfv cneg wo c2 cexp simpr cc wcel cn brucn ax-mp mul02d oveq2d cz
+      3nn zcnd addridd orcomd ax-1cn jca subsq syl mul01d subid1d mulcld subcld
+      sqcld mvrraddd sq0id sq1 subeq0bd wb addcld mul0or mpbid subeq0ad orbi12d
+      addeq0 mpjaodan wi mulridd eqidd oveq12d w3a 3jca adddi mullidd bru3sqbru
+      eqid negeqd neg1cn negsubdi syl2anc negnegd addlidd subdird sqvald subidd
+      mulcomd orbi1d ex mulm1d sqneg jaod mpd ezunitcoef ) ACGHZBCUAUBUCZIJZKJZ
+      LHZXLLUDZHZUEZXLXJHZXLXJUDZHZUEZXLXJUFUGJZHZXLYAUDZHZUEZUEZUEZCLHZCXNHZUE
+      ZAXIMZBXNHZYGBLHZYKYLMZXPYFYNXOXMYNXOXMYNXLBXNYKXLBHZYLYKXLBGKJBYKXKGBKYK
+      XKGXJIJGYKCGXJIAXIUHZNYKXJXJUIUJZYKUAUKUJZYQUQUAULUMOUNPUOYKBYKBABUPUJZXI
+      DQURZUSPZQYKYLUHPRUTRYKYMMZXPYFUUBXMXOUUBXLBLYKYOYMUUAQYKYMUHPRRYKBLKJZGH
+      ZBLSJZGHZUEZYLYMUEYKUUCUUEIJZGHZUUGYKUUHBUFUGJZLUFUGJZSJZGYKUULUUHYKBUIUJ
+      ZLUIUJZMZUULUUHHYKUUMUUNYTUUNYKVAOZVBBLVCVDTYKUUJUUKYKBYTVIYKUUJLUUKYKUUJ
+      UUJBCIJZSJZLYKUURUUJYKUURUUJGSJUUJYKUUQGUUJSYKUUQBGIJGYKCGBIYPUOYKBYTVEPU
+      OYKUUJYKBYTVIVFPTYKUURLCUFUGJZSJZLYKUUTUURYKLUURUUSYKUUJUUQYKBYTVIYKBCYTY
+      KCACUPUJZXIEQURZVGVHYKCUVBVIYKUURUUSKJZLAUVCLHZXIFQTVJTYKUUTLGSJLYKUUSGLS
+      YKCYPVKUOYKLUUPVFPPPYKUUKLUUKLHZYKVLOTPVMPYKUUCUIUJZUUEUIUJZMUUIUUGVNYKUV
+      FUVGYKBLYTUUPVOYKBLYTUUPVHVBUUCUUEVPVDVQYKUUDYLUUFYMYKUUOUUDYLVNYKUUMUUNY
+      TUUPVBBLVTVDYKBLYTUUPVRVSVQWAAYJMYJYGAYJUHAYJYGWBYJAYHYGYIAYHYGAYHMZBCHZY
+      GBGHZUVHUVIMZYFXPUVKYFXPUVKYEXTUVKYEXTUVKYDYBUVKYDYBUVKXLLXJKJZYCUVKXLLUV
+      LIJZUVLUVKXLCUVLIJZUVMUVKXLCLIJZXKKJZUVNUVKXLCXKKJZUVPUVKBCXKKUVHUVIUHNUV
+      KCUVOXKXKKUVKUVOCUVKCUVHCUIUJZUVIUVHCAUVAYHEQURZQWCTUVKXKWDWEPUVKUVNUVPUV
+      KUVRUUNYQWFZUVNUVPHZUVKUVRUUNYQUVHUVRUVIUVSQUVHUUNUVIUUNUVHVAOZQUVHYQUVIY
+      QUVHYRYQUQUAULUMOZQWGCLXJWHVDTPUVKCLUVLIUVHYHUVIAYHUHZQNPUVKUVLUVKLXJUVHU
+      UNUVIUWBQUVHYQUVIUWCQVOWIPUVKYCUVLUVKYCXNXJSJZUDZUVLUVKYAUWEYAUWEHZUVKXJX
+      JWKWJOWLUVKUWFXNUDZXJKJZUVLUVKXNUIUJZYQUWFUWIHZUWJUVKWMOUVHYQUVIUWCQXNXJW
+      NWOUVKUWHLXJKUVKLUVHUUNUVIUWBQWPNPPTPRUTRUTRUTUVHUVJMZYFXPUWLYFXPUWLXTYEU
+      WLXQXSUWLXLLXJIJZXJUWLXLXKUWMUWLXLGXKKJZXKUWLBGXKKUVHUVJUHNUWLXKUWLCXJUVH
+      UVRUVJUVSQUVHYQUVJUWCQVGWQPUWLCLXJIUVHYHUVJUWDQNPUWLXJUVHYQUVJUWCQWIPRRRU
+      TUVHBCSJZGHZUVJUEZUVIUVJUEZUVHUWOBIJZGHZUWQUVHUWSBBIJZCBIJZSJZGUVHBCBUVHB
+      AYSYHDQURZUVSUXDWRUVHUXCUURGUVHUXAUUJUXBUUQSUVHUUJUXAUVHBUXDWSTUVHCBUVSUX
+      DXAWEUVHUURUUTGUVHUUTUURUVHLUURUUSUVHUUJUUQUVHBUXDVIUVHBCUXDUVSVGVHUVHCUV
+      SVIUVHUVCLAUVDYHFQTVJTUVHUUTLLSJZGUVHUUSLLSUVHUUSUUKLUVHCLUFUGUWDNUVEUVHV
+      LOPUOUVHLUWBWTPPPPUVHUWOUIUJZUUMMZUWTUWQVNZUVHUXFUUMUVHBCUXDUVSVHUXDVBUWO
+      BVPVDVQUVHUWPUVIUVJUVHBCUXDUVSVRXBVQWAXCAYIYGAYIMZUVIYGUVJUXIUVIMZYFXPUXJ
+      YFXPUXJYEXTUXJYEXTUXJYBYDUXJXLUVLUDZYAUXJXLXNUVLIJZUXKUXJXLUVNUXLUXJXLUVP
+      UVNUXJXLUVQUVPUXJBCXKKUXIUVIUHNUXJCUVOXKXKKUXJUVOCUXJCUXIUVRUVIUXICAUVAYI
+      EQURZQWCTUXJXKWDWEPUXJUVNUVPUXJUVTUWAUXJUVRUUNYQUXIUVRUVIUXMQUXIUUNUVIUUN
+      UXIVAOZQUXIYQUVIYQUXIYRYQUQUAULUMOZQWGCLXJWHVDTPUXJCXNUVLIUXIYIUVIAYIUHZQ
+      NPUXJUVLUXJLXJUXIUUNUVIUXNQUXIYQUVIUXOQVOXDPUXJUXKYCUDYAUXJUVLYCUXJYCUVLU
+      XJYCUWFUVLUXJYAUWEUWGUXJXJXJWKWJOWLUXJUWFUWIUVLUXJUWJYQUWKUWJUXJWMOUXIYQU
+      VIUXOQZXNXJWNWOUXJUWHLXJKUXJLUXIUUNUVIUXNQWPNPPTWLUXJYAUXJXJUXQVIWPPPRRUT
+      RUTUXIUVJMZYFXPUXRYFXPUXRXTYEUXRXSXQUXRXSXQUXRXLXNXJIJZXRUXRXLXKUXSUXRXLU
+      WNXKUXRBGXKKUXIUVJUHNUXRXKUXRCXJUXIUVRUVJUXMQUXIYQUVJUXOQVGWQPUXRCXNXJIUX
+      IYIUVJUXPQNPUXRXJUXIYQUVJUXOQXDPRUTRRUTUXIUWQUWRUXIUWTUWQUXIUWSUXCGUXIBCB
+      UXIBAYSYIDQURZUXMUXTWRUXIUXCUURGUXIUXAUUJUXBUUQSUXIUUJUXAUXIBUXTWSTUXICBU
+      XMUXTXAWEUXIUURUUTGUXIUUTUURUXILUURUUSUXIUUJUUQUXIBUXTVIUXIBCUXTUXMVGVHUX
+      ICUXMVIUXIUVCLAUVDYIFQTVJTUXIUUTUXEGUXIUUSLLSUXIUUSXNUFUGJZLUXICXNUFUGUXP
+      NUXIUYAUUKLUXIUUNUYAUUKHUXNLXEVDUVEUXIVLOPPUOUXILUXNWTPPPPUXIUXGUXHUXIUXF
+      UUMUXIBCUXTUXMVHUXTVBUWOBVPVDVQUXIUWPUVIUVJUXIBCUXTUXMVRXBVQWAXCXFQXGABCD
+      EFXHWA $.
+  $}
+
+  ${
+    $d X a b $.  $d a b $.
+    $( Every norm-one Eisenstein integer is one of the six signed cube roots of
+       unity.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    eznormonesix $p |- ( ( X e. ( Z[] ` ( bRoU ` 3 ) ) /\ ( ( abs ` X ) ^ 2 )
+      = 1 ) -> ( ( X = 1 \/ X = -u 1 ) \/ ( ( X = ( bRoU ` 3 ) \/ X = -u ( bRoU
+      ` 3 ) ) \/ ( X = ( ( bRoU ` 3 ) ^ 2 ) \/ X = -u ( ( bRoU ` 3 ) ^ 2 ) ) )
+      ) ) $=
+      ( va vb c3 cfv wcel cabs c2 cexp co c1 wceq wa cv cmul caddc cz wo eqeq1d
+      orbi12d cbru caz wrex cc cn 3nn brucn ax-mp a1i simpl jca ezlbru3b biimpi
+      cneg adantl simprl adantr simprr simpr fveq2d oveq1d eznorm syl2anc eqtrd
+      syl cmin eqcomd ad2antrr eznormonelinear mpbird ex rexlimdvva mpd ) ADUAE
+      ZUBEFZAGEZHIJZKLZMZABNZCNZVNOJPJZLZCQUCBQUCZAKLZAKUNZLZRZAVNLZAVNUNZLZRZA
+      VNHIJZLZAWMUNZLZRZRZRZVSVNUDFZVOMWDVSWTVOWTVSDUEFWTUFDUGUHUIVOVRUJUKADUAE
+      ZUBEFZABNZCNZXAOJPJZLZCQUCBQUCZXAUDFXBXGABCULUMUOVEVSWCWSBCQQVSVTQFZWAQFZ
+      MZMZWCWSXKWCMZWSWBKLZWBWFLZRZWBVNLZWBWJLZRZWBWMLZWBWOLZRZRZRXLVTWAXKXHWCV
+      SXHXIUPUQZXKXIWCVSXHXIURUQZXLVTHIJVTWAOJVFJWAHIJPJZVQKXLVQYEXLVQWBGEZHIJY
+      EXLVPYFHIXLAWBGXKWCUSZUTVAXBAGEHIJKLMXCQFZXDQFZMMXFMYHYIXEGEHIJXCHIJXCXDO
+      JVFJXDHIJPJLYCYDXCXDVBVCVDVGVSVRXJWCVOVRUSVHVDVIXLWHXOWRYBXLWEXMWGXNXLAWB
+      KYGSXLAWBWFYGSTXLWLXRWQYAXLWIXPWKXQXLAWBVNYGSXLAWBWJYGSTXLWNXSWPXTXLAWBWM
+      YGSXLAWBWOYGSTTTVJVKVLVM $.
+  $}
+
+  ${
+    ezquadlin.a $e |- ( ph -> A e. CC ) $.
+    ezquadlin.b $e |- ( ph -> B e. CC ) $.
+    $( Change from the quadratic basis to linear Eisenstein coordinates.  Proof
+       prepared with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    ezquadlin $p |- ( ph -> ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) = (
+      ( A + B ) + ( ( 2 x. B ) x. ( bRoU ` 3 ) ) ) ) $=
+      ( c1 c2 c3 cbru cfv cmul co caddc cc wcel w3a a1i mulcld eqcomd eqtrd 2cn
+      wceq ax-1cn 3nn brucn ax-mp 3jca adddi syl mulridd mulassd mulcomd oveq1d
+      cn oveq12d oveq2d addassd ) ABCFGHIJZKLZMLKLZMLBCGCKLZURKLZMLZMLZBCMLVBML
+      ZAUTVCBMAUTCFKLZCUSKLZMLZVCACNOZFNOZUSNOZPUTVHUBAVIVJVKEVJAUCQAGURGNOAUAQ
+      ZURNOZAHUNOVMUDHUEUFQZRUGCFUSUHUIAVFCVGVBMACEUJAVGCGKLZURKLZVBAVPVGACGURE
+      VLVNUKSAVOVAURKACGEVLULUMTUOTUPAVEVDABCVBDEAVAURAGCVLERVNRUQST $.
+  $}
+
+  ${
+    ezlineareq.a $e |- ( ph -> A e. RR ) $.
+    ezlineareq.b $e |- ( ph -> B e. RR ) $.
+    ezlineareq.c $e |- ( ph -> C e. RR ) $.
+    ezlineareq.d $e |- ( ph -> D e. RR ) $.
+    ezlineareq.e $e |- ( ph -> ( A + ( B x. ( bRoU ` 3 ) ) ) = ( C + ( D x. (
+    bRoU ` 3 ) ) ) ) $.
+    $( Uniqueness of the two real linear coordinates in the Eisenstein basis.
+       Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+       Beckett Kaplinski, 22-Nov-2026.) $)
+    ezlineareq $p |- ( ph -> ( A = C /\ B = D ) ) $=
+      ( c3 cfv cmul co caddc cim wcel a1i c2 eqtrd wceq cbru recnd cc 3nn brucn
+      cn ax-mp imcld csqrt cdiv c1 cneg ci eqid bru3val fveq2d cr neg1cn ax-icn
+      cc0 2re 3re 3pos sqrtpclii mulcld addcld wne 2ne0 imdivd neg1rr crimd 2cn
+      oveq1d crp sqrtgt0d gt0ne0d divne0d eqnetrd imaddd reim0d immul2d oveq12d
+      3rp addlidd eqcomd mulcan2ad oveq2d addcan2d mpbid jca ) ABDUAZCEUAABCKUB
+      LZMNZONZDWNONZUAWLAWODEWMMNZONZWPJAWQWNDOAECWMMACEACEWMPLZACGUCZAEIUCZAWS
+      AWMWMUDQZAKUGQXBUEKUFUHRZUIUCZAWSKUJLZSUKNZVAAWSULUMZUNXEMNZONZSUKNZPLZXF
+      AWMXJPWMXJUAAWMWMUOUPRUQAXKXIPLZSUKNXFASXISURQAVBRAXGXHXGUDQAUSRAUNXEUNUD
+      QAUTRAXEXEURQAKVCVDVERZUCZVFVGSVAVHZAVIRVJAXLXESUKAXGXEXGURQAVKRXMVLVNTTA
+      XESXNSUDQAVMRAXEAKKVOQAWDRVPVQXOAVIRVRVSACWSMNZWOPLZEWSMNZAXQXPAXQBPLZWNP
+      LZONZXPABWNABFUCZACWMWTXCVFVTAYAVAXPONXPAXSVAXTXPOABFWAACWMGXCWBWCAXPACWS
+      WTXDVFWETTWFAXQWRPLZXRAWOWRPJUQAYCDPLZWQPLZONZXRADWQADHUCZAEWMXAXCVFVTAYF
+      VAXRONXRAYDVAYEXROADHWAAEWMIXCWBWCAXRAEWSXAXDVFWETTTTWGZWFVNWHTABDWNYBYGA
+      CWMWTXCVFWIWJYHWK $.
+  $}
+
+  ${
+    ezquadrorot.a $e |- ( ph -> A e. ZZ ) $.
+    ezquadrorot.b $e |- ( ph -> B e. ZZ ) $.
+    ezquadrorot.u $e |- ( ph -> U e. ZZ ) $.
+    ezquadrorot.v $e |- ( ph -> V e. ZZ ) $.
+    ezquadrorot.p $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    $( A quadratic-basis expression with odd coordinate sum cannot be a
+       rotation by the basic cube root of unity of another integral
+       quadratic-basis expression, in either direction.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    ezquadrorot $p |- ( ph -> ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) )
+      =/= ( ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) x. ( bRoU ` 3 ) ) /\
+      ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) x. ( bRoU ` 3 ) ) =/= (
+      A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) ) $=
+      ( c2 cmul co caddc wceq cz wcel adantr zred zcnd c1 c3 cbru cfv wne cdvds
+      wbr wa cneg 2z a1i jca dvdsmul1 wb zmulcld dvdsnegb mpbid zaddcld znegcld
+      syl cmin zsubcld ezquadlin eqcomd simpr oveq1d ezmullin ezlineareq simpld
+      eqtrd breqtrrd ex mtod neqned simprd dvds2addd eqidd cc subadd2d breqtrd
+      ) ADEUAKUBUCUDZLMNMZLMNMZBCWBLMNMZWALMZUEWCWALMZWDUEAWCWEAWCWEOZKDENMZUFU
+      GZJAWGWIAWGUHZKKCLMZUIZWHUFAKWLUFUGZWGAKWKUFUGZWMAKPQZCPQZUHWNAWOWPWOAUJU
+      KZGULKCUMUTZAWOWKPQZUHWNWMUNAWOWSWQAKCWQGUOZULKWKUPUTUQRWJWHWLOKELMZBCNMZ
+      WKVAMZOWJWHXAWLXCWJWHAWHPQWGADEHIURZRSWJXAAXAPQZWGAKEWQIUOZRSWJWLAWLPQWGA
+      WKWTUSRSWJXCAXCPQWGAXBWKABCFGURZWTVBRSWJWHXAWALMNMZWCWLXCWALMNMZWJWCXHAWC
+      XHOWGADEADHTAEITVCZRVDWJWCWEXIAWGVEAWEXIOWGAWEXBWKWALMNMZWALMXIAWDXKWALAB
+      CABFTACGTVCZVFAXBWKAXBXGTAWKWTTVGVJRVJVJVHVIVKVLVMVNAWFWDAWFWDOZWIJAXMWIA
+      XMUHZKWHXAVAMZXANMZWHUFXNKXOXAAWOXMWQRAXOPQZXMAWHXAXDXFVBZRAXEXMXFRXNKWKX
+      OUFAWNXMWRRXNXAUIZXBOXOWKOXNXSXOXBWKXNXSAXSPQXMAXAXFUSRSXNXOAXQXMAWHXAXDX
+      FVBRSXNXBAXBPQXMXGRSXNWKAWSXMWTRSXNXSXOWALMNMZWFXKXNWFXTAWFXTOXMAWFXHWALM
+      XTAWCXHWALXJVFAWHXAAWHXDTAXAXFTVGVJRVDXNWFWDXKAXMVEAWDXKOXMXLRVJVJVHVOVKA
+      KXAUFUGZXMAWOEPQZUHYAAWOYBWQIULKEUMUTRVPXNXOXOOXPWHOXNXOVQXNWHXAXOAWHVRQX
+      MAWHXDTRAXAVRQXMAXAXFTRAXOVRQXMAXOXRTRVSUQVTVLVMVNUL $.
+  $}
+
+  ${
+    ezquadneg.a $e |- ( ph -> A e. CC ) $.
+    ezquadneg.b $e |- ( ph -> B e. CC ) $.
+    $( Negating an expression in the quadratic basis negates both coordinates.
+       Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+       Beckett Kaplinski, 22-Nov-2026.) $)
+    ezquadneg $p |- ( ph -> -u ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) =
+      ( -u A + ( -u B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) $=
+      ( c1 c2 c3 cmul co caddc cneg ci cc wceq a1i wcel mulcld mulm1d eqtrd cfv
+      cbru csqrt wa ezquadbasis simpld ax-icn 3cn sqrtcld eqeltrd addcld eqcomd
+      cexp w3a neg1cn 3jca adddi syl mulassd oveq1d oveq12d ) ABCFGHUBUAIJKJZIJ
+      ZKJZLZFLZVDIJZBLZCLZVBIJZKJZAVGVEAVDABVCDACVBEAVBMHUCUAZIJZNAVBVMOZVBGUMJ
+      HLOZVNVOUDAUEPUFAMVLMNQAUGPAHHNQAUHPUIRUJZRUKSULAVGVFBIJZVFVCIJZKJZVKAVFN
+      QZBNQZVCNQZUNVGVSOAVTWAWBVTAUOPZDACVBEVPRUPVFBVCUQURAVQVHVRVJKABDSAVRVFCI
+      JZVBIJZVJAWEVRAVFCVBWCEVPUSULAWDVIVBIACESUTTVATT $.
+  $}
+
+  ${
+    $d F a b $.  $d ph a b $.
+    ezrealunit.a $e |- ( ph -> A e. ZZ ) $.
+    ezrealunit.b $e |- ( ph -> B e. ZZ ) $.
+    ezrealunit.u $e |- ( ph -> U e. ZZ ) $.
+    ezrealunit.v $e |- ( ph -> V e. ZZ ) $.
+    ezrealunit.n $e |- ( ph -> ( ( abs ` F ) ^ 2 ) = 1 ) $.
+    ezrealunit.i $e |- ( ph -> F e. ( Z[] ` ( bRoU ` 3 ) ) ) $.
+    ezrealunit.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    ezrealunit.e $e |- ( ph -> ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) =
+    ( F x. ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) ) $.
+    $( If a norm-one Eisenstein multiplier sends an integral quadratic-basis
+       expression to one with odd coordinate sum, the multiplier is 1 or -1.
+       Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+       Beckett Kaplinski, 22-Nov-2026.) $)
+    ezrealunit $p |- ( ph -> ( F = 1 \/ F = -u 1 ) ) $=
+      ( c1 wceq co cmul adantr eqtrd cneg wo c3 cbru c2 cexp id adantl ex caddc
+      cfv wa simpr oveq1d cc wcel cn 3nn brucn ax-mp a1i cz zcnd ci ezquadbasis
+      csqrt simpld ax-icn 3cn sqrtcld mulcld eqeltrd addcld mulcomd ezquadrorot
+      wne cdvds wbr wn neneqd pm2.21dd mulneg1d negeqd eqcomd ezquadneg znegcld
+      jaod sqcld mulassd 2p1e3 oveq2d 1nn0 2nn0 expaddd exp1d bruvalexp mulridd
+      cn0 simprd caz cabs eznormonesix syl2anc mpjaod ) AEOPEOUAPUBZXEEUCUDUKZP
+      ZEXFUAZPZUBZEXFUEUFQZPZEXKUAZPZUBZUBZAXEXEXEXEAXEUGUHUIAXJXEXOAXGXEXIAXGX
+      EAXGULZDFOUEXFRQUJQZRQUJQZBCXRRQZUJQZXFRQZPXEXQXSXFYARQZYBXQXSEYARQZYCAXS
+      YDPZXGNSXQEXFYARAXGUMUNTXQXFYAXFUOUPZXQUCUQUPZYFURUCUSUTVAXQBXTXQBABVBUPZ
+      XGGSZVCXQCXRXQCACVBUPZXGHSZVCAXRUOUPZXGAXRVDUCVFUKZRQZUOAXRYNPZXRUEUFQUCU
+      APZYOYPULAVEVAVGAVDYMVDUOUPAVHVAAUCUCUOUPAVIVAVJVKVLZSVKVMVNTXQXSYBXQXSYB
+      VPZXSXFRQZYAVPZXQBCDFYIYKADVBUPZXGISAFVBUPZXGJSAUEDFUJQVQVRVSZXGMSVOVGVTW
+      AUIAXIXEAXIULZXSBUAZCUAZXRRQZUJQZXFRQZPXEUUDXSXHYARQZUUIUUDXSYDUUJAYEXINS
+      UUDEXHYARAXIUMUNTUUDUUJYCUAZUUIUUDXFYAYFUUDYGYFURUCUSUTVAZUUDBXTUUDBAYHXI
+      GSZVCUUDCXRUUDCAYJXIHSZVCAYLXIYQSVKVMZWBUUDUUKYBUAZUUIUUDYCYBUUDXFYAUULUU
+      OVNWCUUDUUPYAUAZXFRQZUUIUUDUURUUPUUDYAXFUUOUULWBWDUUDUUQUUHXFRUUDBCABUOUP
+      ZXIABGVCSACUOUPZXIACHVCSWEUNTTTTUUDXSUUIUUDXSUUIVPZYSUUHVPZUUDUUEUUFDFUUD
+      BUUMWFUUDCUUNWFAUUAXIISAUUBXIJSAUUCXIMSVOVGVTWAUIWGAXLXEXNAXLXEAXLULZYSYA
+      PXEUVCYSYAXKRQZXFRQZYAUVCXSUVDXFRUVCXSXKYARQZUVDUVCXSYDUVFAYEXLNSUVCEXKYA
+      RAXLUMUNTUVCXKYAUVCXFYFUVCYGYFURUCUSUTVAZWHZUVCBXTUVCBAYHXLGSZVCUVCCXRUVC
+      CAYJXLHSZVCAYLXLYQSVKVMZVNTUNUVCUVEYAORQZYAUVCUVEYAXKXFRQZRQUVLUVCYAXKXFU
+      VKUVHUVGWIUVCUVMOYARUVCUVMXFUCUFQZOUVCUVNUVMUVCUVNXKXFOUFQZRQZUVMUVCUVNXF
+      UEOUJQZUFQZUVPUVCUVRUVNUVCUVQUCXFUFUVQUCPZUVCWJVAWKWDUVCXFUEOUVGOWRUPZUVC
+      WLVAUEWRUPZUVCWMVAWNTUVCUVOXFXKRUVCXFUVGWOWKTWDUVNOPZUVCYGUWBURUCWPUTVATW
+      KTUVCYAUVKWQTTUVCYSYAUVCYRYTUVCBCDFUVIUVJAUUAXLISAUUBXLJSAUUCXLMSVOWSVTWA
+      UIAXNXEAXNULZYSUUHPXEUWCYSUUHXKRQZXFRQZUUHUWCXSUWDXFRUWCXSXMYARQZUWDUWCXS
+      YDUWFAYEXNNSUWCEXMYARAXNUMUNTUWCUWFUVFUAZUWDUWCXKYAUWCXFYFUWCYGYFURUCUSUT
+      VAZWHZUWCBXTUWCBAYHXNGSZVCUWCCXRUWCCAYJXNHSZVCAYLXNYQSVKVMZWBUWCUWGUVDUAZ
+      UWDUWCUVFUVDUWCXKYAUWIUWLVNWCUWCUWMUUQXKRQZUWDUWCUWNUWMUWCYAXKUWLUWIWBWDU
+      WCUUQUUHXKRUWCBCAUUSXNABGVCSAUUTXNACHVCSWEUNTTTTUNUWCUWEUUHORQZUUHUWCUWEU
+      UHUVMRQUWOUWCUUHXKXFUWCUUEUUGUWCUUEUWCBUWJWFZVCUWCUUFXRUWCUUFUWCCUWKWFZVC
+      AYLXNYQSVKVMZUWIUWHWIUWCUVMOUUHRUWCUVMUVNOUWCUVNUVMUWCUVNUVPUVMUWCUVNUVRU
+      VPUWCUVRUVNUWCUVQUCXFUFUVSUWCWJVAWKWDUWCXFUEOUWHUVTUWCWLVAUWAUWCWMVAWNTUW
+      CUVOXFXKRUWCXFUWHWOWKTWDUWBUWCYGUWBURUCWPUTVATWKTUWCUUHUWRWQTTUWCYSUUHUWC
+      UVAUVBUWCUUEUUFDFUWPUWQAUUAXNISAUUBXNJSAUUCXNMSVOWSVTWAUIWGWGAEXFWTUKUPEX
+      AUKUEUFQOPXEXPUBLKEXBXCXD $.
+  $}
+
+  ${
+    $d a b $.  $d a b A $.  $d a b B $.  $d a b U $.  $d a b V $.  $d a b F $.
+    $d a b ph $.
+    ezparambasisunit.a $e |- ( ph -> A e. ZZ ) $.
+    ezparambasisunit.b $e |- ( ph -> B e. ZZ ) $.
+    ezparambasisunit.u $e |- ( ph -> U e. ZZ ) $.
+    ezparambasisunit.v $e |- ( ph -> V e. ZZ ) $.
+    ezparambasisunit.f $e |- ( ph -> F e. ( Z[] ` ( bRoU ` 3 ) ) ) $.
+    ezparambasisunit.n $e |- ( ph -> ( ( abs ` F ) ^ 2 ) = 1 ) $.
+    ezparambasisunit.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    ezparambasisunit.e $e |- ( ph -> ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) )
+    ) ) = ( F x. ( ( A + ( B x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ^ 3 ) ) ) $.
+    $( Recover the two factored integer coordinates from a cube in the
+       quadratic basis multiplied by a unit.  Proof prepared with AI assistance
+       from OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezparambasisunit $p |- ( ph -> E. a e. ZZ E. b e. ZZ ( U = ( a x. ( ( a + (
+      3 x. b ) ) x. ( a - ( 3 x. b ) ) ) ) /\ V = ( ( 3 x. b ) x. ( ( a + b )
+      x. ( a - b ) ) ) ) ) $=
+      ( c3 cmul co oveq12d c1 wceq cv caddc cmin wa cz wrex cneg eqeq2d anbi12d
+      id eqidd wcel adantr cexp c9 c2 cbru cfv simpr oveq1d eqtrd cc zcnd csqrt
+      ci ezquadbasis a1i simpld ax-icn 3cn sqrtcld mulcld eqeltrd addcld expcld
+      cn0 mullidd ezcubecoords flt3cubelin simprd jca 2rspcedvdw znegcld mulm1d
+      3nn0 cn cdvds wbr wn w3a 3nn n2dvds3 oexpneg syl eqcomd ezquadneg zexpcld
+      3jca 9nn nnz ax-mp 2nn0 zmulcld zsubcld 3z ezcubeform ezrealunit mpjaodan
+      oveq2d ) AEUAUBZDGUCZXMQHUCZRSZUDSZXMXOUESZRSZRSZUBZFXOXMXNUDSZXMXNUESZRS
+      ZRSZUBZUFZHUGUHGUGUHEUAUIZUBZAXLUFZYFDBBXOUDSZBXOUESZRSZRSZUBZFXOBXNUDSZB
+      XNUESZRSZRSZUBZUFDBBQCRSZUDSZBYTUESZRSZRSZUBZFYTBCUDSZBCUESZRSZRSZUBZUFGH
+      BCUGUGXMBUBZXTYNYEYSUUKXSYMDUUKXMBXRYLRUUKULZUUKXPYJXQYKRUUKXMBXOXOUDUULU
+      UKQQXNXNRUUKQUMUUKXNUMTTUUKXMBXOXOUEUULUUKQQXNXNRUUKQUMUUKXNUMTTTTUJUUKYD
+      YRFUUKXOXOYCYQRUUKQQXNXNRUUKQUMUUKXNUMTUUKYAYOYBYPRUUKXMBXNXNUDUULUUKXNUM
+      TUUKXMBXNXNUEUULUUKXNUMTTTUJUKXNCUBZYNUUEYSUUJUUMYMUUDDUUMBBYLUUCRUUMBUMU
+      UMYJUUAYKUUBRUUMBBXOYTUDUUMBUMUUMQQXNCRUUMQUMUUMULZTTUUMBBXOYTUEUUMBUMUUM
+      QQXNCRUUMQUMUUNTTTTUJUUMYRUUIFUUMXOYTYQUUHRUUMQQXNCRUUMQUMUUNTUUMYOUUFYPU
+      UGRUUMBBXNCUDUUMBUMUUNTUUMBBXNCUEUUMBUMUUNTTTUJUKABUGUNZXLIUOZACUGUNZXLJU
+      OZYIUUEUUJYIDBQUPSZUQBCURUPSZRSZRSZUESZUUDYIDUVCUBZFQBURUPSZCRSZRSZQCQUPS
+      ZRSZUESZUBZYIBCDFUUPUURADUGUNZXLKUOAFUGUNZXLLUOYIDFUAURQUSUTRSUDSZRSUDSZU
+      ABCUVNRSZUDSZQUPSZRSZUVRYIUVOEUVRRSZUVSAUVOUVTUBZXLPUOYIEUAUVRRAXLVAVBVCY
+      IUVRYIUVQQYIBUVPABVDUNZXLABIVEUOYICUVNACVDUNZXLACJVEUOAUVNVDUNZXLAUVNVGQV
+      FUTZRSZVDAUVNUWFUBZUVNURUPSQUIUBZUWGUWHUFAVHVIVJAVGUWEVGVDUNAVKVIAQQVDUNA
+      VLVIVMVNVOZUOVNVPQVRUNZYIWGVIVQVSVCVTZVJYIUVCUUDUBZUVJUUIUBZYIBCYIBUUPVEY
+      ICUURVEWAZVJVCYIFUVJUUIYIUVDUVKUWKWBYIUWLUWMUWNWBVCWCWDAYHUFZYFDBUIZUWPXO
+      UDSZUWPXOUESZRSZRSZUBZFXOUWPXNUDSZUWPXNUESZRSZRSZUBZUFDUWPUWPQCUIZRSZUDSZ
+      UWPUXHUESZRSZRSZUBZFUXHUWPUXGUDSZUWPUXGUESZRSZRSZUBZUFGHUWPUXGUGUGXMUWPUB
+      ZXTUXAYEUXFUXSXSUWTDUXSXMUWPXRUWSRUXSULZUXSXPUWQXQUWRRUXSXMUWPXOXOUDUXTUX
+      SQQXNXNRUXSQUMUXSXNUMTTUXSXMUWPXOXOUEUXTUXSQQXNXNRUXSQUMUXSXNUMTTTTUJUXSY
+      DUXEFUXSXOXOYCUXDRUXSQQXNXNRUXSQUMUXSXNUMTUXSYAUXBYBUXCRUXSXMUWPXNXNUDUXT
+      UXSXNUMTUXSXMUWPXNXNUEUXTUXSXNUMTTTUJUKXNUXGUBZUXAUXMUXFUXRUYAUWTUXLDUYAU
+      WPUWPUWSUXKRUYAUWPUMUYAUWQUXIUWRUXJRUYAUWPUWPXOUXHUDUYAUWPUMUYAQQXNUXGRUY
+      AQUMUYAULZTTUYAUWPUWPXOUXHUEUYAUWPUMUYAQQXNUXGRUYAQUMUYBTTTTUJUYAUXEUXQFU
+      YAXOUXHUXDUXPRUYAQQXNUXGRUYAQUMUYBTUYAUXBUXNUXCUXORUYAUWPUWPXNUXGUDUYAUWP
+      UMUYBTUYAUWPUWPXNUXGUEUYAUWPUMUYBTTTUJUKUWOBAUUOYHIUOWEZUWOCAUUQYHJUOWEZU
+      WOUXMUXRUWODUWPQUPSUQUWPUXGURUPSRSRSUESZUXLUWODUYEUBZFQUWPURUPSUXGRSRSQUX
+      GQUPSRSUESZUBZUWOUWPUXGDFUYCUYDAUVLYHKUOAUVMYHLUOUWOUVOUVRUIZUWPUXGUVNRSU
+      DSZQUPSZUWOUVOYGUVRRSZUYIUWOUVOUVTUYLAUWAYHPUOUWOEYGUVRRAYHVAVBVCUWOUVRUW
+      OUVQQUWOBUVPAUWBYHABIVEUOZUWOCUVNAUWCYHACJVEUOZAUWDYHUWIUOVNVPZUWJUWOWGVI
+      VQWFVCUWOUYIUVQUIZQUPSZUYKUWOUYQUYIUWOUVQVDUNZQWHUNZURQWIWJWKZWLUYQUYIUBU
+      WOUYRUYSUYTUYOUYSUWOWMVIUYTUWOWNVIWTUVQQWOWPWQUWOUYPUYJQUPUWOBCUYMUYNWRVB
+      VCVCVTZVJUWOUYEUXLUBZUYGUXQUBZUWOUWPUXGUWOUWPUYCVEUWOUXGUYDVEWAZVJVCUWOFU
+      YGUXQUWOUYFUYHVUAWBUWOVUBVUCVUDWBVCWCWDAUVCUVJDEFAUUSUVBABQIUWJAWGVIZWSAU
+      QUVAUQUGUNZAUQWHUNVUFXAUQXBXCVIABUUTIACURJURVRUNAXDVIZWSXEXEXFAUVGUVIAQUV
+      FQUGUNAXGVIZAUVECABURIVUGWSJXEXEAQUVHVUHACQJVUEWSXEXFKLNMOAUVOUVTEUVCUVJU
+      VNRSUDSZRSPAUVRVUIERABCABIVEACJVEXHXKVCXIXJ $.
+  $}
+
+  ${
+    $d a b c d $.  $d a b c d X $.  $d a b c d U $.  $d a b c d V $.
+    $d a b c d F $.  $d a b c d ph $.  $d u v a b c d $.
+    ezparamupunit.u $e |- ( ph -> U e. ZZ ) $.
+    ezparamupunit.v $e |- ( ph -> V e. ZZ ) $.
+    ezparamupunit.x $e |- ( ph -> X e. ( Z[] ` ( bRoU ` 3 ) ) ) $.
+    ezparamupunit.f $e |- ( ph -> F e. ( Z[] ` ( bRoU ` 3 ) ) ) $.
+    ezparamupunit.n $e |- ( ph -> ( ( abs ` F ) ^ 2 ) = 1 ) $.
+    ezparamupunit.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    ezparamupunit.e $e |- ( ph -> ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) )
+    ) = ( F x. ( X ^ 3 ) ) ) $.
+    $( A cube up to a norm-one multiplier has the integer coordinate
+       factorizations needed for infinite descent when the input coordinate sum
+       is odd.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezparamupunit $p |- ( ph -> E. a e. ZZ E. b e. ZZ ( U = ( a x. ( ( a + ( 3
+      x. b ) ) x. ( a - ( 3 x. b ) ) ) ) /\ V = ( ( 3 x. b ) x. ( ( a + b ) x.
+      ( a - b ) ) ) ) ) $=
+      ( cmul co caddc cz wcel ad2antrr vc vd cv c1 cbru cfv cexp wceq wrex cmin
+      c2 c3 wa caz ezcubebasis syl simprl adantr simprr cabs cdvds wbr wn simpr
+      eqcomd oveq2d eqtrd ezparambasisunit ex rexlimdvva mpd ) AUAUCZUBUCZUDUKU
+      LUEUFZOPQPZOPQPULUGPZEULUGPZUHZUBRUIUARUIZBFUCZVTULGUCZOPZQPVTWBUJPOPOPUH
+      DWBVTWAQPVTWAUJPOPOPUHUMGRUIFRUIZAEVNUNUFZSVSJEUAUBUOUPAVRWCUAUBRRAVLRSZV
+      MRSZUMZUMZVRWCWHVRUMZVLVMBCDFGWHWEVRAWEWFUQURWHWFVRAWEWFUSURABRSWGVRHTADR
+      SWGVRITACWDSWGVRKTACUTUFUKUGPUDUHWGVRLTAUKBDQPVAVBVCWGVRMTWIBDVOOPQPZCVQO
+      PZCVPOPAWJWKUHWGVRNTWIVQVPCOWIVPVQWHVRVDVEVFVGVHVIVJVK $.
+  $}
+
+  ${
+    $d g h j m n u $.  $d g h j m n u ph $.  $d g h j m n u I $.
+    $d g h j m n u A $.
+    ezleastnorm.s $e |- ( ph -> I C_ ( Z[] ` ( bRoU ` 3 ) ) ) $.
+    ezleastnorm.a $e |- ( ph -> A e. ( I \ { 0 } ) ) $.
+    $( A set of Eisenstein integers with a nonzero element has a nonzero
+       element of least norm.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezleastnorm $p |- ( ph -> E. g e. ( I \ { 0 } ) A. h e. ( I \ { 0 } ) ( (
+      abs ` g ) ^ 2 ) <_ ( ( abs ` h ) ^ 2 ) ) $=
+      ( vu cabs c2 cexp wceq cc0 wrex cn a1i id wcel wa adantr vm vj vn cle wbr
+      cv cfv co csn cdif crab wral wss c0 wne ssrab2 eqeq1d rexbidv cz clt cbru
+      c3 caz cn0 wb eldifsn mpbid simpld sseldd eznormcl nn0zd cc ezsscn abscld
+      syl simprd absne0d sqgt0d jca elnnz mpbird fveq2d oveq1d eqeq2d rspcedvdw
+      eqidd elrabd ne0d nnwo syl2anc simpr eqid elrab2 cbvrexvw breq2d eqbrtrrd
+      rspcdva ralrimiva ex reximdva mpd rexlimdva ) AUAUFZUBUFZUDUEZUBUCUFZHUFZ
+      IUGZJKUHZLZHEMUIUJZNZUCOUKZULZUAXMNZCUFZIUGZJKUHZDUFZIUGZJKUHZUDUEZDXKULZ
+      CXKNZAXMOUMZXMUNUOXOYEAXLUCOUPPAXMBIUGZJKUHZAXLYGXILZHXKNUCYGOXFYGLZXJYHH
+      XKYIXFYGXIYIQUQURAYGORZYGUSRZMYGUTUEZSZAYKYLAYGABVBVAUGVCUGZRYGVDRAEYNBFA
+      BERZBMUOZABXKRZYOYPSZGYQYRVEABEMVFPVGZVHVIZBVJVOVKAYFABAYNVLBYNVLUMZAVMPY
+      TVIZVNABUUBAYOYPYSVPVQVRVSYJYMVEAYGVTPWAAYHYGYGLHBXKXGBLZXIYGYGUUCXHYFJKU
+      UCXGBIUUCQWBWCWDGAYGWFWEWGWHUAUBXMWIWJAXNYDUAXMAXCXMRZSZXNYDUUEXNSZXCXRLZ
+      CXKNZYDUUFXCXILZHXKNZUUHUUEUUJXNUUEXCORZUUJUUEUUDUUKUUJSZAUUDWKUUDUULVEUU
+      EXLUUJUCXCOXMXFXCLZXJUUIHXKUUMXFXCXIUUMQUQURXMWLWMPVGVPTUUJUUHVEUUFUUIUUG
+      HCXKXGXPLZXIXRXCUUNXHXQJKUUNXGXPIUUNQWBWCWDWNPVGUUFUUGYCCXKUUFXPXKRZSZUUG
+      YCUUPUUGSZYBDXKUUQXSXKRZSZXCXRYAUDUUQUUGUURUUPUUGWKTUUSXEXCYAUDUEUBXMYAXD
+      YALZXDYAXCUDUUTQWOUUQXNUURUUPXNUUGUUFXNUUOUUEXNWKTTTUUSXLYAXILZHXKNUCYAOX
+      FYALZXJUVAHXKUVBXFYAXIUVBQUQURUUSYAORZYAUSRZMYAUTUEZSZUUSUVDUVEUUSYAUUSXS
+      YNRYAVDRUUSEYNXSUUQEYNUMZUURUUPUVGUUGUUFUVGUUOUUEUVGXNAUVGUUDFTTTTTUUSXSE
+      RZXSMUOZUUSUURUVHUVISZUUQUURWKZUURUVJVEUUSXSEMVFPVGZVHVIZXSVJVOVKUUSXTUUS
+      XSUUSYNVLXSUUAUUSVMPUVMVIZVNUUSXSUVNUUSUVHUVIUVLVPVQVRVSUVCUVFVEUUSYAVTPW
+      AUUSUVAYAYALHXSXKXGXSLZXIYAYAUVOXHXTJKUVOXGXSIUVOQWBWCWDUVKUUSYAWFWEWGWQW
+      PWRWSWTXAWSXBXA $.
+  $}
+
+  ${
+    $d g h q w x $.  $d g h q w x ph $.  $d g h q w x I $.  $d g h q w x S $.
+    $d g h q w x R $.  $d g h q w x A $.
+    ezidealgen.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezidealgen.r $e |- R = ( CCfld |`s S ) $.
+    ezidealgen.i $e |- ( ph -> I e. ( LIdeal ` R ) ) $.
+    ezidealgen.a $e |- ( ph -> A e. ( I \ { 0 } ) ) $.
+    $( A nonzero Eisenstein ideal is generated by an element of least norm.
+       The existence of this element follows from ~ ezleastnorm .  Proof
+       prepared with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    ezidealgen $p |- ( ph -> E. g e. ( I \ { 0 } ) I = ( ( RSpan ` R ) ` { g }
+      ) ) $=
+      ( cfv co wceq wcel cc syl wa a1i adantr sseldd vh vx vq vw cv cabs c2 cle
+      cexp wbr cc0 csn cdif wral wrex crsp wss cbru caz clidl cbs ccnfld csubrg
+      c3 ezsubrg eqeltri subrgccsscc ax-mp cnfldsrngbas eqid lidlss ezleastnorm
+      sseq2i biimpi cdsr wne simpr wb eldifsn mpbid simpld cmul cmin clt simprd
+      eleqtrdi ezdivalg id oveq1d eqeq1d eqcomi ezsscn mulcld wn caddc mulneg1d
+      cneg mulcomd negeqd eqtrd negsubd crg cidom subrgccidom idomringd jca cvv
+      oveq2d cmulr fvex cnfldsrngmul wi cn brucn cminusg simpl azsubrg eqeltrrd
+      3nn cnfldbas subrgss cnfldneg subrgsubg subginvcl syl2anc ex mpd lidlmcld
+      cplusg lidlacl abscld resqcld ltnled fveq2d breq2d neqned mpbird rspcdva
+      csubg cnfldsrngadd subeq0d eqcomd rspcedvdw rexlimdva ralrimiva lidldvgen
+      mtod notnotrd dvdsr2 syl3anc reximdva ) AEUEZUFKZUGUILZUAUEZUFKZUGUILZUHU
+      JZUAFUKULUMZUNZEUUSUOFUULULCUPKZKMZEUUSUOABEUAFAFDUQZFVDURKZUSKZUQZAFCUTK
+      ZNZUVCIDFUVGCDOUQZDCVAKMDVBVCKZNUVIDUVEUVJGVEVFZDVGVHCDHVIVHZUVGVJZVKPZUV
+      CUVFDUVEFGVMVNPJVLAUUTUVBEUUSAUULUUSNZQZUUTUVBUVPUUTQZUVBUULFNZUULUBUEZCV
+      OKZUJZUBFUNZQZUVQUVRUWBUVPUVRUUTUVPUVRUULUKVPZUVPUVOUVRUWDQZAUVOVQUVOUWEV
+      RUVPUULFUKVSRVTZWAZSUVQUWAUBFUVQUVSFNZQZUVSUULUCUEZWBLZWCLZUVENZUWLUFKZUG
+      UILZUUNWDUJZQZUCUVEUOUWAUWIUVSUULVDURKUSKZUCUWRVJUWIUVSDUVEUWIFDUVSUVQUVC
+      UWHUVPUVCUUTAUVCUVOUVNSSSUVQUWHVQZTGWFZUWIUULDUVEUWIFDUULUVQUVCUWHUVPUVCU
+      UTAUVCUVOUVNSSSUVQUVRUWHUVPUVRUUTUWGSSZTZGWFZUVQUWDUWHUVPUWDUUTUVPUVRUWDU
+      WFWESSWGUWIUWQUWAUCUVEUWIUWJUVENZQZUWQUWAUXEUWQQZUWAUDUEZUULWBLZUVSMZUDDU
+      OZUXFUXIUWJUULWBLZUVSMUDUWJDUXGUWJMZUXHUXKUVSUXLUXGUWJUULWBUXLWHWIWJUXFUW
+      JUVEDUXEUXDUWQUWIUXDVQSZDUVEGWKWFUXFUVSUXKUXFUVSUWKUXKUXFUVSUWKUXFUVEOUVS
+      UVEOUQZUXFWLRUXEUVSUVENZUWQUWIUXOUXDUWTSSTZUXFUULUWJUXFUVEOUULUXNUXFWLRUX
+      EUULUVENZUWQUWIUXQUXDUXCSSTZUXFUVEOUWJUXNUXFWLRUXMTZWMZUXFUWLUKMZUXFUYAWN
+      ZUUNUWOUHUJZUXFUWPUYCWNUXFUWMUWPUXEUWQVQWEUXFUWOUUNUXFUWNUXFUWLUXFUVEOUWL
+      UXNUXFWLRUXFUWLDUVEUXFFDUWLUXEUVCUWQUWIUVCUXDUVQUVCUWHUVPUVCUUTAUVCUVOUVN
+      SSSSSUXFUVSUWJWQZUULWBLZWOLZUWLFUXFUYFUVSUWKWQZWOLUWLUXFUYEUYGUVSWOUXFUYE
+      UXKWQUYGUXFUWJUULUXSUXRWPUXFUXKUWKUXFUWJUULUXSUXRWRWSWTXHUXFUVSUWKUXPUXTX
+      AWTUXFCXBNZUVHQUWHUYEFNZQUYFFNUXFUYHUVHUXEUYHUWQUWIUYHUXDUVQUYHUWHUVPUYHU
+      UTAUYHUVOACCXCNACDHUVKXDRXEZSSSSSUXEUVHUWQUWIUVHUXDUVQUVHUWHUVPUVHUUTAUVH
+      UVOISSSSSXFUXFUWHUYIUXEUWHUWQUWIUWHUXDUWSSSUXFDCWBUVGFUYDUULUVMUVLDXGNZWB
+      CXIKMDUVEXGGUVDUSXJVFZCDXGHXKVHZUXEUYHUWQUWIUYHUXDUVQUYHUWHUVPUYHUUTAUYHU
+      VOUYJSSSSSUXEUVHUWQUWIUVHUXDUVQUVHUWHUVPUVHUUTAUVHUVOISSSSSUXFUYDUVEDUXFU
+      XDUYDUVENZUXMUXFUVDONZUXDUYNXLUYOUXFVDXMNUYOXSVDXNVHRVDURKZONZUCUEZUYPUSK
+      ZNZUYRWQZUYSNUYQUYTQZUYRVBXOKZKZVUAUYSVUBUYRONVUDVUAMVUBUYSOUYRVUBUYSVBVC
+      KZNZUYSOUQVUBUYSUYSVUEUYSUYSMVUBUYSUYSUVEVJWKRVUBUYQVUFUYQUYTXPUYPXQPXRZU
+      YSOVBXTYAPUYQUYTVQZTUYRYBPVUBUYSVBYSKNZUYTVUDUYSNVUBVUFVUIVUGUYSVBYCPVUHU
+      YSVBVUCUYRVUCVJYDYEXRYFPYGDUVEGWKWFUXEUVRUWQUWIUVRUXDUXASSYHXFWOCUVGFUVSU
+      YEUVMUYKWOCYIKMUYLCDXGHYTVHYJYEXRZTGWFTYKYLUXFUUMUXFUULUXRYKYLYMVTUXFUYBU
+      YCUXFUYBQZUURUYCUAUUSUWLUUOUWLMZUUQUWOUUNUHVULUUPUWNUGUIVULUUOUWLUFVULWHY
+      NWIYOUXFUUTUYBUXEUUTUWQUWIUUTUXDUVQUUTUWHUVPUUTVQSSSSVUKUWLUUSNZUWLFNZUWL
+      UKVPZQZVUKVUNVUOUXFVUNUYBVUJSVUKUWLUKUXFUYBVQYPXFVUMVUPVRVUKUWLFUKVSRYQYR
+      YFUUGUUHUUAUXFUULUWJUXRUXSWRWTUUBUUCUXFUULDNZUWAUXJVRUXEVUQUWQUWIVUQUXDUX
+      BSSUDDUVTCWBUULUVSUVLUVTVJZUYMUUIPYQYFUUDYGUUEXFUVQUYHUVHVUQUVBUWCVRUVPUY
+      HUUTAUYHUVOUYJSSUVPUVHUUTAUVHUVOISSUVPVUQUUTUVPFDUULAUVCUVOUVNSUWGTSUBDUV
+      TCUVGUULFUVAUVLUVMUVAVJVURUUFUUJYQYFUUKYG $.
+  $}
+
+  ${
+    $d i a g h $.  $d i a g h S $.  $d i a g h R $.
+    ezpid.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezpid.r $e |- R = ( CCfld |`s S ) $.
+    $( The Eisenstein integers form a principal ideal domain under their usual
+       ring operations.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezpid $p |- R e. PID $=
+      ( va vg wcel cfv wss wtru a1i cv cc0 wceq wa simpr eqid syl wne wrex cpid
+      vi cidom clpir c3 caz ccnfld csubrg ezsubrg eqeltri subrgccidom crg clidl
+      cbru clpidl idomringd mptru wi csn subrgcccrng0 lpi0 eqeltrd cdif lidl0cl
+      c0 simpl syl2anc snssd necomd pssdifn0 n0rex crsp adantr ezidealgen wb cc
+      subrgccsscc ax-mp cnfldsrngbas lidlss ssdifss rexss reximi islpidl mpbird
+      cbs mpbid a1d rexlimdva pm2.61dane ssrdv islpir2 mpbir2an df-pid elin2
+      mpd ) AUAGAUCGZAUDGZABDBUEUNHUFHUGUHHZCUIUJZUKZWRAULGZAUMHZAUOHZIZXBJAWQJ
+      XAKUPUQZXEJUBXCXDUBLZXCGZXGXDGZURJXHXIXGMUSZXHXGXJNZOZXGXJXDXHXKPXLXBXJXD
+      GXBXLXFKXDAMXDQZABDWTUTZVARVBXHXGXJSZOZELZXGXJVCZGZEXRTZXIXPXRVESZXTXPXJX
+      GIXJXGSYAXPMXGXPXBXHMXGGXBXPXFKXHXOVFZAXCXGMXCQZXNVDVGVHXPXGXJXHXOPVIXJXG
+      VJVGEXRVKRXPXSXIEXRXPXSOZXIXSYDXIXGFLZUSAVLHZHNZFBTZYDYEXRGZYGOZFBTZYHYDY
+      GFXRTZYKYDXQABFXGCDXPXHXSYBVMXPXSPVNYDXRBIZYLYKVOYDXGBIZYMXPYNXSXPXHYNYBB
+      XGXCABVPIZBAWFHNBWSGYOWTBVQVRABDVSVRZYCVTRVMXGBXJWARYGFXRBWBRWGYJYGFBYIYG
+      PWCRYDXBXIYHVOXBYDXFKBXDAFXGYFXMYFQYPWDRWEWHWIWPWJKWKUQXDAXCXMYCWLWMAUCUD
+      UAWNWOWM $.
+  $}
+
+  ${
+    $d k l $.  $d k l ph $.  $d k l A $.  $d k l B $.  $d k l C $.  $d k l R $.
+    $d k l S $.
+    ezspanpair.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezspanpair.r $e |- R = ( CCfld |`s S ) $.
+    ezspanpair.a $e |- ( ph -> A e. S ) $.
+    ezspanpair.b $e |- ( ph -> B e. S ) $.
+    $( The ideal generated by two Eisenstein integers consists of their
+       Eisenstein linear combinations.  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezspanpair $p |- ( ph -> ( C e. ( ( RSpan ` R ) ` { A , B } ) <-> E. k e. S
+      E. l e. S C = ( ( k x. A ) + ( l x. B ) ) ) ) $=
+      ( caddc cmul cfv wceq ccnfld wcel ax-mp cvv crsp crglmod cbs cc csubrg c3
+      wss cbru caz ezsubrg eqeltri subrgccsscc cnfldsrngbas rlmbas eqtri cplusg
+      fvex cnfldsrngadd rlmplusg csca cress co ovex rlmsca cnfldsrngmul rlmvsca
+      cmulr cvsca crg clmod cidom subrgccidom a1i idomringd rlmlmod syl lspprel
+      rspval ) AMNGEFEUAOFEUBOZBCDHFEUCOZVSUCOFUDUGZFVTPFQUEOZRWAFUFUHOZUIOZWBI
+      UJUKZFULSEFJUMSZEUNUOMEUPOZVSUPOFTRZMWGPFWDTIWCUIUQUKZEFTJURSEUSUOETREVSU
+      TOPEQFVAVBTJQFVAVCUKETVDSWFNEVGOZVSVHOWHNWJPWIEFTJVESEVFUOEVRAEVIRVSVJRAE
+      EVKRAEFJWEVLVMVNEVOVPKLVQ $.
+  $}
+
+  ${
+    $d g h $.  $d g h ph $.  $d g h A $.  $d g h B $.  $d g h R $.  $d g h S $.
+    ezpairgen.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezpairgen.r $e |- R = ( CCfld |`s S ) $.
+    ezpairgen.a $e |- ( ph -> A e. S ) $.
+    ezpairgen.b $e |- ( ph -> B e. S ) $.
+    ezpairgen.an $e |- ( ph -> A =/= 0 ) $.
+    $( The ideal generated by a pair of Eisenstein integers, one of them
+       nonzero, has a nonzero generator.  Proof prepared with AI assistance
+       from OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezpairgen $p |- ( ph -> E. g e. S ( g =/= 0 /\ ( ( RSpan ` R ) ` { A , B }
+      ) = ( ( RSpan ` R ) ` { g } ) ) ) $=
+      ( cfv cc0 wcel wa wrex wss a1i syl wb cv cpr crsp csn cdif wceq wne clidl
+      crg cidom c3 cbru caz ccnfld csubrg ezsubrg eqeltri subrgccidom idomringd
+      prssd eqid cbs subrgccsscc ax-mp cnfldsrngbas rspcl syl2anc rspssid elexd
+      cc cvv prid1g sseldd eldifsn mpbird ezidealgen lidlss ssdifss rexss mpbid
+      jca wi simprl simprd simprr ex reximia mpd ) AFUAZBCUBZDUCLZLZMUDZUEZNZWL
+      WIUDWKLUFZOZFEPZWIMUGZWPOZFEPZAWPFWNPZWRABDEFWLGHADUINZWJEQZWLDUHLZNZADDU
+      JNADEHEUKULLUMLUNUOLZGUPUQZURRUSZABCEIJUTZEDXEWJWKWKVAZEVJQZEDVBLUFEXGNXL
+      XHEVCVDDEHVEVDZXEVAZVFVGZABWNNZBWLNZBMUGZOZAXQXRAWJWLBAXCXDWJWLQXIXJEDWJW
+      KXKXMVHVGABVKNBWJNABEIVIBCVKVLSVMKWAXPXSTABWLMVNRVOVPAWNEQZXBWRTAWLEQZXTA
+      XFYAXOEWLXEDXMXNVQSWLEWMVRSWPFWNEVSSVTWRXAWBAWQWTFEWIENZWQWTYBWQOZWSWPYCW
+      IWLNZWSYCWOYDWSOZYBWOWPWCWOYETYCWIWLMVNRVTWDYBWOWPWEWAWFWGRWH $.
+  $}
+
+  ${
+    $d k l w $.  $d k l w ph $.  $d k l w A $.  $d k l w B $.  $d k l w C $.
+    $d k l w R $.  $d k l w S $.
+    ezbezcancel.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezbezcancel.r $e |- R = ( CCfld |`s S ) $.
+    ezbezcancel.a $e |- ( ph -> A e. S ) $.
+    ezbezcancel.b $e |- ( ph -> B e. S ) $.
+    ezbezcancel.c $e |- ( ph -> C e. S ) $.
+    ezbezcancel.com $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    ezbezcancel.d $e |- ( ph -> A ( ||r ` R ) ( B x. C ) ) $.
+    $( Cancel an Eisenstein factor from a divisibility relation when it is
+       comaximal with the divisor.  Two elements are _comaximal_ if the ideal
+       they generate is the whole ring.  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezbezcancel $p |- ( ph -> A ( ||r ` R ) C ) $=
+      ( vw c1 cmul co cfv wcel adantr vk vl cv caddc wceq wrex cdsr wbr crsp c3
+      cpr cbru caz cc cz cn 3nn brucn ax-mp zelaz mp2an eleqtrri a1i ezspanpair
+      1z eleqtrrd mpbid csn wss ssid sseq2i biimpi ezsscn sseldd mullidd eqcomd
+      wa sstri simpr oveq1d simprl mulcld simprr adddird mulassd mulcomd oveq2d
+      eqtrd oveq12d crg clidl cidom ccnfld csubrg ezsubrg subrgccidom idomringd
+      eqeltri snssi syl eqid cbs subrgccsscc cnfldsrngbas rspcl syl2anc jca cvv
+      cmulr fvex cnfldsrngmul ringcld rspsnid lidlmcld wb dvdsr2 rexbii elrspsn
+      eqcom bitrd bitr4d cplusg cnfldsrngadd lidlacl eqeltrrd mpbird rexlimdvva
+      ex mpd ) AOUAUCZBPQZUBUCZCPQZUDQZUEZUBFUFUAFUFZBDEUGRZUHZAOBCUKEUIRZRZSYP
+      AOFYTOFSAOUJULRZUMRZFUUAUNSZOUOSOUUBSUJUPSUUCUQUJURUSVEOUUAUTVAGVBVCLVFAB
+      COEFUAUBGHIJVDVGAYOYRUAUBFFAYJFSZYLFSZVQZVQZYOYRUUGYOVQZYRDBVHZYSRZSZUUHY
+      JDPQZBPQZYLCDPQZPQZUDQZDUUJUUHDUUPUUHDYKDPQZYMDPQZUDQZUUPUUHDYNDPQZUUSUUH
+      DODPQZUUTUUHUVADUUHDUUHFUNDFUNVIZUUHFUUBUNFFVIZFUUBVIZFVJUVCUVDFUUBFGVKVL
+      USVMVRZVCUUGDFSZYOAUVFUUFKTTVNZVOVPUUHOYNDPUUGYOVSVTWHUUHYKYMDUUHYJBUUHFU
+      NYJUVBUUHUVEVCUUGUUDYOAUUDUUEWATZVNZUUHFUNBUVBUUHUVEVCUUGBFSZYOAUVJUUFITT
+      VNZWBUUHYLCUUHFUNYLUVBUUHUVEVCUUGUUEYOAUUDUUEWCTZVNZUUHFUNCUVBUUHUVEVCUUG
+      CFSZYOAUVNUUFJTTVNZWBUVGWDWHUUHUUQUUMUURUUOUDUUHUUQYJDBPQZPQZUUMUUHUUQYJB
+      DPQZPQUVQUUHYJBDUVIUVKUVGWEUUHUVRUVPYJPUUHBDUVKUVGWFWGWHUUHUUMUVQUUHYJDBU
+      VIUVGUVKWEVPWHUUHYLCDUVMUVOUVGWEWIWHVPUUHEWJSZUUJEWKRZSZVQUUMUUJSZUUOUUJS
+      ZVQUUPUUJSUUHUVSUWAUUGUVSYOAUVSUUFAEEWLSAEFHFUUBWMWNRZGWOWRZWPVCWQZTTUUGU
+      WAYOAUWAUUFAUVSUUIFVIZUWAUWFAUVJUWGIBFWSWTFEUVTUUIYSYSXAUVBFEXBRUEFUWDSUV
+      BUWEFXCUSEFHXDUSZUVTXAXEXFZTTXGUUHUWBUWCUUHFEPUVTUUJUULBUVTXAUWHFXHSZPEXI
+      RUEFUUBXHGUUAUMXJWRZEFXHHXKUSZUUGUVSYOAUVSUUFUWFTTUUGUWAYOAUWAUUFUWITTUUH
+      FEPYJDUWHUWLUUGUVSYOAUVSUUFUWFTTUVHUUGUVFYOAUVFUUFKTTXLUUGBUUJSZYOAUWMUUF
+      AUVSUVJUWMUWFIFEBYSUWHYSXAXMXFTTXNUUHFEPUVTUUJYLUUNUVTXAUWHUWLUUGUVSYOAUV
+      SUUFUWFTTUUGUWAYOAUWAUUFUWITTUVLUUGUUNUUJSZYOAUWNUUFABUUNYQUHZUWNMAUWOUUN
+      NUCBPQZUEZNFUFZUWNAUWOUWPUUNUEZNFUFZUWRAUVJUWOUWTXOINFYQEPBUUNUWHYQXAUWLX
+      PWTUWTUWRXOAUWSUWQNFUWPUUNXSXQVCXTAUVSUVJUWNUWRXOUWFINFEPUUNYSBUWHUWLYSXA
+      XRXFYAVGTTXNXGUDEUVTUUJUUMUUOUVTXAUWJUDEYBRUEUWKEFXHHYCUSYDXFYEUUGYRUUKXO
+      ZYOAUXAUUFAYRDUWPUEZNFUFZUUKAYRUWPDUEZNFUFZUXCAUVJYRUXEXOINFYQEPBDUWHYQXA
+      UWLXPWTUXEUXCXOAUXDUXBNFUWPDXSXQVCXTAUVSUVJUUKUXCXOUWFINFEPDYSBUWHUWLYSXA
+      XRXFYATTYFYHYGYI $.
+  $}
+
+  ${
+    $d k l w $.  $d k l w ph $.  $d k l w A $.  $d k l w B $.  $d k l w C $.
+    $d k l w R $.  $d k l w S $.
+    ezbezcancelcube.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezbezcancelcube.r $e |- R = ( CCfld |`s S ) $.
+    ezbezcancelcube.a $e |- ( ph -> A e. S ) $.
+    ezbezcancelcube.b $e |- ( ph -> B e. S ) $.
+    ezbezcancelcube.c $e |- ( ph -> C e. S ) $.
+    ezbezcancelcube.com $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    ezbezcancelcube.d $e |- ( ph -> A ( ||r ` R ) ( ( B ^ 3 ) x. C ) ) $.
+    $( Cancel the cube of a comaximal Eisenstein factor from a divisibility
+       relation.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezbezcancelcube $p |- ( ph -> A ( ||r ` R ) C ) $=
+      ( cmul co cc cfv wcel ax-mp a1i wss cbs wceq ccnfld csubrg c3 caz ezsubrg
+      cbru eqeltri subrgccsscc cnfldsrngbas cmulr fvex cnfldsrngmul subrgccidom
+      cvv cidom idomringd ringcld cexp cdsr wbr c2 c1 caddc 2p1e3 oveq2d eqcomd
+      ssid sseq2i biimpi ezsscn sstri sseldd cn0 1nn0 2nn0 expaddd eqtrd sqvald
+      exp1d oveq12d mulassd oveq1d mulcld breq2d mpbid ezbezcancel ) ABCDEFGHIJ
+      KLABCCDNOZEFGHIJAFENCDFPUAZFEUBQUCFUDUEQZRWKFUFUIQZUGQZWLGUHUJZFUKSEFHULS
+      ZFUQRNEUMQUCFWNUQGWMUGUNUJEFUQHUOSZAEEURRAEFHWOUPTUSZJKUTZLABCCWJNOZEFGHI
+      JAFENCWJWPWQWRJWSUTLABCUFVAOZDNOZEVBQZVCBCWTNOZXCVCMAXBXDBXCAXBCCCNOZDNOZ
+      NOZXDAXBCXENOZDNOXGAXAXHDNAXAXECNOZXHAXACVDVAOZCVEVAOZNOZXIAXACVDVEVFOZVA
+      OZXLAXNXAAXMUFCVAXMUFUCAVGTVHVIACVDVEAFPCWKAFWNPFFUAZFWNUAZFVJXOXPFWNFGVK
+      VLSVMVNTJVOZVEVPRAVQTVDVPRAVRTVSVTAXJXEXKCNACXQWAACXQWBWCVTAXHXIAXIXHACCC
+      XQXQXQWDVIVIVTWEACXEDXQACCXQXQWFAFPDWKAFWNPXOXPFVJXOXPFWNFGVKVLSVMVNTKVOZ
+      WDVTAXFWTCNACCDXQXQXRWDVHVTWGWHWIWIWI $.
+  $}
+
+  ${
+    ezcomaxdiv.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcomaxdiv.r $e |- R = ( CCfld |`s S ) $.
+    ezcomaxdiv.b $e |- ( ph -> B e. S ) $.
+    ezcomaxdiv.g $e |- ( ph -> G e. S ) $.
+    ezcomaxdiv.e $e |- ( ph -> D e. S ) $.
+    ezcomaxdiv.p $e |- ( ph -> A = ( D x. G ) ) $.
+    ezcomaxdiv.s0 $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    $( Replacing one member of a comaximal Eisenstein pair by a divisor
+       preserves comaximality.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezcomaxdiv $p |- ( ph -> ( ( RSpan ` R ) ` { G , B } ) = S ) $=
+      ( cfv wcel wss eqid syl cvv cpr crsp clidl crg cidom c3 caz ccnfld csubrg
+      cbru ezsubrg eqeltri subrgccidom a1i idomringd prssd cbs wceq subrgccsscc
+      ax-mp cnfldsrngbas rspcl syl2anc lidlss eqcomd crglmod clmod rlmlmod cmul
+      cc co cmulr fvex cnfldsrngmul rspssid elexd prid1g sseldd lidlmcld prid2g
+      eqeltrrd rlmbas eqtri rspval lspss syl3anc lidlval eleqtrdi lspid sseqtrd
+      clss eqsstrd eqssd ) AGCUAZEUBOZOZFAWPEUCOZPZWPFQZAEUDPZWNFQZWRAEEUEPAEFI
+      FUFUJOZUGOZUHUIOZHUKULZUMUNUOZAGCFKJUPZFEWQWNWOWORFVJQZFEUQOZURFXDPXHXEFU
+      SUTEFIVAUTZWQRVBVCZFWPWQEXJWQRVDSZAFBCUAZWOOZWPAXNFNVEAXNWPWOOZWPAEVFOZVG
+      PZWSXMWPQXNXOQAWTXQXFEVHSZXLABCWPADGVIVKZBWPABXSMVEAFEVIWQWPDGWQRXJFTPVIE
+      VLOURFXCTHXBUGVMULEFTIVNUTXFXKLAWNWPGAWTXAWNWPQXFXGFEWNWOWORXJVOVCZAGTPGW
+      NPAGFKVPGCTVQSVRVSWAAWNWPCXTACTPCWNPACFJVPGCTVTSVRUPXMWPWOFXPFXIXPUQOXJEW
+      BWCEWDWEWFAXQWPXPWKOZPXOWPURXRAWPWQYAXKEWGWHYAWPWOXPYAREWDWIVCWJWLWM $.
+  $}
+
+  ${
+    $d k l m n $.  $d k l m n ph $.  $d k l m n R $.  $d k l m n S $.
+    $d k l m n A $.  $d k l m n B $.  $d k l m n D $.  $d k l m n F $.
+    $d k l m n G $.
+    ezcomaxquot.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcomaxquot.r $e |- R = ( CCfld |`s S ) $.
+    ezcomaxquot.a $e |- ( ph -> A e. S ) $.
+    ezcomaxquot.b $e |- ( ph -> B e. S ) $.
+    ezcomaxquot.d $e |- ( ph -> D e. S ) $.
+    ezcomaxquot.f $e |- ( ph -> F e. S ) $.
+    ezcomaxquot.g $e |- ( ph -> G e. S ) $.
+    ezcomaxquot.n $e |- ( ph -> G =/= 0 ) $.
+    ezcomaxquot.p $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = ( ( RSpan ` R )
+      ` { G } ) ) $.
+    ezcomaxquot.ag $e |- ( ph -> A = ( D x. G ) ) $.
+    ezcomaxquot.bg $e |- ( ph -> B = ( F x. G ) ) $.
+    $( After dividing a pair of Eisenstein integers by a nonzero generator of
+       their ideal, the two quotients are comaximal.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    ezcomaxquot $p |- ( ph -> ( ( RSpan ` R ) ` { D , F } ) = S ) $=
+      ( adantr vk vl vm vn cv cmul co caddc wceq wrex cpr crsp cfv wcel csn crg
+      cidom c3 cbru caz ccnfld csubrg ezsubrg eqeltri subrgccidom a1i idomringd
+      cc wss cbs subrgccsscc ax-mp cnfldsrngbas eqid rspsnid syl2anc ezspanpair
+      eleqtrrd mpbid wa c1 id oveq1d oveq12d eqeq2d oveq2d simprl simprr sseq2i
+      eqidd ssid biimpi ezsscn sstri sseldd mullidd simpr mulassd eqcomd mulcld
+      eqtrd adddird wtru 1cnd mptru addcld cc0 mulcan2d 2rspcedvdw mpbird clidl
+      wne wb prssd rspcl subrgcccrng1 lidl1el ex rexlimdvva mpd ) AHUAUEZBUFUGZ
+      UBUEZCUFUGZUHUGZUIZUBFUJUAFUJZDGUKZEULUMZUMZFUIZAHBCUKYIUMZUNYGAHHUOYIUMZ
+      YLAEUPUNZHFUNZHYMUNAEEUQUNAEFJFURUSUMUTUMZVAVBUMZIVCVDZVEVFVGZOFEHYIFVHVI
+      ZFEVJUMUIFYQUNYTYRFVKVLEFJVMVLZYIVNVOVPQVRABCHEFUAUBIJKLVQVSAYFYKUAUBFFAY
+      AFUNZYCFUNZVTZVTZYFYKUUEYFVTZWAYJUNZYKUUFUUGWAUCUEZDUFUGZUDUEZGUFUGZUHUGZ
+      UIZUDFUJUCFUJUUFUUMWAYADUFUGZUUKUHUGZUIWAUUNYCGUFUGZUHUGZUIZUCUDYAYCFFUUH
+      YAUIZUULUUOWAUUSUUIUUNUUKUUKUHUUSUUHYADUFUUSWBWCUUSUUKWJWDWEUUJYCUIZUUOUU
+      QWAUUTUUKUUPUUNUHUUTUUJYCGUFUUTWBWCWFWEUUEUUBYFAUUBUUCWGTZUUEUUCYFAUUBUUC
+      WHTZUUFWAHUFUGZUUQHUFUGZUIUURUUFUVCUUNHUFUGZUUPHUFUGZUHUGZUVDUUFUVCYADHUF
+      UGZUFUGZYCGHUFUGZUFUGZUHUGZUVGUUFUVCYEUVLUUFUVCHYEUUFHUUFFVHHYTUUFFYPVHFF
+      VIZFYPVIZFWKUVMUVNFYPFIWIWLVLWMWNZVFUUEYOYFAYOUUDOTTWOZWPUUEYFWQXAUUFYBUV
+      IYDUVKUHUUFBUVHYAUFUUEBUVHUIZYFAUVQUUDRTTWFUUFCUVJYCUFUUECUVJUIZYFAUVRUUD
+      STTWFWDXAUUFUVIUVEUVKUVFUHUUFUVEUVIUUFYADHUUFFVHYAYTUUFUVOVFUVAWOZUUFFVHD
+      YTUUFUVOVFUUEDFUNZYFAUVTUUDMTTWOZUVPWRWSUUFUVFUVKUUFYCGHUUFFVHYCYTUUFUVOV
+      FUVBWOZUUFFVHGYTUUFUVOVFUUEGFUNZYFAUWCUUDNTTWOZUVPWRWSWDXAUUFUVDUVGUUFUUN
+      UUPHUUFYADUVSUWAWTZUUFYCGUWBUWDWTZUVPXBWSXAUUFWAUUQHWAVHUNZUUFUWGXCXDXEVF
+      UUFUUNUUPUWEUWFXFUVPUUEHXGXLZYFAUWHUUDPTTXHVSXIUUFDGWAEFUCUDIJUUEUVTYFAUV
+      TUUDMTTUUEUWCYFAUWCUUDNTTVQXJUUFYNYJEXKUMZUNZUUGYKXMUUEYNYFAYNUUDYSTTUUEU
+      WJYFAUWJUUDAYNYHFVIUWJYSADGFMNXNFEUWIYHYIYIVNUUAUWIVNXOVPTTFEUWIWAYJUWIVN
+      UUAEFJYRXPXQVPVSXRXSXT $.
+  $}
+
+  ${
+    $d k l $.  $d k l ph $.  $d k l R $.  $d k l S $.  $d k l A $.  $d k l B $.
+    ezcomaxsq.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcomaxsq.r $e |- R = ( CCfld |`s S ) $.
+    ezcomaxsq.a $e |- ( ph -> A e. S ) $.
+    ezcomaxsq.b $e |- ( ph -> B e. S ) $.
+    ezcomaxsq.f $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    $( Squaring one member of a comaximal Eisenstein pair preserves
+       comaximality.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    ezcomaxsq $p |- ( ph -> ( ( RSpan ` R ) ` { ( A ^ 2 ) , B } ) = S ) $=
+      ( c1 cmul co c2 cfv wcel cc a1i adantr eqid vk vl cv caddc wceq wrex cexp
+      cpr crsp c3 cbru caz cz cn brucn ax-mp 1z zelaz mp2an eleqtrri ezspanpair
+      3nn eleqtrrd mpbid wa 2z 1exp eqcomd simpr oveq1d eqtrd wss sseq2i biimpi
+      ssid ezsscn sstri cbs ccnfld ezsubrg eqeltri subrgccsscc cnfldsrngbas cvv
+      csubrg cmulr fvex cnfldsrngmul cidom subrgccidom idomringd simprl ringcld
+      crg sseldd simprr binom2d clidl eqeltrrd prssd rspcl syl2anc jca cn0 2nn0
+      sqvald mulexpd rspssid prid1g lidlmcld prid2g cplusg cnfldsrngadd lidlacl
+      elexd syl wb subrgcccrng1 lidl1el ex rexlimdvva mpd ) AKUAUCZBLMZUBUCZCLM
+      ZUDMZUEZUBEUFUAEUFZBNUGMZCUHZDUIOZOZEUEZAKBCUHYLOZPYIAKEYOKEPAKUJUKOZULOZ
+      EYPQPZKUMPKYQPUJUNPZYRVBUJUOUPUQKYPURUSFUTRJVCABCKDEUAUBFGHIVAVDAYHYNUAUB
+      EEAYCEPZYEEPZVEZVEZYHYNUUCYHVEZKYMPZYNUUDYDNUGMZNYDYFLMZLMZUDMZYFNUGMZUDM
+      ZKYMUUDKUUKUUDKYGNUGMZUUKUUDKKNUGMZUULUUDUUMKUUMKUEZUUDNUMPZUUNVFNVGUPRVH
+      UUDKYGNUGUUCYHVIVJVKUUDYDYFUUDEQYDEQVLZUUDEYQQEEVLZEYQVLZEVOUUQUUREYQEFVM
+      VNUPVPVQZRUUDEDLYCBUUPEDVROUEEVSWEOZPUUPEYQUUTFVTWAZEWBUPDEGWCUPZEWDPZLDW
+      FOUEEYQWDFYPULWGWAZDEWDGWHUPZUUCDWNPZYHAUVFUUBADDWIPADEGUVAWJRWKZSSZUUCYT
+      YHAYTUUAWLSZUUCBEPZYHAUVJUUBHSSWMZWOUUDEQYFUUPUUDUUSRUUDEDLYECUVBUVEUVHUU
+      CUUAYHAYTUUAWPSZUUCCEPZYHAUVMUUBISSWMZWOWQVKVHUUDUVFYMDWROZPZVEZUUIYMPZUU
+      JYMPZVEUUKYMPUUDUVFUVPUVHUUCUVPYHAUVPUUBAUVFYKEVLZUVPUVGAYJCEABBLMZYJEAYJ
+      UWAABAEQBUUPAUUSRHWOXFVHAEDLBBUVBUVEUVGHHWMWSZIWTZEDUVOYKYLYLTUVBUVOTXAXB
+      SSZXCUUDUVRUVSUUDUVQUUFYMPZUUHYMPZVEUVRUUDUVFUVPUVHUWDXCUUDUWEUWFUUDYCNUG
+      MZYJLMZUUFYMUUDUUFUWHUUDYCBNUUDEQYCUUPUUDUUSRUVIWOZUUDEQBUUPUUDUUSRUUCUVJ
+      YHAUVJUUBHSSWONXDPUUDXERXGVHUUDEDLUVOYMUWGYJUVOTUVBUVEUVHUWDUUDYCYCLMZUWG
+      EUUDUWGUWJUUDYCUWIXFVHUUDEDLYCYCUVBUVEUVHUVIUVIWMWSUUCYJYMPZYHAUWKUUBAYKY
+      MYJAUVFUVTYKYMVLZUVGUWCEDYKYLYLTUVBXHXBAYJWDPYJYKPAYJEUWBXOYJCWDXIXPWOSSX
+      JWSUUDEDLUVOYMNUUGUVOTUVBUVEUVHUWDNEPUUDNYQEYRUUONYQPYSYRVBUJUOUPVFNYPURU
+      SFUTRUUDEDLUVOYMYDYFUVOTUVBUVEUVHUWDUVKUUDEDLUVOYMYECUVOTUVBUVEUVHUWDUVLU
+      UCCYMPZYHAUWMUUBAYKYMCAUVFUVTUWLUVGUWCEDYKYLYLTUVBXHXBACWDPCYKPACEIXOYJCW
+      DXKXPWOSSXJZXJXJXCUDDUVOYMUUFUUHUVOTUVCUDDXLOUEUVDDEWDGXMUPZXNXBUUDYFYFLM
+      ZUUJYMUUDUUJUWPUUDYFUUDEQYFUUPUUDUUSRUVNWOXFVHUUDEDLUVOYMYFYFUVOTUVBUVEUV
+      HUWDUVNUWNXJWSXCUDDUVOYMUUIUUJUVOTUWOXNXBWSUUDUVFUVPUUEYNXQUVHUWDEDUVOKYM
+      UVOTUVBDEGUVAXRXSXBVDXTYAYB $.
+  $}
+
+  ${
+    $d R S $.  $d j k l q u v w y $.  $d j k l q u v w y ph $.
+    $d j k l q u v w y R $.  $d j k l q u v w y S $.  $d j k l q u v w y A $.
+    $d j k l q u v w y B $.  $d j k l q u v w y C $.  $d j k l q u v w y D $.
+    $d j k l q u v w y F $.  $d j k l q u v w y G $.
+    ezcubefactorlem.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcubefactorlem.r $e |- R = ( CCfld |`s S ) $.
+    ezcubefactorlem.b $e |- ( ph -> B e. S ) $.
+    ezcubefactorlem.d $e |- ( ph -> D e. S ) $.
+    ezcubefactorlem.f $e |- ( ph -> F e. S ) $.
+    ezcubefactorlem.g $e |- ( ph -> G e. S ) $.
+    ezcubefactorlem.nz $e |- ( ph -> G =/= 0 ) $.
+    ezcubefactorlem.ab $e |- ( ph -> ( A x. B ) = ( C ^ 3 ) ) $.
+    ezcubefactorlem.ag $e |- ( ph -> A = ( D x. G ) ) $.
+    ezcubefactorlem.cg $e |- ( ph -> C = ( F x. G ) ) $.
+    ezcubefactorlem.gb $e |- ( ph -> ( ( RSpan ` R ) ` { G , B } ) = S ) $.
+    ezcubefactorlem.df $e |- ( ph -> ( ( RSpan ` R ) ` { D , F } ) = S ) $.
+    $( The comaximal quotients in a cubic Eisenstein factorization give the
+       first factor as a cube times a norm-one unit.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    ezcubefactorlem $p |- ( ph -> E. y e. S ( ( ( abs ` y ) ^ 2 ) = 1 /\ A = (
+      y x. ( G ^ 3 ) ) ) ) $=
+      ( vu vq vv vj cv c2 cexp co cmul wceq cui cfv wrex cabs c1 c3 wa cdsr wbr
+      cc wss cbru caz sseq2i biimpi ax-mp ezsscn sstri a1i sseldd sqvald eqcomd
+      ssid cbs ccnfld csubrg ezsubrg eqeltri subrgccsscc cnfldsrngbas cvv cmulr
+      wcel cnfldsrngmul subrgccidom idomringd ringcld eqeltrrd ezcomaxsq oveq1d
+      fvex cidom id eqeq1d caddc 2p1e3 oveq2d cn0 1nn0 2nn0 expaddd eqtrd exp1d
+      mulassd mulcomd 3nn0 mulexpd mulcld mulcan2d rspcedvdw wb eqid dvdsr2 syl
+      mpbid mpbird ezbezcancel ezbezcancelcube adantr jca simprr simprl mullidd
+      simpr 1cnd cc0 wne cz 2z expne0d ccrg idomcringd subrgcccrng1 crngunit ex
+      rexlimdva mpd fveq2d eqeq2d anbi12d eznormunit simpld simprd ) AUCUGZJUHU
+      IUJZUKUJZFULZUCGUMUNZUOZBUGZUPUNZUHUIUJZUQULZCUULJURUIUJZUKUJZULZUSZBHUOZ
+      AUDUGZUUGUKUJZFULZUDHUOZUUKAUUGFGUTUNZVAZUVDAUUGDFGHKLAJJUKUJZUUGHAUUGUVG
+      AJAHVBJHVBVCZAHURVDUNZVEUNZVBHHVCZHUVJVCZHVOUVKUVLHUVJHKVFVGVHVIVJZVKPVLZ
+      VMVNAHGUKJJUVHHGVPUNULHVQVRUNZWEUVHHUVJUVOKVSVTZHWAVHGHLWBVHZHWCWEUKGWDUN
+      ULHUVJWCKUVIVEWMVTGHWCLWFVHZAGGWNWEZAGHLUVPWGZVKWHZPPWIWJZMNAJDGHKLPMUAWK
+      AUUGDFUKUJZUVEVAZUEUGZUUGUKUJZUWCULZUEHUOZAUWGIURUIUJZUUGUKUJZUWCULUEUWIH
+      UWEUWIULZUWFUWJUWCUWKUWEUWIUUGUKUWKWOWLWPAIUHUIUJZIUKUJZUWIHAUWIUWMAUWIUW
+      LIUQUIUJZUKUJZUWMAUWIIUHUQWQUJZUIUJZUWOAUWQUWIAUWPURIUIUWPURULZAWRVKWSVNA
+      IUHUQAHVBIUVHAUVMVKOVLZUQWTWEZAXAVKUHWTWEZAXBVKXCXDAUWNIUWLUKAIUWSXEWSXDV
+      NAHGUKUWLIUVQUVRUWAAIIUKUJZUWLHAUWLUXBAIUWSVMVNAHGUKIIUVQUVRUWAOOWIWJOWIW
+      JZAUWJFDUKUJZUWCAUXDUWJAUXDJUKUJZUWJJUKUJZULUXDUWJULAUXEEURUIUJZUXFAUXECD
+      UKUJZUXGAUXHUXEAUXHFDJUKUJZUKUJZUXEAUXHFJDUKUJZUKUJZUXJAUXHFJUKUJZDUKUJUX
+      LACUXMDUKSWLAFJDAHVBFUVHAUVMVKNVLZUVNAHVBDUVHAUVMVKMVLZXFXDAUXKUXIFUKAJDU
+      VNUXOXGWSXDAUXEUXJAFDJUXNUXOUVNXFVNXDVNRXDAUXGUWIUUGJUKUJZUKUJZUXFAUXGUWI
+      UUPUKUJZUXQAUXGIJUKUJZURUIUJUXRAEUXSURUITWLAIJURUWSUVNURWTWEAXHVKXIXDAUUP
+      UXPUWIUKAUUPUUGJUQUIUJZUKUJZUXPAUUPJUWPUIUJZUYAAUYBUUPAUWPURJUIUWRAWRVKWS
+      VNAJUHUQUVNUWTAXAVKUXAAXBVKXCXDAUXTJUUGUKAJUVNXEWSXDZWSXDAUXFUXQAUWIUUGJA
+      HVBUWIUVHAUVMVKUXCVLZAHVBUUGUVHAUVMVKUWBVLZUVNXFVNXDXDAUXDUWJJAFDUXNUXOXJ
+      AUWIUUGUYDUYEXJUVNQXKXQZVNAFDUXNUXOXGXDXLAUUGHWEZUWDUWHXMUWBUEHUVEGUKUUGU
+      WCUVQUVEXNUVRXOXPXRXSAUYGUVFUVDXMUWBUDHUVEGUKUUGFUVQUVEXNUVRXOXPXQAUVCUUK
+      UDHAUVAHWEZUSZUVCUUKUYIUVCUSZUFUGZFUKUJZUUGULZUFHUOZUUKUYIUYNUVCAUYNUYHAF
+      UUGUVEVAZUYNAFIUUGGHKLNOUWBUBAFUWJUVEVAZUWEFUKUJZUWJULZUEHUOZAUYRUWCUWJUL
+      UEDHUWEDULZUYQUWCUWJUYTUWEDFUKUYTWOWLWPMAUWCUXDUWJADFUXOUXNXGUYFXDXLAFHWE
+      ZUYPUYSXMNUEHUVEGUKFUWJUVQUVEXNUVRXOXPXRXTAVUAUYOUYNXMNUFHUVEGUKFUUGUVQUV
+      EXNUVRXOXPXQYAYAUYJUYMUUKUFHUYJUYKHWEZUSZUYMUUKVUCUYMUSZAUYHVUBUSZUSZUVCU
+      YMUSZUSZUUKVUDVUFVUGVUDAVUEVUCAUYMUYJAVUBUYIAUVCAAUYHAWOYAYAYAYAVUDUYHVUB
+      VUCUYHUYMUYJUYHVUBUYIUYHUVCAUYHYFYAYAYAVUCVUBUYMUYJVUBYFYAYBYBVUDUVCUYMVU
+      CUVCUYMUYJUVCVUBUYIUVCYFYAYAVUCUYMYFYBYBVUHUUIUVCUCUVAUUJUUFUVAULZUUHUVBF
+      VUIUUFUVAUUGUKVUIWOWLWPVUHUVAUUJWEZUVAUQUVEVAZVUHVUKUWEUVAUKUJZUQULZUEHUO
+      ZVUHVUMUYKUVAUKUJZUQULZUEUYKHUWEUYKULZVULVUOUQVUQUWEUYKUVAUKVUQWOWLWPVUFV
+      UBVUGAUYHVUBYCYAZVUHVUOUUGUKUJZUQUUGUKUJZULVUPVUHVUSUUGVUTVUHVUSUYLUUGVUH
+      VUSUYKUVBUKUJUYLVUHUYKUVAUUGVUHHVBUYKUVHVUHUVMVKVURVLZVUHHVBUVAUVHVUHUVMV
+      KVUFUYHVUGAUYHVUBYDYAZVLZVUFUUGVBWEZVUGAVVDVUEUYEYAYAZXFVUHUVBFUYKUKVUFUV
+      CUYMYDZWSXDVUFUVCUYMYCXDVUHVUTUUGVUHUUGVVEYEVNXDVUHVUOUQUUGVUHUYKUVAVVAVV
+      CXJVUHYGVVEVUFUUGYHYIZVUGAVVGVUEAJUHUVNQUHYJWEAYKVKYLYAYAXKXQXLVUHUYHVUKV
+      UNXMVVBUEHUVEGUKUVAUQUVQUVEXNUVRXOXPXRVUHGYMWEZVUJVUKXMVUFVVHVUGAVVHVUEAG
+      UVSAUVTVKYNYAYAUVEGUUJUQUVAUUJXNGHLUVPYOUVEXNYPXPXRVVFXLXPYQYRYSYQYRYSAUU
+      IUUTUCUUJAUUFUUJWEZUSZUUIUUTVVJUUIUSZUUSUUFUPUNZUHUIUJZUQULZCUUFUUPUKUJZU
+      LZUSBUUFHUULUUFULZUUOVVNUURVVPVVQUUNVVMUQVVQUUMVVLUHUIVVQUULUUFUPVVQWOZYT
+      WLWPVVQUUQVVOCVVQUULUUFUUPUKVVRWLUUAUUBVVKUUFHWEZVVNVVKVVIVVSVVNUSZVVJVVI
+      UUIAVVIYFYAVVIVVTXMVVKUUFGHKLUUCVKXQZUUDZVVKVVNVVPVVKVVSVVNVWAUUEVVKCUUFU
+      XPUKUJZVVOVVKCUUHJUKUJZVWCVVKCUXMVWDVVJCUXMULZUUIAVWEVVISYAYAVVKFUUHJUKVV
+      KUUHFVVJUUIYFVNWLXDVVKUUFUUGJVVKHVBUUFUVHVVKUVMVKVWBVLVVJVVDUUIAVVDVVIUYE
+      YAYAVVJJVBWEZUUIAVWFVVIUVNYAYAXFXDVVKUXPUUPUUFUKVVKUUPUXPVVJUUPUXPULZUUIA
+      VWGVVIUYCYAYAVNWSXDYBXLYQYRYS $.
+  $}
+
+  ${
+    $d R S $.  $d d f g h j k l m n q u v w x y $.
+    $d d f g h j k l m n q u v w x y ph $.
+    $d d f g h j k l m n q u v w x y R $.
+    $d d f g h j k l m n q u v w x y S $.
+    $d d f g h j k l m n q u v w x y A $.
+    $d d f g h j k l m n q u v w x y B $.
+    $d d f g h j k l m n q u v w x y C $.
+    ezcubefactornz.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcubefactornz.r $e |- R = ( CCfld |`s S ) $.
+    ezcubefactornz.a $e |- ( ph -> A e. S ) $.
+    ezcubefactornz.b $e |- ( ph -> B e. S ) $.
+    ezcubefactornz.c $e |- ( ph -> C e. S ) $.
+    ezcubefactornz.nz $e |- ( ph -> A =/= 0 ) $.
+    ezcubefactornz.ab $e |- ( ph -> ( A x. B ) = ( C ^ 3 ) ) $.
+    ezcubefactornz.p $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    $( If the product of two comaximal Eisenstein integers is a cube, its
+       nonzero first factor is a cube times a norm-one unit.  Proof prepared
+       with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    ezcubefactornz $p |- ( ph -> E. x e. S E. y e. S ( ( ( abs ` y ) ^ 2 ) = 1
+      /\ A = ( y x. ( x ^ 3 ) ) ) ) $=
+      ( cfv wceq wcel adantr vg vd vf cv cc0 wne cpr crsp csn wa wrex cabs cexp
+      c2 co c1 c3 cmul ezpairgen crg wss cbru caz ccnfld csubrg ezsubrg eqeltri
+      cidom subrgccidom a1i idomringd prssd eqid subrgccsscc ax-mp cnfldsrngbas
+      cc cbs rspssid syl2anc cvv elexd prid1g sseldd simprr eleqtrd simpr cmulr
+      syl wb fvex cnfldsrngmul elrspsn mpbid prid2g oveq1d oveq2d eqeq2d anbi2d
+      rexbidv simprl ezcomaxdiv ezcomaxquot ezcubefactorlem rspcedvdw rexlimdva
+      id ex mpd ) AUAUDZUEUFZDFUGZGUHQZQZXJUIXMQZRZUJZUAHUKCUDZULQUNUMUOUPRZDXR
+      BUDZUQUMUOZURUOZRZUJZCHUKZBHUKZADFGHUAIJKMNUSAXQYFUAHAXJHSZUJZXQYFYHXQUJZ
+      DUBUDZXJURUORZUBHUKZYFYIDXOSZYLYIDXNXOYHDXNSZXQAYNYGAXLXNDAGUTSZXLHVAXLXN
+      VAAGGVHSAGHJHUQVBQZVCQZVDVEQZIVFVGZVIVJVKZADFHKMVLHGXLXMXMVMHVQVAZHGVRQRH
+      YRSUUAYSHVNVOGHJVPVOZVSVTZADWASDXLSADHKWBDFWAWCWIWDTTYHXKXPWEZWFYIYOYGYMY
+      LWJYHYOXQAYOYGYTTTYHYGXQAYGWGTZUBHGURDXMXJUUBHWASURGWHQRHYQWAIYPVCWKVGGHW
+      AJWLVOZXMVMWMVTWNYIYKYFUBHYIYJHSZUJZYKYFUUHYKUJZFUCUDZXJURUORZUCHUKZYFUUH
+      UULYKYIUULUUGYIFXOSZUULYIFXNXOYHFXNSZXQAUUNYGAXLXNFUUCAFWASFXLSAFHMWBDFWA
+      WOWIWDTTUUDWFYIYOYGUUMUULWJYHYOXQAYOYGYTTTUUEUCHGURFXMXJUUBUUFXMVMWMVTWNT
+      TUUIUUKYFUCHUUIUUJHSZUJZUUKYFUUPUUKUJZYEXSDXRXJUQUMUOZURUOZRZUJZCHUKBXJHX
+      TXJRZYDUVACHUVBYCUUTXSUVBYBUUSDUVBYAUURXRURUVBXTXJUQUMUVBXGWPWQWRWSWTUUPY
+      GUUKUUIYGUUOUUHYGYKYIYGUUGUUETTTTUUQCDEFYJGHUUJXJIJUUPEHSZUUKUUIUVCUUOUUH
+      UVCYKYIUVCUUGYHUVCXQAUVCYGLTTTTTTUUPUUGUUKUUIUUGUUOUUHUUGYKYIUUGWGTTTZUUP
+      UUOUUKUUIUUOWGTZUUPYGUUKUUIYGUUOUUHYGYKYIYGUUGUUETTTTUUPXKUUKUUIXKUUOUUHX
+      KYKYIXKUUGYHXKXPXAZTTTTUUPDEURUOFUQUMUORZUUKUUIUVGUUOUUHUVGYKYIUVGUUGYHUV
+      GXQAUVGYGOTTTTTTUUPYKUUKUUIYKUUOUUHYKWGTTZUUPUUKWGZUUQDEYJGHXJIJUUPUVCUUK
+      UUIUVCUUOUUHUVCYKYIUVCUUGYHUVCXQAUVCYGLTTTTTTUUPYGUUKUUIYGUUOUUHYGYKYIYGU
+      UGUUETTTTUVDUVHUUPDEUGXMQHRZUUKUUIUVJUUOUUHUVJYKYIUVJUUGYHUVJXQAUVJYGPTTT
+      TTTXBUUQDFYJGHUUJXJIJUUPDHSZUUKUUIUVKUUOUUHUVKYKYIUVKUUGYHUVKXQAUVKYGKTTT
+      TTTUUPFHSZUUKUUIUVLUUOUUHUVLYKYIUVLUUGYHUVLXQAUVLYGMTTTTTTUVDUVEUUPYGUUKU
+      UIYGUUOUUHYGYKYIYGUUGUUETTTTUUPXKUUKUUIXKUUOUUHXKYKYIXKUUGUVFTTTTUUPXPUUK
+      UUIXPUUOUUHXPYKYIXPUUGUUDTTTTUVHUVIXCXDXEXHXFXIXHXFXIXHXFXI $.
+  $}
+
+  ${
+    $d R S $.  $d d f g h j k l m n q u v w x y $.
+    $d d f g h j k l m n q u v w x y ph $.
+    $d d f g h j k l m n q u v w x y R $.
+    $d d f g h j k l m n q u v w x y S $.
+    $d d f g h j k l m n q u v w x y A $.
+    $d d f g h j k l m n q u v w x y B $.
+    $d d f g h j k l m n q u v w x y C $.
+    ezcubefactor.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+    ezcubefactor.r $e |- R = ( CCfld |`s S ) $.
+    ezcubefactor.a $e |- ( ph -> A e. S ) $.
+    ezcubefactor.b $e |- ( ph -> B e. S ) $.
+    ezcubefactor.c $e |- ( ph -> C e. S ) $.
+    ezcubefactor.ab $e |- ( ph -> ( A x. B ) = ( C ^ 3 ) ) $.
+    ezcubefactor.p $e |- ( ph -> ( ( RSpan ` R ) ` { A , B } ) = S ) $.
+    $( If the product of two comaximal Eisenstein integers is a cube, each
+       factor is a cube times a norm-one unit.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    ezcubefactor $p |- ( ph -> E. x e. S E. y e. S ( ( ( abs ` y ) ^ 2 ) = 1 /\
+      A = ( y x. ( x ^ 3 ) ) ) ) $=
+      ( cc0 wceq c1 c3 wcel cv cabs cfv c2 cexp co cmul wa oveq1d oveq2d eqeq2d
+      wrex id anbi2d fveq2d eqeq1d anbi12d cbru caz cc cz cn 3nn brucn ax-mp 0z
+      zelaz mp2an eleqtrri a1i 1z abs1 oveq1i 2z eqtri simpr 0expd eqcomd eqtrd
+      1exp 0cn cn0 3nn0 expcld mullidd jca 2rspcedvdw ex adantr neqned cpr crsp
+      wn ezcubefactornz pm2.61d ) ADPQZCUAZUBUCZUDUEUFZRQZDWQBUAZSUEUFZUGUFZQZU
+      HZCHULBHULZAWPXFAWPUHZXEWTDWQPSUEUFZUGUFZQZUHRUBUCZUDUEUFZRQZDRXHUGUFZQZU
+      HBCPRHHXAPQZXDXJWTXPXCXIDXPXBXHWQUGXPXAPSUEXPUMUIUJUKUNWQRQZWTXMXJXOXQWSX
+      LRXQWRXKUDUEXQWQRUBXQUMUOUIUPXQXIXNDXQWQRXHUGXQUMUIUKUQPHTXGPSURUCZUSUCZH
+      XRUTTZPVATPXSTSVBTZXTVCSVDVEVFPXRVGVHIVIVJRHTXGRXSHXTRVATRXSTYAXTVCSVDVEV
+      KRXRVGVHIVIVJXGXMXOXMXGXLRUDUEUFZRXKRUDUEVLVMUDVATYBRQVNUDVTVEVOVJXGDXHXN
+      XGDPXHAWPVPXGXHPXGSYAXGVCVJVQVRVSXGXNXHXGXHXGPSPUTTXGWAVJSWBTXGWCVJWDWEVR
+      VSWFWGWHAWPWMZXFAYCUHZBCDEFGHIJADHTYCKWIAEHTYCLWIAFHTYCMWIYDDPAYCVPWJADEU
+      GUFFSUEUFQYCNWIADEWKGWLUCUCHQYCOWIWNWHWO $.
+  $}
 
 
 $(
@@ -861222,6 +864799,389 @@ $)
     XOWTWBWCXJXLUWIXQIXKACWTWDROWQWFXAXBXCXDVRXEXFXGXHXFXGXI $.
 
 
+  ${
+    $d p ph $.  $d p A $.  $d p C $.  $d p N $.
+    rpmulexpgcd.a $e |- ( ph -> A e. NN ) $.
+    rpmulexpgcd.b $e |- ( ph -> B e. ZZ ) $.
+    rpmulexpgcd.bn $e |- ( ph -> B =/= 0 ) $.
+    rpmulexpgcd.c $e |- ( ph -> C e. ZZ ) $.
+    rpmulexpgcd.cn $e |- ( ph -> C =/= 0 ) $.
+    rpmulexpgcd.n $e |- ( ph -> N e. NN ) $.
+    rpmulexpgcd.g $e |- ( ph -> ( A gcd B ) = 1 ) $.
+    rpmulexpgcd.e $e |- ( ph -> ( A x. B ) = ( C ^ N ) ) $.
+    $( A positive factor of a positive integer power of a nonzero integer is
+       itself that power of its gcd with the base, provided the other factor is
+       coprime to it.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    rpmulexpgcd $p |- ( ph -> ( ( A gcd C ) ^ N ) = A ) $=
+      ( co wcel wa cc0 syl adantr eqtrd vp cgcd cexp wceq cv cpc cprime cle wbr
+      wral cmul cq wne cz w3a simpr cn nnzd gcd2n0cl zq nnne0d jca pcexp pcgcd1
+      3jca eqcomd c1 oveq2d pc1 cn0 pczcl nn0ge0d eqbrtrrd nncnd mul01d gcdcomd
+      cc nn0cnd mullidd 1re a1i nnred nn0red nnge1d lemul1a caddc pccld addridd
+      cr pcmul breqtrrd letrid mpjaodan ralrimiva nnnn0d nnexpcld pc11 mpbird
+      wb ) ABDUBNZEUCNZBUDZUAUEZXAUFNZXCBUFNZUDZUAUGUJZAXFUAUGAXCUGOZPZXEXCCUFN
+      ZUHUIZXFXJXEUHUIZXIXKPZXDQXEXMXDEXCWTUFNZUKNZQXIXDXOUDZXKXIXHWTULOZWTQUMZ
+      PZEUNOZUOXPXIXHXSXTAXHUPZXIXQXRXIWTUNOZXQAYBXHAWTABUNOZDUNOZDQUMZUOWTUQOA
+      YCYDYEABFURIJVEBDUSRZURSWTUTRAXRXHAWTYFVASVBAXTXHAEKURSZVEWTXCEVCRZSXMXOE
+      QUKNQXMXNQEUKXMXNXEQXMXHYCYDUOZXEXCDUFNZUHUIZPXNXEUDXMYIYKXMXHYCYDXIXHXKY
+      ASXIYCXKAYCXHABFURSZSXIYDXKAYDXHISZSVEXMQXEYJUHXMXEQXMXEXCBCUBNZUFNZQXMYO
+      XEXMXHYCCUNOZUOZXKPYOXEUDXMYQXKXMXHYCYPXIXHXKYASXIYCXKYLSXIYPXKAYPXHGSSVE
+      XIXKUPVBBCXCVDRVFXMYOXCVGUFNZQXMYNVGXCUFXIYNVGUDZXKAYSXHLSSVHXIYRQUDZXKXI
+      XHYTYAXCVIRSTTZVFXIQYJUHUIZXKXIYJXIXHYDYEPZPYJVJOXIXHUUCYAXIYDYEAYDXHISAY
+      EXHJSVBVBXCDVKRZVLZSVMVBBDXCVDRUUATVHXMEXIEVQOZXKAUUFXHAEKVNSSVOTTXMXEQUU
+      AVFTXIXLPZXDXOXEXIXPXLYHSUUGXOEYJUKNZXEUUGXNYJEUKUUGXNXCDBUBNZUFNZYJUUGWT
+      UUIXCUFXIWTUUIUDXLXIBDYLYMVPSVHUUGXHYDYCUOZYJXEUHUIZPUUJYJUDUUGUUKUULUUGX
+      HYDYCXIXHXLYASXIYDXLYMSXIYCXLYLSVEUUGYJUUHXEUHUUGVGYJUKNZYJUUHUHUUGYJXIYJ
+      VQOXLXIYJUUDVRSVSUUGVGWIOZEWIOZYJWIOZUUBPZUOZVGEUHUIZPUUMUUHUHUIUUGUURUUS
+      UUGUUNUUOUUQUUNUUGVTWAXIUUOXLAUUOXHAEKWBSSUUGUUPUUBXIUUPXLXIYJUUDWCSXIUUB
+      XLUUESVBVEXIUUSXLAUUSXHAEKWDSSVBVGEYJWERVMUUGXEXEQWFNZUUHUUGUUTXEUUGXEXIX
+      EVQOXLXIXEXIXCBYAABUQOXHFSWGZVRSWHVFUUGUUTXEXJWFNZUUHUUGUVBUUTUUGXJQXEWFU
+      UGXJXCCBUBNZUFNZQUUGUVDXJUUGXHYPYCUOZXLPUVDXJUDUUGUVEXLUUGXHYPYCXIXHXLYAS
+      XIYPXLAYPXHGSSXIYCXLYLSVEXIXLUPVBCBXCVDRVFUUGUVDYRQUUGUVCVGXCUFXIUVCVGUDX
+      LXIUVCYNVGXICBAYPXHGSYLVPAYSXHLSTSVHXIYTXLXIXHYTYAXCVIRSTTVHVFXIUVBUUHUDX
+      LXIUVBXCBCUKNZUFNZUUHXIUVGUVBXIXHYCBQUMZPZYPCQUMZPZUOUVGUVBUDXIXHUVIUVKYA
+      XIYCUVHYLAUVHXHABFVASVBXIYPUVJAYPXHGSAUVJXHHSVBVEBCXCWJRVFXIUVGXCDEUCNZUF
+      NZUUHXIUVFUVLXCUFAUVFUVLUDXHMSVHXIXHDULOZYEPZXTUOUVMUUHUDXIXHUVOXTYAXIUVN
+      YEXIYDUVNYMDUTRAYEXHJSVBYGVEDXCEVCRTTSTTZWKVBDBXCVDRTVHUUGXEUUHUVPVFTTXIX
+      EXJXIXEUVAWCXIXJXIXHUVKPXJVJOXIXHUVKYAXIYPUVJAYPXHGSAUVJXHHSVBVBXCCVKRWCW
+      LWMWNAXAVJOZBVJOZPXBXGWSAUVQUVRAXAAWTEYFAEKWOWPWOABFWOVBXABUAWQRWR $.
+
+    $( In the factorization of ~ rpmulexpgcd , dividing the base by its gcd
+       with the first factor gives an integer whose power is the second factor.
+       Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+       Beckett Kaplinski, 22-Nov-2026.) $)
+    rpmulexpdiv $p |- ( ph -> ( ( C / ( A gcd C ) ) e. ZZ /\ ( ( C / ( A gcd C
+      ) ) ^ N ) = B ) ) $=
+      ( co cdiv cz wcel cexp cq syl cgcd wceq cn w3a cc0 wne nnzd 3jca gcd2n0cl
+      zq nnne0d qdivcl zcnd nnnn0d expdivd cmul eqcomd oveq1d rpmulexpgcd nncnd
+      oveq2d divcan3d eqtrd eqeltrd qexpz jca ) ADBDUANZONZPQZVHERNZCUBAVHSQZEU
+      CQZVJPQZUDVIAVKVLVMADSQZVGSQZVGUEUFZUDVKAVNVOVPADPQZVNIDUJTAVGPQVOAVGABPQ
+      ZVQDUEUFZUDVGUCQAVRVQVSABFUGIJUHBDUITZUGZVGUJTAVGVTUKZUHDVGULTKAVJCPAVJDE
+      RNZVGERNZONZCADVGEADIUMAVGWAUMWBAEKUNUOAWEBCUPNZWDONZCAWCWFWDOAWFWCMUQURA
+      WGWFBONCAWDBWFOABCDEFGHIJKLMUSVAACBACGUMABFUTABFUKVBVCVCVCZGVDUHVHEVETWHV
+      F $.
+  $}
+
+
+  ${
+    flt3lincoprime.a $e |- ( ph -> A e. ZZ ) $.
+    flt3lincoprime.b $e |- ( ph -> B e. ZZ ) $.
+    flt3lincoprime.g $e |- ( ph -> ( A gcd B ) = 1 ) $.
+    flt3lincoprime.o $e |- ( ph -> -. 2 || ( A + B ) ) $.
+    $( An odd sum of two coprime integers makes twice the first integer, their
+       sum, and their difference pairwise coprime.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    flt3lincoprime $p |- ( ph -> ( ( ( 2 x. A ) gcd ( A + B ) ) = 1 /\ ( ( 2 x.
+      A ) gcd ( A - B ) ) = 1 /\ ( ( A + B ) gcd ( A - B ) ) = 1 ) ) $=
+      ( c2 co caddc cgcd c1 wceq cz wcel wa syl eqtrd oveq2d jca 2z a1i zmulcld
+      cmul cmin zaddcld gcdcomd cdvds wn wb isoddgcd1 mpbid zcnd addcomd gcdadd
+      wbr eqcomd w3a wi 3jca rpmul mpd zsubcld gcdneg znegcld negsubdi2d oveq1d
+      cneg 2timesd nppcan3d ) AHBUDIZBCJIZKIZLMVKBCUEIZKIZLMVLVNKIZLMAVMVLVKKIZ
+      LAVKVLAHBHNOZAUAUBDUCZABCDEUFZUGAVLHKIZLMZVLBKIZLMZPZVQLMZAWBWDAWAHVLKIZL
+      AVLHVTVRAUAUBUGAHVLUHUPUIZWGLMZGAVLNOZWHWIUJVTVLUKQULRAWCBVLKIZLAVLBVTDUG
+      AWKBCBJIZKIZLAVLWLBKABCABDUMZACEUMZUNSAWMBCKIZLAWPWMABNOZCNOZPWPWMMAWQWRD
+      ETBCUOQUQFRRRTAWJVRWQURWEWFUSAWJVRWQVTVRAUAUBDUTVLHBVAQVBZRZAVOVKVNVHZVKJ
+      IZKIZLAVOVKXAKIZXCAXDVOAVKNOZVNNOZPXDVOMAXEXFVSABCDEVCZTVKVNVDQUQAXEXANOZ
+      PXDXCMAXEXHVSAVNXGVETVKXAUOQRAXCVMLAXBVLVKKAXBCBUEIZBBJIZJIZVLAXBXIVKJIXK
+      AXAXIVKJABCWNWOVFVGAVKXJXIJABWNVISRAXKWLVLACBBWOWNWNVJACBWOWNUNRRSWTRRAVP
+      VLVNVLJIZKIZLAWJXFPVPXMMAWJXFVTXGTVLVNUOQAXMVQLAXLVKVLKAXLXJVKABCBWNWOWNV
+      JAVKXJABWNVIUQRSWSRRUT $.
+  $}
+
+  ${
+    zrpmulcuberoot.a $e |- ( ph -> A e. ZZ ) $.
+    zrpmulcuberoot.b $e |- ( ph -> B e. ZZ ) $.
+    zrpmulcuberoot.c $e |- ( ph -> C e. ZZ ) $.
+    zrpmulcuberoot.an $e |- ( ph -> A =/= 0 ) $.
+    zrpmulcuberoot.bn $e |- ( ph -> B =/= 0 ) $.
+    zrpmulcuberoot.cn $e |- ( ph -> C =/= 0 ) $.
+    zrpmulcuberoot.g $e |- ( ph -> ( A gcd B ) = 1 ) $.
+    zrpmulcuberoot.e $e |- ( ph -> ( A x. B ) = ( C ^ 3 ) ) $.
+    $( An explicit signed integer cube root of either factor of a coprime
+       product that is a nonzero cube.  Compare ~ rpmulexpgcd .  Proof prepared
+       with AI assistance from OpenAI Codex.  (Contributed by Beckett
+       Kaplinski, 22-Nov-2026.) $)
+    zrpmulcuberoot $p |- ( ph -> ( ( A / ( ( A gcd C ) ^ 2 ) ) e. ZZ /\ ( ( A /
+      ( ( A gcd C ) ^ 2 ) ) ^ 3 ) = A ) ) $=
+      ( wceq co cexp wcel c3 wa eqtrd adantr cabs cfv cgcd c2 cdiv cz cneg cmul
+      jca gcdabs syl oveq1d eqcomd cc0 wne cn nnabscl nnne0d 3nn a1i c1 absmuld
+      nnzd zcnd fveq2d cn0 3nn0 absexpd rpmulexpgcd simpr caddc oveq2d w3a 3jca
+      1p2e3 gcd2n0cl nncnd 2nn0 1nn0 expaddd exp1d cc nnexpcld divcan4d eqeltrd
+      sqcld negnegd negeqd mulneg1d znegcld cdvds wbr wn n2dvds3 oexpneg absord
+      zred mpjaodan ) ABUAUBZBMZBBDUCNZUDONZUENZUFPZXCQONZBMZRWSBUGZMZAWTRZXDXF
+      XIXCXAUFXIXCXAXBUHNZXBUENXAXIBXJXBUEXIBXAQONZXJXIXKBXIXKWSBAXKWSMZWTAXKWS
+      DUAUBZUCNZQONZWSAXOXKAXNXAQOABUFPZDUFPZRXNXAMAXPXQEGUIBDUJUKULUMAWSCUAUBZ
+      XMQAXPBUNUOZRWSUPPAXPXSEHUIBUQUKAXRACUFPZCUNUOZRXRUPPAXTYAFIUICUQUKZVCAXR
+      YBURAXMAXQDUNUOZRXMUPPAXQYCGJUIDUQUKZVCAXMYDURQUPPZAUSUTAWSXRUCNZBCUCNZVA
+      AXPXTRYFYGMAXPXTEFUIBCUJUKKSAWSXRUHNZBCUHNZUAUBZXMQONZAYJYHABCABEVDZACFVD
+      VBUMAYJDQONZUAUBYKAYIYMUALVEADQADGVDQVFPAVGUTVHSSVISZTAWTVJSZUMAXKXJMZWTA
+      XKXAVAONZXBUHNZXJAXKXAVAUDVKNZONZYRAYTXKAYSQXAOYSQMAVOUTVLUMAXAVAUDAXAAXP
+      XQYCVMXAUPPAXPXQYCEGJVNBDVPUKZVQZUDVFPZAVRUTVAVFPAVSUTVTSAYQXAXBUHAXAUUBW
+      AULSZTSULXIXAXBXIXAAXAUFPZWTAXAUUAVCZTZVDAXBWBPZWTAXAUUBWFZTAXBUNUOZWTAXB
+      AXAUDUUAUUCAVRUTWCURZTWDSZUUGWEXIXEXKBXIXCXAQOUULULYOSUIAXHRZXDXFUUMXCXAU
+      GZUFUUMXCUUNXBUHNZXBUENUUNUUMBUUOXBUEUUMBXKUGZUUOUUMBXGUGZUUPUUMUUQBUUMBA
+      BWBPZXHYLTWGUMUUMXGXKUUMXKXGUUMXKWSXGAXLXHYNTAXHVJSZUMWHSUUMUUPXJUGZUUOUU
+      MXKXJAYPXHUUDTWHUUMUUOUUTUUMXAXBAXAWBPZXHUUBTAUUHXHUUITWIUMSSULUUMUUNXBUU
+      MUUNUUMXAAUUEXHUUFTWJZVDAUUHXHUUITAUUJXHUUKTWDSZUVBWEUUMXEUUNQONZBUUMXCUU
+      NQOUVCULUUMUVDUUPBUUMUVAYEUDQWKWLWMZVMUVDUUPMUUMUVAYEUVEAUVAXHUUBTYEUUMUS
+      UTUVEUUMWNUTVNXAQWOUKUUMUUPUUQBUUMXKXGUUSWHUUMBAUURXHYLTWGSSSUIABABEWQWPW
+      R $.
+  $}
+
+  ${
+    zthreecuberoots.a $e |- ( ph -> A e. ZZ ) $.
+    zthreecuberoots.b $e |- ( ph -> B e. ZZ ) $.
+    zthreecuberoots.c $e |- ( ph -> C e. ZZ ) $.
+    zthreecuberoots.d $e |- ( ph -> D e. ZZ ) $.
+    zthreecuberoots.an $e |- ( ph -> A =/= 0 ) $.
+    zthreecuberoots.bn $e |- ( ph -> B =/= 0 ) $.
+    zthreecuberoots.cn $e |- ( ph -> C =/= 0 ) $.
+    zthreecuberoots.dn $e |- ( ph -> D =/= 0 ) $.
+    zthreecuberoots.ab $e |- ( ph -> ( A gcd B ) = 1 ) $.
+    zthreecuberoots.ac $e |- ( ph -> ( A gcd C ) = 1 ) $.
+    zthreecuberoots.bc $e |- ( ph -> ( B gcd C ) = 1 ) $.
+    zthreecuberoots.e $e |- ( ph -> ( A x. ( B x. C ) ) = ( D ^ 3 ) ) $.
+    $( Three pairwise coprime nonzero integer factors of a cube have explicit
+       signed integer cube roots.  Proof prepared with AI assistance from
+       OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    zthreecuberoots $p |- ( ph -> ( ( ( A / ( ( A gcd D ) ^ 2 ) ) e. ZZ /\ ( (
+      A / ( ( A gcd D ) ^ 2 ) ) ^ 3 ) = A ) /\ ( ( B / ( ( B gcd D ) ^ 2 ) ) e.
+      ZZ /\ ( ( B / ( ( B gcd D ) ^ 2 ) ) ^ 3 ) = B ) /\ ( ( C / ( ( C gcd D )
+      ^ 2 ) ) e. ZZ /\ ( ( C / ( ( C gcd D ) ^ 2 ) ) ^ 3 ) = C ) ) ) $=
+      ( cgcd co wceq c2 cexp cdiv cz wcel c3 wa cmul zmulcld mulne0d c1 jca w3a
+      zcnd wi 3jca rpmul syl zrpmulcuberoot gcdcomd eqtrd mul12d eqcomd mulassd
+      mpd mulcld mulcomd oveq2d ) ABBERSUAUBSUCSZUDUEVIUFUBSBTUGCCERSUAUBSUCSZU
+      DUEVJUFUBSCTUGDDERSUAUBSUCSZUDUEVKUFUBSDTUGABCDUHSZEFACDGHUIIJACDACGUNADH
+      UNKLUJMABCRSZUKTZBDRSZUKTZUGZBVLRSUKTZAVNVPNOULABUDUEZCUDUEZDUDUEZUMVQVRU
+      OAVSVTWAFGHUPBCDUQURVEQUSACBDUHSZEGABDFHUIIKABDABFUNADHUNJLUJMACBRSZUKTZC
+      DRSZUKTZUGZCWBRSUKTZAWDWFAWCVMUKACBGFUTNVAPULAVTVSWAUMWGWHUOAVTVSWAGFHUPC
+      BDUQURVEACWBUHSZBVLUHSZEUFUBSZAWJWIABCDABFUNZACGUNZADHUNZVBVCQVAUSADCBUHS
+      ZEHACBGFUIILACBACGUNABFUNKJUJMADCRSZUKTZDBRSZUKTZUGZDWORSUKTZAWQWSAWPWEUK
+      ADCHGUTPVAAWRVOUKADBHFUTOVAULAWAVTVSUMWTXAUOAWAVTVSHGFUPDCBUQURVEADWOUHSZ
+      WJWKAWJXBAWJBCUHSZDUHSZXBAXDWJABCDWLWMWNVDVCAXDDXCUHSXBAXCDABCWLWMVFWNVGA
+      XCWODUHABCWLWMVGVHVAVAVCQVAUSUP $.
+  $}
+
+  ${
+    flt3coordcoprime.a $e |- ( ph -> A e. ZZ ) $.
+    flt3coordcoprime.b $e |- ( ph -> B e. ZZ ) $.
+    flt3coordcoprime.u $e |- ( ph -> U e. ZZ ) $.
+    flt3coordcoprime.v $e |- ( ph -> V e. ZZ ) $.
+    flt3coordcoprime.g $e |- ( ph -> ( U gcd V ) = 1 ) $.
+    flt3coordcoprime.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    flt3coordcoprime.p $e |- ( ph -> U = ( A x. ( ( A + ( 3 x. B ) ) x. ( A - (
+    3 x. B ) ) ) ) ) $.
+    flt3coordcoprime.q $e |- ( ph -> V = ( ( 3 x. B ) x. ( ( A + B ) x. ( A - B
+    ) ) ) ) $.
+    $( The recovered integer coordinates are coprime, and both of their sums
+       used in descent are odd.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3coordcoprime $p |- ( ph -> ( ( A gcd B ) = 1 /\ -. 2 || ( A + B ) /\ -.
+      2 || ( A + ( 3 x. B ) ) ) ) $=
+      ( co c2 cdvds wbr cz wcel adantr cgcd c1 wceq caddc wn c3 cmul cmin nn0zd
+      wa gcdcld 3z a1i zmulcld zaddcld zsubcld jca gcddvds dvdsmultr1d breqtrrd
+      syl simpld simprd dvdsmultr2d w3a wb 3jca dvdsgcdb mpbid breqtrd dvds1 2z
+      cn0 simpr dvdsmul1 dvdsadd2b 2p1e3 oveq1d eqcomd cc 2cn ax-1cn zcnd eqtrd
+      adddird mullidd oveq2d add12d breq2d bitr4d dvds2addd ex mtod mtbid ) ABC
+      UANZUBUCZOBCUDNZPQZUEOBUFCUGNZUDNZPQZUEAWOUBPQZWPAWODEUANZUBPAWODPQZWOEPQ
+      ZUJZWOXCPQZAXDXEAWOBWTBWSUHNZUGNZUGNZDPAWOBXIAWOABCFGUKZUIZFAWTXHABWSFAUF
+      CUFRSAULUMZGUNZUOZABWSFXNUPZUNAWOBPQZWOCPQZABRSZCRSZUJXQXRUJAXSXTFGUQBCUR
+      VAZVBUSLUTAWOWSWQBCUHNZUGNZUGNZEPAWOWSYCXLXNAWQYBABCFGUOZABCFGUPZUNAWOUFC
+      XLXMGAXQXRYAVCVDUSMUTUQAWORSZDRSZERSZVEXFXGVFAYGYHYIXLHIVGWODEVHVAVIJVJAW
+      OVMSXBWPVFXKWOVKVAVIAWRODEUDNPQZKAWRYJAWRUJZODEAORSZWRYLAVLUMZTAYHWRHTAYI
+      WRITYKOXJDPYKOBXIAYLWRYMTAXSWRFTAXIRSWRAWTXHXOXPUNTYKOWTXHAYLWRYMTAWTRSWR
+      XOTAXHRSWRXPTYKWRXAAWRVNZAWRXAVFWRAWROOCUGNZWQUDNZPQZXAAYLWQRSZYORSZOYOPQ
+      ZUJZVEWRYQVFAYLYRUUAYMYEAYSYTAOCYMGUNZAYLXTUJYTAYLXTYMGUQOCVOVAUQVGOWQYOV
+      PVAAWTYPOPAWTBYOCUDNZUDNYPAWSUUCBUDAWSYOUBCUGNZUDNZUUCAWSOUBUDNZCUGNZUUEA
+      UUGWSAUUFUFCUGUUFUFUCAVQUMVRVSAOUBCOVTSAWAUMUBVTSAWBUMACGWCZWEWDAUUDCYOUD
+      ACUUHWFWGWDWGABYOCABFWCAYOUUBWCUUHWHWDWIWJZTVIUSVDADXJUCWRLTUTYKOYDEPYKOW
+      SYCAYLWRYMTAWSRSWRXNTAYCRSWRAWQYBYEYFUNTYKOWQYBAYLWRYMTAYRWRYETAYBRSWRYFT
+      YNUSVDAEYDUCWRMTUTWKWLWMZAWRXAUUJUUIWNVG $.
+  $}
+
+  ${
+    flt3lin1coprime.a $e |- ( ph -> A e. ZZ ) $.
+    flt3lin1coprime.b $e |- ( ph -> B e. ZZ ) $.
+    flt3lin1coprime.u $e |- ( ph -> U e. ZZ ) $.
+    flt3lin1coprime.v $e |- ( ph -> V e. ZZ ) $.
+    flt3lin1coprime.g $e |- ( ph -> ( U gcd V ) = 1 ) $.
+    flt3lin1coprime.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    flt3lin1coprime.p $e |- ( ph -> U = ( A x. ( ( A + ( 3 x. B ) ) x. ( A - (
+    3 x. B ) ) ) ) ) $.
+    flt3lin1coprime.q $e |- ( ph -> V = ( ( 3 x. B ) x. ( ( A + B ) x. ( A - B
+    ) ) ) ) $.
+    flt3lin1coprime.n $e |- ( ph -> -. 3 || U ) $.
+    $( The three linear factors for the gcd-1 case of the descent are pairwise
+       coprime.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3lin1coprime $p |- ( ph -> ( ( ( 2 x. A ) gcd ( A + ( 3 x. B ) ) ) = 1
+      /\ ( ( 2 x. A ) gcd ( A - ( 3 x. B ) ) ) = 1 /\ ( ( A + ( 3 x. B ) ) gcd
+      ( A - ( 3 x. B ) ) ) = 1 ) ) $=
+      ( c3 co wcel c1 wceq cdvds cmul cz 3z a1i zmulcld wa gcdcomd wbr wn caddc
+      cgcd cmin adantr zaddcld zsubcld dvdsmultr1d breqtrrd ex mtod cprime 3prm
+      simpr wb jca coprm syl mpbid eqtrd c2 flt3coordcoprime simp1d w3a wi 3jca
+      rpmul mpd simp3d flt3lincoprime ) ABOCUAPZFAOCOUBQZAUCUDZGUEZABOUKPZRSZBC
+      UKPRSZUFZBVSUKPRSZAWDWEAWCOBUKPZRABOFWAUGAOBTUHZUIZWHRSZAWIODTUHZNAWIWLAW
+      IUFZOBBVSUJPZBVSULPZUAPZUAPZDTWMOBWPAVTWIWAUMABUBQZWIFUMAWPUBQWIAWNWOABVS
+      FWBUNABVSFWBUOUEUMAWIVBUPADWQSWILUMUQURUSAOUTQZWRUFWJWKVCAWSWRWSAVAUDFVDO
+      BVEVFVGVHAWEVIBCUJPTUHUIZVIWNTUHUIZABCDEFGHIJKLMVJZVKVDAWRVTCUBQZVLWFWGVM
+      AWRVTXCFWAGVNBOCVOVFVPAWEWTXAXBVQVR $.
+  $}
+
+  ${
+    flt3lin3coprime.a $e |- ( ph -> A e. ZZ ) $.
+    flt3lin3coprime.b $e |- ( ph -> B e. ZZ ) $.
+    flt3lin3coprime.u $e |- ( ph -> U e. ZZ ) $.
+    flt3lin3coprime.v $e |- ( ph -> V e. ZZ ) $.
+    flt3lin3coprime.g $e |- ( ph -> ( U gcd V ) = 1 ) $.
+    flt3lin3coprime.o $e |- ( ph -> -. 2 || ( U + V ) ) $.
+    flt3lin3coprime.p $e |- ( ph -> U = ( A x. ( ( A + ( 3 x. B ) ) x. ( A - (
+    3 x. B ) ) ) ) ) $.
+    flt3lin3coprime.q $e |- ( ph -> V = ( ( 3 x. B ) x. ( ( A + B ) x. ( A - B
+    ) ) ) ) $.
+    $( The three linear factors for the normalized gcd-3 case of the descent
+       are pairwise coprime.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3lin3coprime $p |- ( ph -> ( ( ( 2 x. B ) gcd ( B + A ) ) = 1 /\ ( ( 2
+      x. B ) gcd ( B - A ) ) = 1 /\ ( ( B + A ) gcd ( B - A ) ) = 1 ) ) $=
+      ( cgcd co c1 c2 caddc cdvds wbr gcdcomd wceq cmul flt3coordcoprime simp1d
+      wn c3 eqtrd simp2d zcnd addcomd breq2d mtbird flt3lincoprime ) ACBGFACBNO
+      BCNOZPACBGFUAAUOPUBZQBCROZSTZUFZQBUGCUCOROSTUFZABCDEFGHIJKLMUDZUEUHAQCBRO
+      ZSTURAUPUSUTVAUIAVBUQQSACBACGUJABFUJUKULUMUN $.
+  $}
+
+
+  ${
+    zcubedivlt.a $e |- ( ph -> A e. ZZ ) $.
+    zcubedivlt.b $e |- ( ph -> B e. ZZ ) $.
+    zcubedivlt.c $e |- ( ph -> C e. ZZ ) $.
+    zcubedivlt.an $e |- ( ph -> A =/= 0 ) $.
+    zcubedivlt.bn $e |- ( ph -> B =/= 0 ) $.
+    zcubedivlt.cn $e |- ( ph -> C =/= 0 ) $.
+    zcubedivlt.d $e |- ( ph -> ( A ^ 3 ) || B ) $.
+    zcubedivlt.l $e |- ( ph -> ( abs ` B ) < ( ( abs ` C ) ^ 3 ) ) $.
+    $( A nonzero cube dividing an integer whose magnitude is strictly below
+       another cube has a strictly smaller absolute base.  Proof prepared with
+       AI assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    zcubedivlt $p |- ( ph -> ( abs ` A ) < ( abs ` C ) ) $=
+      ( wbr c3 cz wcel wa jca syl a1i cabs cfv clt cexp co cc0 cn nnabscl nnred
+      wne cn0 3nn0 reexpcld zcnd absexpd cdvds wb zexpcld absdvdsb mpbid zabscl
+      cle dvdsabsb wi dvdsle mpd eqbrtrrd lelttrd nnrpd 3nn ltexp1d mpbird ) AB
+      UAUBZDUAUBZUCMVMNUDUEZVNNUDUEZUCMAVOCUAUBZVPAVMNAVMABOPZBUFUJZQVMUGPAVRVS
+      EHRBUHSZUINUKPZAULTUMAVQACOPZCUFUJZQVQUGPZAWBWCFIRCUHSZUIAVNNAVNADOPZDUFU
+      JZQVNUGPAWFWGGJRDUHSZUIWAAULTUMABNUDUEZUAUBZVOVQVBABNABEUNWAAULTUOAWJVQUP
+      MZWJVQVBMZAWJCUPMZWKAWICUPMZWMKAWIOPZWBQWNWMUQAWOWBABNEWAAULTURZFRWICUSSU
+      TAWJOPZWBQWMWKUQAWQWBAWOWQWPWIVASZFRWJCVCSUTAWQWDQWKWLVDAWQWDWRWERWJVQVES
+      VFVGLVHAVMVNNAVMVTVIAVNWHVINUGPAVJTVKVL $.
+  $}
+
+
+  ${
+    zcubegcd1.a $e |- ( ph -> A e. ZZ ) $.
+    zcubegcd1.b $e |- ( ph -> B e. ZZ ) $.
+    zcubegcd1.g $e |- ( ph -> ( ( A ^ 3 ) gcd ( B ^ 3 ) ) = 1 ) $.
+    $( If the cubes of two integers are coprime, the integers are coprime.
+       Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+       Beckett Kaplinski, 22-Nov-2026.) $)
+    zcubegcd1 $p |- ( ph -> ( A gcd B ) = 1 ) $=
+      ( cgcd co c1 cdvds wbr c3 cexp wa cn0 wcel a1i cz jca syl wceq nn0zd 3nn0
+      gcdcld zexpcld gcddvds simpld cn 3nn iddvdsexp dvdstrd simprd w3a wb 3jca
+      dvdsgcdb mpbid breqtrd dvds1 ) ABCGHZIJKZUTIUAZAUTBLMHZCLMHZGHZIJAUTVCJKZ
+      UTVDJKZNZUTVEJKZAVFVGAUTBVCAUTABCDEUDZUBZDABLDLOPAUCQZUEZAUTBJKZUTCJKZABR
+      PZCRPZNVNVONAVPVQDESBCUFTZUGAVPLUHPZNBVCJKAVPVSDVSAUIQZSBLUJTUKAUTCVDVKEA
+      CLEVLUEZAVNVOVRULAVQVSNCVDJKAVQVSEVTSCLUJTUKSAUTRPZVCRPZVDRPZUMVHVIUNAWBW
+      CWDVKVMWAUOUTVCVDUPTUQFURAUTOPVAVBUNVJUTUSTUQ $.
+  $}
+
+  ${
+    $d r s t $.  $d r s t ph $.  $d r s t A $.  $d r s t B $.  $d r s t C $.
+    $d r s t D $.  $d r s t K $.  $d r s t Z $.
+    flt3descendlin.z $e |- Z = ( ZZ \ { 0 } ) $.
+    flt3descendlin.a $e |- ( ph -> A e. ZZ ) $.
+    flt3descendlin.b $e |- ( ph -> B e. ZZ ) $.
+    flt3descendlin.d $e |- ( ph -> D e. Z ) $.
+    flt3descendlin.k $e |- ( ph -> K e. Z ) $.
+    flt3descendlin.c $e |- ( ph -> C e. Z ) $.
+    flt3descendlin.g $e |- ( ph -> ( ( ( 2 x. A ) gcd ( A + B ) ) = 1 /\ ( ( 2
+    x. A ) gcd ( A - B ) ) = 1 /\ ( ( A + B ) gcd ( A - B ) ) = 1 ) ) $.
+    flt3descendlin.e $e |- ( ph -> ( ( 2 x. A ) x. ( ( A + B ) x. ( A - B ) ) )
+    = ( D ^ 3 ) ) $.
+    flt3descendlin.r $e |- ( ph -> ( D ^ 3 ) || K ) $.
+    flt3descendlin.l $e |- ( ph -> ( abs ` K ) < ( ( abs ` C ) ^ 3 ) ) $.
+    $( The three linear factors of a cube give a smaller primitive solution
+       when their product divides the bound.  The first term of the new
+       solution is even.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3descendlin $p |- ( ph -> E. r e. Z E. s e. Z E. t e. Z ( ( ( ( s ^ 3 )
+      + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r /\ ( ( ( r gcd s ) = 1 /\ ( r
+      gcd t ) = 1 /\ ( s gcd t ) = 1 ) /\ ( abs ` r ) < ( abs ` C ) ) ) ) $=
+      ( cv c3 cexp co caddc cc0 wceq c2 cdvds wbr cgcd c1 w3a cabs cfv clt cmul
+      cdiv cneg cmin eqidd oveq1d oveq12d eqeq1d breq2d 3anbi123d fveq2d breq1d
+      wa id anbi12d wcel cz wne 2z a1i zmulcld zaddcld zsubcld csn cdif eldifsn
+      eleq2i bitri mpbid simpld zcnd simprd expne0d eqnetrd mulne0bad mulne0bbd
+      wb 3z simp1d simp2d simp3d zthreecuberoots znegcld 3jca gcd2n0cl syl 2nn0
+      cn cn0 nnexpcld nncnd nnne0d divne0d negne0d jca addcomd nppcan3d 2timesd
+      mpbird eqcomd eqtrd cc wn 3nn n2dvds3 oexpneg 3nn0 expcld negidd dvdsmul1
+      breqtrrd cprime 2prm prmdvdsexp dvdsnegb neggcd zcubegcd1 absnegd zexpcld
+      breqtrd dvdstrd eqbrtrd zcubedivlt 3rspcedvdw ) AIUAZUBUCUDZBUAZUBUCUDZUE
+      UDZJUAZUBUCUDZUEUDZUFUGZUHUUFUIUJZUUFUUAUKUDZULUGZUUFUUCUKUDZULUGZUUAUUCU
+      KUDZULUGZUMZUUFUNUOZEUNUOZUPUJZVIZUMUUEUHCUQUDZUVBFUKUDZUHUCUDZURUDZUSZUB
+      UCUDZUEUDZUFUGZUHUVFUIUJZUVFUUAUKUDZULUGZUVFUUCUKUDZULUGZUUPUMZUVFUNUOZUU
+      SUPUJZVIZUMCDUEUDZUVSFUKUDZUHUCUDZURUDZUBUCUDZUUDUEUDZUVGUEUDZUFUGZUVJUVF
+      UWBUKUDZULUGZUVNUWBUUCUKUDZULUGZUMZUVQVIZUMUWCCDUTUDZUWMFUKUDZUHUCUDZURUD
+      ZUBUCUDZUEUDZUVGUEUDZUFUGZUVJUWHUVFUWPUKUDZULUGZUWBUWPUKUDZULUGZUMZUVQVIZ
+      UMJIBUVFUWBUWPHHHUUFUVFUGZUUIUVIUUJUVJUVAUVRUXGUUHUVHUFUXGUUEUUEUUGUVGUEU
+      XGUUBUUBUUDUUDUEUXGUUAUUAUBUCUXGUUAVAZVBUXGUUCUUCUBUCUXGUUCVAZVBVCUXGUUFU
+      VFUBUCUXGVJZVBVCVDUXGUUFUVFUHUIUXJVEUXGUUQUVOUUTUVQUXGUULUVLUUNUVNUUPUUPU
+      XGUUKUVKULUXGUUFUVFUUAUUAUKUXJUXHVCVDUXGUUMUVMULUXGUUFUVFUUCUUCUKUXJUXIVC
+      VDUXGUUOUUOULUXGUUAUUAUUCUUCUKUXHUXIVCVDVFUXGUURUVPUUSUPUXGUUFUVFUNUXJVGV
+      HVKVFUUAUWBUGZUVIUWFUVJUVJUVRUWLUXKUVHUWEUFUXKUUEUWDUVGUVGUEUXKUUBUWCUUDU
+      UDUEUXKUUAUWBUBUCUXKVJZVBUXKUUCUUCUBUCUXKUUCVAZVBVCUXKUVFUVFUBUCUXKUVFVAZ
+      VBVCVDUXKUVFUVFUHUIUXNVEUXKUVOUWKUVQUVQUXKUVLUWHUVNUVNUUPUWJUXKUVKUWGULUX
+      KUVFUVFUUAUWBUKUXNUXLVCVDUXKUVMUVMULUXKUVFUVFUUCUUCUKUXNUXMVCVDUXKUUOUWIU
+      LUXKUUAUWBUUCUUCUKUXLUXMVCVDVFUXKUVPUVPUUSUPUXKUVFUVFUNUXNVGVHVKVFUUCUWPU
+      GZUWFUWTUVJUVJUWLUXFUXOUWEUWSUFUXOUWDUWRUVGUVGUEUXOUWCUWCUUDUWQUEUXOUWBUW
+      BUBUCUXOUWBVAZVBUXOUUCUWPUBUCUXOVJZVBVCUXOUVFUVFUBUCUXOUVFVAZVBVCVDUXOUVF
+      UVFUHUIUXRVEUXOUWKUXEUVQUVQUXOUWHUWHUVNUXBUWJUXDUXOUWGUWGULUXOUVFUVFUWBUW
+      BUKUXRUXPVCVDUXOUVMUXAULUXOUVFUVFUUCUWPUKUXRUXQVCVDUXOUWIUXCULUXOUWBUWBUU
+      CUWPUKUXPUXQVCVDVFUXOUVPUVPUUSUPUXOUVFUVFUNUXRVGVHVKVFAUVFHVLZUVFVMVLZUVF
+      UFVNZVIZAUXTUYAAUVEAUVEVMVLZUVEUBUCUDZUVBUGZAUYCUYEVIZUWBVMVLZUWCUVSUGZVI
+      ZUWPVMVLZUWQUWMUGZVIZAUVBUVSUWMFAUHCUHVMVLZAVOVPLVQZACDLMVRZACDLMVSZAFVMV
+      LZFUFVNZAFHVLZUYQUYRVIZNUYSUYTWMAUYSFVMUFVTWAZVLUYTHVUAFKWCFVMUFWBWDVPWEZ
+      WFZAUVBUVSUWMUQUDZAUVBUYNWGZAVUDAUVSUWMUYOUYPVQZWGAUVBVUDUQUDZFUBUCUDZUFR
+      AFUBAFVUCWGAUYQUYRVUBWHZUBVMVLAWNVPWIWJZWKZAUVSUWMAUVSUYOWGZAUWMUYPWGZAUV
+      BVUDVUEAVUDVUFWGVUJWLZWKZAUVSUWMVULVUMVUNWLZVUIAUVBUVSUKUDZULUGZUVBUWMUKU
+      DZULUGZUVSUWMUKUDZULUGZQWOAVURVUTVVBQWPAVURVUTVVBQWQRWRZWOZWFZWSAUVEAUVEV
+      VEWGAUVBUVDAUVBUYNWGAUVDAUVCUHAUVBVMVLZUYQUYRUMUVCXDVLAVVFUYQUYRUYNVUCVUI
+      WTUVBFXAXBUHXEVLAXCVPZXFZXGVUKAUVDVVHXHXIZXJXKUXSUYBWMAUXSUVFVUAVLUYBHVUA
+      UVFKWCUVFVMUFWBWDVPXOAUWBHVLZUYGUWBUFVNZVIZAUYGVVKAUYGUYHAUYFUYIUYLVVCWPZ
+      WFZAUVSUWAAUVSUYOWGAUWAAUVTUHAUVSVMVLZUYQUYRUMUVTXDVLAVVOUYQUYRUYOVUCVUIW
+      TUVSFXAXBVVGXFZXGVUOAUWAVVPXHXIXKVVJVVLWMAVVJUWBVUAVLVVLHVUAUWBKWCUWBVMUF
+      WBWDVPXOAUWPHVLZUYJUWPUFVNZVIZAUYJVVRAUYJUYKAUYFUYIUYLVVCWQZWFZAUWMUWOAUW
+      MUYPWGAUWOAUWNUHAUWMVMVLZUYQUYRUMUWNXDVLAVWBUYQUYRUYPVUCVUIWTUWMFXAXBVVGX
+      FZXGVUPAUWOVWCXHXIXKVVQVVSWMAVVQUWPVUAVLVVSHVUAUWPKWCUWPVMUFWBWDVPXOAUWTU
+      VJUXFAUWSUYDUYDUSZUEUDUFAUWRUYDUVGVWDUEAUWRUVSUWMUEUDZUYDAUWCUVSUWQUWMUEA
+      UYGUYHVVMWHZAUYJUYKVVTWHZVCAVWEUVBUYDAVWEUWMUVSUEUDZUVBAUVSUWMVULVUMXLAVW
+      HCCUEUDZUVBACDCACLWGADMWGACLWGXMAUVBVWIACACLWGXNXPXQXQAUYDUVBAUYCUYEVVDWH
+      ZXPXQXQAUVEXRVLZUBXDVLZUHUBUIUJXSZUMUVGVWDUGAVWKVWLVWMAUVEVVEWGVWLAXTVPZV
+      WMAYAVPWTUVEUBYBXBVCAUYDAUVEUBAUVEVVEWGUBXEVLAYCVPZYDYEXQAUHUVEUIUJZUVJAU
+      HUYDUIUJZVWPAUHUVBUYDUIAUYMCVMVLZVIUHUVBUIUJAUYMVWRUYMAVOVPLXKUHCYFXBVWJY
+      GAUHYHVLZUYCVWLUMVWQVWPWMAVWSUYCVWLVWSAYIVPVVEVWNWTUVEUHUBYJXBWEAUYMUYCVI
+      VWPUVJWMAUYMUYCUYMAVOVPVVEXKUHUVEYKXBWEAUXEUVQAUWHUXBUXDAUWGUVEUWBUKUDZUL
+      AUYCUYGVIUWGVWTUGAUYCUYGVVEVVNXKUVEUWBYLXBAUVEUWBVVEVVNAUYDUWCUKUDVUQULAU
+      YDUVBUWCUVSUKVWJVWFVCAVURVUTVVBQWOXQYMXQAUXAUVEUWPUKUDZULAUYCUYJVIUXAVXAU
+      GAUYCUYJVVEVWAXKUVEUWPYLXBAUVEUWPVVEVWAAUYDUWQUKUDVUSULAUYDUVBUWQUWMUKVWJ
+      VWGVCAVURVUTVVBQWPXQYMXQAUWBUWPVVNVWAAUWCUWQUKUDVVAULAUWCUVSUWQUWMUKVWFVW
+      GVCAVURVUTVVBQWQXQYMWTAUVPUVEUNUOUUSUPAUVEAUVEVVEWGYNAUVEGEVVEAGVMVLZGUFV
+      NZAGHVLZVXBVXCVIZOVXDVXEWMAVXDGVUAVLVXEHVUAGKWCGVMUFWBWDVPWEZWFZAEVMVLZEU
+      FVNZAEHVLZVXHVXIVIZPVXJVXKWMAVXJEVUAVLVXKHVUAEKWCEVMUFWBWDVPWEZWFVVIAVXBV
+      XCVXFWHAVXHVXIVXLWHAUYDUVBGUIVWJAUVBVUHGUYNAFUBVUCVWOYOVXGAUVBVUGVUHUIAVV
+      FVUDVMVLZVIUVBVUGUIUJAVVFVXMUYNVUFXKUVBVUDYFXBRYPSYQYRTYSYRXKWTYT $.
+  $}
+
+
 $(
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
   Basic reductions for Fermat's Last Theorem (extension)
@@ -861394,15 +865354,40 @@ $(
   Fermat's Last Theorem for N = 3 (FLT3)
 -.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-.-
 
-  The proof of FLT3 in this section following Larry Freeman's proof (LFP for
-  short), see ~ https://fermatslasttheorem.blogspot.com/2005/05 and the
-  following subpages:
+  The initial reductions follow Larry Freeman's proof (LFP for short), see
+  ~ https://fermatslasttheorem.blogspot.com/2005/05 and the following subpages:
       /fermats-last-theorem-proof-for-n3.html (LFP-1)
       /fermats-last-theorem-n-3-step-3.html (LFP-2)
+      /fermats-last-theorem-n-3-step-4.html
 
-  Currently, the steps 1-4 in LFP-1 are proved in the following.
+  The two gcd cases give coprime cube factors in ~ flt3lem7 and ~ flt3lem8 .
+  In the gcd-3 case, ~ flt3lem9a gives the normalized quadratic form and
+  ~ flt3lem9 gives its coprimality with the trace.
 
-  TODO: prove the rest
+  In ~ flt3lem10 and ~ flt3lem11 the quadratic factor is a product of
+  Eisenstein integers that generate the whole ring.  The product is a cube.
+  Integer norm closure, units, and division are available in ~ eznormcl ,
+  ~ eznormunit , and ~ ezdivalg .  A nonzero ideal has a generator of least
+  norm by ~ ezidealgen , from which ~ ezpid proves that the Eisenstein ring
+  is a principal ideal domain.  The two-generator ideal lemmas ~ ezspanpair
+  and ~ ezpairgen give Bezout identities.  Using Bezout cancellation,
+  ~ ezcubefactor extracts a cube up to a unit from each factor.
+
+  The coordinate sum is odd in the two cases by ~ flt3lem3 and ~ flt3lem9b .
+  Given a cube up to a unit, ~ ezparamupunit recovers both factored integer
+  coordinates.  It uses rotation by a cube root of unity to change basis
+  and the odd sum to rule out the nonreal units.
+
+  Given the cube up to a unit in each case, ~ flt3descendunit constructs a
+  smaller primitive solution, measured by the absolute value of its even
+  term.  Given such a descent for every primitive solution, ~ flt3wodesc
+  rules out primitive solutions by well-ordering.  Then ~ flt3ofdescent
+  handles the initial reductions to a primitive solution.  The completed
+  results are ~ flt3sum for a sum of three cubes, ~ flt3z for nonzero
+  integers, and ~ flt3 for positive integers.
+  For the Eisenstein factorization argument, see Lemma 3 of Dietmar A.
+  Salamon, "Euler's proof of Fermat's Last Theorem for the exponent three",
+  ~ https://people.math.ethz.ch/~~salamon/PREPRINTS/FERMAT.pdf .
 
 $)
 
@@ -861751,8 +865736,901 @@ $)
         EZUGZAXNYKYBVAXJYQAXNYKYBYJYLYFWKGUAEWGWHAYNYQUQXJAXEYOWTYPAXDGAUAEYLYF
         VQYJWDAEGYFYJWDWIWJWLZWJYMXAWMWNWOYMXBXGYMXBVFXEWTUHYMYNXBYRWJYMXBWMWNW
         OWPWOWQWR $.
+
+      $( The absolute linear factor bounds the size of a replacement even cube
+         strictly below the original one.  Proof prepared with AI assistance
+         from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+         22-Nov-2026.) $)
+      flt3descsize $p |- ( ph -> ( abs ` ( 2 x. U ) ) < ( ( abs ` C ) ^ 3 ) )
+        $=
+        ( c2 cmul co cabs cfv c3 cexp clt c1 cz wcel cc0 wne wa cn a1i flt3lem1
+        2z simp1d wb csn cdif eleq2i eldifsn bitri mpbid simpld zmulcld cc zcnd
+        2cn 2ne0 simprd mulne0d jca nnabscl syl nncnd mulridd wbr caddc 1re cn0
+        cr 2nn0 zexpcld zred 3z simp2d readdcld sqgt0d elnnz mpbird nnge1d 3pos
+        3re mulgt0d ltaddposd lelttrd breqtrrd zaddcld eqeltrd ltmul2d eqbrtrrd
+        wceq nnrpd absmuld 0red cle 0le1 ltled letrd absidd oveq2d eqtrd eqcomd
+        cneg flt3lem4 fveq2d znegcld 3nn0 absexpd absnegd oveq1d breqtrd ) AUAE
+        UBUCZUDUEZYGGUBUCZDUDUEZUFUGUCZUHAYGUIUBUCZYGYHUHAYGAYGAYFUJUKZYFULUMZU
+        NYGUOUKAYLYMAUAEUAUJUKAURUPAEUJUKZEULUMZAEHUKZYNYOUNZAYPFHUKZEFUMZABCDE
+        FHIJKLMNOPQRSUQZUSYPYQUTAYPEUJULVAVBZUKYQHUUAEIVCEUJULVDVEUPVFZVGZVHZAU
+        AEUAVIUKAVKUPAEUUCVJUAULUMAVLUPAYNYOUUBVMZVNVOYFVPVQZVRVSAUIGUHVTYKYHUH
+        VTAUIEUAUGUCZUFFUAUGUCZUBUCZWAUCZGUHAUIUUGUUJUIWDUKZAWBUPAUUGAEUAUUCUAW
+        CUKAWEUPZWFZWGAUUGUUIAUUGUUMWGAUUIAUFUUHUFUJUKAWHUPAFUAAFUJUKZFULUMZAYR
+        UUNUUOUNZAYPYRYSYTWIYRUUPUTAYRFUUAUKUUPHUUAFIVCFUJULVDVEUPVFZVGZUULWFZV
+        HZWGWJAUUGAUUGUOUKZUUGUJUKZULUUGUHVTZUNZAUVBUVCUUMAEAEUUCWGUUEWKVOUVAUV
+        DUTAUUGWLUPWMWNAULUUIUHVTUUGUUJUHVTAUFUUHUFWDUKAWPUPAUUHUUSWGULUFUHVTAW
+        OUPAFAFUURWGAUUNUUOUUQVMWKWQAUUIUUGAUUIUUTWGAUUGUUMWGWRVFWSGUUJXEATUPZW
+        TZAUIGYGUUKAWBUPAGAGUUJUJUVEAUUGUUIUUMUUTXAXBZWGAYGUUFXFXCVFXDAYHYFGUBU
+        CZUDUEZYJAUVIYHAUVIYGGUDUEZUBUCYHAYFGAYFUUDVJAGUVGVJXGAUVJGYGUBAGAGUVGW
+        GAULUIGAXHUUKAWBUPAGUVGWGULUIXIVTAXJUPAUIGUUKAWBUPAGUVGWGUVFXKXLXMXNXOX
+        PAUVIDXQZUFUGUCZUDUEZYJAUVMUVIAUVLUVHUDABCDEFGHIJKLMNOPQRSTXRXSXPAUVMUV
+        KUDUEZUFUGUCYJAUVKUFAUVKADADUJUKZDULUMZADHUKZUVOUVPUNZMUVQUVRUTAUVQDUUA
+        UKUVRHUUADIVCDUJULVDVEUPVFVGZXTVJUFWCUKAYAUPYBAUVNYIUFUGADADUVSVJYCYDXO
+        XOXOYE $.
+
+      $( The gcd-1 case. $)
+
+      $( In the gcd-1 case the linear coordinate is not divisible by three.
+         Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+         Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem5d $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> -. 3 || U ) $=
+        ( c2 cmul co cgcd c1 wceq wa c3 cdvds wbr wn cz wcel a1i adantr cc0 wne
+        3z flt3lem1 simp1d wb cdif eleq2i eldifsn bitri mpbid simpld gcdcomd 2z
+        csn zmulcld cexp caddc cn0 2nn0 zexpcld simp2d zaddcld eqeltrd w3a 3jca
+        flt3lem5c isoddgcd1 syl eqtrd jca zrpmulgcd flt3lem5a eqcomd simpr 3prm
+        cprime coprm mpbird ) AUAEUBUCZGUDUCZUEUFZUGZUHEUIUJUKZUHEUDUCZUEUFZWRW
+        TEUHUDUCZUEWRUHEAUHULUMZWQXCAURUNUOAEULUMZWQAXDEUPUQZAEHUMZXDXEUGZAXFFH
+        UMZEFUQZABCDEFHIJKLMNOPQRSUSZUTXFXGVAAXFEULUPVJVBZUMXGHXKEIVCEULUPVDVEU
+        NVFVGZUOVHWRXBWPUEWRWPXBAWPXBUFWQAWPGWOUDUCZXBAWOGAUAEUAULUMZAVIUNXLVKA
+        GEUAVLUCZUHFUAVLUCZUBUCZVMUCZULGXRUFATUNAXOXQAEUAXLUAVNUMAVOUNZVPAUHXPX
+        CAURUNAFUAAFULUMZFUPUQZAXHXTYAUGZAXFXHXIXJVQXHYBVAAXHFXKUMYBHXKFIVCFULU
+        PVDVEUNVFVGXSVPVKVRVSZVHAXMGEUDUCZXBAGULUMZXNXDVTZGUAUDUCZUEUFZUGXMYDUF
+        AYFYHAYEXNXDYCXNAVIUNXLWAAYGUAGUDUCZUEAGUAYCXNAVIUNVHAUAGUIUJUKZYIUEUFZ
+        ABCDEFGHIJKLMNOPQRSTWBAYEYJYKVAYCGWCWDVFWEWFGUAEWGWDAYDEGUDUCXBAGEYCXLV
+        HABCDEFGHIJKLMNOPQRSTWHWEWEWEUOWIAWQWJWEWEWRUHWLUMZXDUGWSXAVAWRYLXDAYLW
+        QYLAWKUNUOAXDWQXLUOWFUHEWMWDWN $.
+
+      $( Both factors in the gcd-1 case are cubes of integers, with explicit
+         roots.  Proof prepared with AI assistance from OpenAI Codex.
+         (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem7 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> ( ( ( X gcd -u C )
+        ^ 3 ) = X /\ ( ( -u C / ( X gcd -u C ) ) e. ZZ /\ ( ( -u C / ( X gcd -u
+        C ) ) ^ 3 ) = ( 2 x. U ) ) ) ) $=
+        ( c2 cmul co cgcd c1 wceq wa cneg c3 cexp cdiv cz wcel cn cc0 clt caddc
+        wbr a1i wne flt3lem1 simp1d adantr csn cdif eleq2i eldifsn bitri simpld
+        wb mpbid cn0 2nn0 zexpcld 3z simp2d zmulcld zaddcld eqeltrd zred simprd
+        sqgt0d cr 3re 3pos mulgt0d addgt0d breqtrrd jca elnnz mpbird 2z mulne0d
+        zcnd 2ne0 znegcld negne0d 3nn nnzd gcdcomd simpr eqtrd mulcomd flt3lem4
+        nncnd eqcomd rpmulexpgcd rpmulexpdiv ) AUAEUBUCZGUDUCZUEUFZUGZGDUHZUDUC
+        ZUIUJUCGUFXMXNUKUCZULUMXOUIUJUCXIUFUGXLGXIXMUIXLGUNUMZGULUMZUOGUPURZUGZ
+        XLXQXRXLGEUAUJUCZUIFUAUJUCZUBUCZUQUCZULGYCUFZXLTUSXLXTYBXLEUAXLEULUMZEU
+        OUTZXLEHUMZYEYFUGZAYGXKAYGFHUMZEFUTZABCDEFHIJKLMNOPQRSVAVBVCYGYHVJXLYGE
+        ULUOVDVEZUMYHHYKEIVFEULUOVGVHUSVKZVIZUAVLUMZXLVMUSVNZXLUIYAUIULUMXLVOUS
+        ZXLFUAXLFULUMZFUOUTZXLYIYQYRUGZAYIXKAYGYIYJABCDEFHIJKLMNOPQRSVAVPVCYIYS
+        VJXLYIFYKUMYSHYKFIVFFULUOVGVHUSVKZVIZYNXLVMUSVNZVQVRVSXLUOYCGUPXLXTYBXL
+        XTYOVTXLYBXLUIYAYPUUBVQVTXLEXLEYMVTXLYEYFYLWAWBXLUIYAUIWCUMXLWDUSXLYAUU
+        BVTUOUIUPURXLWEUSXLFXLFUUAVTXLYQYRYTWAWBWFWGYDXLTUSWHWIXPXSVJXLGWJUSWKZ
+        XLUAEUAULUMXLWLUSZXLYEYFYLVIVQZXLUAEXLUAUUDWNXLEXLYEYFYLVIWNUAUOUTXLWOU
+        SXLYEYFYLWAWMZXLDXLDULUMZDUOUTZXLDHUMZUUGUUHUGZAUUIXKMVCUUIUUJVJXLUUIDY
+        KUMUUJHYKDIVFDULUOVGVHUSVKZVIWPZXLDXLDXLUUGUUHUUKVIWNXLUUGUUHUUKWAWQZUI
+        UNUMXLWRUSZXLGXIUDUCXJUEXLGXIXLGUUCWSUUEWTAXKXAXBZXLGXIUBUCXIGUBUCZXMUI
+        UJUCZXLGXIXLGUUCXEXLXIUUEWNXCXLUUQUUPAUUQUUPUFXKABCDEFGHIJKLMNOPQRSTXDV
+        CXFXBZXGXLGXIXMUIUUCUUEUUFUULUUMUUNUUOUURXHWI $.
+
+      ${
+        $d i ph $.  $d i U $.  $d i V $.  $d i X $.  $d i D $.  $d i S $.
+        flt3eis.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+        flt3eis.d $e |- D = ( CCfld |`s S ) $.
+        $( The Eisenstein factorization in the gcd-1 case has a cube as its
+           product and its factors generate the whole ring.  Proof prepared
+           with AI assistance from OpenAI Codex.  (Contributed by Beckett
+           Kaplinski, 22-Nov-2026.) $)
+        flt3lem10 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> ( ( ( U + ( V
+          x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. S /\ ( U - ( V x. ( 1 + ( 2
+          x. ( bRoU ` 3 ) ) ) ) ) e. S /\ ( X gcd -u C ) e. S ) /\ ( ( U + ( V
+          x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) x. ( U - ( V x. ( 1 + ( 2 x. (
+          bRoU ` 3 ) ) ) ) ) ) = ( ( X gcd -u C ) ^ 3 ) /\ A. i e. ( LIdeal ` D
+          ) ( ( ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. i /\ ( U - (
+          V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. i ) -> i = S ) ) ) $=
+          ( c2 cmul co cgcd c1 wceq wa c3 cbru cfv caddc wcel cmin cneg cexp cv
+          w3a wi clidl wral caz cz cc0 wne flt3lem1 simp1d adantr wb csn eleq2i
+          eldifsn bitri a1i mpbid simpld simp2d eztrnorm eqcomi eleqtrdi simprd
+          cdif cc cn 3nn brucn cn0 2nn0 zexpcld zmulcld zaddcld eqeltrd znegcld
+          ax-mp 3z gcdcld nn0zd jca zelaz syl 3jca simp3d flt3lem7 eqtrd eqcomd
+          cdiv simplr ad2antrr oveq2d simpr eztrnormideal ex ralrimiva ) AUFGUG
+          UHZJUIUHZUJUKZULZGIUJUFUMUNUOZUGUHUPUHUGUHZUPUHZFUQZGYCURUHZFUQZJDUSZ
+          UIUHZFUQZVBYDYFUGUHZYIUMUTUHZUKYDHVAZUQZYFYMUQZULZYMFUKZVCZHEVDUOZVEY
+          AYEYGYJYAYDYBVFUOZFYAYDYTUQZYFYTUQZYAUUAUUBULZYDYFUPUHXRUKZYKGUFUTUHZ
+          UMIUFUTUHZUGUHZUPUHZUKZYAGIYAGVGUQZGVHVIZYAGKUQZUUJUUKULZAUULXTAUULIK
+          UQZGIVIZABCDGIKLMNOPQRSTUAUBVJZVKVLUULUUMVMYAUULGVGVHVNWFZUQUUMKUUQGL
+          VOGVGVHVPVQVRVSVTZYAIVGUQZIVHVIZYAUUNUUSUUTULZAUUNXTAUULUUNUUOUUPWAVL
+          UUNUVAVMYAUUNIUUQUQUVAKUUQILVOIVGVHVPVQVRVSVTZWBZVKZVTFYTUDWCWDYAYFYT
+          FYAUUAUUBUVDWEFYTUDWCWDYAYIYTFYAYBWGUQZYIVGUQZULYIYTUQYAUVEUVFUVEYAUM
+          WHUQUVEWIUMWJWRVRYAYIYAJYHYAJUUHVGJUUHUKYAUCVRZYAUUEUUGYAGUFUURUFWKUQ
+          YAWLVRZWMYAUMUUFUMVGUQYAWSVRYAIUFUVBUVHWMWNWOWPYADYADVGUQZDVHVIZYADKU
+          QZUVIUVJULZAUVKXTPVLUVKUVLVMYAUVKDUUQUQUVLKUUQDLVODVGVHVPVQVRVSVTWQWT
+          XAXBYIYBXCXDFYTUDWCWDXEYAYKUUHYLYAUUCUUDUUIUVCXFYAYLUUHYAYLJUUHYAYLJU
+          KYHYIXJUHZVGUQUVMUMUTUHXRUKULABCDGIJKLMNOPQRSTUAUBUCXGVTUVGXHXIXHYAYR
+          HYSYAYMYSUQZULZYPYQUVOYPULZEFGYMIUDUEYAUVNYPXKYAUUJUVNYPUURXLYAUUSUVN
+          YPUVBXLYAXRUUHUIUHZUJUKUVNYPYAUVQXSUJYAXSUVQYAJUUHXRUIUVGXMXIAXTXNXHX
+          LUVPYNYOUVOYPXNZVTUVPYNYOUVRWEXOXPXQXE $.
+      $}
+
+      ${
+        $d r s t $.  $d r s t ph $.  $d r s t A $.  $d r s t B $.
+        $d r s t C $.  $d r s t M $.  $d r s t N $.  $d r s t U $.
+        $d r s t V $.  $d r s t X $.  $d r s t Z $.
+        flt3linstep1.m $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> M e. ZZ )
+        $.
+        flt3linstep1.n $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> N e. ZZ )
+        $.
+        flt3linstep1.1 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> U = ( M x.
+        ( ( M + ( 3 x. N ) ) x. ( M - ( 3 x. N ) ) ) ) ) $.
+        flt3linstep1.2 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> V = ( ( 3
+        x. N ) x. ( ( M + N ) x. ( M - N ) ) ) ) $.
+        $( Descent in the gcd-1 case, given the recovered integer coordinates.
+           Proof prepared with AI assistance from OpenAI Codex.  (Contributed
+           by Beckett Kaplinski, 22-Nov-2026.) $)
+        flt3linstep1 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> E. r e. Z E.
+          s e. Z E. t e. Z ( ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2
+          || r /\ ( ( ( r gcd s ) = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 )
+          /\ ( abs ` r ) < ( abs ` C ) ) ) ) $=
+          ( c2 cmul co cgcd c1 wceq wa c3 cneg cdiv cz wcel a1i zmulcld cc0 wne
+          3z cexp flt3lem7 simprd simpld wb csn cdif eleq2i eldifsn bitri mpbid
+          znegcld adantr zcnd w3a caddc flt3lem1 simp1d cn0 2nn0 zexpcld simp2d
+          cn zaddcld eqeltrd negne0d 3jca gcd2n0cl syl nncnd nnne0d divne0d jca
+          cc mpbird 2z 2cn 2ne0 mulne0d flt3lem2 cdvds flt3lem3 flt3lin1coprime
+          wbr flt3lem5d cmin oveq2d zsubcld mulassd eqcomd eqtrd iddvds eqbrtrd
+          wn cabs cfv clt flt3descsize flt3descendlin ) AUJFUKULZJUMULUNUOZUPZB
+          GUQHUKULZEEURZJYJUMULZUSULZYFKLMNUFYHUQHUQUTVAZYHVFVBUGVCZYHYLKVAZYLU
+          TVAZYLVDVEZUPZYHYPYQYHYPYLUQVGULZYFUOZYHYKUQVGULJUOZYPYTUPZACDEFIJKNO
+          PQRSTUAUBUCUDUEVHZVIVJYHYJYKYHYJAYJUTVAZYGAEAEUTVAZEVDVEZAEKVAZUUEUUF
+          UPZRUUGUUHVKAUUGEUTVDVLVMZVAUUHKUUIENVNEUTVDVOVPVBVQZVJZVRVSZVTYHYKYH
+          JUTVAZUUDYJVDVEZWAYKWIVAYHUUMUUDUUNYHJFUJVGULZUQIUJVGULZUKULZWBULZUTJ
+          UURUOYHUEVBAUURUTVAYGAUUOUUQAFUJAFUTVAZFVDVEZAFKVAZUUSUUTUPZAUVAIKVAZ
+          FIVEZACDEFIKNOPQRSTUAUBUCUDWCZWDUVAUVBVKAUVAFUUIVAUVBKUUIFNVNFUTVDVOV
+          PVBVQZVJZUJWEVAZAWFVBWGAUQUUPYMAVFVBAIUJAIUTVAZIVDVEZAUVCUVIUVJUPZAUV
+          AUVCUVDUVEWHUVCUVKVKAUVCIUUIVAUVKKUUIINVNIUTVDVOVPVBVQVJZUVHAWFVBWGVC
+          WJVSWKUULYHEAEWTVAYGAEUUKVTVSAUUFYGAUUEUUFUUJVIVSWLZWMJYJWNWOZWPUVMYH
+          YKUVNWQWRWSYOYRVKYHYOYLUUIVAYRKUUIYLNVNYLUTVDVOVPVBXAYHYFKVAZYFUTVAZY
+          FVDVEZUPZYHUVPUVQAUVPYGAUJFUJUTVAAXBVBUVGVCVSZAUVQYGAUJFUJWTVAZAXCVBA
+          FUVGVTUJVDVEAXDVBAUUSUUTUVFVIXEVSWSUVOUVRVKYHUVOYFUUIVAUVRKUUIYFNVNYF
+          UTVDVOVPVBXAAUUGYGRVSYHGHFIUFUGAUUSYGUVGVSAUVIYGUVLVSAFIUMULUNUOYGACD
+          EFIKNOPQRSTUAUBUCUDXFVSAUJFIWBULXGXJXTYGACDEFIKNOPQRSTUAUBUCUDXHVSUHU
+          IACDEFIJKNOPQRSTUAUBUCUDUEXKXIYHUJGUKULGYIWBULZGYIXLULZUKULZUKULZYFYS
+          YHYFUWDYHYFUJGUWCUKULZUKULZUWDYHFUWEUJUKUHXMYHUWDUWFYHUJGUWCUVTYHXCVB
+          YHGUFVTYHUWCYHUWAUWBYHGYIUFYNWJYHGYIUFYNXNVCVTXOXPXQXPYHYSYFYHYPYTYHU
+          UAUUBUUCVIVIZXPXQYHYSYFYFXGUWGYHUVPYFYFXGXJUVSYFXRWOXSAYFYAYBEYAYBUQV
+          GULYCXJYGACDEFIJKNOPQRSTUAUBUCUDUEYDVSYE $.
+      $}
+
+      $( The gcd-3 case. $)
+
+      $( In the gcd-3 case, ` 3 ` divides ` U ` .  Proof prepared with AI
+         assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+         22-Nov-2026.) $)
+      flt3lem6a $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> 3 || U ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdvds wbr wn c1 wne clt 2lt3 2re 3re ltnei
+        ax-mp a1i cprime wcel wb 3prm 2prm jca prmrp syl mpbird cz 2z coprm cc0
+        wo w3a flt3lem1 adantr simp1 csn cdif eleq2i eldifsn bitri mpbid simpld
+        wi zmulcld cexp caddc cn0 2nn0 zexpcld 3z simp2 zaddcld eqeltrd gcddvds
+        simpr breq1d 3jca euclemma pm2.53 mpd ) AUAEUBUCZGUDUCZUEUFZUGZUEUAUHUI
+        ZUJZUEEUHUIZXFXHUEUAUDUCUKUFZXFXJUEUAULZXKXFUAUEUMUIXKUNUAUEUOUPUQURUSX
+        FUEUTVAZUAUTVAZUGXJXKVBXFXLXMXLXFVCUSZXMXFVDUSVEUEUAVFVGVHXFXLUAVIVAZUG
+        XHXJVBXFXLXOXNXOXFVJUSZVEUEUAVKVGVHXFXGXIVMZXHXIWEXFUEXCUHUIZXQXFXDXCUH
+        UIZXRXFXSXDGUHUIZXFXCVIVAZGVIVAZUGXSXTUGXFYAYBXFUAEXPXFEVIVAZEVLULZXFEH
+        VAZYCYDUGZXFYEFHVAZEFULZVNZYEAYIXEABCDEFHIJKLMNOPQRSVOZVPYEYGYHVQVGYEYF
+        VBXFYEEVIVLVRVSZVAYFHYKEIVTEVIVLWAWBUSWCWDZWFXFGEUAWGUCZUEFUAWGUCZUBUCZ
+        WHUCZVIGYPUFXFTUSXFYMYOXFEUAYLUAWIVAXFWJUSZWKXFUEYNUEVIVAXFWLUSXFFUAXFF
+        VIVAZFVLULZXFYGYRYSUGZXFYIYGAYIXEYJVPYEYGYHWMVGYGYTVBXFYGFYKVAYTHYKFIVT
+        FVIVLWAWBUSWCWDYQWKWFWNWOVEXCGWPVGWDXFXDUEXCUHAXEWQWRWCXFXLXOYCVNXRXQVB
+        XFXLXOYCXNXPYLWSUEUAEWTVGWCXGXIXAVGXB $.
+
+      $( The quadratic factor in the gcd-3 case after division by ` 3 ` .
+         Proof prepared with AI assistance from OpenAI Codex.  (Contributed by
+         Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem6b $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( X / 3 ) = ( ( U
+        x. ( U / 3 ) ) + ( V ^ 2 ) ) ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv cexp caddc a1i oveq1d cz wcel cc0 wne
+        w3a flt3lem1 adantr simp1 syl wb cdif eleq2i eldifsn bitri mpbid simpld
+        csn cn0 2nn0 zexpcld zcnd 3z simp2 zmulcld cc 3ne0 divdird sqvald cdvds
+        3cn flt3lem6a 3jca dvdsval2 mul12d divcan2d oveq2d eqtrd mulcld divmuld
+        wbr mpbird mulcomd divcan4d oveq12d ) AUAEUBUCGUDUCUEUFZUGZGUEUHUCEUAUI
+        UCZUEFUAUIUCZUBUCZUJUCZUEUHUCZEEUEUHUCZUBUCZWTUJUCZWRGXBUEUHGXBUFWRTUKU
+        LWRXCWSUEUHUCZXAUEUHUCZUJUCXFWRWSXAUEWRWSWREUAWREUMUNZEUOUPZWREHUNZXIXJ
+        UGZWRXKFHUNZEFUPZUQZXKAXOWQABCDEFHIJKLMNOPQRSURZUSXKXMXNUTVAXKXLVBWRXKE
+        UMUOVIVCZUNXLHXQEIVDEUMUOVEVFUKVGVHZUAVJUNWRVKUKZVLVMWRXAWRUEWTUEUMUNZW
+        RVNUKZWRFUAWRFUMUNZFUOUPZWRXMYBYCUGZWRXOXMAXOWQXPUSXKXMXNVOVAXMYDVBWRXM
+        FXQUNYDHXQFIVDFUMUOVEVFUKVGVHXSVLZVPVMUEVQUNWRWBUKZUEUOUPZWRVRUKZVSWRXG
+        XEXHWTUJWRXGEEUBUCZUEUHUCZXEWRWSYIUEUHWREWREXRVMZVTULWRYJXEUFUEXEUBUCZY
+        IUFWRYLEUEXDUBUCZUBUCYIWRUEEXDYFYKWRXDWRUEEWAWLZXDUMUNZABCDEFGHIJKLMNOP
+        QRSTWCWRXTYGXIUQYNYOVBWRXTYGXIYAYHXRWDUEEWEVAVGVMZWFWRYMEEUBWREUEYKYFYH
+        WGWHWIWRYIUEXEWREEYKYKWJYFWREXDYKYPWJYHWKWMWIWRXHWTUEUBUCZUEUHUCWTWRXAY
+        QUEUHWRUEWTYFWRWTYEVMZWNULWRWTUEYRYFYHWOWIWPWIWI $.
+
+      $( In the gcd-3 case, ` X / 3 ` is not divisible by ` 3 ` .  Proof
+         prepared with AI assistance from OpenAI Codex.  (Contributed by
+         Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem6c $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> -. 3 || ( X / 3 )
+        ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv cdvds wbr cexp caddc wcel cuz cfv w3a
+        cz c1 wn cc0 wne flt3lem1 adantr simp1 syl wb cdif eleq2i eldifsn bitri
+        csn a1i mpbid simpld simp2 jca flt3lem2 cprime 3prm prmuz2 divcoprmndiv
+        flt3lem6a 3jca prmdvdssq mtbid 3z cn0 2nn0 zexpcld dvdsval2 dvdsmultr1d
+        3ne0 zmulcld dvdsadd2b flt3lem6b breq2d mtbird ) AUAEUBUCGUDUCUEUFZUGZU
+        EGUEUHUCZUIUJUEEEUEUHUCZUBUCZFUAUKUCZULUCZUIUJZWSUEXCUIUJZXEWSUEFUIUJZX
+        FWSEUQUMZFUQUMZUGZEFUDUCURUFZUEUAUNUOUMZUEEUIUJZUGZUPXGUSWSXJXKXNWSXHXI
+        WSXHEUTVAZWSEHUMZXHXOUGZWSXPFHUMZEFVAZUPZXPAXTWRABCDEFHIJKLMNOPQRSVBZVC
+        XPXRXSVDVEXPXQVFWSXPEUQUTVKVGZUMXQHYBEIVHEUQUTVIVJVLVMVNZWSXIFUTVAZWSXR
+        XIYDUGZWSXTXRAXTWRYAVCXPXRXSVOVEXRYEVFWSXRFYBUMYEHYBFIVHFUQUTVIVJVLVMVN
+        ZVPAXKWRABCDEFHIJKLMNOPQRSVQVCWSXLXMWSUEVRUMZXLYGWSVSVLZUEVTVEABCDEFGHI
+        JKLMNOPQRSTWBVPWCEFUEWAVEWSYGXIUGXGXFVFWSYGXIYHYFVPUEFWDVEWEWSUEUQUMZXC
+        UQUMZXBUQUMZUEXBUIUJZUGZUPXFXEVFWSYIYJYMYIWSWFVLZWSFUAYFUAWGUMWSWHVLWIW
+        SYKYLWSEXAYCWSXMXAUQUMZABCDEFGHIJKLMNOPQRSTWBWSYIUEUTVAZXHUPXMYOVFWSYIY
+        PXHYNYPWSWLVLYCWCUEEWJVEVMZWMWSUEEXAYNYCYQABCDEFGHIJKLMNOPQRSTWBWKVPWCU
+        EXCXBWNVEWEWSWTXDUEUIABCDEFGHIJKLMNOPQRSTWOWPWQ $.
+
+      $( The normalized factors in the gcd-3 case are coprime.  Proof prepared
+         with AI assistance from OpenAI Codex.  (Contributed by Beckett
+         Kaplinski, 22-Nov-2026.) $)
+      flt3lem6d $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( 3 x. ( 2 x. U
+        ) ) gcd ( X / 3 ) ) = 1 ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv c1 cz wcel 3z a1i 2z cc0 wne flt3lem1
+        w3a adantr simp1 syl csn cdif eleq2i eldifsn bitri mpbid simpld zmulcld
+        cdvds wbr cexp caddc cn0 2nn0 zexpcld simp2 zaddcld eqeltrd jca gcddvds
+        simprd simpr breq1d 3ne0 3jca dvdsval2 gcdcomd zcnd 3cn divcan2d oveq2d
+        wb cc eqcomd flt3lem6c cprime 3prm coprm eqtrd 3nn gcddiv oveq1d dividi
+        wn cn wi rpmul mpd ) AUAEUBUCZGUDUCZUEUFZUGZUEXJUBUCZGUEUHUCZUDUCXOXNUD
+        UCZUIXMXNXOXMUEXJUEUJUKZXMULUMZXMUAEUAUJUKXMUNUMXMEUJUKZEUOUPZXMEHUKZXS
+        XTUGZXMYAFHUKZEFUPZURZYAAYEXLABCDEFHIJKLMNOPQRSUQZUSYAYCYDUTVAYAYBWMXMY
+        AEUJUOVBVCZUKYBHYGEIVDEUJUOVEVFUMVGVHZVIZVIXMUEGVJVKZXOUJUKZXMXKGVJVKZY
+        JXMXKXJVJVKZYLXMXJUJUKZGUJUKZUGYMYLUGXMYNYOYIXMGEUAVLUCZUEFUAVLUCZUBUCZ
+        VMUCZUJGYSUFXMTUMXMYPYRXMEUAYHUAVNUKXMVOUMZVPXMUEYQXRXMFUAXMFUJUKZFUOUP
+        ZXMYCUUAUUBUGZXMYEYCAYEXLYFUSYAYCYDVQVAYCUUCWMXMYCFYGUKUUCHYGFIVDFUJUOV
+        EVFUMVGVHYTVPVIVRVSZVTXJGWAVAZWBXMXKUEGVJAXLWCZWDVGZXMXQUEUOUPZYOURYJYK
+        WMXMXQUUHYOXRUUHXMWEUMZUUDWFUEGWGVAVGZWHXMXPXOUEUEXJUEUHUCZUBUCZUBUCZUD
+        UCZUIXMUUNXPXMUUMXNXOUDXMUULXJUEUBXMXJUEXMXJYIWIUEWNUKXMWJUMUUIWKWLWLWO
+        XMXOUEUDUCZUIUFZXOUULUDUCUIUFZUGZUUNUIUFZXMUUPUUQXMUUOUEXOUDUCZUIXMXOUE
+        UUJXRWHXMUEXOVJVKXEZUUTUIUFZABCDEFGHIJKLMNOPQRSTWPXMUEWQUKZYKUGUVAUVBWM
+        XMUVCYKUVCXMWRUMUUJVTUEXOWSVAVGWTZXMUUPXOUUKUDUCZUIUFZUGZUUQXMUUPUVFUVD
+        XMUVEUUKXOUDUCZUIXMXOUUKUUJXMUEXJVJVKZUUKUJUKZXMYMUVIXMYMYLUUEVHXMXKUEX
+        JVJUUFWDVGZXMXQUUHYNURUVIUVJWMXMXQUUHYNXRUUIYIWFUEXJWGVAVGZWHXMUVHXKUEU
+        HUCZUIXMUVMUVHXMYNYOUEXFUKZURZUVIYJUGZUGUVMUVHUFXMUVOUVPXMYNYOUVNYIUUDU
+        VNXMXAUMWFXMUVIYJUVKUUGVTVTXJGUEXBVAWOXMUVMUEUEUHUCZUIXMXKUEUEUHUUFXCUV
+        QUIUFXMUEWJWEXDUMWTWTWTVTXMYKXQUVJURUVGUUQXGXMYKXQUVJUUJXRUVLWFXOUEUUKX
+        HVAXIVTXMYKXQUULUJUKZURUURUUSXGXMYKXQUVRUUJXRXMUEUUKXRUVLVIWFXOUEUULXHV
+        AXIWTWT $.
+
+      $( If the two factors have gcd ` 3 ` , move a factor of ` 3 ` to the
+         linear factor to obtain coprime integer factors of the cube.  Proof
+         prepared with AI assistance from OpenAI Codex.  (Contributed by
+         Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem6 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( ( 3 x. ( 2 x.
+        U ) ) e. ZZ /\ ( X / 3 ) e. ZZ ) /\ ( ( 3 x. ( 2 x. U ) ) gcd ( X / 3 )
+        ) = 1 /\ ( ( 3 x. ( 2 x. U ) ) x. ( X / 3 ) ) = ( -u C ^ 3 ) ) ) $=
+        ( c2 cmul co cgcd c3 wceq wa cz wcel cdiv c1 cneg 3z a1i 2z cc0 wne w3a
+        cexp flt3lem1 adantr simp1 syl wb csn eleq2i eldifsn bitri mpbid simpld
+        cdif zmulcld cdvds wbr caddc cn0 2nn0 zexpcld simp2 zaddcld eqeltrd jca
+        gcddvds simprd simpr breq1d 3ne0 3jca dvdsval2 flt3lem6d cc 3cn mulassd
+        zcnd mul12d divcan2d oveq2d eqtrd flt3lem4 eqcomd ) AUAEUBUCZGUDUCZUEUF
+        ZUGZUEXAUBUCZUHUIZGUEUJUCZUHUIZUGXEXGUDUCUKUFXEXGUBUCZDULUEUSUCZUFXDXFX
+        HXDUEXAUEUHUIZXDUMUNZXDUAEUAUHUIXDUOUNXDEUHUIZEUPUQZXDEHUIZXMXNUGZXDXOF
+        HUIZEFUQZURZXOAXSXCABCDEFHIJKLMNOPQRSUTZVAXOXQXRVBVCXOXPVDXDXOEUHUPVEVK
+        ZUIXPHYAEIVFEUHUPVGVHUNVIVJZVLZVLXDUEGVMVNZXHXDXBGVMVNZYDXDXBXAVMVNZYEX
+        DXAUHUIZGUHUIZUGYFYEUGXDYGYHYCXDGEUAUSUCZUEFUAUSUCZUBUCZVOUCZUHGYLUFXDT
+        UNXDYIYKXDEUAYBUAVPUIXDVQUNZVRXDUEYJXLXDFUAXDFUHUIZFUPUQZXDXQYNYOUGZXDX
+        SXQAXSXCXTVAXOXQXRVSVCXQYPVDXDXQFYAUIYPHYAFIVFFUHUPVGVHUNVIVJYMVRVLVTWA
+        ZWBXAGWCVCWDXDXBUEGVMAXCWEWFVIXDXKUEUPUQZYHURYDXHVDXDXKYRYHXLYRXDWGUNZY
+        QWHUEGWIVCVIZWBABCDEFGHIJKLMNOPQRSTWJXDXIXAGUBUCZXJXDXIUEXAXGUBUCUBUCZU
+        UAXDUEXAXGUEWKUIXDWLUNZXDXAYCWNXDXGYTWNWMXDUUBXAUEXGUBUCZUBUCUUAXDUEXAX
+        GUUCXDXAYCWNXDXGYTWNWOXDUUDGXAUBXDGUEXDGYQWNUUCYSWPWQWRWRXDXJUUAAXJUUAU
+        FXCABCDEFGHIJKLMNOPQRSTWSVAWTWRWH $.
+
+      $( Both factors in the gcd-3 case are cubes of integers, with explicit
+         roots.  Proof prepared with AI assistance from OpenAI Codex.
+         (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem8 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( ( ( X / 3 )
+        gcd -u C ) ^ 3 ) = ( X / 3 ) /\ ( ( -u C / ( ( X / 3 ) gcd -u C ) ) e.
+        ZZ /\ ( ( -u C / ( ( X / 3 ) gcd -u C ) ) ^ 3 ) = ( 3 x. ( 2 x. U ) ) )
+        ) ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv cneg cexp cz wcel cn cc0 clt flt3lem6
+        wbr c1 simp1d simprd crp cr caddc a1i wne flt3lem1 adantr wb csn eleq2i
+        cdif eldifsn bitri mpbid simpld cn0 2nn0 zexpcld simp2d zmulcld zaddcld
+        3z eqeltrd zred sqgt0d 3re 3pos mulgt0d addgt0d breqtrrd jca mpbird 3nn
+        elrp nnrpd rpdivcld rpgt0d elnnz zcnd 3ne0 2ne0 mulne0d znegcld negne0d
+        2z nnzd gcdcomd eqtrd nncnd mulcomd simp3d rpmulexpgcd rpmulexpdiv ) AU
+        AEUBUCZGUDUCUEUFZUGZGUEUHUCZDUIZUDUCZUEUJUCXQUFXRXSUHUCZUKULXTUEUJUCUEX
+        NUBUCZUFUGXPXQYAXRUEXPXQUMULZXQUKULZUNXQUOUQZUGZXPYCYDXPYAUKULZYCXPYFYC
+        UGZYAXQUDUCZURUFZYAXQUBUCZXRUEUJUCZUFZABCDEFGHIJKLMNOPQRSTUPZUSUTXPXQXP
+        GUEXPGVAULZGVBULZUNGUOUQZUGZXPYOYPXPGXPGEUAUJUCZUEFUAUJUCZUBUCZVCUCZUKG
+        UUAUFZXPTVDXPYRYTXPEUAXPEUKULZEUNVEZXPEHULZUUCUUDUGZAUUEXOAUUEFHULZEFVE
+        ZABCDEFHIJKLMNOPQRSVFUSVGUUEUUFVHXPUUEEUKUNVIVKZULUUFHUUIEIVJEUKUNVLVMV
+        DVNZVOZUAVPULZXPVQVDVRZXPUEYSUEUKULXPWBVDZXPFUAXPFUKULZFUNVEZXPUUGUUOUU
+        PUGZAUUGXOAUUEUUGUUHABCDEFHIJKLMNOPQRSVFVSVGUUGUUQVHXPUUGFUUIULUUQHUUIF
+        IVJFUKUNVLVMVDVNZVOZUULXPVQVDVRZVTWAWCWDXPUNUUAGUOXPYRYTXPYRUUMWDXPYTXP
+        UEYSUUNUUTVTWDXPEXPEUUKWDXPUUCUUDUUJUTWEXPUEYSUEVBULXPWFVDXPYSUUTWDUNUE
+        UOUQXPWGVDXPFXPFUUSWDXPUUOUUPUURUTWEWHWIUUBXPTVDWJWKYNYQVHXPGWNVDWLXPUE
+        UEUMULXPWMVDZWOWPWQWKYBYEVHXPXQWRVDWLZXPYFYCXPYGYIYLYMUSVOZXPUEXNXPUEUU
+        NWSXPXNXPUAEUAUKULXPXEVDZXPUUCUUDUUJVOVTWSUEUNVEXPWTVDXPUAEXPUAUVDWSXPE
+        XPUUCUUDUUJVOWSUAUNVEXPXAVDXPUUCUUDUUJUTXBXBZXPDXPDUKULZDUNVEZXPDHULZUV
+        FUVGUGZAUVHXOMVGUVHUVIVHXPUVHDUUIULUVIHUUIDIVJDUKUNVLVMVDVNZVOXCZXPDXPD
+        XPUVFUVGUVJVOWSXPUVFUVGUVJUTXDZUVAXPXQYAUDUCYHURXPXQYAXPXQUVBXFUVCXGXPY
+        GYIYLYMVSXHZXPXQYAUBUCYJYKXPXQYAXPXQUVBXIXPYAUVCWSXJXPYGYIYLYMXKXHZXLXP
+        XQYAXRUEUVBUVCUVEUVKUVLUVAUVMUVNXMWK $.
+
+      $( In the gcd-3 case, write the normalized quadratic factor as a norm
+         with coprime coordinates.  Proof prepared with AI assistance from
+         OpenAI Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+      flt3lem9a $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( X / 3 ) = ( (
+        V ^ 2 ) + ( 3 x. ( ( U / 3 ) ^ 2 ) ) ) /\ ( V gcd ( U / 3 ) ) = 1 ) )
+        $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv cexp caddc flt3lem6b wcel cc0 wne w3a
+        c1 cz flt3lem1 adantr simp1 syl csn cdif eleq2i eldifsn bitri a1i mpbid
+        wb simpld zcnd 3cn 3ne0 divcan2d eqcomd oveq1d cdvds wbr flt3lem6a 3jca
+        cc 3z dvdsval2 mulassd eqtrd sqvald oveq2d 2nn0 zexpcld zmulcld addcomd
+        cn0 simp2 gcdcomd cuz cfv jca flt3lem2 cprime prmuz2 divcoprmndiv coprm
+        wn 3prm zrpmulgcd ) AUAEUBUCGUDUCUEUFZUGZGUEUHUCZFUAUIUCZUEEUEUHUCZUAUI
+        UCZUBUCZUJUCZUFFXJUDUCZUPUFXGXHEXJUBUCZXIUJUCZXMABCDEFGHIJKLMNOPQRSTUKX
+        GXPXLXIUJUCXMXGXOXLXIUJXGXOUEXJXJUBUCZUBUCZXLXGXOUEXJUBUCZXJUBUCXRXGEXS
+        XJUBXGXSEXGEUEXGEXGEUQULZEUMUNZXGEHULZXTYAUGZXGYBFHULZEFUNZUOZYBAYFXFAB
+        CDEFHIJKLMNOPQRSURZUSYBYDYEUTVAYBYCVIXGYBEUQUMVBVCZULYCHYHEIVDEUQUMVEVF
+        VGVHVJZVKUEWAULXGVLVGZUEUMUNZXGVMVGZVNZVOVPXGUEXJXJYJXGXJXGUEEVQVRZXJUQ
+        ULZABCDEFGHIJKLMNOPQRSTVSXGUEUQULZYKXTUOYNYOVIXGYPYKXTYPXGWBVGZYLYIVTUE
+        EWCVAVHZVKXGXJYRVKWDWEXGXQXKUEUBXGXKXQXGXJXGXJYRVKWFVOWGWEVPXGXLXIXGXLX
+        GUEXKYQXGXJUAYRUAWLULXGWHVGZWIWJVKXGXIXGFUAXGFUQULZFUMUNZXGYDYTUUAUGZXG
+        YFYDAYFXFYGUSYBYDYEWMVAYDUUBVIXGYDFYHULUUBHYHFIVDFUQUMVEVFVGVHVJZYSWIVK
+        WKWEWEXGXNFXSUDUCZUPXGUUDXNXGYTYPYOUOZFUEUDUCZUPUFZUGUUDXNUFXGUUEUUGXGY
+        TYPYOUUCYQYRVTXGUUFUEFUDUCZUPXGFUEUUCYQWNXGUEFVQVRXCZUUHUPUFZXGXTYTUGZE
+        FUDUCZUPUFZUEUAWOWPULZYNUGZUOUUIXGUUKUUMUUOXGXTYTYIUUCWQAUUMXFABCDEFHIJ
+        KLMNOPQRSWRUSZXGUUNYNXGUEWSULZUUNUUQXGXDVGZUEWTVAABCDEFGHIJKLMNOPQRSTVS
+        WQVTEFUEXAVAXGUUQYTUGUUIUUJVIXGUUQYTUURUUCWQUEFXBVAVHWEWQFUEXJXEVAVOXGU
+        UDFEUDUCZUPXGXSEFUDYMWGXGUUSUULUPXGFEUUCYIWNUUPWEWEWEWQ $.
+
+      $( The normalized quadratic factor is coprime to the trace of the
+         corresponding Eisenstein integer in the gcd-3 case.  Proof prepared
+         with AI assistance from OpenAI Codex.  (Contributed by Beckett
+         Kaplinski, 22-Nov-2026.) $)
+      flt3lem9 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( X / 3 ) gcd (
+        2 x. V ) ) = 1 ) $=
+        ( c2 cmul co cgcd c3 wceq wa cdiv c1 cdvds wbr cz wcel a1i cc0 flt3lem1
+        2z wne w3a adantr simp1 syl csn cdif eleq2i eldifsn bitri mpbid zmulcld
+        wb simpld cexp caddc cn0 2nn0 zexpcld simp2 zaddcld eqeltrd jca gcddvds
+        3z simprd simpr breq1d 3ne0 3jca dvdsval2 gcdcomd flt3lem5c dvdsmultr2d
+        wn zcnd cc 3cn divcan2d breqtrd isoddgcd1 eqtrd flt3lem6b sqvald oveq2d
+        ex mtod flt3lem6a gcdaddm eqcomd flt3lem2 flt3lem9a wi rpmul mpd ) AUAE
+        UBUCZGUDUCZUEUFZUGZGUEUHUCZUAUDUCZUIUFZXQFUDUCZUIUFZUGZXQUAFUBUCUDUCUIU
+        FZXPXSYAXPXRUAXQUDUCZUIXPXQUAXPUEGUJUKZXQULUMZXPXNGUJUKZYEXPXNXMUJUKZYG
+        XPXMULUMZGULUMZUGYHYGUGXPYIYJXPUAEUAULUMZXPUQUNZXPEULUMZEUOURZXPEHUMZYM
+        YNUGZXPYOFHUMZEFURZUSZYOAYSXOABCDEFHIJKLMNOPQRSUPZUTYOYQYRVAVBYOYPVJXPY
+        OEULUOVCVDZUMYPHUUAEIVEEULUOVFVGUNVHVKZVIXPGEUAVLUCZUEFUAVLUCZUBUCZVMUC
+        ZULGUUFUFXPTUNXPUUCUUEXPEUAUUBUAVNUMXPVOUNZVPXPUEUUDUEULUMZXPWBUNZXPFUA
+        XPFULUMZFUOURZXPYQUUJUUKUGZXPYSYQAYSXOYTUTYOYQYRVQVBYQUULVJXPYQFUUAUMUU
+        LHUUAFIVEFULUOVFVGUNVHVKZUUGVPVIVRVSZVTXMGWAVBWCXPXNUEGUJAXOWDWEVHXPUUH
+        UEUOURZYJUSYEYFVJXPUUHUUOYJUUIUUOXPWFUNZUUNWGUEGWHVBVHZYLWIXPUAXQUJUKZW
+        LZYDUIUFZXPUURUAGUJUKZAUVAWLXOABCDEFGHIJKLMNOPQRSTWJUTXPUURUVAXPUURUGZU
+        AUEXQUBUCZGUJUVBUAUEXQXPYKUURYLUTXPUUHUURUUIUTXPYFUURUUQUTXPUURWDWKXPUV
+        CGUFUURXPGUEXPGUUNWMUEWNUMXPWOUNUUPWPUTWQXCXDXPYFUUSUUTVJUUQXQWRVBVHWSX
+        PXTFXQUDUCZUIXPXQFUUQUUMWIXPUVDFEEUEUHUCZUBUCZFFUBUCZVMUCZUDUCZUIXPXQUV
+        HFUDXPXQUVFUUDVMUCUVHABCDEFGHIJKLMNOPQRSTWTXPUUDUVGUVFVMXPFXPFUUMWMXAXB
+        WSXBXPUVIFUVFUDUCZUIXPUVJUVIXPUUJUUJUVFULUMZUSUVJUVIUFXPUUJUUJUVKUUMUUM
+        XPEUVEUUBXPUEEUJUKZUVEULUMZABCDEFGHIJKLMNOPQRSTXEXPUUHUUOYMUSUVLUVMVJXP
+        UUHUUOYMUUIUUPUUBWGUEEWHVBVHZVIWGFFUVFXFVBXGXPFEUDUCZUIUFZFUVEUDUCUIUFZ
+        UGZUVJUIUFZXPUVPUVQXPUVOEFUDUCZUIXPFEUUMUUBWIAUVTUIUFXOABCDEFHIJKLMNOPQ
+        RSXHUTWSXPXQUUDUEUVEUAVLUCUBUCVMUCUFUVQABCDEFGHIJKLMNOPQRSTXIWCVTXPUUJY
+        MUVMUSUVRUVSXJXPUUJYMUVMUUMUUBUVNWGFEUVEXKVBXLWSWSWSVTXPYFYKUUJUSYBYCXJ
+        XPYFYKUUJUUQYLUUMWGXQUAFXKVBXL $.
+
+      $( The normalized coordinates in the gcd-3 case are integers with odd
+         sum, as required by ~ ezparamupunit .  Proof prepared with AI
+         assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+         22-Nov-2026.) $)
+      flt3lem9b $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( V e. ZZ /\ (
+        U / 3 ) e. ZZ ) /\ -. 2 || ( V + ( U / 3 ) ) ) ) $=
+        ( c2 cmul co cgcd c3 wceq wa wcel cdiv caddc cdvds wbr cc0 wne flt3lem1
+        cz wn simp2d adantr wb cdif eleq2i eldifsn bitri mpbid simpld flt3lem6a
+        csn a1i w3a 3z 3ne0 simp1d dvdsval2 syl jca flt3lem3 2z zaddcld zmulcld
+        3jca dvdsmul1 dvdsadd2b c1 zcnd cc 3cn divcan2d eqcomd 2p1e3 oveq1d 2cn
+        eqtrd ax-1cn adddird mullidd oveq2d mulcld addassd breq2d bitr4d mtbird
+        addcomd ) AUAEUBUCGUDUCUEUFZUGZFUPUHZEUEUIUCZUPUHZUGUAFXGUJUCZUKULZUQXE
+        XFXHXEXFFUMUNZXEFHUHZXFXKUGZAXLXDAEHUHZXLEFUNZABCDEFHIJKLMNOPQRSUOZURUS
+        XLXMUTXEXLFUPUMVHVAZUHXMHXQFIVBFUPUMVCVDVIVEVFZXEUEEUKULZXHABCDEFGHIJKL
+        MNOPQRSTVGXEUEUPUHZUEUMUNZEUPUHZVJXSXHUTXEXTYAYBXTXEVKVIYAXEVLVIXEYBEUM
+        UNZXEXNYBYCUGZAXNXDAXNXLXOXPVMUSXNYDUTXEXNEXQUHYDHXQEIVBEUPUMVCVDVIVEVF
+        ZWAUEEVNVOVEZVPXEXJUAEFUJUCZUKULZAYHUQXDABCDEFHIJKLMNOPQRSVQUSXEXJUAUAX
+        GUBUCZXIUJUCZUKULZYHXEUAUPUHZXIUPUHZYIUPUHZUAYIUKULZUGZVJXJYKUTXEYLYMYP
+        YLXEVRVIZXEFXGXRYFVSXEYNYOXEUAXGYQYFVTXEYLXHUGYOXEYLXHYQYFVPUAXGWBVOVPW
+        AUAXIYIWCVOXEYGYJUAUKXEYGYIXGUJUCZFUJUCZYJXEEYRFUJXEEUAWDUJUCZXGUBUCZYR
+        XEEUEXGUBUCZUUAXEUUBEXEEUEXEEYEWEUEWFUHXEWGVIYAXEVLVIWHWIXEUUAUUBXEYTUE
+        XGUBYTUEUFXEWJVIWKWIWMXEUUAYIWDXGUBUCZUJUCYRXEUAWDXGUAWFUHXEWLVIZWDWFUH
+        XEWNVIXEXGYFWEZWOXEUUCXGYIUJXEXGUUEWPWQWMWMWKXEYSYIXGFUJUCZUJUCYJXEYIXG
+        FXEUAXGUUDUUEWRUUEXEFXRWEZWSXEUUFXIYIUJXEXGFUUEUUGXCWQWMWMWTXAXBVP $.
+
+      ${
+        $d i ph $.  $d i U $.  $d i V $.  $d i X $.  $d i D $.  $d i S $.
+        flt3eis3.s $e |- S = ( Z[] ` ( bRoU ` 3 ) ) $.
+        flt3eis3.d $e |- D = ( CCfld |`s S ) $.
+        $( The Eisenstein factorization in the gcd-3 case has a cube as its
+           product and its factors generate the whole ring.  Proof prepared
+           with AI assistance from OpenAI Codex.  (Contributed by Beckett
+           Kaplinski, 22-Nov-2026.) $)
+        flt3lem11 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( ( ( V + ( ( U
+          / 3 ) x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. S /\ ( V - ( ( U / 3 )
+          x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. S /\ ( ( X / 3 ) gcd -u C )
+          e. S ) /\ ( ( V + ( ( U / 3 ) x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) x.
+          ( V - ( ( U / 3 ) x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) ) = ( ( ( X /
+          3 ) gcd -u C ) ^ 3 ) /\ A. i e. ( LIdeal ` D ) ( ( ( V + ( ( U / 3 )
+          x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. i /\ ( V - ( ( U / 3 ) x. ( 1
+          + ( 2 x. ( bRoU ` 3 ) ) ) ) ) e. i ) -> i = S ) ) ) $=
+          ( c2 cmul co cgcd c3 wceq wa cdiv c1 cbru cfv wcel cmin cneg w3a cexp
+          caddc cv wi clidl wral caz cz cc0 wne flt3lem1 simp2d adantr csn cdif
+          eleq2i eldifsn bitri a1i mpbid simpld cdvds wbr flt3lem6a 3ne0 simp1d
+          wb 3z 3jca dvdsval2 eztrnorm eqcomi eleqtrdi simprd cc cn brucn ax-mp
+          syl 3nn flt3lem9a 2nn0 zexpcld zmulcld zaddcld eqeltrd znegcld gcdcld
+          cn0 nn0zd zelaz simp3d flt3lem8 eqtrd eqcomd simplr ad2antrr flt3lem6
+          jca oveq2d 2z gcdcomd flt3lem9 simpr eztrnormideal ex ralrimiva ) AUF
+          GUGUHZJUIUHUJUKZULZIGUJUMUHZUNUFUJUOUPZUGUHVBUHUGUHZVBUHZFUQZIYMURUHZ
+          FUQZJUJUMUHZDUSZUIUHZFUQZUTYNYPUGUHZYTUJVAUHZUKYNHVCZUQZYPUUDUQZULZUU
+          DFUKZVDZHEVEUPZVFYJYOYQUUAYJYNYLVGUPZFYJYNUUKUQZYPUUKUQZYJUULUUMULZYN
+          YPVBUHUFIUGUHZUKZUUBIUFVAUHZUJYKUFVAUHZUGUHZVBUHZUKZYJIYKYJIVHUQZIVIV
+          JZYJIKUQZUVBUVCULZAUVDYIAGKUQZUVDGIVJZABCDGIKLMNOPQRSTUAUBVKZVLVMUVDU
+          VEWGYJUVDIVHVIVNVOZUQUVEKUVIILVPIVHVIVQVRVSVTWAZYJUJGWBWCZYKVHUQZABCD
+          GIJKLMNOPQRSTUAUBUCWDYJUJVHUQZUJVIVJZGVHUQZUTUVKUVLWGYJUVMUVNUVOUVMYJ
+          WHVSZUVNYJWEVSYJUVOGVIVJZYJUVFUVOUVQULZAUVFYIAUVFUVDUVGUVHWFVMUVFUVRW
+          GYJUVFGUVIUQUVRKUVIGLVPGVHVIVQVRVSVTWAWIUJGWJWSVTZWKZWFZWAFUUKUDWLWMY
+          JYPUUKFYJUULUUMUWAWNFUUKUDWLWMYJYTUUKFYJYLWOUQZYTVHUQZULYTUUKUQYJUWBU
+          WCUWBYJUJWPUQUWBWTUJWQWRVSYJYTYJYRYSYJYRUUTVHYJYRUUTUKIYKUIUHUNUKABCD
+          GIJKLMNOPQRSTUAUBUCXAWAZYJUUQUUSYJIUFUVJUFXIUQYJXBVSZXCYJUJUURUVPYJYK
+          UFUVSUWEXCXDXEXFYJDYJDVHUQZDVIVJZYJDKUQZUWFUWGULZAUWHYIPVMUWHUWIWGYJU
+          WHDUVIUQUWIKUVIDLVPDVHVIVQVRVSVTWAXGXHXJXSYTYLXKWSFUUKUDWLWMWIYJUUBUU
+          TUUCYJUUNUUPUVAUVTXLYJUUCUUTYJUUCYRUUTYJUUCYRUKYSYTUMUHZVHUQUWJUJVAUH
+          UJYHUGUHZUKULABCDGIJKLMNOPQRSTUAUBUCXMWAUWDXNXOXNYJUUIHUUJYJUUDUUJUQZ
+          ULZUUGUUHUWMUUGULZEFIUUDYKUDUEYJUWLUUGXPYJUVBUWLUUGUVJXQYJUVLUWLUUGUV
+          SXQYJUUOUUTUIUHZUNUKUWLUUGYJUWOUUOYRUIUHZUNYJUWPUWOYJYRUUTUUOUIUWDXTX
+          OYJUWPYRUUOUIUHUNYJUUOYRYJUFIUFVHUQYJYAVSUVJXDYJUWKVHUQZYRVHUQZYJUWQU
+          WRULUWKYRUIUHUNUKUWKYRUGUHYSUJVAUHUKABCDGIJKLMNOPQRSTUAUBUCXRWFWNYBAB
+          CDGIJKLMNOPQRSTUAUBUCYCXNXNXQUWNUUEUUFUWMUUGYDZWAUWNUUEUUFUWSWNYEYFYG
+          WI $.
+      $}
+
+      ${
+        $d r s t $.  $d r s t ph $.  $d r s t A $.  $d r s t B $.
+        $d r s t C $.  $d r s t M $.  $d r s t N $.  $d r s t U $.
+        $d r s t V $.  $d r s t X $.  $d r s t Z $.
+        flt3linstep3.m $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> M e. ZZ )
+        $.
+        flt3linstep3.n $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> N e. ZZ )
+        $.
+        flt3linstep3.1 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> V = ( M x.
+        ( ( M + ( 3 x. N ) ) x. ( M - ( 3 x. N ) ) ) ) ) $.
+        flt3linstep3.2 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> ( U / 3 )
+        = ( ( 3 x. N ) x. ( ( M + N ) x. ( M - N ) ) ) ) $.
+        $( Descent in the gcd-3 case, given the recovered integer coordinates.
+           Proof prepared with AI assistance from OpenAI Codex.  (Contributed
+           by Beckett Kaplinski, 22-Nov-2026.) $)
+        flt3linstep3 $p |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> E. r e. Z E.
+          s e. Z E. t e. Z ( ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2
+          || r /\ ( ( ( r gcd s ) = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 )
+          /\ ( abs ` r ) < ( abs ` C ) ) ) ) $=
+          ( c2 cmul co cgcd c3 wceq wa cneg cdiv wcel cz cc0 wne cdvds wbr cexp
+          3z a1i 2z flt3lem1 simp1d csn cdif eleq2i eldifsn bitri mpbid zmulcld
+          wb simpld adantr jca dvdsmul1 syl flt3lem8 simprd breqtrrd cprime w3a
+          cn 3prm 3nn 3jca prmdvdsexp dvdsnegb 3ne0 znegcld dvdsval2 zcnd cc c1
+          3cn flt3lem6 negne0d gcd2n0cl nncnd nnne0d divne0d mpbird 2cn mulne0d
+          2ne0 simp2d caddc wn flt3lem9b flt3lem9a flt3lin3coprime cmin expdivd
+          cn0 3nn0 c7 n2dvds3 oexpneg c9 negeqd mulneg2d eqcomd oveq12d zaddcld
+          cdc eqtrd zsubcld oveq2d mulcld mulassd oveq1d mulcomd cabs cfv 3t3e9
+          addcomd negsubdi2d 9cn divcan2d mul12d 9t3e27 3exp3 2nn0 7nn divcan4d
+          decnncl nnzd dvdsmul2 mulneg1d negnegd breqtrd eqbrtrd flt3descendlin
+          9nn clt flt3descsize ) AUJFUKULZJUMULUNUOZUPZBHGEEUQZJUNURULZUVFUMULZ
+          URULZUQZUNURULZUVCKLMNUGUFUVEUVKKUSZUVKUTUSZUVKVAVBZUPZUVEUVMUVNUVEUN
+          UVJVCVDZUVMUVEUNUVIVCVDZUVPUVEUNUVIUNVEULZVCVDZUVQUVEUNUNUVCUKULZUVRV
+          CUVEUNUTUSZUVCUTUSZUPUNUVTVCVDUVEUWAUWBUWAUVEVFVGZAUWBUVDAUJFUJUTUSZA
+          VHVGAFUTUSZFVAVBZAFKUSZUWEUWFUPZAUWGIKUSZFIVBZACDEFIKNOPQRSTUAUBUCUDV
+          IZVJUWGUWHVRAUWGFUTVAVKVLZUSUWHKUWLFNVMFUTVAVNVOVGVPZVSZVQVTZWAUNUVCW
+          BWCUVEUVIUTUSZUVRUVTUOZUVEUVHUNVEULUVGUOZUWPUWQUPZACDEFIJKNOPQRSTUAUB
+          UCUDUEWDZWEWEZWFUVEUNWGUSZUWPUNWIUSZWHUVSUVQVRUVEUXBUWPUXCUXBUVEWJVGU
+          VEUWPUWQUVEUWRUWSUWTWEVSZUXCUVEWKVGWLUVIUNUNWMWCVPUVEUWAUWPUPUVQUVPVR
+          UVEUWAUWPUWCUXDWAUNUVIWNWCVPUVEUWAUNVAVBZUVJUTUSZWHUVPUVMVRUVEUWAUXEU
+          XFUWCUXEUVEWOVGUVEUVIUXDWPZWLUNUVJWQWCVPUVEUVJUNUVEUVJUXGWRUNWSUSUVEX
+          AVGZUVEUVIUVEUVIUXDWRUVEUVFUVHUVEUVFAUVFUTUSZUVDAEAEUTUSZEVAVBZAEKUSZ
+          UXJUXKUPZRUXLUXMVRAUXLEUWLUSUXMKUWLENVMEUTVAVNVOVGVPZVSZWPVTZWRUVEUVH
+          UVEUVGUTUSZUXIUVFVAVBZWHUVHWIUSUVEUXQUXIUXRUVEUVTUTUSZUXQUVEUXSUXQUPU
+          VTUVGUMULWTUOUVTUVGUKULUVFUNVEULUOACDEFIJKNOPQRSTUAUBUCUDUEXBVJWEUXPU
+          VEEAEWSUSUVDAEUXOWRVTAUXKUVDAUXJUXKUXNWEVTXCZWLUVGUVFXDWCZXEUXTUVEUVH
+          UYAXFXGXCUXEUVEWOVGXGWAUVLUVOVRUVEUVLUVKUWLUSUVOKUWLUVKNVMUVKUTVAVNVO
+          VGXHUVEUVCKUSZUWBUVCVAVBZUPZUVEUWBUYCUWOAUYCUVDAUJFUJWSUSZAXIVGAFUWNW
+          RUJVAVBAXKVGAUWEUWFUWMWEXJVTWAUYBUYDVRUVEUYBUVCUWLUSUYDKUWLUVCNVMUVCU
+          TVAVNVOVGXHAUXLUVDRVTUVEGHIFUNURULZUFUGAIUTUSZUVDAUYGIVAVBZAUWIUYGUYH
+          UPZAUWGUWIUWJUWKXLUWIUYIVRAUWIIUWLUSUYIKUWLINVMIUTVAVNVOVGVPVSVTUVEUY
+          GUYFUTUSZUVEUYGUYJUPZUJIUYFXMULVCVDXNZACDEFIJKNOPQRSTUAUBUCUDUEXOZVSW
+          EUVEUVGIUJVEULUNUYFUJVEULUKULXMULUOIUYFUMULWTUOACDEFIJKNOPQRSTUAUBUCU
+          DUEXPWEUVEUYKUYLUYMWEUHUIXQUVEUVKUNVEULZUJHUKULZHGXMULZHGXRULZUKULZUK
+          ULZUVEUYNUVJUNVEULZUNUNVEULZURULZUYSUVEUVJUNUNUVEUVJUXGWRUXHUXEUVEWOV
+          GUNXTUSUVEYAVGXSUVEVUBUJYBYKZUYSUKULZVUCURULZUYSUVEUYTVUDVUAVUCURUVEU
+          YTUVRUQZVUDUVEUVIWSUSZUXCUJUNVCVDXNZWHUYTVUFUOUVEVUGUXCVUHUVEUVIUXDWR
+          UXCUVEWKVGVUHUVEYCVGWLUVIUNYDWCUVEVUFUNYEUKULZUYSUKULZVUDUVEVUFUNYEUY
+          SUKULZUKULZVUJUVEVUFUNUVCUQZUKULZVULUVEVUFUVTUQZVUNUVEUVRUVTUXAYFUVEV
+          UNVUOUVEUNUVCUXHUVEUVCUWOWRZYGYHYLUVEVUMVUKUNUKUVEVUKVUMUVEVUKYEUYOGH
+          XMULZGHXRULZUKULZUKULZUQZUKULZVUMUVEUYSVVAYEUKUVEUYSUYOVUSUQZUKULVVAU
+          VEUYRVVCUYOUKUVEUYRVUQVURUQZUKULVVCUVEUYPVUQUYQVVDUKUVEHGUVEHUGWRZUVE
+          GUFWRZUUBUVEVVDUYQUVEGHVVFVVEUUCYHYIUVEVUQVURUVEVUQUVEGHUFUGYJWRUVEVU
+          RUVEGHUFUGYMWRYGYLYNUVEUYOVUSUVEUYOUVEUJHUWDUVEVHVGUGVQZWRZUVEVUSUVEV
+          UQVURUVEGHUFUGYJUVEGHUFUGYMVQWRZYGYLYNUVEVVBYEVUTUKULZUQVUMUVEYEVUTYE
+          WSUSUVEUUDVGZUVEUYOVUSVVHVVIYOYGUVEVVJUVCUVEUVCVVJUVEUVCYEUYOUKULZVUS
+          UKULZVVJUVEUVCUJYEHUKULZUKULZVUSUKULZVVMUVEUVCUJVVNVUSUKULZUKULZVVPUV
+          EFVVQUJUKUVEFUNUNHUKULZUKULZVUSUKULZVVQUVEFUNVVSVUSUKULZUKULZVWAUVEFU
+          NUYFUKULZVWCUVEVWDFUVEFUNAFWSUSUVDAFUWNWRVTUXHUXEUVEWOVGUUEYHUVEUYFVW
+          BUNUKUIYNYLUVEVWAVWCUVEUNVVSVUSUXHUVEVVSUVEUNHUWCUGVQWRVVIYPYHYLUVEVV
+          TVVNVUSUKUVEVVTUNUNUKULZHUKULZVVNUVEVWFVVTUVEUNUNHUXHUXHVVEYPYHUVEVWE
+          YEHUKVWEYEUOUVEUUAVGYQYLYQYLYNUVEVVPVVRUVEUJVVNVUSUYEUVEXIVGZUVEYEHVV
+          KVVEYOVVIYPYHYLUVEVVOVVLVUSUKUVEUJYEHVWGVVKVVEUUFYQYLUVEYEUYOVUSVVKVV
+          HVVIYPYLYHYFYLYLZYHYNYLUVEVUJVULUVEUNYEUYSUXHVVKUVEUYSUVEUYOUYRVVGUVE
+          UYPUYQUVEHGUGUFYJUVEHGUGUFYMVQVQZWRZYPYHYLUVEVUIVUCUYSUKUVEVUIYEUNUKU
+          LZVUCUVEUNYEUXHVVKYRVWKVUCUOUVEUUGVGYLYQYLYLVUAVUCUOUVEUUHVGYIUVEVUEU
+          YSVUCUKULZVUCURULUYSUVEVUDVWLVUCURUVEVUCUYSUVEVUCVUCWIUSUVEUJYBUUIUUJ
+          UULVGZXEZVWJYRYQUVEUYSVUCVWJVWNUVEVUCVWMXFUUKYLYLYLZYHUVEUYNUYSUVCVCV
+          WOUVEUYSYEUQZUYSUKULZUVCVCUVEVWPUTUSZUYSUTUSZUPUYSVWQVCVDUVEVWRVWSUVE
+          YEUVEYEYEWIUSUVEUUTVGUUMWPVWIWAVWPUYSUUNWCUVEVWQVUKUQZUVCUVEYEUYSVVKV
+          WJUUOUVEVWTVUMUQUVCUVEVUKVUMVWHYFUVEUVCVUPUUPYLYLUUQUURAUVCYSYTEYSYTU
+          NVEULUVAVDUVDACDEFIJKNOPQRSTUAUBUCUDUEUVBVTUUS $.
+      $}
+
+      ${
+        $d m n r s t $.  $d m n ph $.  $d m n A $.  $d m n B $.  $d m n C $.
+        $d m n U $.  $d m n V $.  $d m n X $.  $d m n Z $.  $d r s t ph $.
+        $d r s t A $.  $d r s t B $.  $d r s t C $.  $d r s t U $.
+        $d r s t V $.  $d r s t X $.  $d r s t Z $.
+        flt3descend.1 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> E. m e. ZZ
+        E. n e. ZZ ( U = ( m x. ( ( m + ( 3 x. n ) ) x. ( m - ( 3 x. n ) ) ) )
+        /\ V = ( ( 3 x. n ) x. ( ( m + n ) x. ( m - n ) ) ) ) ) $.
+        flt3descend.3 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> E. m e. ZZ
+        E. n e. ZZ ( V = ( m x. ( ( m + ( 3 x. n ) ) x. ( m - ( 3 x. n ) ) ) )
+        /\ ( U / 3 ) = ( ( 3 x. n ) x. ( ( m + n ) x. ( m - n ) ) ) ) ) $.
+        $( A primitive FLT3 solution descends to one with smaller absolute even
+           term if the Eisenstein parametrization supplies the integer
+           coordinates in both gcd cases.  Proof prepared with AI assistance
+           from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+           22-Nov-2026.) $)
+        flt3descend $p |- ( ph -> E. r e. Z E. s e. Z E. t e. Z ( ( ( ( s ^ 3 )
+          + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r /\ ( ( ( r gcd s ) = 1 /\ (
+          r gcd t ) = 1 /\ ( s gcd t ) = 1 ) /\ ( abs ` r ) < ( abs ` C ) ) ) )
+          $=
+          ( c2 cmul co cgcd c1 wceq cv c3 cexp caddc cc0 cdvds wbr w3a cabs cfv
+          clt wa wrex cmin cz simpr ad2antrr adantr simprl simprr simpld simprd
+          wcel flt3linstep1 mpdan rexlimdvva mpd flt3linstep3 flt3lem5 mpjaodan
+          ex cdiv ) AUHFUIUJJUKUJZULUMZLUNZUOUPUJBUNZUOUPUJUQUJMUNZUOUPUJUQUJUR
+          UMUHWJUSUTWJWHUKUJULUMWJWIUKUJULUMWHWIUKUJULUMVAWJVBVCEVBVCVDUTVEVABK
+          VFLKVFMKVFZWFUOUMZAWGVEZFGUNZWNUOHUNZUIUJZUQUJWNWPVGUJUIUJUIUJZUMZIWP
+          WNWOUQUJWNWOVGUJUIUJUIUJZUMZVEZHVHVFGVHVFWKUFWMXAWKGHVHVHWMWNVHVPZWOV
+          HVPZVEZVEZXAWKXEXAVEZWGWKWMWGXDXAAWGVIVJXFBCDEFWNWOIJKLMNXECUOUPUJDUO
+          UPUJUQUJEUOUPUJUQUJURUMZXAWMXGXDAXGWGOVKVKVKXECKVPZXAWMXHXDAXHWGPVKVK
+          VKXEDKVPZXAWMXIXDAXIWGQVKVKVKXEEKVPZXAWMXJXDAXJWGRVKVKVKXECDUKUJULUMZ
+          XAWMXKXDAXKWGSVKVKVKXEDEUKUJULUMZXAWMXLXDAXLWGTVKVKVKXECEUKUJULUMZXAW
+          MXMXDAXMWGUAVKVKVKXEUHEUSUTZXAWMXNXDAXNWGUBVKVKVKUCUDUEXFXBWGXEXBXAWM
+          XBXCVLVKVKXFXCWGXEXCXAWMXBXCVMVKVKXFWRWGXFWRWTXEXAVIZVNVKXFWTWGXFWRWT
+          XOVOVKVQVRWDVSVTAWLVEZIWQUMZFUOWEUJWSUMZVEZHVHVFGVHVFWKUGXPXSWKGHVHVH
+          XPXDVEZXSWKXTXSVEZWLWKXPWLXDXSAWLVIVJYABCDEFWNWOIJKLMNXTXGXSXPXGXDAXG
+          WLOVKVKVKXTXHXSXPXHXDAXHWLPVKVKVKXTXIXSXPXIXDAXIWLQVKVKVKXTXJXSXPXJXD
+          AXJWLRVKVKVKXTXKXSXPXKXDAXKWLSVKVKVKXTXLXSXPXLXDAXLWLTVKVKVKXTXMXSXPX
+          MXDAXMWLUAVKVKVKXTXNXSXPXNXDAXNWLUBVKVKVKUCUDUEYAXBWLXTXBXSXPXBXCVLVK
+          VKYAXCWLXTXCXSXPXBXCVMVKVKYAXQWLYAXQXRXTXSVIZVNVKYAXRWLYAXQXRYBVOVKWA
+          VRWDVSVTACDEFIJKNOPQRSTUAUBUCUDUEWBWC $.
+      $}
+
+      ${
+        $d x y m n r s t $.  $d x y ph $.  $d x y A $.  $d x y B $.
+        $d x y C $.  $d x y U $.  $d x y V $.  $d x y X $.  $d x y Z $.
+        $d m n ph $.  $d m n A $.  $d m n B $.  $d m n C $.  $d m n U $.
+        $d m n V $.  $d m n X $.  $d m n Z $.  $d r s t ph $.  $d r s t A $.
+        $d r s t B $.  $d r s t C $.  $d r s t U $.  $d r s t V $.
+        $d r s t X $.  $d r s t Z $.
+        flt3descendunit.1 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 1 ) -> E. x e.
+        ( Z[] ` ( bRoU ` 3 ) ) E. y e. ( Z[] ` ( bRoU ` 3 ) ) ( ( ( abs ` y )
+        ^ 2 ) = 1 /\ ( U + ( V x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) = ( y x. (
+        x ^ 3 ) ) ) ) $.
+        flt3descendunit.3 $e |- ( ( ph /\ ( ( 2 x. U ) gcd X ) = 3 ) -> E. x e.
+        ( Z[] ` ( bRoU ` 3 ) ) E. y e. ( Z[] ` ( bRoU ` 3 ) ) ( ( ( abs ` y )
+        ^ 2 ) = 1 /\ ( V + ( ( U / 3 ) x. ( 1 + ( 2 x. ( bRoU ` 3 ) ) ) ) ) = (
+        y x. ( x ^ 3 ) ) ) ) $.
+        $( A primitive FLT3 solution descends when the Eisenstein factor in
+           each gcd case is a cube times a norm-one factor.  Proof prepared
+           with AI assistance from OpenAI Codex.  (Contributed by Beckett
+           Kaplinski, 22-Nov-2026.) $)
+        flt3descendunit $p |- ( ph -> E. r e. Z E. s e. Z E. t e. Z ( ( ( ( s ^
+          3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r /\ ( ( ( r gcd s ) = 1
+          /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 ) /\ ( abs ` r ) < ( abs ` C )
+          ) ) ) $=
+          ( vm vn c2 cmul co cgcd c1 wceq wa cv cabs cfv cexp c3 cbru caddc caz
+          wrex cmin cz wcel cc0 wne flt3lem1 simp1d wb csn eleq2i eldifsn bitri
+          a1i mpbid simpld adantr ad2antrr simp2d simprl simprr simpr cdvds wbr
+          cdif wn flt3lem3 simprd ezparamupunit rexlimdvva mpd cdiv flt3descend
+          ex flt3lem9b ) ADEFGHUHUIIJKLMNOPQRSTUAUBUCUDUEAUJHUKULJUMULZUNUOZUPZ
+          CUQZURUSUJUTULUNUOZHIUNUJVAVBUSZUKULVCULZUKULVCULXCBUQZVAUTULUKULZUOZ
+          UPZCXEVDUSZVEBXKVEHUHUQZXLVAUIUQZUKULZVCULXLXNVFULUKULUKULZUOIXNXLXMV
+          CULXLXMVFULUKULUKULZUOUPUIVGVEUHVGVEZUFXBXJXQBCXKXKXBXGXKVHZXCXKVHZUP
+          ZUPZXJXQYAXJUPZHXCIXGUHUIXBHVGVHZXTXJAYCXAAYCHVIVJZAHKVHZYCYDUPZAYEIK
+          VHZHIVJZAEFGHIKNOPQRSTUAUBUCUDVKZVLYEYFVMAYEHVGVIVNWIZVHYFKYJHNVOHVGV
+          IVPVQVRVSVTWAWBXBIVGVHZXTXJAYKXAAYKIVIVJZAYGYKYLUPZAYEYGYHYIWCYGYMVMA
+          YGIYJVHYMKYJINVOIVGVIVPVQVRVSVTWAWBYAXRXJXBXRXSWDWAYAXSXJXBXRXSWEWAYB
+          XDXIYAXJWFZVTXBUJHIVCULWGWHWJZXTXJAYOXAAEFGHIKNOPQRSTUAUBUCUDWKWAWBYB
+          XDXIYNWLWMWRWNWOAWTVAUOUPZXDIHVAWPULZXFUKULVCULXHUOZUPZCXKVEBXKVEIXOU
+          OYQXPUOUPUIVGVEUHVGVEZUGYPYSYTBCXKXKYPXTUPZYSYTUUAYSUPZIXCYQXGUHUIYPY
+          KXTYSYPYKYQVGVHZYPYKUUCUPZUJIYQVCULWGWHWJZAEFGHIJKNOPQRSTUAUBUCUDUEWS
+          ZVTVTWBYPUUCXTYSYPYKUUCYPUUDUUEUUFVTWLWBUUAXRYSYPXRXSWDWAUUAXSYSYPXRX
+          SWEWAUUBXDYRUUAYSWFZVTYPUUEXTYSYPUUDUUEUUFWLWBUUBXDYRUUGWLWMWRWNWOWQ
+          $.
+      $}
     $}
   $}
+
+  ${
+    $d x y $.  $d x ps $.  $d y ph $.
+    nnnodesc.eq $e |- ( x = y -> ( ph <-> ps ) ) $.
+    nnnodesc.s $e |- ( x e. NN -> ( ph -> E. y e. NN ( ps /\ y < x ) ) ) $.
+    $( Lemma for ~ flt3wodesc .  If every positive integer satisfying a
+       predicate has a smaller positive integer satisfying it, the predicate
+       has no witnesses.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    nnnodesc $p |- -. E. x e. NN ph $=
+      ( wfal wn cn wrex cv wbr wi wa wcel simprl syl mpd adantr ex fal cle wral
+      nnwos clt simpl nfcv nfcri nfv nfra1 nfan nffal simprr simpr nnred ltnled
+      rsp biimpd con2d syld pm2.21 rexlimd rexlimiv con3i ax-mp ) GHACIJZHUAVFG
+      VFABCKZDKZUBLZMZDIUCZNZCIJGABCDEUDVLGCIVGIOZVLGVMVLNZBVHVGUELZNZDIJZGVNAV
+      QVMAVKPVNVMAVQMVMVLUFZFQRVNVPGDIVMVLDDCIDIUGUHAVKDADUIVJDIUJUKUKDULVNVHIO
+      ZVPGMVNVSNZVPGVTVPNZVOGVTBVOUMWAVOHZVOGMWABWBVTBVOPVTBWBMVPVTBVIWBVTVSVJV
+      NVSUNZVTVKVSVJMVNVKVSVMAVKUMSVJDIUQQRVTVOVIVTVOVIHVTVHVGVTVHWCUOVTVGVNVMV
+      SVRSUOUPURUSUTSRVOGVAQRTTVBRTVCQVDVE $.
+  $}
+
+  ${
+    $d a b c q r s t x y $.
+    flt3wodesc.s $e |- ( ( ( a e. ( ZZ \ { 0 } ) /\ b e. ( ZZ \ { 0 } ) /\ c e.
+      ( ZZ \ { 0 } ) ) /\ ( ( ( ( a ^ 3 ) + ( b ^ 3 ) ) + ( c ^ 3 ) ) = 0 /\ 2
+      || c /\ ( ( c gcd a ) = 1 /\ ( c gcd b ) = 1 /\ ( a gcd b ) = 1 ) ) ) ->
+      E. s e. ( ZZ \ { 0 } ) E. t e. ( ZZ \ { 0 } ) E. r e. ( ZZ \ { 0 } ) ( (
+      ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r /\ ( ( r gcd s )
+      = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 ) ) /\ ( abs ` r ) < ( abs ` c
+      ) ) ) $.
+    $( Close the primitive Fermat descent by well-ordering the absolute value
+       of the even term.  Proof prepared with AI assistance from OpenAI Codex.
+       (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3wodesc $p |- -. E. a e. ( ZZ \ { 0 } ) E. b e. ( ZZ \ { 0 } ) E. c e. (
+      ZZ \ { 0 } ) ( ( ( ( a ^ 3 ) + ( b ^ 3 ) ) + ( c ^ 3 ) ) = 0 /\ 2 || c /\
+      ( ( c gcd a ) = 1 /\ ( c gcd b ) = 1 /\ ( a gcd b ) = 1 ) ) $=
+      ( c3 cexp co caddc wceq cgcd c1 wrex wa eqeq1d oveq1d eqidd oveq12d vx vq
+      vy wfal wn cv cc0 c2 cdvds wbr w3a cz csn cdif fal wtru wi tru wcel simpr
+      cfv cn id anbi2d rexbidv clt wne simpl simp3d wb eldifsn a1i mpbid simpld
+      cabs zabscl syl zcnd simprd absrpcld rpgt0d elnnz mpbird breq2d 3anbi123d
+      jca fveq2d eqeq2d anbi12d simp1d 3rspcedvdw rspcedvdw nfv nfcv nfre1 nfan
+      simp2d nfrexw adantr 3jca simprl breq1d simprr ex rexlimdvvva mpd rexlimd
+      nnnodesc cbvrexvw biimpri con3i ax-mp rexlimiv pm2.21 ) UDUEDUFZHIJZEUFZH
+      IJZKJZFUFZHIJZKJZUGLZUHXTUIUJZXTXOMJZNLZXTXQMJZNLZXOXQMJZNLZUKZUKZFULUGUM
+      UNZOEYMODYMOZUEUOYNUDUPYNUDUQURUPYLUDDEFYMYMYMUPXOYMUSZXQYMUSZXTYMUSZUKZP
+      YRYLUDUQUPYRUTYRYLUDYRYLPZBUFZHIJZAUFZHIJZKJZCUFZHIJZKJZUGLZUHUUEUIUJZUUE
+      YTMJZNLZUUEUUBMJZNLZYTUUBMJZNLZUKZUKZUAUFZUUEVOVAZLZPZCYMOZAYMOZBYMOZUAVB
+      OZUDYSUVDUUQXTVOVAZUUSLZPZCYMOZAYMOZBYMOUAUVFVBUURUVFLZUVCUVJBYMUVKUVBUVI
+      AYMUVKUVAUVHCYMUVKUUTUVGUUQUVKUURUVFUUSUVKVCQVDVEVEVEYSUVFVBUSZUVFULUSZUG
+      UVFVFUJZPZYSUVMUVNYSXTULUSZUVMYSUVPXTUGVGZYSYQUVPUVQPZYSYOYPYQYRYLVHVIYQU
+      VRVJYSXTULUGVKVLVMZVNZXTVPVQYSUVFYSXTYSXTUVTVRYSUVPUVQUVSVSVTWAWFUVLUVOVJ
+      YSUVFWBVLWCYSUVHXPUUCKJZUUFKJZUGLZUUIUUEXOMJZNLZUUMXOUUBMJZNLZUKZUKZUVGPX
+      SUUFKJZUGLZUUIUWEUUEXQMJZNLZYJUKZUKZUVGPYLUVFUVFLZPBACXOXQXTYMYMYMYTXOLZU
+      UQUWIUVGUVGUWQUUHUWCUUIUUIUUPUWHUWQUUGUWBUGUWQUUDUWAUUFUUFKUWQUUAXPUUCUUC
+      KUWQYTXOHIUWQVCZRUWQUUBUUBHIUWQUUBSRTUWQUUEUUEHIUWQUUESRTQUWQUUEUUEUHUIUW
+      QUUESWDUWQUUKUWEUUMUUMUUOUWGUWQUUJUWDNUWQUUEUUEYTXOMUWQUUESUWRTQUWQUULUUL
+      NUWQUUEUUEUUBUUBMUWQUUESUWQUUBSTQUWQUUNUWFNUWQYTXOUUBUUBMUWRUWQUUBSTQWEWE
+      UWQUUSUUSUVFUWQUUEUUEVOUWQUUESWGWHWIUUBXQLZUWIUWOUVGUVGUWSUWCUWKUUIUUIUWH
+      UWNUWSUWBUWJUGUWSUWAXSUUFUUFKUWSXPXPUUCXRKUWSXOXOHIUWSXOSRUWSUUBXQHIUWSVC
+      ZRTUWSUUEUUEHIUWSUUESRTQUWSUUEUUEUHUIUWSUUESWDUWSUWEUWEUUMUWMUWGYJUWSUWDU
+      WDNUWSUUEUUEXOXOMUWSUUESUWSXOSTQUWSUULUWLNUWSUUEUUEUUBXQMUWSUUESUWTTQUWSU
+      WFYINUWSXOXOUUBXQMUWSXOSUWTTQWEWEUWSUUSUUSUVFUWSUUEUUEVOUWSUUESWGWHWIUUEX
+      TLZUWOYLUVGUWPUXAUWKYCUUIYDUWNYKUXAUWJYBUGUXAXSXSUUFYAKUXAXPXPXRXRKUXAXOX
+      OHIUXAXOSRUXAXQXQHIUXAXQSRTUXAUUEXTHIUXAVCZRTQUXAUUEXTUHUIUXBWDUXAUWEYFUW
+      MYHYJYJUXAUWDYENUXAUUEXTXOXOMUXBUXAXOSTQUXAUWLYGNUXAUUEXTXQXQMUXBUXAXQSTQ
+      UXAYIYINUXAXOXOXQXQMUXAXOSUXAXQSTQWEWEUXAUUSUVFUVFUXAUUEXTVOUXBWGWHWIYSYO
+      YPYQYRYLVHWJYSYOYPYQYRYLVHWQYSYOYPYQYRYLVHVIYSYLUWPYRYLUTYSUVFSWFWKWLUVEU
+      EZUVEUDUQYLUBUFZUVFLZPZFYMOZEYMOZDYMOZUBVBOZUEZUXCYLUVKPZFYMOZEYMOZDYMOZU
+      AVBOZUEUXKUXOYLUCUFZUVFLZPZFYMOZEYMOZDYMOZUAUCUURUXQLZUXNUYADYMUYCUXMUXTE
+      YMUYCUXLUXSFYMUYCUVKUXRYLUYCUURUXQUVFUYCVCQVDVEVEVEUURVBUSZUXNUYBUXQUURVF
+      UJZPZUCVBOZDYMUYDDWMUYFDUCVBDVBWNUYBUYEDUYADYMWOUYEDWMWPWRUYDYOUXNUYGUQUY
+      DYOPZUXMUYGEYMUYHEWMUYFEUCVBEVBWNUYBUYEEUYAEDYMEYMWNUXTEYMWOWRUYEEWMWPWRU
+      YHYPUXMUYGUQUYHYPPZUXLUYGFYMUYIFWMUYFFUCVBFVBWNUYBUYEFUYAFDYMFYMWNUXTFEYM
+      FYMWNUXSFYMWOWRWRUYEFWMWPWRUYIYQUXLUYGUQZUYIYQPZUYDYRPZUYJUYKUYDYRUYIUYDY
+      QUYHUYDYPUYDUYDYOUYDVCWSWSWSUYKYOYPYQUYIYOYQUYHYOYPUYDYOUTWSWSUYIYPYQUYHY
+      PUTWSUYIYQUTWTWFUYLUXLUYGUYLUXLPZUUQUUSUVFVFUJZPZCYMOAYMOBYMOZUYGUYMYSUYP
+      UYMYRYLUYLYRUXLUYDYRUTWSUYLYLUVKXAWFGVQUYMUYOUYGBACYMYMYMUYMYTYMUSZUUBYMU
+      SZUUEYMUSZUKZPZUYOUYGVUAUYOPZUYFYLUUSUVFLZPZFYMOZEYMOZDYMOZUUSUURVFUJZPUC
+      UUSVBUXQUUSLZUYBVUGUYEVUHVUIUYAVUFDYMVUIUXTVUEEYMVUIUXSVUDFYMVUIUXRVUCYLV
+      UIUXQUUSUVFVUIVCQVDVEVEVEVUIUXQUUSUURVFVUIVCXBWIVUBUUSVBUSZUUSULUSZUGUUSV
+      FUJZPZVUBVUKVULVUBUUEULUSZVUKVUBVUNUUEUGVGZVUBUYSVUNVUOPZVUAUYSUYOVUAUYQU
+      YRUYSUYMUYTUTVIWSUYSVUPVJVUBUUEULUGVKVLVMZVNZUUEVPVQVUBUUSVUBUUEVUBUUEVUR
+      VRVUBVUNVUOVUQVSVTWAWFVUJVUMVJVUBUUSWBVLWCVUBVUGVUHVUBVUDUUAXRKJZYAKJZUGL
+      ZYDXTYTMJZNLZYHYTXQMJZNLZUKZUKZVUCPUUDYAKJZUGLZYDVVCXTUUBMJZNLZUUOUKZUKZV
+      UCPUUQUUSUUSLZPDEFYTUUBUUEYMYMYMXOYTLZYLVVGVUCVUCVVOYCVVAYDYDYKVVFVVOYBVU
+      TUGVVOXSVUSYAYAKVVOXPUUAXRXRKVVOXOYTHIVVOVCZRVVOXQXQHIVVOXQSRTVVOXTXTHIVV
+      OXTSRTQVVOXTXTUHUIVVOXTSWDVVOYFVVCYHYHYJVVEVVOYEVVBNVVOXTXTXOYTMVVOXTSVVP
+      TQVVOYGYGNVVOXTXTXQXQMVVOXTSVVOXQSTQVVOYIVVDNVVOXOYTXQXQMVVPVVOXQSTQWEWEV
+      VOUVFUVFUUSVVOXTXTVOVVOXTSWGWHWIXQUUBLZVVGVVMVUCVUCVVQVVAVVIYDYDVVFVVLVVQ
+      VUTVVHUGVVQVUSUUDYAYAKVVQUUAUUAXRUUCKVVQYTYTHIVVQYTSRVVQXQUUBHIVVQVCZRTVV
+      QXTXTHIVVQXTSRTQVVQXTXTUHUIVVQXTSWDVVQVVCVVCYHVVKVVEUUOVVQVVBVVBNVVQXTXTY
+      TYTMVVQXTSVVQYTSTQVVQYGVVJNVVQXTXTXQUUBMVVQXTSVVRTQVVQVVDUUNNVVQYTYTXQUUB
+      MVVQYTSVVRTQWEWEVVQUVFUVFUUSVVQXTXTVOVVQXTSWGWHWIXTUUELZVVMUUQVUCVVNVVSVV
+      IUUHYDUUIVVLUUPVVSVVHUUGUGVVSUUDUUDYAUUFKVVSUUAUUAUUCUUCKVVSYTYTHIVVSYTSR
+      VVSUUBUUBHIVVSUUBSRTVVSXTUUEHIVVSVCZRTQVVSXTUUEUHUIVVTWDVVSVVCUUKVVKUUMUU
+      OUUOVVSVVBUUJNVVSXTUUEYTYTMVVTVVSYTSTQVVSVVJUULNVVSXTUUEUUBUUBMVVTVVSUUBS
+      TQVVSUUNUUNNVVSYTYTUUBUUBMVVSYTSVVSUUBSTQWEWEVVSUVFUUSUUSVVSXTUUEVOVVTWGW
+      HWIVUAUYQUYOVUAUYQUYRUYSUYMUYTUTZWJWSVUAUYRUYOVUAUYQUYRUYSVWAWQWSVUAUYSUY
+      OVUAUYQUYRUYSVWAVIWSVUBUUQVVNVUAUUQUYNXAVUBUUSSWFWKVUBVUHUYNVUAUUQUYNXCVU
+      BUURUVFUUSVFVUAUVKUYOUYMUVKUYTUYLYLUVKXCWSWSWDWCWFWLXDXEXFXDVQXDXGXDXGXDX
+      GXHUXJUXPUXPUXJUXOUXIUAUBVBUURUXDLZUXNUXHDYMVWBUXMUXGEYMVWBUXLUXFFYMVWBUV
+      KUXEYLVWBUURUXDUVFVWBVCQVDVEVEVEXIXJXKXLUVEUXJUVDUXJUAVBUYDUVAUXJBACYMYMY
+      MUYDUYTPZUVAUXJVWCUVAPZUXIUXOUBUURVBUXDUURLZUXHUXNDYMVWEUXGUXMEYMVWEUXFUX
+      LFYMVWEUXEUVKYLVWEUXDUURUVFVWEVCQVDVEVEVEVWCUYDUVAUYDUYDUYTUYDVCWSWSVWDUX
+      LVVGUVKPVVMUVKPUVADEFYTUUBUUEYMYMYMVVOYLVVGUVKUVKVVOYCVVAYDYDYKVVFVVOYBVU
+      TUGVVOXSVUSYAYAKVVOXPUUAXRXRKVVOXOYTHIVVOVCZRVVOXQXQHIVVOXQSRTVVOXTXTHIVV
+      OXTSRTQVVOXTXTUHUIVVOXTSWDVVOYFVVCYHYHYJVVEVVOYEVVBNVVOXTXTXOYTMVVOXTSVWF
+      TQVVOYGYGNVVOXTXTXQXQMVVOXTSVVOXQSTQVVOYIVVDNVVOXOYTXQXQMVWFVVOXQSTQWEWEV
+      VOUVFUVFUURVVOXTXTVOVVOXTSWGWHWIVVQVVGVVMUVKUVKVVQVVAVVIYDYDVVFVVLVVQVUTV
+      VHUGVVQVUSUUDYAYAKVVQUUAUUAXRUUCKVVQYTYTHIVVQYTSRVVQXQUUBHIVVQVCZRTVVQXTX
+      THIVVQXTSRTQVVQXTXTUHUIVVQXTSWDVVQVVCVVCYHVVKVVEUUOVVQVVBVVBNVVQXTXTYTYTM
+      VVQXTSVVQYTSTQVVQYGVVJNVVQXTXTXQUUBMVVQXTSVWGTQVVQVVDUUNNVVQYTYTXQUUBMVVQ
+      YTSVWGTQWEWEVVQUVFUVFUURVVQXTXTVOVVQXTSWGWHWIVVSVVMUUQUVKUUTVVSVVIUUHYDUU
+      IVVLUUPVVSVVHUUGUGVVSUUDUUDYAUUFKVVSUUAUUAUUCUUCKVVSYTYTHIVVSYTSRVVSUUBUU
+      BHIVVSUUBSRTVVSXTUUEHIVVSVCZRTQVVSXTUUEUHUIVWHWDVVSVVCUUKVVKUUMUUOUUOVVSV
+      VBUUJNVVSXTUUEYTYTMVWHVVSYTSTQVVSVVJUULNVVSXTUUEUUBUUBMVWHVVSUUBSTQVVSUUN
+      UUNNVVSYTYTUUBUUBMVVSYTSVVSUUBSTQWEWEVVSUVFUUSUURVVSXTUUEVOVWHWGWHWIVWCUY
+      QUVAVWCUYQUYRUYSUYDUYTUTZWJWSVWCUYRUVAVWCUYQUYRUYSVWIWQWSVWCUYSUVAVWCUYQU
+      YRUYSVWIVIWSVWCUVAUTWKWLXDXEXMXKXLUVEUDXNXLVQXDVQXEXLXKXL $.
+  $}
+
+  ${
+    $d a b c i j k l m n q r s t x y $.  $d a b c i j k l m n q r s t x y A $.
+    $d a b c i j k l m n q r s t x y B $.
+    $d a b c i j k l m n q r s t x y C $.
+    flt3ofdescent.s $e |- ( ( ( a e. ( ZZ \ { 0 } ) /\ b e. ( ZZ \ { 0 } ) /\ c
+      e. ( ZZ \ { 0 } ) ) /\ ( ( ( ( a ^ 3 ) + ( b ^ 3 ) ) + ( c ^ 3 ) ) = 0 /\
+      2 || c /\ ( ( c gcd a ) = 1 /\ ( c gcd b ) = 1 /\ ( a gcd b ) = 1 ) ) )
+      -> E. s e. ( ZZ \ { 0 } ) E. t e. ( ZZ \ { 0 } ) E. r e. ( ZZ \ { 0 } ) (
+      ( ( ( ( s ^ 3 ) + ( t ^ 3 ) ) + ( r ^ 3 ) ) = 0 /\ 2 || r /\ ( ( r gcd s
+      ) = 1 /\ ( r gcd t ) = 1 /\ ( s gcd t ) = 1 ) ) /\ ( abs ` r ) < ( abs `
+      c ) ) ) $.
+    $( Descent of primitive solutions with an even term implies that three
+       nonzero integer cubes cannot sum to zero.  Proof prepared with AI
+       assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+       22-Nov-2026.) $)
+    flt3ofdescent $p |- ( ( A e. ( ZZ \ { 0 } ) /\ B e. ( ZZ \ { 0 } ) /\ C e.
+      ( ZZ \ { 0 } ) ) -> -. ( ( ( A ^ 3 ) + ( B ^ 3 ) ) + ( C ^ 3 ) ) = 0 ) $=
+      ( c3 cexp co caddc wceq cgcd c1 eqidd oveq12d eqeq1d vl vm vn vi vj vk cz
+      cc0 csn cdif wcel w3a wfal wn fal a1i wa cv c2 cdvds wbr wrex simpr simpl
+      simp1d simp2d simp3d flt3lemA simprl adantr simprr flt3lemD oveq1d breq2d
+      eqid id 3anbi123d eldifi syl gcdcomd eqtrd 3jca 3rspcedvdw ex rexlimdvvva
+      mpd wtru wi tru flt3wodesc pm2.21 ax-mp mtod ) BUGUHUIZUJZUKZCWOUKZDWOUKZ
+      ULZBKLMCKLMNMDKLMNMUHOZUMUMUNWSUOUPWSWTUMWSWTUQZUAURZKLMZUBURZKLMZNMZUCUR
+      ZKLMZNMZUHOZUSXGUTVAZXGXBPMZQOZXGXDPMZQOZXBXDPMZQOZULZULZUCWOVBUBWOVBUAWO
+      VBZUMXAUDURZKLMUEURZKLMNMUFURZKLMNMUHOZYAYBPMQOZYAYCPMQOZYBYCPMQOZULZUQZU
+      FWOVBUEWOVBUDWOVBXTXABCDWOUDUEUFWOVOZWSWTVCXAWPWQWRWSWTVDVEXAWPWQWRWSWTVD
+      VFXAWPWQWRWSWTVDVGVHXAYIXTUDUEUFWOWOWOXAYAWOUKZYBWOUKZYCWOUKZULZUQZYIXTYO
+      YIUQZGURZKLMZHURZKLMZNMZIURZKLMZNMZUHOZYQYSPMZQOZYQUUBPMZQOZYSUUBPMZQOZUL
+      ZUSYQUTVAUNZUSYSUTVAUNZUSUUBUTVAZULZULZIWOVBHWOVBGWOVBXTYPYAYBYCWOGHIYJYO
+      YDYHVIYOYKYIYOYKYLYMXAYNVCVEVJYOYLYIYOYKYLYMXAYNVCVFVJYOYMYIYOYKYLYMXAYNV
+      CVGVJYPYEYFYGYOYDYHVKVEYPYEYFYGYOYDYHVKVGYPYEYFYGYOYDYHVKVFVLYPUUQXTGHIWO
+      WOWOYPYQWOUKZYSWOUKZUUBWOUKZULZUQZUUQXTUVBUUQUQZXSYRXENMZXHNMZUHOZXKXGYQP
+      MZQOZXOYQXDPMZQOZULZULUUAXHNMZUHOZXKUVHXGYSPMZQOZUUGULZULUUEUUOUUBYQPMZQO
+      ZUUBYSPMZQOZUUGULZULZUAUBUCYQYSUUBWOWOWOXBYQOZXJUVFXKXKXRUVKUWCXIUVEUHUWC
+      XFUVDXHXHNUWCXCYRXEXENUWCXBYQKLUWCVPZVMUWCXDXDKLUWCXDRVMSUWCXGXGKLUWCXGRV
+      MSTUWCXGXGUSUTUWCXGRVNUWCXMUVHXOXOXQUVJUWCXLUVGQUWCXGXGXBYQPUWCXGRUWDSTUW
+      CXNXNQUWCXGXGXDXDPUWCXGRUWCXDRSTUWCXPUVIQUWCXBYQXDXDPUWDUWCXDRSTVQVQXDYSO
+      ZUVFUVMXKXKUVKUVPUWEUVEUVLUHUWEUVDUUAXHXHNUWEYRYRXEYTNUWEYQYQKLUWEYQRVMUW
+      EXDYSKLUWEVPZVMSUWEXGXGKLUWEXGRVMSTUWEXGXGUSUTUWEXGRVNUWEUVHUVHXOUVOUVJUU
+      GUWEUVGUVGQUWEXGXGYQYQPUWEXGRUWEYQRSTUWEXNUVNQUWEXGXGXDYSPUWEXGRUWFSTUWEU
+      VIUUFQUWEYQYQXDYSPUWEYQRUWFSTVQVQXGUUBOZUVMUUEXKUUOUVPUWAUWGUVLUUDUHUWGUU
+      AUUAXHUUCNUWGYRYRYTYTNUWGYQYQKLUWGYQRVMUWGYSYSKLUWGYSRVMSUWGXGUUBKLUWGVPZ
+      VMSTUWGXGUUBUSUTUWHVNUWGUVHUVRUVOUVTUUGUUGUWGUVGUVQQUWGXGUUBYQYQPUWHUWGYQ
+      RSTUWGUVNUVSQUWGXGUUBYSYSPUWHUWGYSRSTUWGUUFUUFQUWGYQYQYSYSPUWGYQRUWGYSRST
+      VQVQUVBUURUUQUVBUURUUSUUTYPUVAVCVEVJZUVBUUSUUQUVBUURUUSUUTYPUVAVCVFVJZUVB
+      UUTUUQUVBUURUUSUUTYPUVAVCVGVJZUVCUUEUUOUWAUVCUUEUULUUPUVBUUQVCZVEUVCUUMUU
+      NUUOUVCUUEUULUUPUWLVGVGUVCUVRUVTUUGUVCUVQUUHQUVCUUBYQUVCUUTUUBUGUKUWKUUBU
+      GWNVRVSZUVCUURYQUGUKUWIYQUGWNVRVSVTUVCUUGUUIUUKUVCUUEUULUUPUWLVFZVFWAUVCU
+      VSUUJQUVCUUBYSUWMUVCUUSYSUGUKUWJYSUGWNVRVSVTUVCUUGUUIUUKUWNVGWAUVCUUGUUIU
+      UKUWNVEWBWBWCWDWEWFWDWEWFWGXTUMWHWIWGXSUMUAUBUCWOWOWOWGXBWOUKZXDWOUKZXGWO
+      UKZULZUQUWRXSUMWHWGUWRVCUWRXSUMUWRXSUQZUWBIWOVBHWOVBGWOVBZUMUWSUWBXCYTNMZ
+      UUCNMZUHOZUUOUUBXBPMZQOZUVTXBYSPMZQOZULZULXFUUCNMZUHOZUUOUXEUUBXDPMZQOZXQ
+      ULZULXSGHIXBXDXGWOWOWOYQXBOZUUEUXCUUOUUOUWAUXHUXNUUDUXBUHUXNUUAUXAUUCUUCN
+      UXNYRXCYTYTNUXNYQXBKLUXNVPZVMUXNYSYSKLUXNYSRVMSUXNUUBUUBKLUXNUUBRVMSTUXNU
+      UBUUBUSUTUXNUUBRVNUXNUVRUXEUVTUVTUUGUXGUXNUVQUXDQUXNUUBUUBYQXBPUXNUUBRUXO
+      STUXNUVSUVSQUXNUUBUUBYSYSPUXNUUBRUXNYSRSTUXNUUFUXFQUXNYQXBYSYSPUXOUXNYSRS
+      TVQVQYSXDOZUXCUXJUUOUUOUXHUXMUXPUXBUXIUHUXPUXAXFUUCUUCNUXPXCXCYTXENUXPXBX
+      BKLUXPXBRVMUXPYSXDKLUXPVPZVMSUXPUUBUUBKLUXPUUBRVMSTUXPUUBUUBUSUTUXPUUBRVN
+      UXPUXEUXEUVTUXLUXGXQUXPUXDUXDQUXPUUBUUBXBXBPUXPUUBRUXPXBRSTUXPUVSUXKQUXPU
+      UBUUBYSXDPUXPUUBRUXQSTUXPUXFXPQUXPXBXBYSXDPUXPXBRUXQSTVQVQUUBXGOZUXJXJUUO
+      XKUXMXRUXRUXIXIUHUXRXFXFUUCXHNUXRXCXCXEXENUXRXBXBKLUXRXBRVMUXRXDXDKLUXRXD
+      RVMSUXRUUBXGKLUXRVPZVMSTUXRUUBXGUSUTUXSVNUXRUXEXMUXLXOXQXQUXRUXDXLQUXRUUB
+      XGXBXBPUXSUXRXBRSTUXRUXKXNQUXRUUBXGXDXDPUXSUXRXDRSTUXRXPXPQUXRXBXBXDXDPUX
+      RXBRUXRXDRSTVQVQUWSUWOUWPUWQUWRXSVDVEUWSUWOUWPUWQUWRXSVDVFUWSUWOUWPUWQUWR
+      XSVDVGUWRXSVCWCUWTUNUWTUMWHAEFGHIJWJUWTUMWKWLVSWDVSWEWLVSWDWM $.
+  $}
+
+  ${
+    $d a b c d f g h i j k l m n q r s t u v w x y $.
+    $d a b c d f g h i j k l m n q r s t u v w x y A $.
+    $d a b c d f g h i j k l m n q r s t u v w x y B $.
+    $d a b c d f g h i j k l m n q r s t u v w x y C $.
+    $( Fermat's Last Theorem for exponent three, in the form of a sum of three
+       nonzero integer cubes.  Proof prepared with AI assistance from OpenAI
+       Codex.  (Contributed by Beckett Kaplinski, 22-Nov-2026.) $)
+    flt3sum $p |- ( ( A e. ( ZZ \ { 0 } ) /\ B e. ( ZZ \ { 0 } ) /\ C e. ( ZZ \
+      { 0 } ) ) -> -. ( ( ( A ^ 3 ) + ( B ^ 3 ) ) + ( C ^ 3 ) ) = 0 ) $=
+      ( vt vs vr wcel w3a c3 cexp co caddc wceq cgcd c1 wa cfv wrex eqid simp1d
+      va vb vc vx vy vi cv cz cc0 csn cdif c2 cdvds wbr cabs clt cdiv cmin cmul
+      simpr simpl simp2d simp3d eldifi syl gcdcomd eqtrd cbru cneg ccnfld cress
+      caz wi clidl wral flt3lem10 cpr crsp crg wss wtru ezsubrg subrgccidom a1i
+      cidom idomringd mptru prssd cc cbs subrgccsscc ax-mp cnfldsrngbas rspssid
+      csubrg syl2anc cvv prid1g sseldd prid2g jca eleq2d anbi12d eqeq1d imbi12d
+      elexd id rspcl mpd ezcubefactor flt3lem11 flt3descendunit wb 3anass anass
+      rspcdva bicomi anbi2i bitri anbi1i rexbii mpbid rexcom flt3ofdescent ) DA
+      BCEFUAUBUCUAUGZUHUIUJZUKZGZUBUGZYGGZUCUGZYGGZHZYEIJKYIIJKLKYKIJKLKUIMZULY
+      KUMUNZYKYENKZOMZYKYINKZOMZYEYINKOMZHZHZPZEUGZIJKDUGZIJKLKFUGZIJKLKUIMZULU
+      UFUMUNZUUFUUDNKOMUUFUUENKOMUUDUUENKOMHZHZUUFUOQYKUOQUPUNZPZDYGRZEYGRZFYGR
+      ZUULFYGRDYGRZEYGRZUUCUUGUUHUUIUUKPZHZDYGRZEYGRZFYGRZUUOUUCUDUEDYEYIYKYEYI
+      LKULUQKZYEYIURKULUQKZUVCULJKIUVDULJKUSKLKZYGEFYGSZUUCYNYOUUAYMUUBUTZTZUUC
+      YHYJYLYMUUBVATZUUCYHYJYLYMUUBVAVBZUUCYHYJYLYMUUBVAVCZUUCYQYSYTUUCYNYOUUAU
+      VGVCZVCZUUCYIYKNKYROUUCYIYKUUCYJYIUHGUVJYIUHYFVDVEUUCYLYKUHGUVKYKUHYFVDVE
+      ZVFUUCYQYSYTUVLVBVGZUUCYEYKNKYPOUUCYEYKUUCYHYEUHGUVIYEUHYFVDVEUVNVFUUCYQY
+      SYTUVLTVGZUUCYNYOUUAUVGVBZUVCSZUVDSZUVESZUUCULUVCUSKUVENKZOMPZUDUEUVCUVDO
+      ULIVHQZUSKLKZUSKZLKZUVCUWEURKZUVEYKVIZNKZVJUWCVLQZVKKZUWJUWJSZUWKSZUWBUWF
+      UWJGZUWGUWJGZUWIUWJGZUWBUWNUWOUWPHZUWFUWGUSKUWIIJKMZUWFUFUGZGZUWGUWSGZPZU
+      WSUWJMZVMZUFUWKVNQZVOZUUCYEYIYKUWKUWJUVCUFUVDUVEYGUVFUVHUVIUVJUVKUVMUVOUV
+      PUVQUVRUVSUVTUWLUWMVPZTTZUWBUWNUWOUWPUWBUWQUWRUXFUXGTVBZUWBUWNUWOUWPUWBUW
+      QUWRUXFUXGTVCUWBUWQUWRUXFUXGVBUWBUWFUWFUWGVQZUWKVRQZQZGZUWGUXLGZPZUXLUWJM
+      ZUWBUXMUXNUWBUXJUXLUWFUWBUWKVSGZUXJUWJVTZUXJUXLVTUXQUWBUXQWAUWKUWKWEGWAUW
+      KUWJUWMWBWCWDWFWGZWDUWBUWFUWGUWJUXHUXIWHZUWJUWKUXJUXKUXKSUWJWIVTZUWJUWKWJ
+      QMUWJVJWOQGUYAWBUWJWKWLUWKUWJUWMWMWLZWNWPZUWBUWFWQGUWFUXJGUWBUWFUWJUXHXFU
+      WFUWGWQWRVEWSUWBUXJUXLUWGUYCUWBUWGWQGUWGUXJGUWBUWGUWJUXIXFUWFUWGWQWTVEWSX
+      AUWBUXDUXOUXPVMUFUXEUXLUWSUXLMZUXBUXOUXCUXPUYDUWTUXMUXAUXNUYDUWSUXLUWFUYD
+      XGZXBUYDUWSUXLUWGUYEXBXCUYDUWSUXLUWJUYEXDXEUWBUWQUWRUXFUXGVCUWBUXQUXRUXLU
+      XEGUXQUWBUXSWDUXTUWJUWKUXEUXJUXKUXKSUYBUXESXHWPXPXIXJUUCUWAIMPZUDUEUVDUVC
+      IUQKUWDUSKZLKZUVDUYGURKZUVEIUQKUWHNKZUWKUWJUWLUWMUYFUYHUWJGZUYIUWJGZUYJUW
+      JGZUYFUYKUYLUYMHZUYHUYIUSKUYJIJKMZUYHUWSGZUYIUWSGZPZUXCVMZUFUXEVOZUUCYEYI
+      YKUWKUWJUVCUFUVDUVEYGUVFUVHUVIUVJUVKUVMUVOUVPUVQUVRUVSUVTUWLUWMXKZTTZUYFU
+      YKUYLUYMUYFUYNUYOUYTVUATVBZUYFUYKUYLUYMUYFUYNUYOUYTVUATVCUYFUYNUYOUYTVUAV
+      BUYFUYHUYHUYIVQZUXKQZGZUYIVUEGZPZVUEUWJMZUYFVUFVUGUYFVUDVUEUYHUYFUXQVUDUW
+      JVTZVUDVUEVTUXQUYFUXSWDUYFUYHUYIUWJVUBVUCWHZUWJUWKVUDUXKUXKSUYBWNWPZUYFUY
+      HWQGUYHVUDGUYFUYHUWJVUBXFUYHUYIWQWRVEWSUYFVUDVUEUYIVULUYFUYIWQGUYIVUDGUYF
+      UYIUWJVUCXFUYHUYIWQWTVEWSXAUYFUYSVUHVUIVMUFUXEVUEUWSVUEMZUYRVUHUXCVUIVUMU
+      YPVUFUYQVUGVUMUWSVUEUYHVUMXGZXBVUMUWSVUEUYIVUNXBXCVUMUWSVUEUWJVUNXDXEUYFU
+      YNUYOUYTVUAVCUYFUXQVUJVUEUXEGUXQUYFUXSWDVUKUWJUWKUXEVUDUXKUXKSUYBUXESXHWP
+      XPXIXJXLUVBUUOXMUUCUVAUUNFYGUUTUUMEYGUUSUULDYGUUSUUGUUHUUIPZUUKPZPZUULUUS
+      UUGUUHUURPZPVUQUUGUUHUURXNVURVUPUUGVUPVURUUHUUIUUKXOXQXRXSVUQUUGVUOPZUUKP
+      ZUULVUTVUQUUGVUOUUKXOXQVUSUUJUUKUUJVUSUUGUUHUUIXNXQXTXSXSYAYAYAWDYBUUOUUQ
+      XMUUCUUOUUMFYGRZEYGRUUQUUMFEYGYGYCVVAUUPEYGUULFDYGYGYCYAXSWDYBYD $.
+  $}
+
+  $( Fermat's Last Theorem for exponent three over nonzero integers.  Proof
+     prepared with AI assistance from OpenAI Codex.  (Contributed by Beckett
+     Kaplinski, 22-Nov-2026.) $)
+  flt3z $p |- ( ( A e. ( ZZ \ { 0 } ) /\ B e. ( ZZ \ { 0 } ) /\ C e. ( ZZ \ {
+    0 } ) ) -> ( ( A ^ 3 ) + ( B ^ 3 ) ) =/= ( C ^ 3 ) ) $=
+    ( cz cc0 wcel w3a c3 cexp co caddc cneg wceq wne a1i zcnd syl 3nn0 expcld
+    wn cdif simp1 simp2 wa simp3 wb eldifsn mpbid simpld znegcld simprd negne0d
+    csn jca mpbird 3jca flt3sum cmin cc cn c2 cdvds wbr n2dvds3 oexpneg syl3anc
+    3nn oveq2d eldifi addcld negsubd eqtrd eqeq1d subeq0ad bitrd mtbid neqned
+    cn0 ) ADEUMZUAZFZBVTFZCVTFZGZAHIJZBHIJZKJZCHIJZWDWGCLZHIJZKJZEMZWGWHMZWDWAW
+    BWIVTFZGWLTWDWAWBWNWAWBWCUBZWAWBWCUCZWDWNWIDFZWIENZUDZWDWQWRWDCWDCDFZCENZWD
+    WCWTXAUDZWAWBWCUEWCXBUFWDCDEUGOUHZUIZUJWDCWDCXDPZWDWTXAXCUKULUNWNWSUFWDWIDE
+    UGOUOUPABWIUQQWDWLWGWHURJZEMWMWDWKXFEWDWKWGWHLZKJXFWDWJXGWGKWDCUSFHUTFZVAHV
+    BVCTZWJXGMXEXHWDVGOXIWDVDOCHVEVFVHWDWGWHWDWEWFWDAHWDAWDWAADFWOADVSVIQPHVRFZ
+    WDROSWDBHWDBWDWBBDFWPBDVSVIQPXJWDROSVJZWDCHXEXJWDROSZVKVLVMWDWGWHXKXLVNVOVP
+    VQ $.
+
+  $( Fermat's Last Theorem for exponent three.  Proof prepared with AI
+     assistance from OpenAI Codex.  (Contributed by Beckett Kaplinski,
+     22-Nov-2026.) $)
+  flt3 $p |- ( ( A e. NN /\ B e. NN /\ C e. NN ) -> ( ( A ^ 3 ) + ( B ^ 3 ) )
+    =/= ( C ^ 3 ) ) $=
+    ( cn wcel w3a cz cc0 c3 cexp co wne wa nnzd nnne0d jca eldifsn a1i mpbird
+    wb csn cdif caddc simp1 simp2 simp3 3jca flt3z syl ) ADEZBDEZCDEZFZAGHUAUBZ
+    EZBUNEZCUNEZFAIJKBIJKUCKCIJKLUMUOUPUQUMUOAGEZAHLZMZUMURUSUMAUJUKULUDZNUMAVA
+    OPUOUTTUMAGHQRSUMUPBGEZBHLZMZUMVBVCUMBUJUKULUEZNUMBVEOPUPVDTUMBGHQRSUMUQCGE
+    ZCHLZMZUMVFVGUMCUJUKULUFZNUMCVIOPUQVHTUMCGHQRSUGABCUHUI $.
 
 
 $(
@@ -870923,17 +875801,6 @@ $)
       df1o2 mosn sylbi jaoi ax-mp fveq1d eleq2d mobidv mpbiri ) ABGZEDHZIZBJUKE
       CKLMZHZIZBJZUONOZUOKOZPUQCKEUOQUORSURUQUSBUOTUSUONLZOUQKUTUOUBUABUONUCUDU
       EUFAUMUPBAULUOUKAEDUNFUGUHUIUJ $.
-
-    $( Obsolete version of ~ f1omo as of 24-Nov-2025.  (Contributed by Zhi
-       Wang, 19-Sep-2024.)  (Proof modification is discouraged.)
-       (New usage is discouraged.) $)
-    f1omoOLD $p |- ( ph -> E* y y e. ( F ` X ) ) $=
-      ( vx cv cfv wcel wmo c1o csn cxp c0 wceq wal el1o mobidv mpbiri 1oex eqid
-      wo fvconst0ci mo0 wa wi eqtr3 syl2anb gen2 eleq1w mo4 mpbir eleq2w2 ax-mp
-      jaoi fveq1d eleq2d ) ABHZEDIZJZBKUSECLMNZIZJZBKZVCOPZVCLPZUCVECLEVCUAVCUB
-      UDVFVEVGBVCUEVGVEUSLJZBKZVIVHGHZLJZUFUSVJPZUGZGQBQVMBGVHUSOPVJOPVLVKUSRVJ
-      RUSVJOUHUIUJVHVKBGBGLUKULUMVGVDVHBBVCLUNSTUPUOAVAVDBAUTVCUSAEDVBFUQURST
-      $.
   $}
 
   ${
